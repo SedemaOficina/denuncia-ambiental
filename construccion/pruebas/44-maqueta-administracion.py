@@ -5,14 +5,16 @@ prueba (DEC-242).
    1. Abre sola, con doble clic: sin errores y sin pedir nada a internet salvo
       las tipografías; la franja dice que es una maqueta con datos ficticios.
    2. Lo que toma del formulario es idéntico a lo del formulario: variables de
-      :root, logotipo, nombres de las materias y denuncias de prueba (las
-      mismas del archivo de datos).
+      :root, nombres de las materias y denuncias de prueba (las mismas del
+      archivo de datos). El logotipo de la barra es el de activos-sedema
+      (DEC-263).
    3. Las denuncias de prueba son cuarenta, inequívocamente ficticias, y cubren
       cada valor de cada catálogo: materias, estados, canales, áreas, remisión,
       tipos de zona, anónimas, autoridad señalada, sin punto, alcaldía que no
       coincide, sin archivos y nombre larguísimo.
-   4. Se navega por el menú, con teclado y con «Atrás»; el foco va al título.
-   5. Cada perfil ve sus pantallas y sus denuncias; cada capturista, sólo lo
+   4. Se navega por el menú lateral, con teclado y con «Atrás»; el foco va al
+      título.
+   5. Cada perfil ve sus pantallas y sus denuncias; cada capturista, solo lo
       que esa persona capturó; directivos, todo (DEC-256); una pantalla ajena
       lleva a la primera propia.
    6. En teléfono no hay desplazamiento horizontal."""
@@ -43,8 +45,10 @@ datos = json.loads(DATOS.read_text(encoding='utf-8'))
 
 # ---- 2. Lo que viene del formulario ----
 afirma(re.search(r'(?ms)^:root\{.*?^\}', p).group(0) in m, 'las variables de :root son las del formulario, al carácter')
-afirma(re.search(r'<img class="logo-inst"[^>]*>', p).group(0) in m, 'el logotipo es el del formulario')
-# La copia de GitHub Pages es la misma maqueta; sólo su liga al modo captura
+import base64
+LOGO = base64.b64encode((RAIZ / 'insumos' / 'logo-sedema-620.png').read_bytes()).decode('ascii')
+afirma(('<img class="sb-logo" src="data:image/png;base64,%s"' % LOGO) in m, 'el logotipo de la barra es el de activos-sedema (DEC-263)')
+# La copia de GitHub Pages es la misma maqueta; solo su liga al modo captura
 # lleva al formulario publicado, que está junto a ella (DEC-250).
 PUBLICADA = RAIZ / 'docs' / 'administracion' / 'index.html'
 pub = PUBLICADA.read_text(encoding='utf-8') if PUBLICADA.exists() else ''
@@ -67,7 +71,7 @@ with sync_playwright() as pw:
 
     # ---- 1. Abre sola ----
     c = pg.evaluate("""() => ({franja: (document.querySelector('.franja-maqueta') || {}).innerText || '', lang: document.documentElement.lang,
-      logo: !!document.querySelector('header .logo-inst[src^="data:image/png;base64,"]'), titulo: document.title})""")
+      logo: !!document.querySelector('.sb-cabecera .sb-logo[src^="data:image/png;base64,"]'), titulo: document.title})""")
     afirma('Maqueta con datos ficticios' in c['franja'] and c['lang'] == 'es-MX' and c['logo'] and 'maqueta' in c['titulo'],
            'abre con la franja de maqueta, el idioma es-MX y el logotipo institucional')
     afirma(pg.evaluate("() => JSON.stringify(DENUNCIAS)") == json.dumps(datos, ensure_ascii=False, separators=(',', ':')),
@@ -112,23 +116,23 @@ with sync_playwright() as pw:
     # ---- 4. Navegación ----
     def donde():
         return pg.evaluate("""() => ({hash: location.hash, h2: (document.querySelector('#pantalla h2') || {}).textContent,
-          foco: document.activeElement && document.activeElement.tagName, actual: (document.querySelector('.menu a[aria-current=page]') || {}).textContent})""")
+          foco: document.activeElement && document.activeElement.tagName, actual: (document.querySelector('.sb-item[aria-current=page]') || {}).textContent})""")
     for nom in ('Bandeja', 'Mapa operativo', 'Búsqueda y exportación'):
-        pg.click('.menu a:has-text("%s")' % nom); pg.wait_for_timeout(150)
+        pg.click('.sb-item:has-text("%s")' % nom); pg.wait_for_timeout(150)
         d = donde()
         afirma(d['h2'] == nom and d['actual'] == nom and d['foco'] == 'H2', 'el menú lleva a «%s», la marca y pone el foco en su título' % nom)
     pg.go_back(); pg.wait_for_timeout(150)
     afirma(donde()['h2'] == 'Mapa operativo', '«Atrás» regresa a la pantalla anterior')
-    pg.focus('.menu a:has-text("Inicio")'); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
+    pg.focus('.sb-item:has-text("Inicio")'); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
     afirma(donde()['h2'] == 'Inicio', 'con teclado: Enter sobre el menú abre la pantalla')
 
     # ---- 5. Perfiles ----
     perf = pg.evaluate("""() => PERFILES.map(p => { cambiaPerfil(p.id);
-      return {id: p.id, menu: [...document.querySelectorAll('.menu a')].map(a => a.getAttribute('href').slice(2)),
-              esperado: p.pantallas.filter(x => x !== 'expediente'), cifra: visibles().length,
+      return {id: p.id, menu: [...document.querySelectorAll('#sb-nav .sb-item')].map(a => a.getAttribute('href').slice(2)),
+              esperado: p.pantallas.filter(x => x !== 'expediente').concat(['ayuda']), cifra: visibles().length,
               texto: document.getElementById('pantalla').innerText}; })""")
     # El menú sigue siempre el orden de PANTALLAS; lo que cambia es cuáles.
-    afirma(all(set(x['menu']) == set(x['esperado']) for x in perf), 'cada perfil ve en el menú sus pantallas, y sólo ésas')
+    afirma(all(set(x['menu']) == set(x['esperado']) for x in perf), 'cada perfil ve en el menú sus pantallas, más Ayuda, y solo ésas')
     cuenta = {x['id']: x['cifra'] for x in perf}
     quien = pg.evaluate("() => Object.fromEntries(PERFILES.filter(p => p.soloCapturadas).map(p => [p.id, capturistaDe(p)]))")
     personal = pg.evaluate("() => PERSONAL")
@@ -138,9 +142,9 @@ with sync_playwright() as pw:
            and all(cuenta[k] == sum(x['canal'] != 'en_linea' and x['captura']['capturo'] == q for x in datos) for k, q in quien.items())
            and cuenta['directivos'] == 40,
            'cada perfil cuenta sus denuncias, y las que no tienen punto las ven las dos direcciones generales: %s' % cuenta)
-    afirma(('simula a %s y ve sólo lo que capturó' % quien['capturista_dgiva']) in next(x for x in perf if x['id'] == 'capturista_dgiva')['texto']
+    afirma(('simula a %s y ve solo lo que capturó' % quien['capturista_dgiva']) in next(x for x in perf if x['id'] == 'capturista_dgiva')['texto']
            and 'Ve todas las denuncias de la Secretaría.' in next(x for x in perf if x['id'] == 'directivos')['texto'],
-           'cada capturista dice a quién simula y que ve sólo lo que capturó; directivos, que ve todas')
+           'cada capturista dice a quién simula y que ve solo lo que capturó; directivos, que ve todas')
     dg_de = {x['nombre']: x['dg'] for x in personal}
     por_persona = {q: sum(x['canal'] != 'en_linea' and x['captura']['capturo'] == q for x in datos) for q in dg_de if q.startswith('Capturista')}
     afirma(any(dg_de[x['captura']['capturo']] != x['tramite']['area_actual'] for x in datos if 'captura' in x)

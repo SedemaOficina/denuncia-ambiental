@@ -2,8 +2,10 @@
 """Arma lo que la maqueta del modulo de administracion toma del formulario
 (DEC-242), para que no haya dos copias que se separen:
 
-1. Las variables de color y medida (:root) y el logotipo, leidos del texto del
-   prototipo del formulario; los nombres de las materias, de su catalogo
+1. Las variables de color y medida (:root), leidas del texto del prototipo
+   del formulario; el logotipo de la barra lateral, de
+   insumos/logo-sedema-620.png (el oficial de activos-sedema a 620 px, como
+   pide el estandar de barra lateral; DEC-263); los nombres de las materias, de su catalogo
    MATERIAS; las opciones de genero y edad, del paso 5; las capas del mapa
    vectorial; y el «hoy» fijo con que se cuentan los dias habiles.
 2. Cuarenta denuncias ficticias, armadas con la logica del propio formulario:
@@ -26,7 +28,7 @@ mismo resultado. Necesita el artefacto (construir.py) y Playwright.
 
 Uso:  python construccion/generar_admin.py
 """
-import datetime, hashlib, json, os, pathlib, re, sys
+import base64, datetime, hashlib, json, os, pathlib, re, sys
 from playwright.sync_api import sync_playwright
 
 RAIZ    = pathlib.Path(os.path.abspath(__file__)).parent.parent
@@ -227,7 +229,7 @@ ARMA = r"""(plan) => {
     const datos = {}; Object.keys(estado).sort().forEach(k => { if (estado[k] !== '' && estado[k] != null) datos[k] = estado[k]; });
     /* Lo capturado, en el orden del acuse y con el id de cada bloque, y el
        fundamento que citó el acuse (documento 22, §3.3). Sin género ni edad:
-       en el módulo sólo aparecen en agregado (documento 22, §7). */
+       en el módulo solo aparecen en agregado (documento 22, §7). */
     const sg = val('sexo_genero'), er = val('edad_rango'), suyos = archivos;
     g('sexo_genero', ''); g('edad_rango', '');
     if (!r.archivos) archivos = [];
@@ -311,9 +313,12 @@ def tramite(r, datos, estados_ids):
 # ---------------------------------------------------------------------------
 proto = PROTO.read_text(encoding='utf-8')
 raiz = re.search(r'(?ms)^:root\{.*?^\}', proto)
-logo = re.search(r'<img class="logo-inst"[^>]*>', proto)
-if not raiz or not logo:
-    sys.exit('ERROR: no se encontraron :root o el logotipo en el prototipo.')
+if not raiz:
+    sys.exit('ERROR: no se encontro :root en el prototipo.')
+LOGO_BARRA = PROTO.parent.parent / 'insumos' / 'logo-sedema-620.png'
+logo = ('<img class="sb-logo" src="data:image/png;base64,%s" width="620" height="125" '
+        'alt="Gobierno de la Ciudad de México · Secretaría del Medio Ambiente">'
+        % base64.b64encode(LOGO_BARRA.read_bytes()).decode('ascii'))
 
 def capa(nombre):
     """Una capa del SIA tal como la trae el prototipo: var NOMBRE=<JSON>;"""
@@ -395,7 +400,7 @@ DATOS.write_text(json.dumps(denuncias, ensure_ascii=False, indent=1) + '\n', enc
 
 # Las capas del mapa, las mismas del mapa vectorial del formulario: contorno,
 # alcaldías y suelo de conservación completos; de las Áreas Naturales
-# Protegidas y de Valor Ambiental, sólo las que tocan las denuncias de prueba,
+# Protegidas y de Valor Ambiental, solo las que tocan las denuncias de prueba,
 # porque se dibuja lo que resulta del cruce y poco más.
 zonas = {d['datos'].get('capa_nombre') for d in denuncias}
 capas = {'bbox': capa('CDMX_BBOX'), 'borde': capa('CDMX_BORDE'),
@@ -406,8 +411,8 @@ capas = {'bbox': capa('CDMX_BBOX'), 'borde': capa('CDMX_BORDE'),
 m = MAQUETA.read_text(encoding='utf-8')
 m = entre_marcas(m, '/* ==== %s: variables de :root (construccion/generar_admin.py; no se edita aquí) ==== */' % INICIO,
                  '/* ==== %s ==== */' % FIN, '\n' + raiz.group(0) + '\n')
-m = entre_marcas(m, '<!-- ==== %s: logotipo (construccion/generar_admin.py; no se edita aquí) ==== -->' % INICIO,
-                 '<!-- ==== %s ==== -->' % FIN, '\n    ' + logo.group(0) + '\n')
+m = entre_marcas(m, '<!-- ==== DESDE activos-sedema: logotipo de la barra (construccion/generar_admin.py; no se edita aquí) ==== -->',
+                 '<!-- ==== FIN DEL LOGOTIPO DE LA BARRA ==== -->', '\n      ' + logo + '\n')
 m = entre_marcas(m, '/* ==== %s: catálogos y denuncias ficticias (construccion/generar_admin.py; no se edita aquí) ==== */' % INICIO,
                  '/* ==== %s ==== */' % FIN,
                  '\nvar HOY = ' + json.dumps(HOY.isoformat(timespec='seconds')) + ';\n'

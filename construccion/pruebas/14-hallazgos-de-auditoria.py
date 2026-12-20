@@ -111,7 +111,7 @@ with sync_playwright() as pw:
       return {n: archivos.length, txt: lista ? lista.innerText : '',
               nombres: archivos.map(x => x.name)};
     }"""); pg.wait_for_timeout(200)
-    afirma(a['nombres'] == ['a.jpg'], 'se acepta sólo el archivo admisible: %s' % a['nombres'])
+    afirma(a['nombres'] == ['a.jpg'], 'se acepta solo el archivo admisible: %s' % a['nombres'])
     afirma('enorme.jpg' in a['txt'] and 'MB' in a['txt'],
            'se dice qué archivo se rechazó por tamaño y por qué')
     afirma('comprimido.zip' in a['txt'], 'y cuál por tipo no admitido')
@@ -122,7 +122,7 @@ with sync_playwright() as pw:
       return {n: archivos.length, txt: document.getElementById('listaArch').innerText};
     }"""); pg.wait_for_timeout(200)
     afirma(corte['n'] == 10, 'el corte por número se aplica (%d)' % corte['n'])
-    afirma('sólo se admiten 10' in corte['txt'], 'y no se callan los sobrantes')
+    afirma('solo se admiten 10' in corte['txt'], 'y no se callan los sobrantes')
 
     # ---- 4. El foco acompaña a la persona al cambiar de paso ----
     fo = pg.evaluate("""() => {
@@ -181,7 +181,7 @@ with sync_playwright() as pw:
            del vehiculo. Sin esta ruta, un campo que si se rinde pareceria
            fantasma solo porque ninguna de las otras tres lo recorre. */
         {tiene_direccion:'si', materia:'vehiculo', tipo_denunciado:'nose', identificacion:'anonima'},
-        /* La captura por personal (DEC-248): su paso 0 y su soporte sólo se
+        /* La captura por personal (DEC-248): su paso 0 y su soporte solo se
            rinden con el modo encendido. */
         {captura:true, canal:'oficialia', tiene_direccion:'si', materia:'tala', identificacion:'nombre'}
       ];
@@ -225,7 +225,7 @@ with sync_playwright() as pw:
       cargaEscenario('urbano'); guarda('tipo_denunciado','nose'); guarda('resp_senas','Dos camionetas blancas'); irA(3);
       const sinRazon = !document.getElementById('f_establecimiento') && !('establecimiento' in OBLIG);
       const antes = val('resp_senas');
-      /* Desde DEC-193 sólo «No lo sé» tiene campo abierto; lo que no debe
+      /* Desde DEC-193 solo «No lo sé» tiene campo abierto; lo que no debe
          sobrevivir es el paso a autoridad, que no lo tiene. */
       guarda('tipo_denunciado','gobierno'); limpiaResponsable(); render();
       irA(6);

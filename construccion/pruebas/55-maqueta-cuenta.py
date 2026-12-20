@@ -1,18 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Maqueta del módulo de administración: la cuenta, arriba a la derecha
-   (DEC-260).
+"""Maqueta del módulo de administración: la cuenta y el menú lateral estándar
+   (estandares-sia/barra-lateral v1.4, DEC-263, que modifica DEC-260).
 
-   1. Cada perfil tiene una cuenta activa de prueba, y el botón de la esquina
-      de arriba a la derecha la muestra con su foto —las iniciales, en la
-      maqueta— y su nombre para el lector de pantalla; al cambiar de perfil,
-      cambia.
-   2. El botón abre un panel con los datos de la cuenta: nombre, correo,
-      perfil, dirección general, área de la que depende y cargo, los mismos
-      del personal registrado.
-   3. Se cierra con el botón, con Escape —y el foco vuelve al botón— o con un
-      clic fuera; el botón dice si está abierto.
-   4. En teléfono el panel cabe en la pantalla y nada se desplaza a lo ancho;
-      sin errores en consola."""
+   1. La cuenta vive al pie del menú: iniciales —sin foto (D7)—, nombre y
+      perfil, que llevan a «Mi perfil», y «Cerrar sesión». Al cambiar de
+      perfil, cambia.
+   2. «Mi perfil» muestra los datos de la cuenta: nombre, correo, perfil,
+      dirección general, área de la que depende y cargo, los mismos del
+      personal registrado.
+   3. «Cerrar sesión» deja el menú sólo con Ayuda y «Iniciar sesión», que
+      vuelve a entrar; el foco no se pierde.
+   4. Uso diario: a 1700 px arranca expandida, de 1024 a 1599 px plegada; al
+      abrirla ahí va encima del contenido y Escape la pliega con el foco en
+      su botón. La marca de la pantalla actual va en aria-current.
+   5. En teléfono el menú se abre con «Menú», se cierra con Escape y al elegir
+      una pantalla; nada se desplaza a lo ancho; sin errores en consola."""
 import os, pathlib, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -26,18 +28,23 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-LEE = """() => { const b = document.querySelector('.usuario-boton'), p = document.getElementById('usuario-panel');
-  return {avatar: b.querySelector('.avatar').textContent, nombre: b.title, etiqueta: b.getAttribute('aria-label'),
-    expandido: b.getAttribute('aria-expanded'), abierto: !p.hidden, titulo: p.querySelector('.usuario-titulo').textContent,
-    correo: p.querySelector('.dato-sec').textContent,
-    pares: Object.fromEntries([...p.querySelectorAll('.ficha > div')].map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]))}; }"""
+CUENTA = """() => { const c = document.getElementById('sb-cuenta'), id = c.querySelector('.sb-id');
+  return {avatar: id.querySelector('.sb-avatar').textContent, nombre: id.querySelector('.sb-cuenta-nombre').textContent,
+    rol: id.querySelector('.sb-cuenta-rol').textContent, liga: id.getAttribute('href'),
+    salir: (c.querySelector('[data-accion=salir]') || {}).textContent}; }"""
+PERFIL = """() => Object.fromEntries([...document.querySelectorAll('#pantalla .ficha > div')].map(x => [x.querySelector('dt').textContent, x.querySelector('dd').textContent]))"""
 
 def iniciales(nombre):
     return ''.join(w[0] for w in nombre.split() if w[0].isupper())[:2]
 
+def abre(nav, ancho, alto=900):
+    pg = nav.new_context(viewport={'width': ancho, 'height': alto}).new_page()
+    pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(400)
+    return pg
+
 with sync_playwright() as pw:
     nav = pw.chromium.launch(executable_path=CHROMIUM)
-    pg = nav.new_context(viewport={'width':1280,'height':900}).new_page()
+    pg = nav.new_context(viewport={'width':1700,'height':900}).new_page()
     err = []
     pg.on('console', lambda x: err.append(x.text) if x.type == 'error' and not (x.location or {}).get('url', '').startswith(TIPOGRAFIAS) else None)
     pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
@@ -45,39 +52,66 @@ with sync_playwright() as pw:
     perfiles = pg.evaluate("() => PERFILES.map(p => ({id: p.id, nom: p.nom, rol: p.rol, area: p.area || ''}))")
     personal = pg.evaluate("() => PERSONAL")
 
-    # ---- 1 y 2. Cada perfil, su cuenta y sus datos ----
+    # ---- 1 y 2. Cada perfil, su cuenta y Mi perfil ----
     malos = []
     for p in perfiles:
         pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); }", p['id']); pg.wait_for_timeout(60)
         c = next((x for x in personal if x['perfil'] == p['rol'] and x['dg'] == p['area'] and x['activa']), None)
-        pg.click('.usuario-boton'); pg.wait_for_timeout(40)
-        v = pg.evaluate(LEE)
-        esperado = c and {'avatar': iniciales(c['nombre']), 'nombre': c['nombre'], 'etiqueta': 'Cuenta: ' + c['nombre'], 'expandido': 'true', 'abierto': True,
-                          'titulo': c['nombre'], 'correo': c['correo'],
-                          'pares': {'Perfil': p['nom'], 'Dirección general': c['dg'] or 'Toda la Secretaría', 'Área de la que depende': c['area'], 'Cargo': c['cargo']}}
+        v = pg.evaluate(CUENTA)
+        esperado = c and {'avatar': iniciales(c['nombre']), 'nombre': c['nombre'], 'rol': p['nom'], 'liga': '#/perfil', 'salir': 'Cerrar sesión'}
         if v != esperado: malos.append((p['id'], v, esperado))
-        pg.click('.usuario-boton'); pg.wait_for_timeout(40)
-    afirma(not malos, 'cada perfil tiene su cuenta: el botón muestra las iniciales y lleva el nombre, y el panel sus datos —perfil, dirección general, área, cargo y correo—: %s' % malos[:1])
-    esquina = pg.evaluate("() => { const b = document.querySelector('.usuario-boton').getBoundingClientRect(), h = document.querySelector('header.titulo').getBoundingClientRect(), t = document.querySelector('.titulo-txt').getBoundingClientRect(); return [b.top - h.top < 40, h.right - b.right < 140, b.left >= t.right || b.bottom <= t.top]; }")
-    afirma(all(esquina), 'el botón está en la esquina de arriba a la derecha, sin encimarse al título: %s' % esquina)
+        pg.click('#sb-cuenta .sb-id'); pg.wait_for_timeout(60)
+        datos = pg.evaluate(PERFIL)
+        esp = c and {'Nombre': c['nombre'], 'Correo institucional': c['correo'], 'Perfil': p['nom'],
+                     'Dirección general': c['dg'] or 'Toda la Secretaría', 'Área de la que depende': c['area'], 'Cargo': c['cargo']}
+        if datos != esp: malos.append((p['id'] + ' · Mi perfil', datos, esp))
+    afirma(not malos, 'cada perfil tiene su cuenta al pie del menú —iniciales, nombre y perfil— y «Mi perfil» muestra sus datos: %s' % malos[:1])
+    r = pg.evaluate("() => [location.hash, document.querySelector('#sb-cuenta .sb-id').getAttribute('aria-current'), document.querySelector('#pantalla h2').textContent]")
+    afirma(r == ['#/perfil', 'page', 'Mi perfil'], 'la cuenta lleva a «Mi perfil» y se marca como la pantalla actual: %s' % r)
     afirma(len({iniciales(x['nombre']) for x in personal}) > 1 and all(iniciales(x['nombre']) for x in personal), 'cada cuenta de prueba tiene sus iniciales en lugar de foto')
+    afirma(pg.evaluate("() => document.querySelectorAll('header, [role=menu], .usuario-boton').length") == 0,
+           'no queda otra cuenta arriba ni menús con role="menu": la barra es el único lugar')
 
-    # ---- 3. Cerrar ----
-    pg.click('.usuario-boton'); pg.wait_for_timeout(40)
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(40)
-    r = pg.evaluate("() => [document.getElementById('usuario-panel').hidden, document.activeElement.classList.contains('usuario-boton'), document.querySelector('.usuario-boton').getAttribute('aria-expanded')]")
-    afirma(r == [True, True, 'false'], 'Escape la cierra y el foco vuelve al botón: %s' % r)
-    pg.click('.usuario-boton'); pg.wait_for_timeout(40)
-    pg.click('#pantalla h2'); pg.wait_for_timeout(40)
-    afirma(pg.evaluate("() => document.getElementById('usuario-panel').hidden"), 'un clic fuera la cierra')
+    # ---- 3. Cerrar e iniciar sesión ----
+    pg.click('#sb-cuenta [data-accion=salir]'); pg.wait_for_timeout(80)
+    r = pg.evaluate("""() => [[...document.querySelectorAll('#sb-nav .sb-item')].map(a => a.textContent), document.querySelector('#pantalla h2').textContent,
+      document.activeElement.classList.contains('sb-entrar'), document.getElementById('sb-estado').textContent]""")
+    afirma(r == [['Ayuda'], 'Sesión cerrada', True, 'Sesión cerrada.'], '«Cerrar sesión» deja sólo Ayuda e «Iniciar sesión», con el foco ahí y el aviso: %s' % r)
+    pg.click('#sb-cuenta [data-accion=entrar]'); pg.wait_for_timeout(80)
+    r = pg.evaluate("() => [document.querySelectorAll('#sb-nav .sb-item').length > 1, document.activeElement.classList.contains('sb-id')]")
+    afirma(r == [True, True], '«Iniciar sesión» vuelve a entrar con el menú completo y el foco en la cuenta: %s' % r)
+
+    # ---- 4. Uso diario: expandida, plegada y encima ----
+    afirma(pg.evaluate("() => document.querySelector('.app').dataset.sb") == 'expandida', 'a 1700 px, en Inicio, la barra arranca expandida')
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
+    med = abre(nav, 1280)
+    r = med.evaluate("() => [document.querySelector('.app').dataset.sb, document.querySelector('.sb-colapsar').getAttribute('aria-expanded')]")
+    afirma(r == ['colapsada', 'false'], 'a 1280 px arranca plegada y su botón lo dice: %s' % r)
+    med.click('.sb-colapsar'); med.wait_for_timeout(250)
+    r = med.evaluate("""() => { const a = document.querySelector('.sb').getBoundingClientRect(), c = document.querySelector('.contenido').getBoundingClientRect();
+      return [document.querySelector('.app').dataset.sb, a.right > c.left]; }""")
+    afirma(r == ['expandida', True], 'al abrirla va encima del contenido, sin empujarlo: %s' % r)
+    med.keyboard.press('Escape'); med.wait_for_timeout(150)
+    r = med.evaluate("() => [document.querySelector('.app').dataset.sb, document.activeElement.classList.contains('sb-colapsar')]")
+    afirma(r == ['colapsada', True], 'Escape la pliega y el foco vuelve a su botón: %s' % r)
+    med.click('.sb-item[href="#/bandeja"]'); med.wait_for_timeout(150)
+    afirma(med.evaluate("() => [...document.querySelectorAll('.sb [aria-current=page]')].map(a => a.getAttribute('href'))") == ['#/bandeja'],
+           'en el menú, la pantalla actual se marca con aria-current, y sólo ella')
 
-    # ---- 4. Teléfono ----
-    tel = nav.new_context(viewport={'width':360,'height':760}).new_page()
-    tel.goto(MAQUETA.as_uri()); tel.wait_for_timeout(400)
-    tel.click('.usuario-boton'); tel.wait_for_timeout(80)
-    r = tel.evaluate("() => { const c = document.getElementById('usuario-panel').getBoundingClientRect(); return [c.left >= 0, c.right <= innerWidth, document.documentElement.scrollWidth - innerWidth]; }")
-    afirma(r[0] and r[1] and r[2] <= 0, 'a 360 px el panel cabe en la pantalla y nada se desplaza a lo ancho: %s' % r)
+    # ---- 5. Teléfono ----
+    tel = abre(nav, 390, 760)
+    r = tel.evaluate("() => [document.querySelector('.app').dataset.movil, getComputedStyle(document.querySelector('.sb-abrir')).display !== 'none']")
+    afirma(r == ['cerrada', True], 'a 390 px el menú arranca cerrado y se ve el botón «Menú»: %s' % r)
+    tel.click('.sb-abrir'); tel.wait_for_timeout(250)
+    r = tel.evaluate("() => [document.querySelector('.app').dataset.movil, document.querySelector('.sb-abrir').getAttribute('aria-expanded'), document.querySelector('#sb-nav .sb-item').getBoundingClientRect().height > 0]")
+    afirma(r == ['abierta', 'true', True], '«Menú» lo abre y lo dice: %s' % r)
+    tel.keyboard.press('Escape'); tel.wait_for_timeout(150)
+    r = tel.evaluate("() => [document.querySelector('.app').dataset.movil, document.activeElement.classList.contains('sb-abrir')]")
+    afirma(r == ['cerrada', True], 'Escape lo cierra y el foco vuelve a «Menú»: %s' % r)
+    tel.click('.sb-abrir'); tel.wait_for_timeout(250)
+    tel.click('.sb-item[href="#/bandeja"]'); tel.wait_for_timeout(250)
+    r = tel.evaluate("() => [document.querySelector('.app').dataset.movil, location.hash, document.documentElement.scrollWidth - innerWidth]")
+    afirma(r[0] == 'cerrada' and r[1] == '#/bandeja' and r[2] <= 0, 'al elegir una pantalla el menú se cierra, y nada se desplaza a lo ancho: %s' % r)
     nav.close()
 
 print('\n'.join(notas)); print()

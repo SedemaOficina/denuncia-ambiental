@@ -29,7 +29,7 @@
 
   /* Identidad */
   --guinda:#9D2148; --guinda-osc:#7A1A38; --guinda-cl:#F7F1F3;
-  --dorado:#B28E5C;        /* sólo filetes y rellenos, nunca texto */
+  --dorado:#B28E5C;        /* solo filetes y rellenos, nunca texto */
   --dorado-txt:#8C6C3E;    /* dorado legible, 4.85:1 */
 
   /* Neutros */
@@ -46,7 +46,7 @@
      decir nada. Cinco familias y ninguna suelta fuera de aquí (DEC-95).
        rojo   → error: lo que impide continuar
        ámbar  → pendiente: lo que le falta al proyecto, no a la persona
-       verde  → recibida: sólo la pantalla del acuse
+       verde  → recibida: solo la pantalla del acuse
        azul   → vive arriba, en Interacción: lo tocable y lo elegido
        neutro → aviso: lo que hay que leer sin alarmarse */
   --error:#B3261E; --error-bg:#FDF3F2; --error-txt:#8C1D18;
@@ -116,7 +116,7 @@ html{scroll-padding-top:150px}
 .barra-fija .chip-materia{margin:10px 0 0}
 .progreso{margin-bottom:0}
 /* Barra de pasos: un círculo por paso, enlazados por una línea que se pinta de
-   verde conforme se avanza. El estado nunca se confía sólo al color —la
+   verde conforme se avanza. El estado nunca se confía solo al color —la
    palomita y el número lo dicen igual—, y cada círculo es un botón que navega
    al paso, con las mismas reglas que el botón Continuar (DEC-42, DEC-55). */
 .progreso .etapas{display:flex;align-items:flex-start;gap:0}
@@ -205,7 +205,7 @@ textarea{min-height:130px;resize:none;overflow:hidden;line-height:1.6}
 /* ---------- Renglones de campos ----------
    Cada selector se declara una sola vez. La alineación entre columnas
    vive en el bloque @supports de más abajo y no se repite aquí. */
-/* Sólo separación entre columnas. Entre filas no: con subgrid, la separación
+/* Solo separación entre columnas. Entre filas no: con subgrid, la separación
    del renglón se metía entre la etiqueta, la ayuda y el control, y los campos
    en renglón se veían más sueltos que los sueltos —en teléfono, la etiqueta
    lejos de su campo (DEC-213)—. Cada campo trae su propio margen inferior. */
@@ -260,7 +260,7 @@ textarea{min-height:130px;resize:none;overflow:hidden;line-height:1.6}
 .si-no{display:flex;gap:10px}
 /* Campos que aparecen al contestar una pregunta: van sangrados y con filete
    dorado, para que se lean como respuesta a ella y no como el siguiente
-   bloque (DEC-200). Sólo para preguntas que agregan campos; las que cambian
+   bloque (DEC-200). Solo para preguntas que agregan campos; las que cambian
    la ruta ocultan lo que sigue (DEC-60). */
 .anidado{margin:-6px 0 18px 6px;padding:4px 0 0 16px;border-left:3px solid var(--dorado)}
 .anidado > .campo:last-child,.anidado > .fila:last-child{margin-bottom:6px}
@@ -386,7 +386,7 @@ textarea{min-height:130px;resize:none;overflow:hidden;line-height:1.6}
 .portada-lead + .portada-lead{margin-top:-12px}
 /* Listas de la portada: viñeta guinda, sin tarjeta ni ícono (DEC-215). Con
    un ícono en círculo por renglón, la visión y «¿Qué necesitas?» hacían seis
-   tarjetas seguidas y mucho ruido en el teléfono. La flecha queda sólo para
+   tarjetas seguidas y mucho ruido en el teléfono. La flecha queda solo para
    lo que se despliega (preguntas); la secuencia numerada vive en el acuse. */
 .necesitas{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:75ch}
 .necesitas li{position:relative;padding-left:22px;font-size:var(--t-base);line-height:1.5;color:var(--texto)}
@@ -565,7 +565,7 @@ table.comp td.uso-campo,table.comp span.uso-campo{font-size:var(--t-sm);color:va
    Fuera de ella, un aviso de confirmación es un aviso como los demás. */
 .acuse .aviso-ok{border-left-color:var(--ok);background:var(--ok-bg);color:var(--ok-txt)}
 .acuse .aviso-ok strong{color:var(--ok)}
-/* Rojo sólo donde algo impide continuar. */
+/* Rojo solo donde algo impide continuar. */
 .aviso-bloqueo{border-left-color:var(--error);background:var(--error-bg);color:var(--error-txt)}
 .aviso-bloqueo strong{color:var(--error)}
 /* Avisos pegados a lo que explican: la ficha del cruce y la alcaldía de la
@@ -614,7 +614,7 @@ table.comp td.uso-campo,table.comp span.uso-campo{font-size:var(--t-sm);color:va
 /* ---------- Zona del cruce ---------- */
 /* Un solo panel. Antes eran cuatro colores —guinda, verde, morado y rojo—
    para decir qué área atiende, que es justo lo que el panel ya dice con
-   letras. El rojo se queda sólo donde el punto cae fuera de la Ciudad, que
+   letras. El rojo se queda solo donde el punto cae fuera de la Ciudad, que
    es lo único que impide continuar (DEC-95). */
 .capas{border:1px solid var(--linea);border-radius:var(--r-caja);background:var(--aviso-bg);padding:16px 18px;margin:14px 0 24px}
 .capas-fuera{border-color:var(--error);background:var(--error-bg)}
@@ -710,7 +710,7 @@ details.rev-bloque .resumen{padding:14px}
 .panel-val .toggle{background:var(--gris);color:var(--blanco);border:none;border-radius:var(--r-pill);padding:12px 18px;min-height:44px;font-size:var(--t-sm);font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
 .panel-val .cuerpo{display:none;position:absolute;right:0;bottom:56px;width:320px;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:18px;max-height:78vh;overflow:auto}
 .panel-val.abierto .cuerpo{display:block}
-/* En teléfono, sólo el engrane: el rótulo tapaba el botón de la portada (DEC-181). */
+/* En teléfono, solo el engrane: el rótulo tapaba el botón de la portada (DEC-181). */
 @media (max-width:560px){
   .panel-val{right:12px;bottom:12px}
   .panel-val .toggle{width:44px;padding:0;font-size:var(--t-lg);opacity:.9}
@@ -732,7 +732,7 @@ details.rev-bloque .resumen{padding:14px}
 .btn-esc .be-d{display:block;font-size:var(--t-xs);color:var(--gris);line-height:1.35;margin-top:2px}
 
 /* ---------- Modal ---------- */
-/* Modo revisión (DEC-153, DEC-155, DEC-156): sólo existe con ?revision=<palabra> en la liga. */
+/* Modo revisión (DEC-153, DEC-155, DEC-156): solo existe con ?revision=<palabra> en la liga. */
 .rev-panel{position:fixed;left:16px;bottom:16px;z-index:9600;font-family:'Roboto',sans-serif}
 .rev-panel .rev-toggle{background:var(--guinda);color:var(--blanco);border:none;border-radius:var(--r-pill);padding:12px 18px;min-height:44px;font-size:var(--t-sm);font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
 .rev-panel .rev-toggle:hover{background:var(--guinda-osc)}
@@ -975,7 +975,7 @@ footer{border-top:3px solid var(--dorado);background:var(--beige);padding:32px 2
     <p class="nota-cabeza">Este panel es una herramienta de trabajo de la Secretaría: no forma parte del formulario y no se publica. Sirve para revisar en una misma sesión cómo se comporta el formulario ante distintos casos.</p>
     <div class="grupo">
       <label><input type="checkbox" id="cfgVal" checked onchange="cfg.validar=this.checked;render()">
-        <span><b>Exigir los campos obligatorios.</b> Encendido, como funcionará el formulario: no se avanza ni se envía con una pregunta obligatoria sin contestar. Apágalo sólo para recorrer pantallas sin llenarlas.</span></label>
+        <span><b>Exigir los campos obligatorios.</b> Encendido, como funcionará el formulario: no se avanza ni se envía con una pregunta obligatoria sin contestar. Apágalo solo para recorrer pantallas sin llenarlas.</span></label>
       <label><input type="checkbox" id="cfgLimite" onchange="cfg.limite=this.checked">
         <span><b>Simular el límite de envíos alcanzado.</b> Muestra lo que ve quien agotó el número de denuncias permitido desde una misma conexión. El límite real lo cuenta el servidor (P-21).</span></label>
       <label><input type="checkbox" id="cfgCaptura" onchange="cfg.captura=this.checked;irA(0)">
@@ -1252,21 +1252,21 @@ var DERIVA = [
    minimización, y es el insumo con el que la Unidad de Transparencia redacta
    el aviso de privacidad. De aquí se genera 09-mapeo-campos-obligatorios.md. */
 var OBLIG = {
-  /* Paso 0: sólo en la captura por personal (AD-03). Cómo llegó la denuncia. */
+  /* Paso 0: solo en la captura por personal (AD-03). Cómo llegó la denuncia. */
   canal:            {p:0, oblig:true,  etq:'Medio por el que llegó', dp:false, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03)',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03)',
      uso:'Distingue lo que llega por Oficialía de Partes, teléfono, correo o comparecencia de lo que llega en línea; decide qué soporte se exige y permite comparar la demanda con la serie histórica (D-19).'},
   recepcion_fecha:  {p:0, oblig:true,  etq:'Fecha de recepción original', dp:false, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03)',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03)',
      uso:'Cuándo llegó la denuncia por el canal de origen: los plazos se cuentan desde aquí y no desde la captura (CP-1, recomendación).'},
   recepcion_hora:   {p:0, oblig:true,  etq:'Hora de recepción original', dp:false, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03)',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03)',
      uso:'Completa la fecha de recepción original.'},
   folio_origen:     {p:0, oblig:false, etq:'Número de volante o folio de origen', dp:false, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03)',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03)',
      uso:'Liga la captura con el registro de Oficialía de Partes o del sistema de origen (B-06).'},
   recibio:          {p:0, oblig:true,  etq:'Quién recibió', dp:true, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03)',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03)',
      uso:'Constancia de qué persona servidora pública recibió la denuncia por el canal de origen.'},
   /* Paso 1 */
   materia:          {p:1, oblig:true,  etq:'Materia de la denuncia', dp:false, fin:'Competencia',
@@ -1277,7 +1277,7 @@ var OBLIG = {
   coord_pegar:      {p:2, oblig:false, etq:'Ubicación pegada: enlace, coordenadas o código de lugar', dp:false, fin:'Localización',
      uso:'Vía de captura, no dato del expediente: de lo pegado se extrae la coordenada y lo que se conserva es el punto. Sustituye a la detección de ubicación del dispositivo, que se retiró.'},
   lat:              {p:2, oblig:true,  etq:'Punto en el mapa', dp:true, fin:'Competencia',
-     cond:function(){ return sinDireccion(); } , cond_txt:'Obligatorio sólo cuando el lugar no tiene dirección; con dirección, si no se marca, la Secretaría ubica el lugar a partir de ella',
+     cond:function(){ return sinDireccion(); } , cond_txt:'Obligatorio solo cuando el lugar no tiene dirección; con dirección, si no se marca, la Secretaría ubica el lugar a partir de ella',
      uso:'Resuelve por cruce espacial el área que atiende y permite al personal inspector llegar al sitio. El art. 282 de la Ley Ambiental admite identificar el lugar por coordenadas. Con dirección es opcional: quien no sabe usar un mapa no puede quedarse sin denunciar; entonces la Secretaría ubica el lugar con la dirección y el turnado espera a ese paso (DEC-123).'},
   ubicacion_origen: {p:2, oblig:false, etq:'Origen de la ubicación', dp:false, oculto:true, fin:'Competencia',
      cond:function(){ return true; } , cond_txt:'No se pregunta: lo pone el formulario al enviar, «punto» si la persona lo marcó o «dirección» si la Secretaría debe ubicar el lugar',
@@ -1286,13 +1286,13 @@ var OBLIG = {
      cond:function(){ return !!val('lat'); } , cond_txt:'No se pregunta: la determina el punto del mapa',
      uso:'Turnado, programación de operativos y estadística territorial. **No se captura**: la determina el cruce del punto contra la capa de alcaldías, que es el mismo dato con el que se resuelve el turnado, de modo que el acuse y el expediente no pueden contradecirse. La dirección lleva además su propia alcaldía (`alcaldia_dir`, DEC-118), que **no la sustituye**.'},
   alcaldia_dir:     {p:2, oblig:true,  etq:'Alcaldía de la dirección', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
-     uso:'Parte del domicilio del lugar en la orden de visita y filtro del catálogo de colonias: sólo se ofrecen las de la alcaldía elegida. **No decide el turnado**: quién atiende lo sigue resolviendo la alcaldía del punto (DEC-72). Si no coinciden, el formulario lo avisa y el expediente lo marca (DEC-118).'},
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
+     uso:'Parte del domicilio del lugar en la orden de visita y filtro del catálogo de colonias: solo se ofrecen las de la alcaldía elegida. **No decide el turnado**: quién atiende lo sigue resolviendo la alcaldía del punto (DEC-72). Si no coinciden, el formulario lo avisa y el expediente lo marca (DEC-118).'},
   alcaldia_discrepa:{p:2, oblig:false, etq:'Alcaldía de la dirección distinta de la del punto', dp:false, fin:'Competencia',
      cond:function(){ return !!val('alcaldia_discrepa'); } , cond_txt:'No se pregunta: la calcula el formulario al comparar las dos alcaldías',
      uso:'Marca para quien recibe la denuncia: la dirección y el punto no están en la misma alcaldía. No impide enviar, porque cerca del límite puede no haber error; sí obliga a mirar antes de programar la visita (DEC-118).'},
   colonia:          {p:2, oblig:true,  etq:'Colonia', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
      uso:'Localización del sitio y estadística territorial.'},
   colonia_cve:      {p:2, oblig:false, etq:'Clave de la colonia (IECM)', dp:false, oculto:true, fin:'Estadística',
      cond:function(){ return !!val('colonia_cve'); } , cond_txt:'No se pregunta: la pone el catálogo cuando la persona elige su colonia de la lista',
@@ -1300,13 +1300,13 @@ var OBLIG = {
   /* Opcional: mucha gente no lo sabe y la colonia con su alcaldía ya ubican
      el lugar. Si se escribe, se revisa que sea de la Ciudad (DEC-200). */
   cp:               {p:2, oblig:false, etq:'Código postal', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
-     uso:'Localización del sitio; verifica la congruencia de la dirección capturada. Se escribe a mano y se admite sólo en el intervalo de la Ciudad, del 01000 al 16999 (DEC-117).'},
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
+     uso:'Localización del sitio; verifica la congruencia de la dirección capturada. Se escribe a mano y se admite solo en el intervalo de la Ciudad, del 01000 al 16999 (DEC-117).'},
   calle:            {p:2, oblig:true,  etq:'Calle o avenida', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
      uso:'Domicilio del lugar de los hechos en la orden de visita (art. 281).'},
   num_ext:          {p:2, oblig:true,  etq:'Número exterior', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
      uso:'Precisa el predio en la orden de visita. Obligatorio cuando el lugar tiene dirección; si el predio no tiene número se escribe «S/N», que es una respuesta válida (DEC-120).'},
   /* Un solo campo. Eran dos porque el formato de papel tenia dos renglones,
      pero nadie dice «entre calle 1»: se dice «entre Morelos y Juarez», de
@@ -1324,30 +1324,30 @@ var OBLIG = {
      visita. Quien responde «Si» da al menos la manzana; el lote es opcional
      (DEC-198, DEC-199). */
   tiene_mz_lote:    {p:2, oblig:true,  etq:'¿El predio se identifica por manzana y lote?', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Sólo cuando el lugar tiene calle y número',
-     uso:'Pregunta de encaminamiento, no dato del expediente: muestra manzana y lote sólo a quien los tiene, en vez de enseñárselos a todos (DEC-124).'},
+     cond:function(){ return val('tiene_direccion')!=='no'; } , cond_txt:'Solo cuando el lugar tiene calle y número',
+     uso:'Pregunta de encaminamiento, no dato del expediente: muestra manzana y lote solo a quien los tiene, en vez de enseñárselos a todos (DEC-124).'},
   manzana:          {p:2, oblig:true,  etq:'Manzana', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no' && val('tiene_mz_lote')==='si'; } , cond_txt:'Sólo cuando el predio se identifica por manzana y lote',
+     cond:function(){ return val('tiene_direccion')!=='no' && val('tiene_mz_lote')==='si'; } , cond_txt:'Solo cuando el predio se identifica por manzana y lote',
      uso:'Identifica el predio en la orden de visita donde no hay número exterior y la referencia usual es manzana y lote.'},
   lote:             {p:2, oblig:false, etq:'Lote', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')!=='no' && val('tiene_mz_lote')==='si'; } , cond_txt:'Sólo cuando el predio se identifica por manzana y lote',
+     cond:function(){ return val('tiene_direccion')!=='no' && val('tiene_mz_lote')==='si'; } , cond_txt:'Solo cuando el predio se identifica por manzana y lote',
      uso:'Identifica el predio en la orden de visita donde no hay número exterior y la referencia usual es manzana y lote.'},
   veh_servicio:     {p:3, oblig:true, etq:'¿Es transporte público o de carga?', dp:false, fin:'Competencia',
-     cond:function(){ return val('materia')==='vehiculo'; } , cond_txt:'Sólo cuando se denuncia un vehículo contaminante',
+     cond:function(){ return val('materia')==='vehiculo'; } , cond_txt:'Solo cuando se denuncia un vehículo contaminante',
      uso:'Distingue el transporte concesionado de pasajeros y el de carga del vehículo particular. El cauce de atención de cada uno con la Secretaría de Movilidad está por definirse: el dato se recoge desde ahora para no tener que volver a pedirlo.'},
   es_estab:         {p:3, oblig:true,  etq:'¿Los hechos ocurren dentro de un establecimiento?', dp:false, fin:'Localización',
      uso:'Caracteriza el sitio como fuente fija y propone al establecimiento como responsable. Se pregunta junto a la identificación del responsable, que es lo que determina.'},
   tipo_estab:       {p:3, oblig:true,  etq:'Tipo de establecimiento', dp:false, fin:'Localización',
-     cond:function(){ return val('es_estab')==='si'; } , cond_txt:'Sólo cuando los hechos ocurren dentro de un establecimiento',
+     cond:function(){ return val('es_estab')==='si'; } , cond_txt:'Solo cuando los hechos ocurren dentro de un establecimiento',
      uso:'Prepara la visita —qué se va a inspeccionar— y alimenta la estadística por tipo de fuente.'},
   tipo_estab_otro:  {p:3, oblig:true,  etq:'Tipo de establecimiento, si es otro', dp:false, fin:'Localización',
-     cond:function(){ return val('es_estab')==='si' && val('tipo_estab')==='Otro'; } , cond_txt:'Sólo cuando el giro elegido es «Otro»',
+     cond:function(){ return val('es_estab')==='si' && val('tipo_estab')==='Otro'; } , cond_txt:'Solo cuando el giro elegido es «Otro»',
      uso:'Especifica el giro que no está en la lista (DEC-143: faltaba en el mapeo).'},
   nombre_estab:     {p:3, oblig:false, etq:'Nombre del establecimiento', dp:false, fin:'Localización',
-     cond:function(){ return val('es_estab')==='si'; } , cond_txt:'Sólo cuando los hechos ocurren dentro de un establecimiento',
+     cond:function(){ return val('es_estab')==='si'; } , cond_txt:'Solo cuando los hechos ocurren dentro de un establecimiento',
      uso:'Identifica el establecimiento en campo y permite cruzarlo con el padrón de fuentes fijas.'},
   nombre_lugar:     {p:2, oblig:true,  etq:'Nombre del lugar', dp:false, fin:'Localización',
-     cond:function(){ return val('tiene_direccion')==='no'; } , cond_txt:'Sólo cuando el lugar no tiene calle ni número',
+     cond:function(){ return val('tiene_direccion')==='no'; } , cond_txt:'Solo cuando el lugar no tiene calle ni número',
      uso:'Sustituye al domicilio en la orden de visita cuando el sitio no lo tiene. Se propone desde la capa oficial que contiene el punto.'},
   /* Obligatorio en las dos rutas desde DEC-202: con dirección también es lo
      que deja al personal de inspección reconocer el sitio al llegar. */
@@ -1359,34 +1359,34 @@ var OBLIG = {
   temporalidad:     {p:3, oblig:true,  etq:'Desde cuándo ocurre', dp:false, fin:'Expediente',
      uso:'Determina si la conducta es continua o aislada, lo que define la urgencia de la atención.'},
   conoce_fecha:     {p:3, oblig:true,  etq:'¿Conoces la fecha en que ocurrió o inició?', dp:false, fin:'Expediente',
-     uso:'Pregunta de encaminamiento: pide la fecha sólo a quien la conoce (DEC-206).'},
+     uso:'Pregunta de encaminamiento: pide la fecha solo a quien la conoce (DEC-206).'},
   fecha_hecho:      {p:3, oblig:true,  etq:'Fecha en que ocurrió o inició', dp:false, fin:'Expediente',
-     cond:function(){ return val('conoce_fecha')==='si'; } , cond_txt:'Sólo cuando la persona conoce la fecha',
+     cond:function(){ return val('conoce_fecha')==='si'; } , cond_txt:'Solo cuando la persona conoce la fecha',
      uso:'Ubicación temporal de los hechos en el expediente.'},
   tipo_denunciado:  {p:3, oblig:true,  etq:'¿Quién es responsable de los hechos?', dp:false, fin:'Responsable',
      uso:'Define la vía del procedimiento: señalar a una autoridad activa el art. 331, que manda recomendar y no sancionar.'},
   autoridad_nivel:  {p:3, oblig:true,  etq:'Ámbito de la autoridad señalada', dp:false, fin:'Responsable',
-     cond:function(){ return val('tipo_denunciado')==='gobierno'; } , cond_txt:'Sólo cuando se señala a una autoridad',
+     cond:function(){ return val('tipo_denunciado')==='gobierno'; } , cond_txt:'Solo cuando se señala a una autoridad',
      uso:'Encamina la recomendación del art. 331: de él depende si se dirige a una dependencia de la Ciudad, a una alcaldía o a la federación, y contra qué catálogo se propone el nombre.'},
   /* Opcional (DEC-209): quien sabe que es del Gobierno de la Ciudad pero no
      qué institución no tiene que inventarla; la Secretaría la identifica. */
   autoridad_denunciada: {p:3, oblig:false, etq:'Dependencia, alcaldía u organismo señalado', dp:false, fin:'Responsable',
      cond:function(){ return val('tipo_denunciado')==='gobierno' && !!val('autoridad_nivel') && val('autoridad_nivel')!=='nose'; } ,
-     cond_txt:'Sólo cuando se señala a una autoridad y se eligió su ámbito',
+     cond_txt:'Solo cuando se señala a una autoridad y se eligió su ámbito',
      uso:'Destinataria de la recomendación del art. 331. Se propone sobre el catálogo del ámbito elegido, que acepta la sigla.'},
-  /* Sólo queda cuando no se sabe quién es el responsable: para persona y
+  /* Solo queda cuando no se sabe quién es el responsable: para persona y
      empresa la pregunta abierta se retiró (OBS-0025, OBS-0029, DEC-193). */
   resp_senas:       {p:3, oblig:false, etq:'Lo que se ha observado de quien lo hace', dp:true, fin:'Responsable',
-     cond:function(){ return val('tipo_denunciado')==='nose' || val('tipo_denunciado')==='desconocido'; } , cond_txt:'Sólo cuando la persona no sabe quién es el responsable',
+     cond:function(){ return val('tipo_denunciado')==='nose' || val('tipo_denunciado')==='desconocido'; } , cond_txt:'Solo cuando la persona no sabe quién es el responsable',
      uso:'Señas de quien realiza los hechos —vehículos, uniformes, horarios— para reconocerlo en la visita de inspección.'},
   resp_area:        {p:3, oblig:false, etq:'Área o persona servidora pública', dp:true, fin:'Responsable',
      cond:function(){ return val('tipo_denunciado')==='gobierno' && !!val('autoridad_nivel') && val('autoridad_nivel')!=='nose'; } ,
-     cond_txt:'Sólo cuando se señala a una autoridad y se conoce su ámbito',
+     cond_txt:'Solo cuando se señala a una autoridad y se conoce su ámbito',
      uso:'Precisa el área a la que se dirige la recomendación.'},
   reporto_antes:    {p:3, oblig:true,  etq:'¿Ya reportaste ante otra autoridad?', dp:false, fin:'Expediente',
    uso:'Detecta reincidencia y evita duplicar expedientes con otra autoridad; filtra la pregunta larga.'},
   gestiones:        {p:3, oblig:false, etq:'Gestiones previas', dp:false, fin:'Expediente',
-     cond:function(){ return val('reporto_antes')==='si'; } , cond_txt:'Sólo cuando la persona dice haberlo reportado antes',
+     cond:function(){ return val('reporto_antes')==='si'; } , cond_txt:'Solo cuando la persona dice haberlo reportado antes',
      uso:'Evita duplicar expedientes con otras autoridades y gradúa la gravedad por reincidencia.'},
   /* Paso 4 */
   archivos:         {p:4, oblig:false, etq:'Fotos, videos o documentos', dp:true, fin:'Expediente',
@@ -1394,7 +1394,7 @@ var OBLIG = {
         del original y, si la trae, de su fecha y lugar de captura. */
      uso:'Elementos probatorios que sustentan la presunción fundada del art. 280.'},
   soporte:          {p:4, oblig:true,  etq:'Soporte de la captura', dp:true, fin:'Expediente',
-     cond:function(){ return cfg.captura; } , cond_txt:'Sólo en la captura por personal (AD-03): el escrito, la nota de la llamada, el correo o el acta, según el canal',
+     cond:function(){ return cfg.captura; } , cond_txt:'Solo en la captura por personal (AD-03): el escrito, la nota de la llamada, el correo o el acta, según el canal',
      uso:'Prueba de lo que se recibió por el canal de origen; con la bitácora de quién capturó, sustituye a la prueba de humanidad.'},
   otras_pruebas:    {p:4, oblig:false, etq:'Otras pruebas que puedas ofrecer', dp:false, fin:'Expediente',
      uso:'Describe pruebas que la persona no puede adjuntar pero puede ofrecer.'},
@@ -1411,10 +1411,10 @@ var OBLIG = {
      uso:'Contacto para aclarar datos o coordinar el acceso al sitio durante la visita. No es vía de notificación. En la denuncia anónima se ofrece como opcional (DEC-119).'},
   correo:           {p:5, oblig:true, captura_opcional:true, etq:'Correo electrónico', dp:true, fin:'Contacto',
      uso:'Contacto por escrito: la Secretaría puede escribir para aclarar datos o informar el trámite. En la denuncia anónima también es obligatorio y es el medio de notificación del resultado, porque no hay domicilio (DEC-120, DEC-233); el envío lo hace el servidor del SIA.'},
-  /* La medición de ruido se hace donde se percibe: se pregunta sólo en ruido
-     y sólo a quien da sus datos (OBS-0032, DEC-192). */
+  /* La medición de ruido se hace donde se percibe: se pregunta solo en ruido
+     y solo a quien da sus datos (OBS-0032, DEC-192). */
   ruido_medicion:   {p:5, oblig:false, etq:'Acepta que la medición se haga desde su domicilio', dp:false, fin:'Contacto',
-     cond:function(){ return val('materia')==='ruido' && val('identificacion')==='nombre'; } , cond_txt:'Sólo en denuncias de ruido presentadas con datos',
+     cond:function(){ return val('materia')==='ruido' && val('identificacion')==='nombre'; } , cond_txt:'Solo en denuncias de ruido presentadas con datos',
      uso:'Permite programar la medición de ruido desde el domicilio de quien denuncia, que es donde se percibe.'},
   /* La casilla va antes que los campos: decide la forma del domicilio. En la
      Ciudad, alcaldia en lista y colonia del catalogo; fuera, entidad en lista,
@@ -1431,12 +1431,12 @@ var OBLIG = {
      manzana y lote a quien los tiene, entre que calles, alcaldia en lista y
      colonia del catalogo de esa alcaldia. Solo en la Ciudad (DEC-135). */
   dom_tiene_mz_lote:{p:5, oblig:true, captura_opcional:true, etq:'¿El domicilio se identifica por manzana y lote?', dp:false, fin:'Contacto',
-     uso:'Pregunta de encaminamiento, no dato del expediente: muestra manzana y lote sólo a quien los tiene (DEC-135).'},
+     uso:'Pregunta de encaminamiento, no dato del expediente: muestra manzana y lote solo a quien los tiene (DEC-135).'},
   dom_manzana:      {p:5, oblig:true, captura_opcional:true, etq:'Domicilio · manzana', dp:true, fin:'Contacto',
-     cond:function(){ return val('dom_tiene_mz_lote')==='si'; } , cond_txt:'Sólo cuando el domicilio se identifica por manzana y lote',
+     cond:function(){ return val('dom_tiene_mz_lote')==='si'; } , cond_txt:'Solo cuando el domicilio se identifica por manzana y lote',
      uso:'Precisa el domicilio de notificación donde no hay número exterior (DEC-135).'},
   dom_lote:         {p:5, oblig:false, etq:'Domicilio · lote', dp:true, fin:'Contacto',
-     cond:function(){ return val('dom_tiene_mz_lote')==='si'; } , cond_txt:'Sólo cuando el domicilio se identifica por manzana y lote',
+     cond:function(){ return val('dom_tiene_mz_lote')==='si'; } , cond_txt:'Solo cuando el domicilio se identifica por manzana y lote',
      uso:'Precisa el domicilio de notificación donde no hay número exterior (DEC-135).'},
   dom_entre_calles: {p:5, oblig:false, etq:'Domicilio · entre qué calles', dp:true, fin:'Contacto',
      uso:'Ayuda a quien notifica a encontrar el domicilio (DEC-135).'},
@@ -1445,20 +1445,20 @@ var OBLIG = {
   dom_cp:           {p:5, oblig:false, etq:'Domicilio · código postal', dp:true, fin:'Contacto',
      uso:'Notificación por domicilio: es la vía para notificar las actuaciones (DEC-134).'},
   dom_alcaldia:     {p:5, oblig:true, captura_opcional:true, etq:'Domicilio · alcaldía', dp:true, fin:'Contacto',
-     cond:function(){ return val('dom_fuera_cdmx')!=='si'; } , cond_txt:'Sólo cuando el domicilio está en la Ciudad de México',
+     cond:function(){ return val('dom_fuera_cdmx')!=='si'; } , cond_txt:'Solo cuando el domicilio está en la Ciudad de México',
      uso:'Notificación por domicilio. Se elige de la lista de las dieciséis alcaldías y acota las colonias que se ofrecen (DEC-135).'},
   dom_entidad:      {p:5, oblig:true, captura_opcional:true, etq:'Domicilio · entidad federativa', dp:true, fin:'Contacto',
-     cond:function(){ return val('dom_fuera_cdmx')==='si'; } , cond_txt:'Sólo cuando la persona vive fuera de la Ciudad de México',
+     cond:function(){ return val('dom_fuera_cdmx')==='si'; } , cond_txt:'Solo cuando la persona vive fuera de la Ciudad de México',
      uso:'Notificación por domicilio fuera de la Ciudad. Se elige de la lista de las otras treinta y una entidades (DEC-136).'},
   dom_municipio:    {p:5, oblig:true, captura_opcional:true, etq:'Domicilio · municipio', dp:true, fin:'Contacto',
-     cond:function(){ return val('dom_fuera_cdmx')==='si'; } , cond_txt:'Sólo cuando la persona vive fuera de la Ciudad de México',
+     cond:function(){ return val('dom_fuera_cdmx')==='si'; } , cond_txt:'Solo cuando la persona vive fuera de la Ciudad de México',
      uso:'Notificación por domicilio fuera de la Ciudad (DEC-136).'},
   /* Estadistica. Son opcionales en las dos rutas —tambien en la anonima— porque
      no identifican a nadie: un genero y un rango de edad no son datos de
      contacto. Se declaran aqui, y no sueltos en la pantalla, para que el
      documento 09 diga que se pide, con que fin y con que caracter (DEC-78). */
   sexo_genero:      {p:5, oblig:false, etq:'Género', dp:true, fin:'Estadística',
-     uso:'Desagregación estadística de quién denuncia en la Ciudad. Opcional; no condiciona el trámite ni se incorpora al expediente. La identidad de género es dato sensible: sólo puede tratarse con consentimiento expreso, y por eso la pregunta admite no responder. El consentimiento lo da la casilla del aviso de privacidad, sin casilla propia (DEC-234).'},
+     uso:'Desagregación estadística de quién denuncia en la Ciudad. Opcional; no condiciona el trámite ni se incorpora al expediente. La identidad de género es dato sensible: solo puede tratarse con consentimiento expreso, y por eso la pregunta admite no responder. El consentimiento lo da la casilla del aviso de privacidad, sin casilla propia (DEC-234).'},
   edad_rango:       {p:5, oblig:false, etq:'Rango de edad', dp:true, fin:'Estadística',
      uso:'Desagregación estadística por edad. Opcional; no condiciona el trámite ni se incorpora al expediente.'},
   /* Paso 6. No es un dato de la denuncia: es la prueba de que quien envia es
@@ -1509,17 +1509,17 @@ var DERIVADOS = {
   coadmin:        {etq:'ANP federal coadministrada', origen:'Catálogo del convenio CONANP-CDMX', fin:'Competencia', dp:false, se_ve:false, por:'denuncia',
                    uso:'Marca si la Secretaría coadministra el ANP federal del punto; cambia el texto del turnado.'},
   fuera:          {etq:'Punto fuera de la Ciudad', origen:'Cruce del punto con el límite de la Ciudad', fin:'Competencia', dp:false, se_ve:true, por:'denuncia',
-                   uso:'Detiene la denuncia: la Secretaría sólo atiende hechos dentro de la Ciudad.'},
+                   uso:'Detiene la denuncia: la Secretaría solo atiende hechos dentro de la Ciudad.'},
   folio:          {etq:'Número de registro', origen:'El sistema, al enviar', fin:'Expediente', dp:false, se_ve:true, por:'denuncia',
                    uso:'Identifica la denuncia en el acuse, en el módulo interno y en la consulta de seguimiento. No lleva el área: SEDEMA/DEN/año/consecutivo-verificador (documento 19).'},
   clave_consulta: {etq:'Clave de consulta', origen:'El sistema, al enviar', fin:'Expediente', dp:false, se_ve:true, por:'denuncia',
-                   uso:'Con el folio, permite consultar la denuncia. Se entrega una sola vez; el servidor guarda sólo su huella y no puede reponerse.'},
+                   uso:'Con el folio, permite consultar la denuncia. Se entrega una sola vez; el servidor guarda solo su huella y no puede reponerse.'},
   fecha_acuse:    {etq:'Fecha y hora de recepción', origen:'El sistema, al enviar', fin:'Expediente', dp:false, se_ve:true, por:'denuncia',
                    uso:'Fecha y hora en que la denuncia entra al expediente, en ISO 8601 con la hora y la zona de la Ciudad de México (2026-12-31T23:30:00-06:00); la pantalla y el acuse la dicen en palabras (DEC-235).'},
   fecha_recepcion_original: {etq:'Fecha y hora de recepción original', origen:'La fecha y la hora que escribe quien captura, al guardar', fin:'Expediente', dp:false, se_ve:true, por:'denuncia',
-                   uso:'Sólo en la captura por personal: cuándo llegó la denuncia por el canal de origen, en ISO 8601 con la zona de la Ciudad. Los plazos se cuentan desde aquí (CP-1).'},
+                   uso:'Solo en la captura por personal: cuándo llegó la denuncia por el canal de origen, en ISO 8601 con la zona de la Ciudad. Los plazos se cuentan desde aquí (CP-1).'},
   no_proporcionado: {etq:'Datos de contacto que no venían', origen:'La captura por personal, al guardar', fin:'Contacto', dp:false, se_ve:true, por:'denuncia',
-                   uso:'Sólo en la captura por personal: «correo», «domicilio» o los dos, cuando no venían en el escrito o la llamada (AD-03). Avisa que no se podrá notificar por esa vía.'},
+                   uso:'Solo en la captura por personal: «correo», «domicilio» o los dos, cuando no venían en el escrito o la llamada (AD-03). Avisa que no se podrá notificar por esa vía.'},
   size_original:  {etq:'Peso original de la foto', origen:'La foto, al adjuntarla', fin:'Expediente', dp:false, se_ve:true, por:'foto',
                    uso:'Se muestra junto al peso optimizado; deja constancia de la optimización.'},
   sha256_original:{etq:'Huella SHA-256 del original', origen:'La foto, antes de optimizarla', fin:'Expediente', dp:false, se_ve:false, por:'foto',
@@ -1550,9 +1550,9 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-262', fecha:'20 de diciembre de 2026', nombre:'Versión 38 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-264', fecha:'20 de diciembre de 2026', nombre:'Versión 39 · Validación DGIVA'};
 
-/* Campos que sólo aplican cuando la persona se identifica. */
+/* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
    El correo, ademas, se exige (DEC-120): es donde se le notifica el
    resultado (DEC-233). El telefono sigue opcional. */
@@ -1608,11 +1608,11 @@ var BIFURCACIONES = [
   {paso:'2', pregunta:'¿El lugar tiene calle y número?', opciones:'Sí · No', campos:['tiene_direccion'],
    efecto:'«Sí» pide calle, número exterior, entre qué calles, colonia, alcaldía y código postal; el punto en el mapa es opcional y, sin él, la Secretaría ubica el lugar con la dirección. «No» pide el nombre del lugar y el punto en el mapa, obligatorio.'},
   {paso:'2', pregunta:'¿El predio se identifica por manzana y lote?', opciones:'Sí · No', campos:['tiene_mz_lote'],
-   efecto:'Sólo con calle y número. «Sí» pide manzana y lote, obligatorios.'},
+   efecto:'Solo con calle y número. «Sí» pide manzana y lote, obligatorios.'},
   {paso:'2', pregunta:'Dónde cae el punto (cruce espacial)', opciones:'Suelo urbano · AVA · ANP local · ANP federal con convenio · ANP federal sin convenio · Suelo de conservación · Fuera de la Ciudad', campos:['lat'],
    efecto:'Determina el área que atiende y el contenido de la ficha. En un ANP federal la recibe la DGCORENADR y la remite a la PROFEPA. Fuera de la Ciudad bloquea el avance.'},
   {paso:'3', pregunta:'Cuando se denuncia un vehículo contaminante', opciones:'Vehículo · Otra materia', campos:['materia'],
-   efecto:'Sólo con vehículo se pregunta si es transporte público de pasajeros, de carga, particular o no se sabe.'},
+   efecto:'Solo con vehículo se pregunta si es transporte público de pasajeros, de carga, particular o no se sabe.'},
   {paso:'3', pregunta:'¿Los hechos ocurren dentro de un establecimiento?', opciones:'Sí · No', campos:['es_estab'],
    efecto:'«Sí» muestra tipo de establecimiento y nombre comercial, y preselecciona «Una empresa o negocio» en la pregunta siguiente, donde se puede cambiar. Si después se responde «No», la propuesta se retira; lo que la persona eligió ella misma se conserva (DEC-238).'},
   {paso:'3', pregunta:'Tipo de establecimiento', opciones:'{giros} giros · Otro', campos:['tipo_estab'],
@@ -1628,7 +1628,7 @@ var BIFURCACIONES = [
   {paso:'5', pregunta:'¿Con qué identidad se presenta?', opciones:'Escribir los datos · Denuncia anónima', campos:['identificacion'],
    efecto:'Con datos, se piden nombre, teléfono, correo y domicilio para notificaciones. La anónima no pide nombre ni domicilio; exige un correo para notificaciones y ofrece el teléfono como opcional.'},
   {paso:'5', pregunta:'Denuncia de ruido presentada con datos', opciones:'Ruido con datos · Otro caso', campos:['materia','identificacion'],
-   efecto:'Sólo en ruido y con datos se pregunta si acepta que la medición se haga desde su domicilio; en ruido anónima se avisa que no podrá medirse desde su casa.'},
+   efecto:'Solo en ruido y con datos se pregunta si acepta que la medición se haga desde su domicilio; en ruido anónima se avisa que no podrá medirse desde su casa.'},
   {paso:'5', pregunta:'¿Vive fuera de la Ciudad de México?', opciones:'Casilla sin marcar · marcada', campos:['dom_fuera_cdmx'],
    efecto:'Sin marcar: alcaldía en lista, colonia del catálogo y código postal de la Ciudad. Marcada: entidad federativa en lista, municipio y colonia escritos, y cualquier código postal de cinco dígitos.'},
   {paso:'5', pregunta:'¿Tu domicilio se identifica por manzana y lote?', opciones:'Sí · No', campos:['dom_tiene_mz_lote'],
@@ -2213,7 +2213,7 @@ function mapeoDatos(){
   return {llena:llena, ocultos:calc.filter(function(x){ return !x.se_ve; }), visibles:calc.filter(function(x){ return x.se_ve; })};
 }
 function abreMapeo(){
-  var pasos = {0:'0 · Captura por personal (sólo en ese modo)',1:'1 · Qué denuncias',2:'2 · Dónde ocurrió',3:'3 · Qué ocurrió',4:'4 · Pruebas',5:'5 · Tus datos',6:'6 · Revisión'};
+  var pasos = {0:'0 · Captura por personal (solo en ese modo)',1:'1 · Qué denuncias',2:'2 · Dónde ocurrió',3:'3 · Qué ocurrió',4:'4 · Pruebas',5:'5 · Tus datos',6:'6 · Revisión'};
   var m = mapeoDatos();
   function oblig(k){
     var o = OBLIG[k];
@@ -2394,7 +2394,7 @@ function pInicio(){
         '<li>'+
           '<span><b>Cultura de la denuncia.</b> La Secretaría actúa cuando alguien avisa. Denunciar es cuidar lo que es de todos.</span></li>'+
         '<li>'+
-          '<span><b>Justicia restaurativa.</b> Detener el daño, repararlo y evitar que se repita, no sólo sancionar.</span></li>'+
+          '<span><b>Justicia restaurativa.</b> Detener el daño, repararlo y evitar que se repita, no solo sancionar.</span></li>'+
       '</ul>'+
     '</div>'+
 
@@ -2417,7 +2417,7 @@ function pInicio(){
         /* Los cuatro derechos que antes iban en su propio bloque, «Lo que la ley
            te reconoce», viven aquí como preguntas (DEC-184). */
         '<details><summary>¿Tengo que ser la persona afectada para denunciar?</summary><p>No. Cualquier persona puede denunciar: no necesitas ser quien resulta afectado, ni vivir en el lugar, ni acreditar un interés propio. En ruido, la medición se hace desde donde se percibe; por eso conviene que vivas o trabajes cerca.</p></details>'+
-        '<details><summary>¿Puedo denunciar sin dar mi nombre?</summary><p>Sí. Al final eliges presentarla anónima; sólo te pedimos un correo por si hay que aclarar algo y para notificarte el resultado. Se atiende con el mismo rigor.</p></details>'+
+        '<details><summary>¿Puedo denunciar sin dar mi nombre?</summary><p>Sí. Al final eliges presentarla anónima; solo te pedimos un correo por si hay que aclarar algo y para notificarte el resultado. Se atiende con el mismo rigor.</p></details>'+
         '<details><summary>¿La persona o el negocio que denuncio sabrá quién fui?</summary><p>No. Tus datos son confidenciales: tu nombre no se hace del conocimiento de la persona o el establecimiento denunciado. Están protegidos por la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México.</p></details>'+
         '<details><summary>¿Necesito saber qué norma se incumple?</summary><p>No. Basta con describir lo que ocurre.</p></details>'+
         '<details><summary>¿Qué hago si no sé la dirección exacta?</summary><p>Marca el punto en el mapa o pega la ubicación de Google Maps. Si el lugar no tiene calle ni número, te pedimos cómo llegar.</p></details>'+
@@ -2631,14 +2631,14 @@ function pUbicacion(){
       'Responde «No» si es un bosque, barranca, área natural, terreno de cultivo, camino o canal.',
       'render()');
 
-  /* ---- Bloque A · la dirección (sólo cuando la hay) ---- */
+  /* ---- Bloque A · la dirección (solo cuando la hay) ---- */
   if(!sinDir){
     h += '<h3 class="sub-seccion">La dirección del lugar</h3>'+
       /* En el orden en que una persona dicta su dirección (DEC-124): la calle
          y el número; si el predio va por manzana y lote, eso, que es lo que
          sustituye al número; entre qué calles; y luego alcaldía, colonia y
          código postal. La alcaldía va antes que la colonia porque la acota
-         (DEC-118). Manzana y lote sólo aparecen a quien dice que los tiene. */
+         (DEC-118). Manzana y lote solo aparecen a quien dice que los tiene. */
       '<div class="fila-2-1">'+
         campo('calle','Calle o avenida','texto',esObligatorio('calle'),'','autocomplete="section-lugar address-line1"')+
         campo('num_ext','Número exterior','texto',esObligatorio('num_ext'),'')+
@@ -2730,7 +2730,7 @@ function cajaCapas(){
   if(val('fuera')==='si'){
     return '<div class="capas capas-fuera" role="alert">'+
       '<div class="capas-fila"><span class="capas-etq">Ubicación</span><span class="capas-val">Fuera de la Ciudad de México</span></div>'+
-      '<div class="aviso aviso-bloqueo aviso-pegado" role="alert"><strong>El punto se encuentra fuera de los límites de la Ciudad de México.</strong> La Secretaría sólo puede atender denuncias por hechos ocurridos dentro de la Ciudad. Mueve el punto al lugar de los hechos para continuar; '+voz('si el hecho ocurrió en otra entidad, preséntalo ante la autoridad ambiental que corresponda.', 'si el hecho ocurrió en otra entidad, la persona debe presentarlo ante la autoridad ambiental que corresponda.')+'</div>'+
+      '<div class="aviso aviso-bloqueo aviso-pegado" role="alert"><strong>El punto se encuentra fuera de los límites de la Ciudad de México.</strong> La Secretaría solo puede atender denuncias por hechos ocurridos dentro de la Ciudad. Mueve el punto al lugar de los hechos para continuar; '+voz('si el hecho ocurrió en otra entidad, preséntalo ante la autoridad ambiental que corresponda.', 'si el hecho ocurrió en otra entidad, la persona debe presentarlo ante la autoridad ambiental que corresponda.')+'</div>'+
     '</div>';
   }
   /* Un solo panel, neutro: el area que atiende lo dicen las letras, no el
@@ -2969,7 +2969,7 @@ function pHechos(){
   campoArea('hechos',''+voz('Cuenta qué pasó o qué está pasando', 'Qué pasó o qué está pasando')+'',esObligatorio('hechos'),'',6,
     'Qué se hace, quién lo hace, en qué horario, con qué frecuencia y qué efecto produce: humo, ruido, descarga, derrame, derribo, poda, tiro de residuos.')+
 
-  /* La descripción de la tarjeta dice sólo lo que se ve —humo o ruido— porque
+  /* La descripción de la tarjeta dice solo lo que se ve —humo o ruido— porque
      es lo que sirve para elegir la categoría (DEC-107). Pero el dato de si la
      unidad presta un servicio hay que recogerlo igual, y no por afinar la
      estadística: el transporte concesionado y el de carga tienen un cauce de
@@ -2992,7 +2992,7 @@ function pHechos(){
       return '<button type="button" class="opcion" aria-pressed="'+(val('temporalidad')===p[0]?'true':'false')+'" onclick="guarda(\'temporalidad\',\''+p[0]+'\');render()"><span class="nombre">'+p[1]+'</span></button>';
     }).join('')+
   '</div><div class="err" id="e_temporalidad">Este dato es necesario para dar trámite a la denuncia.</div></div>'+
-  /* Primero se pregunta si se conoce la fecha; sólo con «Sí» se pide
+  /* Primero se pregunta si se conoce la fecha; solo con «Sí» se pide
      (DEC-206). Sustituye a la casilla «No sé la fecha exacta» y al mes y año
      aproximados de DEC-191. Con «No», lo capturado se suelta (DEC-100). */
   campoSiNo('conoce_fecha',voz('¿Conoces la fecha en que ocurrió o inició?', '¿Se conoce la fecha en que ocurrió o inició?'),'',
@@ -3241,7 +3241,7 @@ function bloqueDenunciado(){
 /* El soporte de la captura (AD-03): uno, obligatorio, y cuál depende del
    medio. Se sube como la evidencia —se elige o se arrastra— (DEC-261), pero
    con su propia zona y su propio campo: la lista de la evidencia es de la
-   evidencia. En el prototipo sólo se guarda su nombre. */
+   evidencia. En el prototipo solo se guarda su nombre. */
 function campoSoporte(){
   var c = canalCaptura();
   return '<div class="campo" id="c_soporte"><span class="etq">Soporte de la captura'+marca_opc(esObligatorio('soporte'))+'</span>'+
@@ -3301,7 +3301,7 @@ var AVISO_PRIVACIDAD = {
   "La Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA) es la Responsable del tratamiento de los datos personales que proporcione, los cuales serán protegidos de conformidad con la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México, artículos 1, 2, fracciones I, II, III, IV, V, VI, VII y VIII; 3, fracciones XXX, XXXIV y XXXVII; 7; 8; 9; 10; 24; 25; 26; 38; 39; 43; 44; 45; 46; 47 y 48, y serán incorporados al Sistema de Datos Personales [nombre del sistema registrado].",
   "Los datos personales que recabemos serán utilizados con la finalidad de: recibir y registrar su denuncia y asignarle un número de registro y una clave de consulta; determinar, a partir de la ubicación de los hechos, la autoridad competente y turnar la denuncia al área de la Secretaría que corresponda; localizar el sitio y, en su caso, realizar los actos de inspección y vigilancia procedentes; integrar el expediente y sustanciar el procedimiento administrativo que derive de la denuncia; identificar y localizar a la persona probable responsable de los hechos; establecer contacto con usted para aclarar la información o coordinar el acceso al sitio, y practicar las notificaciones en el domicilio que señale o, si presenta la denuncia de forma anónima, en el correo electrónico que proporcione; remitir la denuncia a la autoridad competente cuando los hechos no sean competencia de la Secretaría; permitirle consultar el estado de su denuncia mediante el número de registro y la clave de consulta; prevenir el envío automatizado o abusivo de denuncias, y generar estadísticas, en las cuales la información no estará asociada con la persona titular. Sus datos de identificación y contacto no se darán a conocer a la persona, empresa o autoridad denunciada.",
   "Los datos personales podrán ser transferidos a los Órganos Jurisdiccionales Locales y Federales, para la sustanciación de los procesos jurisdiccionales tramitados ante ellos; a la Comisión de Derechos Humanos de la Ciudad de México, para la investigación de quejas y denuncias por presuntas violaciones a los derechos humanos; a la Secretaría de la Contraloría General de la Ciudad de México, para el ejercicio de sus atribuciones en materia de vigilancia y control de la Administración Pública; al Instituto de Transparencia, Acceso a la Información Pública, Protección de Datos Personales y Rendición de Cuentas de la Ciudad de México, para la sustanciación de recursos de revisión, denuncias y procedimientos para determinar el probable incumplimiento de la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México; a la Auditoría Superior de la Ciudad de México, para el ejercicio de sus funciones de fiscalización, y a la Procuraduría Federal de Protección al Ambiente y a las demás autoridades que resulten competentes, para la atención de los hechos denunciados que no sean competencia de la Secretaría [fundamento de esta transferencia por confirmar]; para las cuales no requerimos su consentimiento, en apego a lo que establece el artículo 15 de la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México.",
-  "Para las finalidades antes señaladas, se solicitarán los siguientes datos personales: nombre completo, teléfono, correo electrónico y domicilio para recibir notificaciones (calle, número exterior e interior, manzana y lote, entre qué calles, colonia, código postal y alcaldía o, si reside fuera de la Ciudad de México, entidad federativa y municipio). Si opta por presentar la denuncia de forma anónima, únicamente se solicitará un correo electrónico para contacto y notificaciones y, de manera opcional, un teléfono. Se recabarán además la ubicación del lugar de los hechos (dirección y coordenadas geográficas), que constituye un dato personal cuando corresponde a un domicilio particular; las fotografías, videos y documentos que aporte como prueba, incluidos la fecha y el lugar de captura que contengan sus metadatos, y la dirección de red (IP) desde la que se presenta la denuncia. De manera opcional y únicamente con fines estadísticos, se le preguntará su género y su rango de edad; estos datos no condicionan la presentación de la denuncia ni se incorporan al expediente. El género es un dato personal sensible, por lo que sólo se tratará con su consentimiento expreso. La denuncia puede contener también datos personales de terceros, como las señas de quien realiza los hechos o el nombre de la persona servidora pública señalada, que se tratarán exclusivamente para la atención de la denuncia y no se harán públicos.",
+  "Para las finalidades antes señaladas, se solicitarán los siguientes datos personales: nombre completo, teléfono, correo electrónico y domicilio para recibir notificaciones (calle, número exterior e interior, manzana y lote, entre qué calles, colonia, código postal y alcaldía o, si reside fuera de la Ciudad de México, entidad federativa y municipio). Si opta por presentar la denuncia de forma anónima, únicamente se solicitará un correo electrónico para contacto y notificaciones y, de manera opcional, un teléfono. Se recabarán además la ubicación del lugar de los hechos (dirección y coordenadas geográficas), que constituye un dato personal cuando corresponde a un domicilio particular; las fotografías, videos y documentos que aporte como prueba, incluidos la fecha y el lugar de captura que contengan sus metadatos, y la dirección de red (IP) desde la que se presenta la denuncia. De manera opcional y únicamente con fines estadísticos, se le preguntará su género y su rango de edad; estos datos no condicionan la presentación de la denuncia ni se incorporan al expediente. El género es un dato personal sensible, por lo que solo se tratará con su consentimiento expreso. La denuncia puede contener también datos personales de terceros, como las señas de quien realiza los hechos o el nombre de la persona servidora pública señalada, que se tratarán exclusivamente para la atención de la denuncia y no se harán públicos.",
   "Usted podrá manifestar la negativa al tratamiento de sus datos personales y ejercer sus derechos de Acceso, Rectificación, Cancelación, Oposición y Portabilidad (derechos ARCOP), así como la revocación del consentimiento, directamente ante la Unidad de Transparencia de la Secretaría del Medio Ambiente de la Ciudad de México, ubicada en Plaza de la Constitución número 1, Piso 3, Col. Centro, Alcaldía Cuauhtémoc, C.P. 06000, Ciudad de México, con número telefónico 55 5345 8187 y 88, ext. 129; en el correo electrónico smaoip@gmail.com; a través de la Plataforma Nacional de Transparencia (http://www.plataformadetransparencia.org.mx/), o bien mediante el número de TEL INFO 55 5636 4636.",
   "Puede consultar el aviso de privacidad integral en [dirección electrónica]."
  ]
@@ -3348,7 +3348,7 @@ function pDenunciante(){
       opcion('anonima','Denuncia anónima',
         /* La anonima se notifica en el correo (DEC-233, modifica DEC-226);
            «ponerse en contacto contigo» es de la DGIVA (OBS-0031). */
-        ''+voz('No das tu nombre. Sólo te pedimos un correo para que la Secretaría pueda ponerse en contacto contigo y notificarte el resultado.', 'No da su nombre. Se le pide un correo, si lo tiene, para que la Secretaría pueda ponerse en contacto y notificarle el resultado.')+'')+
+        ''+voz('No das tu nombre. Solo te pedimos un correo para que la Secretaría pueda ponerse en contacto contigo y notificarte el resultado.', 'No da su nombre. Se le pide un correo, si lo tiene, para que la Secretaría pueda ponerse en contacto y notificarle el resultado.')+'')+
     '</div><div class="err" id="e_identificacion">Elige una de las dos formas para poder continuar.</div></div>';
 
   /* La anonima no pide nombre, pero si un correo: ahi se le notifica el
@@ -4142,7 +4142,7 @@ function actualizaMzLote(p){
   if(val(p+'tiene_mz_lote') === 'si' && $('f_'+p+'manzana')) $('f_'+p+'manzana').focus();
 }
 
-/* El contador aparece sólo cuando falta para el mínimo o se acerca al máximo. */
+/* El contador aparece solo cuando falta para el mínimo o se acerca al máximo. */
 function contadorTxt(k){
   var L = LIMITES[k]; if(!L) return '';
   var n = (val(k)||'').length;
@@ -4241,9 +4241,9 @@ function pareceTexto(x){
 }
 
 /* Letras al azar en un campo de texto libre (DEC-224). pareceTexto() exige
-   un relato completo y sirve sólo para «Cuenta qué pasó»; los demás campos
+   un relato completo y sirve solo para «Cuenta qué pasó»; los demás campos
    admiten respuestas cortas —«Portón negro», «Mz. 3, Lt. 12»—, así que aquí
-   no se mide la extensión: sólo se detecta lo que no puede ser español. */
+   no se mide la extensión: solo se detecta lo que no puede ser español. */
 function pareceRelleno(x){
   x = String(x||'').trim(); if(!x) return false;
   if(/([a-záéíóúüñ!?])\1{3,}/i.test(x)) return true;          /* aaaa, !!!!; no las cifras: 10000 */
@@ -4291,7 +4291,7 @@ var FORMATO = {
   telefono: {re:/^\d{10}$/, limpia:function(v){ return v.replace(/\D/g,''); },
              msg:'El teléfono va a diez dígitos, con la clave de la Ciudad.'},
   correo:   {re:/^[^\s@]+@[^\s@]+\.[^\s@]+$/, msg:'Revisa el correo: le falta la arroba o el dominio.'},
-  /* La hora de recepción, sólo horas y minutos (DEC-261): el control de hora
+  /* La hora de recepción, solo horas y minutos (DEC-261): el control de hora
      del navegador agregaba «a. m.» o «p. m.» según la computadora. */
   recepcion_hora: {re:/^([01]\d|2[0-3]):[0-5]\d$/, msg:'Escribe la hora con cuatro cifras, de 00:00 a 23:59; por ejemplo, 09:30.'},
   /* Textos libres: que no sean letras al azar (DEC-224). */
@@ -4410,7 +4410,7 @@ function agregaArchivos(fl){
   for(var i=0;i<fl.length;i++){
     var f = fl[i], ext = String(f.name||'').split('.').pop().toLowerCase();
     if(archivos.length>=ARCHIVOS.max){
-      rechazados.push({n:f.name, r:'sólo se admiten '+ARCHIVOS.max+' archivos'});
+      rechazados.push({n:f.name, r:'solo se admiten '+ARCHIVOS.max+' archivos'});
       continue;
     }
     if(ARCHIVOS.exts.indexOf(ext) < 0){
@@ -4619,7 +4619,7 @@ function iniciaMapa(){
 
     // La hoja de estilos de Leaflet se descarga de forma asíncrona y el
     // contenedor puede no tener su tamaño definitivo al crearse el mapa.
-    // Si eso ocurre, los polígonos se proyectan fuera de cuadro y sólo
+    // Si eso ocurre, los polígonos se proyectan fuera de cuadro y solo
     // aparecen cuando algo obliga a redibujar, por ejemplo al colocar el
     // punto. Reproyectamos hasta que el contenedor tenga tamaño estable.
     var ultimoAlto = 0, ultimoAncho = 0;
@@ -4679,7 +4679,7 @@ function iconoPunto(){
 
 var capaResaltada = null;
 
-/* Colores por tipo de zona. Sólo se dibuja el polígono en el que cae
+/* Colores por tipo de zona. Solo se dibuja el polígono en el que cae
    el punto; el mapa permanece limpio mientras no haya coincidencia. */
 var COLOR_ZONA = {
   'AVA · Bosque Urbano'   : '#2E7D32',
@@ -5071,7 +5071,7 @@ function colocaPorTexto(){
   var c = leeCoordenadas(t);
   if(c){
     vaA(c.lat, c.lon);
-    /* Sólo «@»: marca el centro de la pantalla, no el lugar. El aviso va junto
+    /* Solo «@»: marca el centro de la pantalla, no el lugar. El aviso va junto
        al mapa, que es a donde se lleva la vista al colocar el punto. */
     if(c.vista && $('resBusqueda')) $('resBusqueda').innerHTML = '<div class="aviso separa-abajo" role="status">'+
       'Ese enlace marca el <strong>centro de la pantalla</strong>, no el lugar. Revisa el punto y arrástralo si hace falta.</div>';
@@ -5079,7 +5079,7 @@ function colocaPorTexto(){
   }
   /* El enlace corto de «Compartir» no lleva la coordenada dentro y el
      navegador no puede canjearlo; lo hará el servidor (P-18, DEC-83). Aquí
-     sólo se dice qué hacer: una línea y el enlace para abrirlo. La guía de
+     solo se dice qué hacer: una línea y el enlace para abrirlo. La guía de
      abajo ya enseña dónde están los números; el aviso no la repite. */
   if(/goo\.gl|maps\.app|g\.co\/kgs/.test(t)){
     var url = (t.match(/https?:\/\/\S+/) || [t])[0];
@@ -5228,7 +5228,7 @@ function fechaEnPalabras(v){
   return m ? (+m[3]) + ' de ' + meses[m[2] - 1] + ' de ' + m[1] + ', ' + m[4] + ':' + m[5] + ' horas' : (v || '');
 }
 function fechaRecepcionTexto(){ return fechaEnPalabras(val('fecha_acuse')); }
-/* La recepción original de lo capturado, en palabras y sólo con horas y
+/* La recepción original de lo capturado, en palabras y solo con horas y
    minutos, como la fecha del acuse (DEC-261). */
 function recepcionEnPalabras(){ return fechaEnPalabras(val('recepcion_fecha')+'T'+val('recepcion_hora')); }
 /* En la captura, cuándo y por dónde llegó, y cuándo se capturó (AD-03). */
@@ -5620,7 +5620,7 @@ function construyeAcusePdf(){
       parrafo('Figura 1. Croquis de referencia '+voz('del punto que marcaste', 'del punto señalado')+', no cartografía oficial. Fuente: capas del SIA (alcaldías, suelo de conservación, áreas de valor ambiental y áreas naturales protegidas), simplificadas para el formulario.',
         M, AN, 'F3', 7.5, GRIS, 4);
     }
-    /* Poligonos de una capa, recortados al marco: sólo los que lo tocan, y
+    /* Poligonos de una capa, recortados al marco: solo los que lo tocan, y
        sin vertices a menos de medio punto del anterior. */
     function trazo(v, capa, relleno, borde, grosor){
       var d = '';
@@ -5839,7 +5839,7 @@ function pideBorrar(){
   d.scrollIntoView({block:'center',behavior:'smooth'});
 }
 
-/* De lo que decía este aviso sólo se conserva una cosa además del hecho de que
+/* De lo que decía este aviso solo se conserva una cosa además del hecho de que
    hay algo sin terminar: que **no se ha presentado**. El nombre del supuesto y
    dónde se guardó eran ruido; esa frase no, porque sin ella alguien puede
    cerrar el navegador creyendo que ya denunció (DEC-54). */
@@ -6024,8 +6024,8 @@ function palabraDeRevision(){
 function revCorta(t, n){ t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
 function revUid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function revLee(k, def){ try{ return JSON.parse(localStorage.getItem(k) || 'null') || def; }catch(e){ return def; } }
-function revEscribe(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ /* sin almacenamiento local, las observaciones viven sólo en esta pestaña */ } }
-/* En el navegador sólo se guarda lo que la hoja todavía no tiene. */
+function revEscribe(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ /* sin almacenamiento local, las observaciones viven solo en esta pestaña */ } }
+/* En el navegador solo se guarda lo que la hoja todavía no tiene. */
 function revLocalGuarda(){ revEscribe(CLAVE_REV_OBS, REVISION.obs.filter(function(o){ return !o.id; })); }
 function revEsMia(o){ return String(o.revisor || '').trim().toLowerCase() === REVISION.nombre.trim().toLowerCase(); }
 
@@ -6232,7 +6232,7 @@ function revListaHtml(mias){
   var pie = '<div class="rev-fila">' + (r.endpoint ? '<button type="button" class="rev-link" onclick="revConecta()">Actualizar</button>' : '')+
     '<button type="button" class="rev-link" onclick="revCSV()">Descargar en CSV</button></div>';
   var filtro = '<label class="rev-filtro"><input type="checkbox" ' + (r.soloMias ? 'checked ' : '')+
-    'onchange="REVISION.soloMias=this.checked;pintaRevision()"> Sólo las mías (' + mias + ')</label>';
+    'onchange="REVISION.soloMias=this.checked;pintaRevision()"> Solo las mías (' + mias + ')</label>';
   var lista = r.obs.filter(function(o){ return !r.soloMias || revEsMia(o); });
   if(!lista.length) return filtro + '<p class="rev-ayuda">Aún no hay observaciones.</p>' + pie;
   return filtro + '<ol class="rev-lista">' + lista.slice().reverse().map(function(o){

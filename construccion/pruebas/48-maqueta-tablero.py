@@ -11,7 +11,7 @@
    3. Los filtros —año, mes, área, canal, materia, alcaldía— se combinan y
       todo el tablero responde a ellos. Los años salen de las denuncias: uno
       nuevo aparece solo, sin tocar el código.
-   4. Operación: por año, por mes, por canal y carga por persona, que sólo ve
+   4. Operación: por año, por mes, por canal y carga por persona, que solo ve
       coordinación.
    5. Plazos: turnado en 3 días hábiles, primera valoración en 10,
       procedimiento en 93 o 90.
@@ -21,7 +21,7 @@
       ANP local y federal, y AVA bosque urbano y barranca, cada una con su
       proporción (DEC-259); ya no las celdas UGA con denuncia reiterada.
    8. Canal: anónimas, notificación por correo, punto y evidencia; género y
-      edad sólo en agregado, sin mostrar una cifra menor que el mínimo.
+      edad solo en agregado, sin mostrar una cifra menor que el mínimo.
    9. En teléfono, sin desplazamiento horizontal y con los filtros plegados."""
 import datetime, json, os, pathlib, re, sys
 from collections import Counter
@@ -103,7 +103,7 @@ with sync_playwright() as pw:
     por_anio = Counter(recepcion(x)[:4] for x in datos)
     afirma(len(por_anio) > 1 and [(a, int(n), int(c)) for a, n, _, c in anios] == [(a, por_anio[a], sum(not abierta(x) for x in datos if recepcion(x)[:4] == a)) for a in sorted(por_anio)],
            'por año: recibidas y cerradas de cada año, en orden: %s' % anios)
-    afirma('Sólo la ve coordinación' in i['Carga por persona asignada']['texto'] and not i['Carga por persona asignada']['barras'],
+    afirma('Solo la ve coordinación' in i['Carga por persona asignada']['texto'] and not i['Carga por persona asignada']['barras'],
            'directivos no ve la carga por persona')
 
     # ---- 5. Plazos ----
@@ -161,7 +161,7 @@ with sync_playwright() as pw:
             esperado_ = ('menos de %d' % cat['minimo']) if 0 < n < cat['minimo'] else str(n)
             if num != esperado_ or barra != (n >= cat['minimo']): malos.append((titulo, etq, num, n))
     ocultas = sum(1 for k_ in ('Género', 'Rango de edad') for b in i[k_]['barras'] if b[1].startswith('menos de'))
-    afirma(not malos and ocultas > 0, 'género y edad sólo en agregado, y una cifra menor que %d no se muestra: %s' % (cat['minimo'], malos[:2]))
+    afirma(not malos and ocultas > 0, 'género y edad solo en agregado, y una cifra menor que %d no se muestra: %s' % (cat['minimo'], malos[:2]))
 
     # ---- 3. Filtros ----
     malos = []

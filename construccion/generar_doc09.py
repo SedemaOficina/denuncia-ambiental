@@ -19,7 +19,7 @@ DESTINO = os.environ.get('DESTINO', os.path.join(RAIZ, 'documentacion', '09-mape
 CORTE   = '## 3. Hallazgos de la revisión de minimización'
 DEC05   = os.environ.get('DEC05', os.path.join(RAIZ, 'documentacion', '05-decisiones-y-pendientes.md'))
 
-PASOS = {0:'Captura por personal (sólo en ese modo, AD-03)', 1:'Qué denuncias', 2:'Dónde ocurre', 3:'Qué ocurre',
+PASOS = {0:'Captura por personal (solo en ese modo, AD-03)', 1:'Qué denuncias', 2:'Dónde ocurre', 3:'Qué ocurre',
          4:'Pruebas', 5:'Tus datos', 6:'Revisión'}
 FINALIDADES = [
  ('Competencia', 'Determinar la competencia y turnar al área que atiende'),
@@ -145,7 +145,7 @@ if previo and not cola.strip():
 n      = len(campos)
 ndp    = sum(1 for c in campos if c['dp'])
 # Los datos personales de quien se señala, no de quien denuncia: la cola los
-# nombra sin contarlos, para que la cifra viva sólo aquí (D1-03).
+# nombra sin contarlos, para que la cifra viva solo aquí (D1-03).
 nter   = sum(1 for c in campos if c['dp'] and c['fin'] == 'Responsable')
 ndg    = sum(1 for c in campos if c['oblig'])
 ncond  = sum(1 for c in campos if c['cond_txt'])
@@ -189,7 +189,7 @@ o.append('\n---\n')
 o.append('## 2. Campos que llena la persona, por paso\n')
 o.append('**Dato personal** marca los datos de una persona física identificada o identificable, '
          'sea la persona denunciante o un tercero señalado. '
-         '**Obligatorio *(condicionado)*** significa que el campo sólo se exige en la situación '
+         '**Obligatorio *(condicionado)*** significa que el campo solo se exige en la situación '
          'que indica la última columna; fuera de ella no se pide ni se marca.\n')
 for p in sorted(PASOS):
     delPaso = [c for c in campos if c['p'] == p]

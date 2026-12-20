@@ -180,14 +180,14 @@ with sync_playwright() as pw:
         # El encabezado ya titula y describe: la portada no lo repite.
         afirma('Denuncia Ambiental' not in r['tarjeta'], '%s: la portada no repite el título del encabezado' % nom)
         afirma('Ten a la mano' not in r['tarjeta'], '%s: no vuelve «Ten a la mano»; lo dice «Qué necesitas»' % nom)
-        afirma('Cultura de la denuncia.' in r['tarjeta'] and 'Justicia restaurativa.' in r['tarjeta'] and 'no sólo sancionar' in r['tarjeta']
+        afirma('Cultura de la denuncia.' in r['tarjeta'] and 'Justicia restaurativa.' in r['tarjeta'] and 'no solo sancionar' in r['tarjeta']
                and 'Denunciar no es pelearse con nadie' not in r['tarjeta'] and 'Por qué importa que denuncies' not in r['tarjeta'],
                '%s: cultura de la denuncia y justicia restaurativa, como visión de la Secretaría, sustituyen al párrafo de DEC-173 (DEC-178)' % nom)
         afirma('visita de inspección' not in r['tarjeta'], '%s: la entrada ya no promete una visita de inspección (DEC-219)' % nom)
         afirma(pg.evaluate("""() => { const b = [...document.querySelectorAll('#app .portada-bloque')].find(x => x.innerText.includes('Justicia restaurativa'));
-          return !!b && b.querySelectorAll('li').length === 2 && b.querySelectorAll('svg').length === 0; }""") and 'no sólo sancionar' in r['tarjeta']
+          return !!b && b.querySelectorAll('li').length === 2 && b.querySelectorAll('svg').length === 0; }""") and 'no solo sancionar' in r['tarjeta']
                and 'imponer una multa' not in r['tarjeta'],
-               '%s: las dos ideas van en viñetas, sin ícono (DEC-215), y la justicia restaurativa, simplificada, dice «no sólo sancionar» (DEC-220)' % nom)
+               '%s: las dos ideas van en viñetas, sin ícono (DEC-215), y la justicia restaurativa, simplificada, dice «no solo sancionar» (DEC-220)' % nom)
         vin = pg.evaluate("""() => { const b = [...document.querySelectorAll('#app .portada-bloque')].find(x => x.innerText.includes('¿Qué necesitas?'));
           const li = b ? b.querySelector('li') : null, cs = li ? getComputedStyle(li) : null;
           const faq = document.querySelector('#app .faq');

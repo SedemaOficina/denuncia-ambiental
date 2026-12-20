@@ -42,7 +42,7 @@ try:
     pg.goto(TMP.as_uri() + '?modo=captura'); pg.wait_for_timeout(700)
     afirma(pg.evaluate("() => cfg.captura === true && document.getElementById('cfgCaptura').checked") and 'Captura de una denuncia recibida por otro medio' in pg.inner_text('body'),
            '«?modo=captura» lo enciende y el panel lo muestra encendido')
-    afirma(pg.evaluate("() => /Versión 38/.test(VERSION_FORMULARIO.nombre)"), 'el formulario dice «Versión 38»')
+    afirma(pg.evaluate("() => +(/Versión (\\d+)/.exec(VERSION_FORMULARIO.nombre) || [0, 0])[1] >= 38"), 'el formulario dice «Versión 38» o posterior')
 
     # ---- 2. Primer paso ----
     pg.click('text=Iniciar la captura'); pg.wait_for_timeout(200)

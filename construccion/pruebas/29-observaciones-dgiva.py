@@ -33,7 +33,7 @@ with sync_playwright() as pw:
            and 'Ley General' not in fq, 'la confidencialidad se conserva y cita la ley local, no la General (OBS-0012)')
     afirma('ni vivir en el lugar' in fq and 'En ruido, la medición se hace desde donde se percibe' in fq,
            'se conserva «ni vivir en el lugar» y se precisa el caso del ruido (OBS-0011)')
-    afirma('Se atiende con el mismo rigor' in fq and 'sólo te pedimos un correo por si hay que aclarar algo' in fq
+    afirma('Se atiende con el mismo rigor' in fq and 'solo te pedimos un correo por si hay que aclarar algo' in fq
            and 'informe de acciones' not in fq, 'la denuncia anónima, con lo propuesto y sin prometer informe por correo (OBS-0019)')
     afirma('se guarda automáticamente' in fq and 'el historial o los datos de navegación' in fq, 'dejarla a medias advierte del historial (OBS-0021, OBS-0022)')
 

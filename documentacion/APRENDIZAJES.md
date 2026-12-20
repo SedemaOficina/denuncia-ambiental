@@ -29,3 +29,10 @@ Registro de lo que costó una vuelta y podría volverse regla de las skills (`re
 - **Skill destino:** proyecto-sia → SKILL.md, «Al empezar un proyecto», y reglas-sedema → references/aprendizajes.md, «El archivo».
 - **Tipo:** corrige una existente.
 - **Estado:** pendiente.
+
+## 2026-12-20 · Al adoptar la barra lateral, una tabla que cabía dejó de caber
+- **Qué pasó:** al poner la barra lateral estándar en la maqueta del módulo (DEC-263), la bandeja de once columnas dejó de caber a 1280 px: la barra plegada ocupa 72 px y el relleno lateral de `.contenido` del estándar (40 px por lado) se sumó al margen que ya daba el contenedor del proyecto. La batería 45 lo detectó (de 19 a 40 px de más). Se quitó el relleno lateral de `.contenido` y la franja de maqueta y «Ver como» pasaron al mismo contenedor que la pantalla.
+- **Regla propuesta:** al adoptar la barra lateral en un sistema que ya existe, el contenido pierde el ancho de la barra plegada; se revisan a 1280 px las tablas y rejillas anchas, y el relleno de `.contenido` no se suma al del contenedor propio: lo da uno de los dos.
+- **Skill destino:** estándar `barra-lateral` (ESTANDAR.md, «Adopción en un sistema existente») y reglas-sedema → references/interfaz.md §8.10.
+- **Tipo:** regla nueva.
+- **Estado:** pendiente. En el proyecto, corregido en la maqueta (DEC-263).

@@ -80,7 +80,7 @@ cambia(
   '<div id="resBusqueda"></div>'+""", 'nota de alcance')
 
 # 5 bis. En el artefacto no hay servicio de geocodificación: se retira el botón
-#        que ubica por dirección. El de «estoy en el lugar» sí funciona —sólo
+#        que ubica por dirección. El de «estoy en el lugar» sí funciona —solo
 #        necesita el navegador— y se conserva.
 # 5 bis. La via que requiere el servicio de geocodificacion ya no es un boton:
 #        la direccion coloca el punto sola al salir del campo (DEC-101). Aqui

@@ -20,7 +20,7 @@
    8. Una denuncia de otra área no se abre aunque se escriba su folio.
    9. Se llega desde la bandeja y «Atrás» regresa; en teléfono el encabezado
       no se queda fijo y no hay desplazamiento horizontal.
-  10. Los archivos sólo traen campos que el formulario define para las fotos."""
+  10. Los archivos solo traen campos que el formulario define para las fotos."""
 import datetime, json, math, os, pathlib, re, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -167,16 +167,16 @@ with sync_playwright() as pw:
         f = x['datos']['folio']
         v = abre('directivos', ident)
         if any(p not in v['texto'] for p in personales[f] if p != x['datos'].get('correo')) \
-           or 'Sólo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['directivos']:
+           or 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['directivos']:
             malos_c.append(f)
-        # Sólo lo de quien cada perfil de capturista simula: lo de las demás no lo abre.
+        # Solo lo de quien cada perfil de capturista simula: lo de las demás no lo abre.
         if 'captura' in x and x['captura']['capturo'] in simulada:
             v = abre(simulada[x['captura']['capturo']], ident)
-            if 'Sólo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['capturista'] \
+            if 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['capturista'] \
                or (x['datos']['identificacion'] == 'nombre' and x['datos']['nombre'] not in v['texto']):
                 malos_k.append(f)
-    afirma(not malos_c, 'directivos ve nombre, teléfono y domicilio de quien denuncia, no la sección de contacto, y sólo descarga la ficha: %s' % malos_c[:3])
-    afirma(not malos_k, 'capturista ve los datos de lo que capturó, no la sección de contacto, y sólo agrega notas o descarga: %s' % malos_k[:3])
+    afirma(not malos_c, 'directivos ve nombre, teléfono y domicilio de quien denuncia, no la sección de contacto, y solo descarga la ficha: %s' % malos_c[:3])
+    afirma(not malos_k, 'capturista ve los datos de lo que capturó, no la sección de contacto, y solo agrega notas o descarga: %s' % malos_k[:3])
     x = next(o for o in datos if o['tramite']['area_actual'] == 'DGIVA')
     v = abre('atencion_dgiva', cat['ids'][datos.index(x)])
     afirma(v['acciones'] == ACCIONES['atencion'] and '5. Contacto y notificación' in v['fichas'] and v['fichas']['5. Contacto y notificación'],
@@ -217,7 +217,7 @@ with sync_playwright() as pw:
 p = PROTO.read_text(encoding='utf-8')
 de_foto = set(re.findall(r"(?m)^\s*(\w+):\s*\{etq:.*por:'foto'", p)) | {'name', 'size'}
 sobran = {k for x in datos for a in x['archivos'] for k in a} - de_foto
-afirma(not sobran and 'sha256_original' in de_foto, 'los archivos sólo traen campos que el formulario define para las fotos: %s' % sorted(sobran))
+afirma(not sobran and 'sha256_original' in de_foto, 'los archivos solo traen campos que el formulario define para las fotos: %s' % sorted(sobran))
 afirma(all(x['datos'].get('ubicacion_origen') == ('punto' if x['datos'].get('lat') else 'direccion') for x in datos),
        'cada denuncia trae el origen de su ubicación, como lo guarda el formulario al enviar')
 

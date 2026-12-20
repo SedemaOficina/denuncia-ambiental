@@ -145,6 +145,8 @@ Totales: crítica 0 · alta 1 · media 4 · baja 5 · informativa 2.
 3. **«solo» sin tilde en pantalla:** (a) se cambia en la próxima versión visible, junto con otros cambios; (b) se cambia ya, como «Versión 39», y se informa a la DGIVA; (c) no se cambia en el prototipo y se aplica en la versión funcional. **Recomendación: (a).** Costo: una corrida de búsqueda y reemplazo con revisión, y ajuste de baterías que comparen textos.
 4. **Logotipo:** (a) se conserva la composición con el SIA y se pide subirla a `activos-sedema` para que sea la fuente; (b) se usa el institucional de `activos-sedema`, sin el SIA. **Recomendación: (a)**, si la Oficina de la Secretaría quiere que el SIA firme sus sistemas; la regla se cumple teniendo una sola fuente.
 
+**Respuestas del dueño (20 dic 2026).** (1) Sin entrevista de producto por ahora: el bloque 2 queda en espera. (2) Sí, y desde ya: la maqueta usa el menú lateral estándar con la cuenta al pie (DEC-263). (3) Sí, ya: «solo» sin tilde en pantalla, «Versión 39» (DEC-264). (4) Se conserva la composición con el SIA y se subió a `activos-sedema` como `Logotipo_SEDEMA_SIA_rgb.png`; la barra de la maqueta usa el logotipo oficial de `activos-sedema` (DEC-263).
+
 ## 9. Fallas de componentes compartidos
 
 Ninguna del Estándar de formularios ni de la barra lateral. Las propuestas a las skills están en §17.
@@ -160,10 +162,10 @@ Ninguna del Estándar de formularios ni de la barra lateral. Las propuestas a la
 | Bloque | Qué | Estado |
 |---|---|---|
 | 1 | Documentos y proceso sin cambio de pantalla: documento 20 (SIA-19, SIA-30 a SIA-33), documento 22 (MA-14, MA-15), CLAUDE.md, APRENDIZAJES, generador del documento 10, bitácora pendiente del 10 dic | **Hecho** (DEC-262), sin cambio de versión |
-| 2 | Entrevista de producto y ficha de nivel A | Espera §8.1 |
-| 3 | Sesión con la DGIVA y la DGCORENADR: MA-14 y MA-15 junto con las demás preguntas | Espera a las áreas |
-| 4 | Pase de diseño de la maqueta (DEC-255), con la barra lateral si se aprueba MA-15 | Después del bloque 3 |
-| 5 | Próxima versión visible del formulario: «solo» y logotipo según §8.3 y §8.4 | Espera decisión |
+| 2 | Entrevista de producto y ficha de nivel A | En espera: el dueño la pospuso (§8.1) |
+| 3 | Sesión con la DGIVA y la DGCORENADR: MA-14 junto con las demás preguntas (MA-15 ya resuelta, DEC-263) | Espera a las áreas |
+| 4 | Pase de diseño de la maqueta (DEC-255); la barra lateral ya está (DEC-263) | Después del bloque 3 |
+| 5 | Próxima versión visible del formulario: «solo» y logotipo según §8.3 y §8.4 | Hecho: «Versión 39» (DEC-264); logotipo en `activos-sedema` y menú lateral adelantado (DEC-263) |
 
 ## 12. Pruebas que deben quedar permanentes
 

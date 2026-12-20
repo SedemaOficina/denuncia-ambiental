@@ -1519,3 +1519,22 @@ Liber actualizó sus skills (`reglas-sedema`, `formulario-sia`, `proyecto-sia`, 
 **Lo que queda.** Cuatro puntos «Para decidir» del informe (§8): entrevista de producto para la ficha de nivel A, menú lateral estándar en la maqueta, «solo» sin tilde en pantalla y logotipo. El pendiente del 10 de diciembre sobre «canal» en la maqueta sigue abierto.
 
 **Verificación de cierre.** Sin cambio de pantalla ni de versión del formulario. Batería completa en verde; dos corridas seguidas de la cadena no dejan archivos modificados.
+
+### 20 de diciembre de 2026 · bloque «menú lateral, "solo" y logotipo» (DEC-263, DEC-264)
+
+Liber resolvió los cuatro puntos «Para decidir» de la auditoría del mismo día: «No quiero entrevista de producto ahorita. Sí, incorpora menú lateral. 3, adelante. El logotipo del SEA súbelo como activo sedema».
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Maqueta del módulo con la barra lateral estándar v1.4: grupos Trabajo, Consulta y Sistema; cuenta al pie con «Mi perfil» y «Cerrar sesión»; «Ayuda» en Sistema; sin encabezado ni menú de arriba | Pantalla de la maqueta | DEC-263, que modifica DEC-260 y adelanta en parte DEC-255 |
+| `generar_admin.py` mete el logotipo oficial de `activos-sedema` (`insumos/logo-sedema-620.png`) en la barra, en lugar del logotipo del formulario | Construcción | DEC-263 |
+| `Logotipo_SEDEMA_SIA_rgb.png` en `SedemaOficina/activos-sedema` (commit `a2bb748`) | Fuera del repositorio | Punto 4 de «Para decidir» |
+| «solo» sin tilde en todos los textos del formulario y de la maqueta; «Versión 39 · Validación DGIVA» | Pantalla del formulario | DEC-264; se informa a la DGIVA (DEC-230) |
+| Baterías 44 y 55 al día con la barra; la 55 prueba ahora cuenta, sesión, plegado por ancho, Escape y «Menú» en teléfono. La 50 acepta la «Versión 38» o posterior | Pruebas | DEC-263, DEC-264 |
+| Documentos 20 (SIA-23), 22 (versión 0.22, MA-15 resuelta), informe de auditoría (§8 y §11), LEEME y APRENDIZAJES | Documento | DEC-263, DEC-264 |
+
+**Advertencia registrada.** DEC-263 contradice DEC-260 (la cuenta en la esquina de arriba) y adelanta parte del pase de diseño que DEC-255 dejó para después de la sesión con las áreas. Liber lo pidió así; el contenido de las pantallas sigue sin pulirse hasta esa sesión.
+
+**Lo que queda.** La entrevista de producto, en espera por decisión de Liber. Informar a la DGIVA de la «Versión 39». El pendiente del 10 de diciembre sobre «canal» en la maqueta sigue abierto.
+
+**Verificación de cierre.** Batería completa en verde: 1 908 comprobaciones en 56 baterías, de ellas 281 sobre la versión publicada. Capturas de la barra a 1700, 1280 (plegada y abierta), 800 y 390 px, sin desborde horizontal.
