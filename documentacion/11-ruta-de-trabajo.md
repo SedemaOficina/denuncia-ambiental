@@ -1552,3 +1552,13 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 | Documentos 05 (DEC-265), 22 (versión 0.23) y CLAUDE.md | Documento | DEC-265 |
 
 **Verificación de cierre.** Capturas de antes y después de las once pantallas a 1366 y 390 px, sin error en consola. Batería completa en verde.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 2: Inicio (DEC-265)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Cada lista de trabajo es una tarjeta con filete arriba, cifra grande y renglones: folio sin subrayar, estado en píldora neutra, materia y plazo. Se quita la tarjeta que las envolvía | Pantalla de la maqueta | Que la pantalla se entienda a primera vista |
+| «Por vencer» y «Vencidas», con algo dentro, llevan filete y cifra en ámbar, con su nombre a la vista; `urgente` en `LISTAS_INICIO` | Pantalla de la maqueta | Lo urgente en ámbar con su palabra (`reglas-sedema`, interfaz §8.3 y §8.10) |
+| «· vencido» y «el correo rebotó» pasan del rojo de error a una marca ámbar, también en bandeja y expediente | Pantalla de la maqueta | Son urgencias del trámite, no errores de la persona |
+
+**Verificación de cierre.** Capturas de antes y después a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.

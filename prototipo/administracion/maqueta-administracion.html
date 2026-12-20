@@ -182,7 +182,11 @@ main{padding:24px 0 48px}
 .tabla-bandeja tbody tr:hover{background:var(--aviso-bg)}
 /* El nombre de quien atiende no cabe en el ancho mínimo que le da la tabla. */
 .ancha{min-width:9.5em}
-.folio{white-space:nowrap;font-weight:600;color:var(--azul)}
+.folio{white-space:nowrap;font-weight:600;color:var(--azul);text-decoration:none}
+.folio:hover{text-decoration:underline}
+/* El estado del trámite en una píldora neutra: es dato, no juicio, y no
+   toma color para no hacerle un segundo trabajo a ninguno (DEC-95). */
+.estado{display:inline-block;padding:1px 10px;border:1px solid var(--linea);border-radius:var(--r-pill);background:var(--aviso-bg);color:var(--texto);font-size:var(--t-xs);font-weight:600;white-space:nowrap}
 .fecha{white-space:nowrap}
 .dato-sec{display:block;color:var(--gris);font-size:var(--t-xs)}
 .senales{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
@@ -196,7 +200,9 @@ main{padding:24px 0 48px}
 .exp-encabezado{position:sticky;top:0;z-index:1;background:var(--blanco);border-bottom:2px solid var(--dorado);padding:8px 0 12px}
 .exp-datos{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-size:var(--t-md)}
 .exp-datos dt{color:var(--gris);font-size:var(--t-xs);font-weight:600}
-.alerta{color:var(--error-txt)}
+/* Lo vencido y lo que no se entregó van en ámbar con su palabra: urgente, no
+   error de la persona (reglas-sedema, interfaz §8.3 y §8.10). */
+.alerta{color:var(--pend-txt);background:var(--pend-bg);padding:0 6px;border-radius:4px;white-space:nowrap}
 .seccion-exp{border-top:1px solid var(--linea);margin-top:24px;padding-top:4px}
 .tarjeta h4{font-size:var(--t-md);color:var(--gris);margin:16px 0 6px}
 .ficha{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr);gap:6px 16px;font-size:var(--t-md)}
@@ -229,9 +235,19 @@ main{padding:24px 0 48px}
 .accion .ficha{padding-bottom:12px}
 
 /* ---------- Inicio (bloque D) ---------- */
-.listas-inicio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;margin-top:16px}
-.lista-inicio{border:1px solid var(--linea);border-radius:var(--r-caja);padding:14px 16px}
-.tarjeta .lista-inicio h3{margin-top:0}
+.contexto-inicio{font-size:var(--t-md);color:var(--gris);margin:-8px 0 16px}
+/* Cada lista de trabajo es una tarjeta: cifra grande, nombre y renglones. */
+.listas-inicio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));align-items:start;gap:20px}
+.lista-inicio{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--guinda);border-radius:var(--r-caja);padding:16px 20px 8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.lista-urgente{border-top-color:var(--pend)}
+.lista-inicio h3{display:flex;align-items:baseline;gap:10px;font-size:var(--t-lg)}
+.cuenta-inicio{font-family:'Cabin','Roboto',Arial,sans-serif;font-size:var(--t-2xl);font-weight:700;line-height:1;color:var(--guinda)}
+.lista-urgente .cuenta-inicio{color:var(--pend)}
+.que-inicio{font-size:var(--t-sm);color:var(--gris);margin:2px 0 8px}
+.renglones-inicio{list-style:none;font-size:var(--t-md)}
+.renglones-inicio li{padding:10px 0;border-top:1px solid var(--linea)}
+.renglon-cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:2px}
+.sin-pendientes{padding:12px 0;color:var(--gris);border-top:1px solid var(--linea)}
 
 /* ---------- Tablero (bloque D) ---------- */
 /* Barras de un solo color con su número al lado (documento 22, §5): un
@@ -294,7 +310,6 @@ main{padding:24px 0 48px}
 .campo-folio,.campo-motivo,.campo-alta{max-width:520px;margin:8px 0 10px}
 /* La ayuda de un campo va pegada a su etiqueta, no separada como una nota. */
 .campo-alta .nota-listado{margin:0 0 6px}
-.cuenta-inicio{font-size:var(--t-xl);color:var(--guinda);margin-right:4px}
 
 /* Barra lateral, personal de uso diario (DEC-263): de 1024 a 1599 px arranca
    plegada y, al abrirla, va encima del contenido sin moverlo. */
@@ -627,10 +642,10 @@ var LISTAS_INICIO = [
   {nom:'Por asignar', roles:['coordinacion'],
    que:'Turnadas a su área, sin persona asignada.',
    cumple:function(d){ return d.tramite.estado === 'turnada' && !d.tramite.asignado; }},
-  {nom:'Por vencer', roles:['atencion','coordinacion'],
+  {nom:'Por vencer', roles:['atencion','coordinacion'], urgente:true,
    que:'El plazo de su etapa vence en los próximos '+AVISO_VENCE+' días hábiles.',
    cumple:function(d){ var p = plazoDe(d); return !!p && !p.vencido && p.total - p.van <= AVISO_VENCE; }},
-  {nom:'Vencidas', roles:['atencion','coordinacion'],
+  {nom:'Vencidas', roles:['atencion','coordinacion'], urgente:true,
    que:'Ya pasaron el plazo de su etapa.',
    cumple:function(d){ var p = plazoDe(d); return !!p && p.vencido; }},
   {nom:'Por notificar', roles:['atencion','coordinacion'],
@@ -943,26 +958,29 @@ function personaDe(p){ return p.rol === 'atencion' ? (cuentaDe(p) || {nombre:''}
 function pintaInicio(){
   var p = porId(PANTALLAS, 'inicio'), persona = personaDe(perfil);
   var listas = LISTAS_INICIO.filter(function(l){ return l.roles.indexOf(perfil.rol) >= 0; });
-  var html = encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">';
+  var html = encabezado(p.nom, esc(p.resumen));
   if(!listas.length){
-    document.getElementById('pantalla').innerHTML = html+inicioAdministracion()+'</div>';
+    document.getElementById('pantalla').innerHTML = html+'<div class="tarjeta">'+inicioAdministracion()+'</div>';
     return;
   }
-  html += '<p class="resumen">Hoy es '+esc(fechaCorta(HOY))+' (fecha fija de la maqueta). '+
+  html += '<p class="contexto-inicio">Hoy es '+esc(fechaCorta(HOY))+' (fecha fija de la maqueta). '+
     (persona ? 'Este perfil simula a '+esc(persona)+'.' : perfil.soloCapturadas ? 'Este perfil simula a '+esc(capturistaDe(perfil))+' y ve solo lo que capturó.'
       : perfil.area ? 'Este perfil ve toda la '+esc(perfil.area)+'.' : '')+'</p>'+
     '<div class="listas-inicio">'+listas.map(function(l){
       var lista = visibles().filter(function(d){
         return l.cumple(d) && (l.deArea || !persona || d.tramite.asignado === persona);
       }).sort(function(a, b){ return recepcion(a) < recepcion(b) ? 1 : -1; });
-      return '<section class="lista-inicio"><h3><span class="cuenta-inicio">'+lista.length+'</span> '+esc(l.nom)+'</h3>'+
-        '<p class="nota-listado">'+esc(l.que)+'</p>'+
-        (lista.length ? '<ul class="lista-exp">'+lista.map(function(d){
-          return '<li><a href="#/expediente/'+idDe(d)+'">'+esc(d.datos.folio)+'</a> · '+esc(porId(MATERIAS, d.datos.materia).nom)+
-            ' · '+esc(porId(ESTADOS, d.tramite.estado).nom)+'<span class="dato-sec">'+plazoTexto(d)+'</span></li>';
-        }).join('')+'</ul>' : '<p>Nada en esta lista.</p>')+
+      /* Lo que corre contra el plazo lleva el filete y la cifra en ámbar, con
+         su nombre a la vista: el color no lleva solo el mensaje (DEC-265). */
+      return '<section class="lista-inicio'+(l.urgente && lista.length ? ' lista-urgente' : '')+'"><h3><span class="cuenta-inicio">'+lista.length+'</span> '+esc(l.nom)+'</h3>'+
+        '<p class="que-inicio">'+esc(l.que)+'</p>'+
+        (lista.length ? '<ul class="renglones-inicio">'+lista.map(function(d){
+          return '<li><div class="renglon-cabeza"><a class="folio" href="#/expediente/'+idDe(d)+'">'+esc(d.datos.folio)+'</a>'+
+            '<span class="estado">'+esc(porId(ESTADOS, d.tramite.estado).nom)+'</span></div>'+
+            esc(porId(MATERIAS, d.datos.materia).nom)+'<span class="dato-sec">'+plazoTexto(d)+'</span></li>';
+        }).join('')+'</ul>' : '<p class="sin-pendientes">Nada en esta lista.</p>')+
       '</section>';
-    }).join('')+'</div></div>';
+    }).join('')+'</div>';
   document.getElementById('pantalla').innerHTML = html;
 }
 
