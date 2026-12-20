@@ -12,7 +12,7 @@ Este archivo existe porque la memoria del entorno anterior (Claude en la app de 
   3. Criterio 7: la respuesta de la DGIVA a OBS-0024.
 - **Fase 2, contrato de datos y servicios:** se puede adelantar lo que no dependa de esos puntos (diccionario de datos, catálogos).
 - **Plan de corrección de la auditoría, terminado:** `documentacion/AUDITORIA-2026-10-20.md`, apartado 11. Los siete bloques están hechos: el 2 salió como «Versión 31» (DEC-232); el 4, como «Versión 32» y «Versión 33» (DEC-233 a DEC-235); el 3, sólo documentos (DEC-236); el 5, como «Versión 34» (DEC-237); el 6, limpieza, sin cambio de versión (DEC-239). Aparte, la «Versión 35» corrigió la empresa propuesta en el responsable (DEC-238) y la «Versión 36» hizo que «Atrás» del navegador regrese al paso anterior (DEC-241). La «Versión 37» agrega el modo captura por personal (DEC-248), y la «Versión 38» hace que en ese modo todo le hable a quien captura (DEC-261). De «Para decidir» quedan abiertos los puntos 2 (presupuesto de peso), 6 (trato del aviso de privacidad) y 7 (P-04). El 7 cerró el plan el 21 de octubre: las baterías del paso 2 corren también sobre la versión publicada, con Leaflet guardado en `construccion/terceros/` (DEC-240). Lo anotado «de paso» queda en la bitácora del documento 11.
-- **Maqueta del módulo de administración:** bosquejo al día (documento 22, versión 0.20); hechos el bloque A, cascarón y cuarenta denuncias de prueba (DEC-242), el B, bandeja con vistas, filtros y búsqueda (DEC-243), el C, expediente (DEC-244), el D, Inicio, tablero y mapa operativo (DEC-245 a DEC-247), el E, captura por personal, que es el «modo captura» del propio formulario (DEC-248, «Versión 37»), y el F, búsqueda, exportación y administración (DEC-249). **La maqueta está completa**; después, el tablero pasó a llevarse por año (DEC-251) cada coordinación da de alta y de baja a su personal (DEC-252) y la evidencia del expediente se ve en miniaturas con visor, sólo con nombre y tipo de cada archivo (DEC-253, DEC-254). Los perfiles son capturista —uno por dirección general, que ve sólo lo que capturó—, atención, coordinación, directivos —con datos personales— y administración (DEC-256). Lo que sigue es la sesión con la DGIVA y la DGCORENADR (documento 22, §9, paso 4); **después**, con el contenido acordado, el pase de diseño de la maqueta, pantalla por pantalla y con capturas de antes y después (paso 5, DEC-255). No se pule antes de la sesión.
+- **Maqueta del módulo de administración:** bosquejo al día (documento 22, versión 0.21); hechos el bloque A, cascarón y cuarenta denuncias de prueba (DEC-242), el B, bandeja con vistas, filtros y búsqueda (DEC-243), el C, expediente (DEC-244), el D, Inicio, tablero y mapa operativo (DEC-245 a DEC-247), el E, captura por personal, que es el «modo captura» del propio formulario (DEC-248, «Versión 37»), y el F, búsqueda, exportación y administración (DEC-249). **La maqueta está completa**; después, el tablero pasó a llevarse por año (DEC-251) cada coordinación da de alta y de baja a su personal (DEC-252) y la evidencia del expediente se ve en miniaturas con visor, sólo con nombre y tipo de cada archivo (DEC-253, DEC-254). Los perfiles son capturista —uno por dirección general, que ve sólo lo que capturó—, atención, coordinación, directivos —con datos personales— y administración (DEC-256). Lo que sigue es la sesión con la DGIVA y la DGCORENADR (documento 22, §9, paso 4); **después**, con el contenido acordado, el pase de diseño de la maqueta, pantalla por pantalla y con capturas de antes y después (paso 5, DEC-255). No se pule antes de la sesión.
 - **Todo cambio visible en el formulario sale como «Versión 31» o posterior** y se informa a la DGIVA con la relación de cambios respecto de la versión firmada (DEC-230).
 
 ## Documentos que mandan
@@ -26,6 +26,20 @@ Este archivo existe porque la memoria del entorno anterior (Claude en la app de 
 | `construccion/LEEME.md` | Cadena de construcción y pruebas |
 
 Los documentos 09 y 10 **se generan** del prototipo; no se editan a mano sus apartados generados.
+
+## Skills que aplican
+
+Este proyecto se construyó antes de las skills de Liber; desde la auditoría del 20 de diciembre de 2026 (`documentacion/AUDITORIA-2026-12-20.md`, DEC-262) se trabaja con ellas. **Donde este archivo o los documentos del proyecto son más específicos, mandan ellos** (`reglas-sedema` §1).
+
+| Skill | Para qué aquí |
+|---|---|
+| `reglas-sedema` | Siempre: método por bloques, reglas que no se negocian, interfaz y aprendizajes |
+| `formulario-sia` | El formulario. Como prototipo de validación no se migra al Estándar de formularios antes de la versión funcional (fase 4, SIA-19); hasta entonces sólo arreglos de pantalla |
+| `proyecto-sia` | Al preparar la versión funcional y el paquete para el SIA (SIA-33) |
+| `auditoria-profesional` | Revisiones a fondo; la siguiente, antes de la versión funcional |
+| `producto-sedema` | Ficha de producto, proceso, indicador y línea base; pendiente la entrevista con Liber |
+
+- **Aprendizajes:** se anotan en `documentacion/APRENDIZAJES.md` en cuanto aparecen (no en `docs/`, que se publica) y se cosechan al decir «está listo para lanzar».
 
 ## Cómo se trabaja
 

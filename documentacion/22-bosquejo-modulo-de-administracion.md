@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.20 · 22 de octubre de 2026 · al día con las decisiones hasta DEC-261
+**Versión:** 0.21 · 20 de diciembre de 2026 · al día con las decisiones hasta DEC-262
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.20 a la 0.21** (auditoría contra las skills, DEC-262): el apartado 10 suma MA-14, cómo se corrige un dato después de enviado, y MA-15, menú lateral estándar y cuenta.
 
 **De la 0.19 a la 0.20** (la voz del modo captura, DEC-261): el apartado 3.4 dice que en modo captura el formulario le habla a quien captura.
 
@@ -316,6 +318,8 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-11** | ¿Qué calendario de días inhábiles se usa? | El que publique la Secretaría para cada año, cargado por el SIA |
 | **MA-12** | ¿Quién redacta y firma el correo con que se notifica el resultado a la persona anónima, y desde qué cuenta sale? | La dirección general que recibe, con plantilla acordada con la Unidad de Transparencia y una cuenta institucional del SIA (SIA-29). *Pregunta de la versión 0.2* |
 | **MA-13** | ¿Quién ubica las denuncias que llegan sin punto y que el servidor no pudo ubicar (SIA-09)? Mientras no tienen punto no son de ningún área | Que las vean las dos direcciones generales en «Por ubicar» y que la turne la que la ubique, como hace la maqueta (DEC-243). La alternativa es que las ubique quien capture (MA-09). *Pregunta nueva de esta versión* |
+| **MA-14** | ¿Cómo se corrige un dato después de enviada la denuncia? Hoy el bosquejo sólo prevé corregir el punto. Faltan: la persona pide rectificar su nombre o su domicilio; el capturista transcribió mal; el personal cambió un estado o turnó por error; la persona desiste; o pierde su acuse | **Una sola acción «Corregir un dato»** en el expediente, para atención y coordinación, que pide motivo, conserva el valor anterior y deja quién, cuándo y por qué en las actuaciones; el estado sólo se revierte con autorización de coordinación; el desistimiento se registra como actuación y no borra; el acuse se vuelve a descargar con la consulta por folio y clave (SIA-27). Qué prevén la ley de datos personales y el procedimiento de denuncia lo confirma la unidad jurídica |
+| **MA-15** | ¿La maqueta adopta, en el pase de diseño (DEC-255), el menú lateral estándar de la Secretaría (`estandares-sia/barra-lateral`), con la cuenta dentro del menú? Hoy el menú va arriba y la cuenta en la esquina superior derecha (DEC-260) | **Sí**: el menú estándar ya trae cuenta, perfiles e insignias resueltos y probados, y los demás sistemas del SIA lo usarán. Cambiaría DEC-260: la foto y los datos de la cuenta pasarían a la cabeza del menú |
 
 ---
 

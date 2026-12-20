@@ -1499,3 +1499,23 @@ Ocho pruebas fijaban el comportamiento anterior (06, 14, 17, 19, 20, 22, 29 y 32
 **Lo que queda.** Informar a la DGIVA de la «Versión 38» con la relación de cambios (DEC-230), y confirmar con la Unidad de Transparencia la casilla de privacidad del modo captura (P-02).
 
 **Verificación de cierre.** Batería completa en verde: 1 899 comprobaciones en 56 baterías, 281 de ellas sobre la versión publicada.
+
+### 10 de diciembre de 2026 · pendiente rescatado del chat «Auditoria F1 Denuncia»
+
+**Por decidir.** La maqueta del módulo de administración todavía dice «canal» (filtro de la bandeja y «Recibidas por canal» en el tablero); en el formulario ya se cambió a «medio» (DEC-261). Falta que Liber diga si se cambia igual en la maqueta.
+
+### 20 de diciembre de 2026 · bloque «auditoría contra las skills actualizadas» (DEC-262)
+
+Liber actualizó sus skills (`reglas-sedema`, `formulario-sia`, `proyecto-sia`, `auditoria-profesional`, `producto-sedema`) y pidió auditar el proyecto contra ellas e implementar lo que hiciera falta. Informe: `documentacion/AUDITORIA-2026-12-20.md`. Sin hallazgos críticos; uno alto (C8-01, corregir un dato después de enviado), cuatro medios, cinco bajos y dos informativos.
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Documento 20, versión 1.2: SIA-19 nombra el Estándar de formularios 1.9.1 y la ruta B; nuevas SIA-30 a SIA-33 | Documento | Limpieza de texto y rango de fechas en el servidor (construir 4.9 y 4.10), modo captura por sesión (interfaz 8.10.2) y forma del paquete del SIA (`proyecto-sia`) |
+| Documento 22, versión 0.21: MA-14 y MA-15 | Documento | Excepciones del trámite (auditoría C8) y menú lateral estándar (interfaz 8.10), para la sesión con las áreas |
+| `documentacion/APRENDIZAJES.md` con cuatro entradas | Documento nuevo | `reglas-sedema` §5. En `documentacion/`, no en `docs/`, que se publica |
+| CLAUDE.md: «Skills que aplican» | Documento | `reglas-sedema` §1 |
+| `generar_doc10.py` sólo escribe si el contenido cambió | Construcción | Cada corrida de la cadena cambiaba la fecha del documento 10 sin cambiar nada más (A3-01) |
+
+**Lo que queda.** Cuatro puntos «Para decidir» del informe (§8): entrevista de producto para la ficha de nivel A, menú lateral estándar en la maqueta, «solo» sin tilde en pantalla y logotipo. El pendiente del 10 de diciembre sobre «canal» en la maqueta sigue abierto.
+
+**Verificación de cierre.** Sin cambio de pantalla ni de versión del formulario. Batería completa en verde; dos corridas seguidas de la cadena no dejan archivos modificados.

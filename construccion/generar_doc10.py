@@ -149,5 +149,11 @@ o.append('> El área que atiende cada caso no se documenta aquí: la resuelve el
          'muestra el resultado.\n')
 o.append('---\n')
 
-io.open(DESTINO, 'w', encoding='utf-8').write('\n'.join(o) + cola)
+# Si nada cambió fuera del renglón de la versión, el documento se deja como
+# está: regenerarlo con la fecha de hoy producía un cambio sin contenido en
+# cada corrida de la cadena (auditoría del 20 dic 2026, A3-01).
+nuevo = '\n'.join(o) + cola
+sin_fecha = lambda t: re.sub(r'^\*\*Versión:\*\*.*$', '', t, count=1, flags=re.M)
+if sin_fecha(nuevo) != sin_fecha(previo):
+    io.open(DESTINO, 'w', encoding='utf-8').write(nuevo)
 print('documento 10: %d ramas, %d escenarios' % (len(BIF), len(ESC)))
