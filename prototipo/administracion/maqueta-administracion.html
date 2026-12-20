@@ -281,13 +281,19 @@ main{padding:24px 0 48px}
 /* ---------- Tablero (bloque D) ---------- */
 /* Barras de un solo color con su número al lado (documento 22, §5): un
    indicador se lee sin depender del color. */
-.cifras-tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 4px}
-.cifras-tablero div{border:1px solid var(--linea);border-radius:var(--r-caja);padding:12px 14px}
+/* Las cuatro cifras y cada indicador son tarjetas sobre el fondo de la
+   página: el tablero se lee como tablero, no como un documento. */
+.aviso-prueba{margin:-8px 0 16px}
+.cifras-tablero{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0 4px}
+.cifras-tablero div{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--guinda);border-radius:var(--r-caja);padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cifras-tablero .cifra-urgente{border-top-color:var(--pend)}
+.cifras-tablero .cifra-urgente dd{color:var(--pend)}
+.titulo-grupo{font-size:var(--t-lg);margin:32px 0 12px}
 .cifras-tablero dt{font-size:var(--t-sm);color:var(--gris);font-weight:600}
 .cifras-tablero dd{font-family:'Cabin','Roboto',Arial,sans-serif;font-size:var(--t-2xl);font-weight:600;color:var(--guinda)}
 .grupo-tablero{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));align-items:start;gap:16px}
-.indicador{border:1px solid var(--linea);border-radius:var(--r-caja);padding:12px 14px}
-.tarjeta .indicador h4{margin-top:0;color:var(--texto)}
+.indicador{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.indicador h4{font-size:var(--t-md);margin:0 0 8px;color:var(--texto)}
 /* En un indicador la cifra va a la derecha, en una columna a su medida. */
 .indicador .ficha{grid-template-columns:minmax(0,1fr) auto;font-size:var(--t-sm)}
 .indicador .ficha dd{text-align:right}
@@ -306,7 +312,8 @@ main{padding:24px 0 48px}
 /* ---------- Mapa (bloque D) ---------- */
 /* Los colores del mapa vectorial del formulario: contorno guinda sobre
    blanco y alcaldías en gris. El grosor de las líneas no cambia al acercar. */
-.mapa-rejilla{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+.mapa-rejilla{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start;margin:20px 0 8px}
+.mapa-principal{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .mapa-lado{display:grid;gap:16px}
 .mapa-svg{display:block;width:100%;height:auto;max-height:680px;background:var(--fondo);border:1px solid var(--linea);border-radius:var(--r-caja)}
 .mapa-svg path,.mapa-svg circle{vector-effect:non-scaling-stroke}
@@ -1175,28 +1182,32 @@ function conjuntoTablero(){
 }
 function cifrasTablero(c){
   var abiertas = c.filter(function(d){ return !cerrada(d); });
+  var vencidas = abiertas.filter(function(d){ var p = plazoDe(d); return p && p.vencido; }).length;
+  /* El tercer dato marca la cifra urgente: va en ámbar si no es cero. */
   return [['Recibidas', c.length], ['En trámite', abiertas.length], ['Cerradas', c.length - abiertas.length],
-    ['Con el plazo vencido', abiertas.filter(function(d){ var p = plazoDe(d); return p && p.vencido; }).length]];
+    ['Con el plazo vencido', vencidas, vencidas > 0]];
 }
 function pintaIndicadores(){
   var c = conjuntoTablero();
   document.getElementById('conteo-tablero').textContent = c.length+(c.length === 1 ? ' denuncia' : ' denuncias')+' con estos filtros.';
   document.getElementById('indicadores').innerHTML =
-    '<dl class="cifras-tablero">'+cifrasTablero(c).map(function(x){ return par(x[0], String(x[1])); }).join('')+'</dl>'+
-    GRUPOS_TABLERO.map(function(g){ return '<h3>'+esc(g[0])+'</h3><div class="grupo-tablero">'+g[1](c)+'</div>'; }).join('');
+    '<dl class="cifras-tablero">'+cifrasTablero(c).map(function(x){
+      return '<div'+(x[2] ? ' class="cifra-urgente"' : '')+'><dt>'+esc(x[0])+'</dt><dd>'+x[1]+'</dd></div>'; }).join('')+'</dl>'+
+    GRUPOS_TABLERO.map(function(g){ return '<h3 class="titulo-grupo">'+esc(g[0])+'</h3><div class="grupo-tablero">'+g[1](c)+'</div>'; }).join('');
 }
 
 function pintaTablero(){
   var p = porId(PANTALLAS, 'tablero'), base = visibles();
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
-    '<p><span class="pendiente">Cifras de las 40 denuncias de prueba: muestran cómo se leería el tablero, no son estadística</span></p>'+
+    encabezado(p.nom, esc(p.resumen))+
+    '<p class="aviso-prueba"><span class="pendiente">Cifras de las 40 denuncias de prueba: muestran cómo se leería el tablero, no son estadística</span></p>'+
+    '<div class="tarjeta">'+
     '<details class="plegable"'+(window.matchMedia('(min-width: 861px)').matches || Object.keys(tablero.filtros).length ? ' open' : '')+'><summary>Filtros</summary>'+
       '<div class="filtros" role="search" aria-label="Filtros del tablero">'+
         FILTROS_TABLERO.map(function(f){ return campoFiltro(f, base, tablero.filtros, 'filtraTablero'); }).join('')+
         botonLimpiar('tablero', 'Limpiar filtros')+
       '</div></details>'+
-    '<p class="conteo" id="conteo-tablero" role="status"></p><div id="indicadores"></div></div>';
+    '<p class="conteo" id="conteo-tablero" role="status"></p></div><div id="indicadores"></div>';
   pintaIndicadores();
 }
 function filtraTablero(sel){
@@ -1283,7 +1294,7 @@ function pintaMapaCuerpo(){
   var alc = CAPAS.alcaldias.filter(function(a){ return a.nombre === mapa.zona; })[0];
   document.getElementById('conteo-mapa').textContent = conPunto.length+' en el mapa'+
     (sinPunto.length ? '; '+sinPunto.length+' sin punto, que no aparecen' : '')+'.';
-  document.getElementById('mapa-cuerpo').innerHTML = '<div class="mapa-rejilla"><div>'+
+  document.getElementById('mapa-cuerpo').innerHTML = '<div class="mapa-rejilla"><div class="mapa-principal">'+
       mapaSvg(conPunto, alc ? cajaDe(alc.g) : CAPAS.bbox, 'Mapa de '+(alc ? alc.nombre : 'la Ciudad de México')+' con '+conPunto.length+' denuncias')+
       leyendaMapa()+'</div>'+
     '<div class="mapa-lado">'+
@@ -1306,8 +1317,8 @@ function pintaMapa(){
         '</select></div>'+
         botonLimpiar('mapa', 'Limpiar filtros')+
       '</div></details>'+
-    '<p class="conteo" id="conteo-mapa" role="status"></p><div id="mapa-cuerpo"></div>'+
-    '<p class="nota-listado">Capas del Sistema de Información Ambiental, sin calles de fondo, como la versión en línea del formulario. Cada punto abre su expediente; las cuentas de al lado son el mismo contenido sin mapa.</p></div>';
+    '<p class="conteo" id="conteo-mapa" role="status"></p></div><div id="mapa-cuerpo"></div>'+
+    '<p class="nota-listado">Capas del Sistema de Información Ambiental, sin calles de fondo, como la versión en línea del formulario. Cada punto abre su expediente; las cuentas de al lado son el mismo contenido sin mapa.</p>';
   pintaMapaCuerpo();
 }
 function filtraMapa(sel){

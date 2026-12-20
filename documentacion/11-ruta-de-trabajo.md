@@ -1582,3 +1582,12 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 | Columna derecha con el índice «En este expediente» —botones que llevan a la sección y le pasan el foco, porque la dirección la ocupa la pantalla— y las acciones del perfil; bajo 1024 px, arriba de las secciones | Pantalla de la maqueta | Las acciones ya no empujan la denuncia hacia abajo |
 
 **Verificación de cierre.** Capturas a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 5: Tablero y mapa (DEC-265)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Tablero: los filtros quedan en su tarjeta; las cuatro cifras y cada indicador son tarjetas sobre el fondo, con filete guinda en las cifras; «Con el plazo vencido», si no es cero, en ámbar (tercer dato de `cifrasTablero`); títulos de grupo con su clase `titulo-grupo` | Pantalla de la maqueta | Que el tablero se lea como tablero y no como documento |
+| Mapa: filtros en su tarjeta; el mapa con su leyenda en una tarjeta y las cuentas de al lado como tarjetas | Pantalla de la maqueta | Misma lectura que el tablero |
+
+**Verificación de cierre.** Capturas a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
