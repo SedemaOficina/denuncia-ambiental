@@ -167,6 +167,8 @@ main{padding:24px 0 48px}
 .cuenta{font-weight:700}
 .plegable{background:var(--aviso-bg);border:1px solid var(--linea);border-radius:var(--r-caja)}
 .plegable summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 16px}
+.filtros-activos{margin-left:6px;padding:1px 8px;border-radius:var(--r-pill);background:var(--azul-cl);color:var(--azul);font-size:var(--t-xs)}
+.filtros-activos:empty{display:none}
 .filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 16px;padding:0 16px 16px}
 .campo label{display:block;font-weight:600;font-size:var(--t-sm);margin-bottom:4px}
 .campo select,.campo input{width:100%;font:inherit;font-size:var(--t-md);min-height:40px;padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto)}
@@ -177,9 +179,15 @@ main{padding:24px 0 48px}
 .sin-resultados{padding:16px;background:var(--aviso-bg);border:1px dashed var(--borde);border-radius:var(--r-caja)}
 .tabla-marco{overflow-x:auto;border:1px solid var(--linea);border-radius:var(--r-caja)}
 .tabla-bandeja{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
-.tabla-bandeja th{text-align:left;vertical-align:bottom;background:var(--guinda-cl);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--dorado)}
-.tabla-bandeja td{vertical-align:top;padding:8px 6px;border-top:1px solid var(--linea)}
-.tabla-bandeja tbody tr:hover{background:var(--aviso-bg)}
+.tabla-bandeja th{text-align:left;vertical-align:bottom;background:var(--guinda-cl);font-weight:600;padding:10px 6px;border-bottom:2px solid var(--dorado)}
+.tabla-bandeja td{vertical-align:top;padding:10px 6px;border-top:1px solid var(--linea)}
+/* Filas alternas para seguir el renglón a lo ancho de once columnas; al pasar
+   el puntero, el azul claro de lo señalado. */
+.tabla-bandeja tbody tr:nth-child(even){background:var(--aviso-bg)}
+.tabla-bandeja tbody tr:hover{background:var(--azul-cl)}
+/* En la tabla el estado puede partirse en dos renglones para no ensanchar la
+   columna; con dos renglones, la píldora se vuelve caja. */
+.tabla-bandeja .estado{white-space:normal;border-radius:var(--r-ctrl);padding:1px 6px}
 /* El nombre de quien atiende no cabe en el ancho mínimo que le da la tabla. */
 .ancha{min-width:9.5em}
 .folio{white-space:nowrap;font-weight:600;color:var(--azul);text-decoration:none}
@@ -344,6 +352,8 @@ main{padding:24px 0 48px}
   .tabla-bandeja td::before{content:attr(data-etiqueta);font-weight:600;color:var(--gris)}
   /* El folio no cabe junto a su etiqueta: va debajo, a todo lo ancho. */
   .tabla-bandeja td:first-child{grid-template-columns:minmax(0,1fr);gap:0}
+  /* En fichas no hay renglón que seguir: todas en blanco. */
+  .tabla-bandeja tbody tr:nth-child(even){background:var(--blanco)}
   /* En el teléfono el encabezado fijo taparía media pantalla, y cada dato del
      expediente va debajo de su etiqueta. */
   .exp-encabezado{position:static}
@@ -616,7 +626,7 @@ var COLUMNAS = [
   {nom:'Tipo de zona', html:function(d){ return esc(d.datos.capa_clase || 'Sin ubicar'); }},
   {nom:'Área que recibe', html:function(d){ return esc(d.tramite.area_actual || 'Por determinar'); }},
   {nom:'Remisión', html:function(d){ return esc(d.datos.remite_a || 'Ninguna'); }},
-  {nom:'Estado', html:function(d){ return esc(porId(ESTADOS, d.tramite.estado).nom); }},
+  {nom:'Estado', html:function(d){ return '<span class="estado">'+esc(porId(ESTADOS, d.tramite.estado).nom)+'</span>'; }},
   {nom:'Persona asignada', clase:'ancha', html:function(d){ return esc(d.tramite.asignado || 'Sin asignar'); }},
   {nom:'Días hábiles', html:function(d){ return diasHabiles(d)+(cerrada(d) ? '<span class="dato-sec">al cierre</span>' : ''); }}
 ];
@@ -889,7 +899,7 @@ function pintaBandeja(param){
         return '<li><a href="#/bandeja/'+x.id+'"'+(x === v ? ' aria-current="page"' : '')+'>'+esc(x.nom)+
           ' <span class="cuenta">'+todas.filter(x.cumple).length+'</span></a></li>';
       }).join('')+'</ul></nav>'+
-      '<details class="plegable"'+(abiertos ? ' open' : '')+'><summary>Filtros y búsqueda</summary>'+
+      '<details class="plegable"'+(abiertos ? ' open' : '')+'><summary>Filtros y búsqueda <span class="filtros-activos" id="filtros-activos"></span></summary>'+
       '<div class="filtros" role="search" aria-label="Filtros de la bandeja">'+
         '<div class="campo campo-ancho"><label for="f-texto">Buscar por folio, establecimiento, calle o texto de los hechos</label>'+
           '<input id="f-texto" type="search" autocomplete="off" value="'+esc(bandeja.texto)+'" oninput="busca(this)"></div>'+
@@ -926,6 +936,8 @@ function pintaResultados(){
   var lista = filtrada(), paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
   var activos = Object.keys(bandeja.filtros).length + (bandeja.texto.trim() ? 1 : 0);
   bandeja.pagina = Math.min(bandeja.pagina, paginas);
+  /* Con los filtros plegados, el resumen dice cuántos hay puestos. */
+  document.getElementById('filtros-activos').textContent = activos ? activos+(activos === 1 ? ' activo' : ' activos') : '';
   document.getElementById('conteo').textContent = lista.length+(lista.length === 1 ? ' denuncia' : ' denuncias')+
     (activos ? ' con '+activos+(activos === 1 ? ' filtro' : ' filtros') : '')+(paginas > 1 ? '. Página '+bandeja.pagina+' de '+paginas : '')+'.';
   document.getElementById('resultados').innerHTML = !lista.length

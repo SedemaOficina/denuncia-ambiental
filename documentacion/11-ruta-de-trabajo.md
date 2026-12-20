@@ -1562,3 +1562,13 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 | «· vencido» y «el correo rebotó» pasan del rojo de error a una marca ámbar, también en bandeja y expediente | Pantalla de la maqueta | Son urgencias del trámite, no errores de la persona |
 
 **Verificación de cierre.** Capturas de antes y después a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 3: Bandeja (DEC-265)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Estado en píldora neutra; filas alternas y azul claro al pasar el puntero; renglones más holgados | Pantalla de la maqueta | Seguir un renglón a lo ancho de once columnas |
+| El resumen «Filtros y búsqueda» dice cuántos filtros hay puestos | Pantalla de la maqueta | Con los filtros plegados, que se vea por qué faltan denuncias |
+| Las once columnas del bosquejo no se agrupan | — | Son contenido del documento 22, §3.2; se acuerdan en la sesión con las áreas |
+
+**Verificación de cierre.** La tabla no se desborda a 1280, 1366 y 1700 px; en teléfono, fichas en blanco. Baterías de la maqueta y de código en verde.
