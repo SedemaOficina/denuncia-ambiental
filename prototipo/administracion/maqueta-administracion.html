@@ -149,7 +149,6 @@ a{color:var(--azul)}
 main{padding:24px 0 48px}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .tarjeta + .tarjeta{margin-top:20px}
-.tarjeta h2{font-size:var(--t-xl);color:var(--guinda);margin-bottom:6px}
 .tarjeta h3{font-size:var(--t-lg);margin:28px 0 8px}
 .resumen{color:var(--gris);font-size:var(--t-md)}
 .pendiente{display:inline-block;background:var(--pend-bg);border:1px dashed var(--pend);color:var(--pend-txt);padding:2px 7px;border-radius:4px;font-size:var(--t-xs);font-weight:600}
@@ -205,14 +204,36 @@ main{padding:24px 0 48px}
 /* ---------- Expediente (bloque C) ---------- */
 /* El encabezado se queda arriba al bajar por las seis secciones: folio,
    estado y plazo siempre a la vista (documento 22, §3.3). */
-.exp-encabezado{position:sticky;top:0;z-index:1;background:var(--blanco);border-bottom:2px solid var(--dorado);padding:8px 0 12px}
-.exp-datos{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:8px;font-size:var(--t-md)}
-.exp-datos dt{color:var(--gris);font-size:var(--t-xs);font-weight:600}
+.exp-encabezado{position:sticky;top:0;z-index:1;background:var(--blanco);border:1px solid var(--linea);border-bottom:3px solid var(--dorado);border-radius:var(--r-caja);padding:12px 24px 16px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.exp-encabezado h2{font-size:var(--t-xl);color:var(--guinda)}
+.exp-encabezado h2:focus{outline:none}
+.migas{font-size:var(--t-sm);color:var(--gris);margin-bottom:2px}
+.exp-datos{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:10px;font-size:var(--t-md)}
+.exp-datos dt{color:var(--gris);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.exp-datos dd{font-weight:500}
+/* Cuerpo del expediente: secciones a la izquierda; índice y acciones a la derecha. */
+.exp-rejilla{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.exp-lado{grid-column:2;grid-row:1;display:grid;gap:20px}
+.exp-cuerpo{grid-column:1;grid-row:1;display:grid;gap:20px}
+.exp-indice,.exp-acciones{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.exp-indice h3,.exp-acciones h3{font-size:var(--t-base);margin-bottom:6px}
+.exp-indice ol{list-style:none;counter-reset:seccion}
+/* El número va con un contador y no en el texto: el texto del botón es el
+   nombre de la sección, sin repetir su título completo. */
+.ir-a::before{counter-increment:seccion;content:counter(seccion) ". "}
+.ir-a{display:block;width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:var(--t-md);text-align:left;color:var(--azul);background:transparent;border:0;border-radius:var(--r-ctrl);cursor:pointer}
+.ir-a:hover{background:var(--azul-cl)}
+/* Las acciones van en columna angosta: cada dato debajo de su etiqueta. */
+.exp-acciones .ficha{grid-template-columns:minmax(0,1fr)}
 /* Lo vencido y lo que no se entregó van en ámbar con su palabra: urgente, no
    error de la persona (reglas-sedema, interfaz §8.3 y §8.10). */
 .alerta{color:var(--pend-txt);background:var(--pend-bg);padding:0 6px;border-radius:4px;white-space:nowrap}
-.seccion-exp{border-top:1px solid var(--linea);margin-top:24px;padding-top:4px}
-.tarjeta h4{font-size:var(--t-md);color:var(--gris);margin:16px 0 6px}
+/* Cada sección es su propia tarjeta; al llegar desde el índice queda debajo
+   del encabezado fijo, no tapada por él. */
+.seccion-exp{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:220px}
+.seccion-exp h3{font-size:var(--t-lg);color:var(--guinda);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--linea)}
+.seccion-exp h3:focus{outline:none}
+.tarjeta h4,.seccion-exp h4{font-size:var(--t-md);color:var(--gris);margin:16px 0 6px}
 .ficha{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr);gap:6px 16px;font-size:var(--t-md)}
 /* Cada par va en un div por orden del HTML; para la cuadrícula, la etiqueta y
    el valor son columnas de un mismo renglón. */
@@ -239,7 +260,7 @@ main{padding:24px 0 48px}
 .linea-tiempo li{position:relative;padding:6px 0}
 .linea-tiempo li::before{content:'';position:absolute;left:-23px;top:12px;width:11px;height:11px;border-radius:50%;background:var(--guinda)}
 .accion{border-bottom:1px solid var(--linea)}
-.accion summary{cursor:pointer;color:var(--azul);font-weight:600;min-height:44px;padding:10px 0}
+.accion summary{cursor:pointer;color:var(--azul);font-size:var(--t-md);font-weight:600;min-height:44px;padding:10px 0}
 .accion .ficha{padding-bottom:12px}
 
 /* ---------- Inicio (bloque D) ---------- */
@@ -336,6 +357,11 @@ main{padding:24px 0 48px}
   .sb-colapsar{display:none}
   .sb-abrir{display:inline-flex}
   .contenido{grid-column:1;padding:20px 0}
+  /* El expediente en una columna: índice y acciones arriba de las secciones. */
+  .exp-rejilla{grid-template-columns:minmax(0,1fr)}
+  .exp-lado,.exp-cuerpo{grid-column:1;grid-row:auto}
+  .exp-indice ol{display:flex;flex-wrap:wrap;gap:4px}
+  .ir-a{width:auto;border:1px solid var(--borde);border-radius:var(--r-pill);padding:8px 14px}
 }
 
 /* ---------- Pantallas angostas ---------- */
@@ -356,7 +382,8 @@ main{padding:24px 0 48px}
   .tabla-bandeja tbody tr:nth-child(even){background:var(--blanco)}
   /* En el teléfono el encabezado fijo taparía media pantalla, y cada dato del
      expediente va debajo de su etiqueta. */
-  .exp-encabezado{position:static}
+  .exp-encabezado{position:static;padding:12px 16px 14px}
+  .seccion-exp{padding:16px;scroll-margin-top:16px}
   .exp-encabezado h2{font-size:var(--t-lg)}
   .mapa-rejilla{grid-template-columns:minmax(0,1fr)}
   .ficha{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -1807,6 +1834,13 @@ function pintaAdministracion(){
 
 /* ---------- Expediente (bloque C) ---------- */
 
+/* Las seis secciones del expediente, en su orden (documento 22, §3.3): de
+   aquí salen sus títulos y el índice, para que no se separen. */
+var SECCIONES_EXP = ['Denuncia', 'Ubicación', 'Evidencia', 'Actuaciones', 'Contacto y notificación', 'Vínculos'];
+function abreSeccion(n){
+  return '<section class="seccion-exp" id="exp-sec-'+n+'"><h3 tabindex="-1">'+n+'. '+esc(SECCIONES_EXP[n - 1])+'</h3>';
+}
+
 function fechaHora(iso){ return fechaCorta(iso)+', '+iso.slice(11, 16)+' h'; }
 /* Un par etiqueta–valor; el valor ya viene escapado o armado. */
 function par(etq, html){ return '<div><dt>'+esc(etq)+'</dt><dd>'+html+'</dd></div>'; }
@@ -1833,7 +1867,7 @@ function seccionDenuncia(d){
   var llegada = c
     ? par('Canal', esc(porId(CANALES, d.canal).nom))+par('Captura', esc(fechaHora(d.datos.fecha_acuse))+' · '+esc(c.capturo))
     : par('Canal', 'En línea')+par('Recepción', esc(fechaHora(d.datos.fecha_acuse))+', hora de la Ciudad (DEC-235)');
-  return '<section class="seccion-exp"><h3>1. Denuncia</h3>'+
+  return abreSeccion(1)+
     '<dl class="ficha">'+llegada+
       par('Materia declarada', esc(porId(MATERIAS, d.datos.materia).nom))+
       par('Materia confirmada', esc(porId(MATERIAS, conf).nom)+(conf !== d.datos.materia ? ' <span class="senal">Distinta de la declarada (D-20)</span>' : ''))+
@@ -1859,7 +1893,7 @@ function seccionUbicacion(d){
   var x = d.datos, sinPunto = !x.lat;
   var cerca = sinPunto ? [] : DENUNCIAS.filter(function(o){ return o !== d && o.datos.lat && distancia(x, o.datos) <= RADIO_CERCANAS; })
     .sort(function(a, b){ return distancia(x, a.datos) - distancia(x, b.datos); });
-  return '<section class="seccion-exp"><h3>2. Ubicación</h3>'+
+  return abreSeccion(2)+
     (sinPunto ? '<p>Sin punto no hay mapa.</p>'
       : '<div class="mapa-exp">'+mapaSvg([d].concat(cerca), encuadre(d), 'Mapa del punto de la denuncia y de las cercanas', d, x.capa_nombre)+leyendaMapa()+'</div>')+
     '<dl class="ficha">'+
@@ -1939,7 +1973,7 @@ function dondeFoto(a, d){
    sistema: no se muestran (DEC-254). */
 function seccionEvidencia(d){
   var n = d.archivos.length;
-  return '<section class="seccion-exp"><h3>3. Evidencia</h3>'+
+  return abreSeccion(3)+
     (d.datos.soporte ? '<p>Soporte de la captura: <strong>'+esc(d.datos.soporte)+'</strong></p>' : '')+
     (!n ? '<p>Sin archivos adjuntos.</p>' :
       '<p>'+n+(n === 1 ? ' archivo' : ' archivos')+'. Da clic en uno para verlo en grande.</p><ul class="galeria">'+
@@ -1971,7 +2005,7 @@ function abreArchivo(id, i){
 }
 
 function seccionActuaciones(d){
-  return '<section class="seccion-exp"><h3>4. Actuaciones</h3><ol class="linea-tiempo">'+
+  return abreSeccion(4)+'<ol class="linea-tiempo">'+
     d.tramite.historial.map(function(h){
       return '<li><strong>'+esc(porId(ESTADOS, h.estado).nom)+'</strong> · '+esc(fechaHora(h.fecha))+' · '+esc(h.persona)+
         '<span class="dato-sec">'+esc(h.nota)+'</span></li>';
@@ -1979,7 +2013,7 @@ function seccionActuaciones(d){
 }
 
 function seccionContacto(d){
-  var t = '<section class="seccion-exp"><h3>5. Contacto y notificación</h3>';
+  var t = abreSeccion(5);
   if(perfil.rol !== 'atencion' && perfil.rol !== 'coordinacion')
     return t+'<p>Solo la ven atención y coordinación (documento 22, §3.3).</p></section>';
   var anon = d.datos.identificacion === 'anonima', n = d.tramite.notificacion;
@@ -1998,7 +2032,7 @@ function seccionVinculos(d){
   var principal = d.tramite.acumulada_en && DENUNCIAS.filter(function(o){ return o.datos.folio === d.tramite.acumulada_en; })[0];
   var acumuladas = DENUNCIAS.filter(function(o){ return o.tramite.acumulada_en === d.datos.folio; });
   function liga(o){ return visibles().indexOf(o) >= 0 ? '<a href="#/expediente/'+idDe(o)+'">'+esc(o.datos.folio)+'</a>' : esc(o.datos.folio); }
-  return '<section class="seccion-exp"><h3>6. Vínculos</h3><dl class="ficha">'+
+  return abreSeccion(6)+'<dl class="ficha">'+
     par('Acumulada en', principal ? liga(principal) : 'No')+
     par('Acumuladas a ésta', acumuladas.length ? acumuladas.map(liga).join(', ') : 'Ninguna')+
     par('Posible duplicado de', parecidas(d).length ? parecidas(d).map(liga).join(', ') : 'Ninguna')+
@@ -2022,26 +2056,43 @@ function pintaExpediente(param){
   registra('Consulta el expediente '+d.datos.folio+', con los datos de quien denuncia');
   var s = senales(d), acc = ACCIONES.filter(function(a){ return a.roles.indexOf(perfil.rol) >= 0; });
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta">'+
-      '<div class="exp-encabezado">'+
+    '<div class="exp-encabezado">'+
+        '<p class="migas"><a href="#/bandeja">Bandeja</a> <span aria-hidden="true">›</span> Expediente</p>'+
         '<h2 tabindex="-1">Expediente '+esc(d.datos.folio)+'</h2>'+
         '<dl class="exp-datos">'+
-          par('Estado', esc(porId(ESTADOS, d.tramite.estado).nom))+
+          par('Estado', '<span class="estado">'+esc(porId(ESTADOS, d.tramite.estado).nom)+'</span>')+
           par('Área que recibe', esc(d.tramite.area_actual || 'Por determinar'))+
           par('Remisión', esc(d.datos.remite_a || 'Ninguna'))+
           par('Persona asignada', esc(d.tramite.asignado || 'Sin asignar'))+
           par('Plazo vigente', plazoTexto(d))+
         '</dl>'+
         (s.length ? '<p class="senales">'+s.map(function(x){ return '<span class="senal">'+esc(x)+'</span>'; }).join('')+'</p>' : '')+
+    '</div>'+
+    /* En pantalla ancha, al lado: el índice de las seis secciones y las
+       acciones del perfil; en una angosta, arriba de las secciones. */
+    '<div class="exp-rejilla">'+
+      '<div class="exp-lado">'+
+        '<nav class="exp-indice" aria-label="Secciones del expediente"><h3>En este expediente</h3><ol>'+
+          SECCIONES_EXP.map(function(nom, i){ return '<li><button type="button" class="ir-a" onclick="irASeccion('+(i + 1)+')">'+esc(nom)+'</button></li>'; }).join('')+
+        '</ol></nav>'+
+        '<section class="exp-acciones"><h3>Acciones de este perfil</h3>'+
+          '<p class="nota-listado">En la maqueta no se ejecutan: cada una dice qué pediría y qué dejaría registrado. Son propuesta por acordar con las áreas.</p>'+
+          acc.map(function(a){
+            return '<details class="accion"><summary>'+esc(a.nom)+'</summary><dl class="ficha">'+par('Pide', esc(a.pide))+par('Deja registrado', esc(a.deja))+'</dl></details>';
+          }).join('')+
+        '</section>'+
       '</div>'+
-      '<section class="seccion-exp"><h3>Acciones de este perfil</h3>'+
-        '<p class="nota-listado">En la maqueta no se ejecutan: cada una dice qué pediría y qué dejaría registrado. Son propuesta por acordar con las áreas.</p>'+
-        acc.map(function(a){
-          return '<details class="accion"><summary>'+esc(a.nom)+'</summary><dl class="ficha">'+par('Pide', esc(a.pide))+par('Deja registrado', esc(a.deja))+'</dl></details>';
-        }).join('')+
-      '</section>'+
-      seccionDenuncia(d)+seccionUbicacion(d)+seccionEvidencia(d)+seccionActuaciones(d)+seccionContacto(d)+seccionVinculos(d)+
+      '<div class="exp-cuerpo">'+
+        seccionDenuncia(d)+seccionUbicacion(d)+seccionEvidencia(d)+seccionActuaciones(d)+seccionContacto(d)+seccionVinculos(d)+
+      '</div>'+
     '</div>';
+}
+/* El índice no usa enlaces con «#»: la dirección la ocupa la pantalla. Lleva
+   a la sección y le pasa el foco a su título. */
+function irASeccion(n){
+  var t = document.querySelector('#exp-sec-'+n+' h3');
+  t.scrollIntoView({block:'start'});
+  t.focus({preventScroll:true});
 }
 
 /* Cada pantalla tiene quien la pinte; la que queda es la de administración. */

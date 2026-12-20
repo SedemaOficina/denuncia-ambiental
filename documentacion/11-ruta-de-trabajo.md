@@ -1572,3 +1572,13 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 | Las once columnas del bosquejo no se agrupan | — | Son contenido del documento 22, §3.2; se acuerdan en la sesión con las áreas |
 
 **Verificación de cierre.** La tabla no se desborda a 1280, 1366 y 1700 px; en teléfono, fichas en blanco. Baterías de la maqueta y de código en verde.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 4: Expediente (DEC-265)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Encabezado fijo como tarjeta propia, con migas «Bandeja › Expediente», el folio en grande, rótulos en versalitas y el estado en píldora | Pantalla de la maqueta | Folio, estado y plazo a la vista al bajar |
+| Las seis secciones, cada una en su tarjeta; títulos e índice salen de `SECCIONES_EXP` y `abreSeccion()`, en lugar de seis títulos escritos a mano | Pantalla de la maqueta | Una sola fuente para títulos e índice |
+| Columna derecha con el índice «En este expediente» —botones que llevan a la sección y le pasan el foco, porque la dirección la ocupa la pantalla— y las acciones del perfil; bajo 1024 px, arriba de las secciones | Pantalla de la maqueta | Las acciones ya no empujan la denuncia hacia abajo |
+
+**Verificación de cierre.** Capturas a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
