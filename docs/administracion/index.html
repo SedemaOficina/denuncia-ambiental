@@ -150,17 +150,20 @@ main{padding:24px 0 48px}
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .tarjeta + .tarjeta{margin-top:20px}
 .tarjeta h3{font-size:var(--t-lg);margin:28px 0 8px}
+.tarjeta > h3:first-child{margin-top:0}
 .resumen{color:var(--gris);font-size:var(--t-md)}
 .pendiente{display:inline-block;background:var(--pend-bg);border:1px dashed var(--pend);color:var(--pend-txt);padding:2px 7px;border-radius:4px;font-size:var(--t-xs);font-weight:600}
-.boton{font:inherit;font-size:var(--t-md);font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--azul);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--azul);cursor:pointer}
+.boton{font:inherit;font-size:var(--t-md);font-weight:600;min-height:44px;padding:6px 14px;border:1px solid var(--azul);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--azul);cursor:pointer}
 .boton:hover{background:var(--azul-cl)}
+.boton-principal{border-color:var(--guinda);background:var(--guinda);color:var(--blanco)}
+.boton-principal:hover{border-color:var(--guinda-osc);background:var(--guinda-osc)}
 .boton:disabled{border-color:var(--linea);color:var(--gris-cl);background:var(--blanco);cursor:default}
 
 /* ---------- Bandeja (bloque B) ---------- */
 /* Las vistas son enlaces: cambian la dirección y «Atrás» regresa a la anterior.
    Azul, porque es lo que se toca y lo elegido (DEC-95). */
 .vistas ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
-.vistas a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--borde);border-radius:var(--r-pill);background:var(--blanco);color:var(--azul);text-decoration:none;font-size:var(--t-md);font-weight:500}
+.vistas a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:1px solid var(--borde);border-radius:var(--r-pill);background:var(--blanco);color:var(--azul);text-decoration:none;font-size:var(--t-md);font-weight:500}
 .vistas a:hover{background:var(--azul-cl)}
 .vistas a[aria-current="page"]{background:var(--azul);border-color:var(--azul);color:var(--blanco)}
 .cuenta{font-weight:700}
@@ -170,7 +173,7 @@ main{padding:24px 0 48px}
 .filtros-activos:empty{display:none}
 .filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 16px;padding:0 16px 16px}
 .campo label{display:block;font-weight:600;font-size:var(--t-sm);margin-bottom:4px}
-.campo select,.campo input{width:100%;font:inherit;font-size:var(--t-md);min-height:40px;padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto)}
+.campo select,.campo input{width:100%;font:inherit;font-size:var(--t-md);min-height:44px;padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto)}
 .campo-ancho{grid-column:1/-1}
 .tarjeta .titulo-resultados{font-size:var(--t-lg);color:var(--guinda);margin-top:28px}
 .origen{color:var(--gris-cl)}
@@ -337,7 +340,7 @@ main{padding:24px 0 48px}
 .muestra-suelo{background:var(--mapa-bg);border:1px solid var(--borde);border-radius:2px}
 
 /* ---------- Captura por personal (bloque E) ---------- */
-.acciones-captura{margin:16px 0 8px}
+.acciones-captura{margin:0 0 20px}
 .acciones-captura .boton{display:inline-flex;align-items:center;text-decoration:none}
 /* En el teléfono la tabla de lo capturado se desplaza dentro de su marco. */
 .desliza{overflow-x:auto}
@@ -1340,10 +1343,10 @@ function pintaCaptura(){
   var capturadas = visibles().filter(function(d){ return d.canal !== 'en_linea'; })
     .sort(function(a, b){ return recepcion(a) < recepcion(b) ? 1 : -1; });
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
-    '<p class="acciones-captura"><a class="boton" href="'+FORMULARIO_CAPTURA+'">Abrir el formulario en modo captura</a>'+
+    encabezado(p.nom, esc(p.resumen))+
+    '<p class="acciones-captura"><a class="boton boton-principal" href="'+FORMULARIO_CAPTURA+'">Abrir el formulario en modo captura</a>'+
       ' <a href="'+PUBLICADA_CAPTURA+'" target="_blank" rel="noopener">o en la versión publicada</a></p>'+
-    '<h3>Qué cambia respecto del formulario en línea</h3>'+
+    '<div class="tarjeta"><h3>Qué cambia respecto del formulario en línea</h3>'+
     '<ul class="lista-exp">'+
       '<li>El primer paso pide el canal —Oficialía de Partes, teléfono, correo o comparecencia—, la fecha y la hora de recepción original, el folio de origen y quién recibió.</li>'+
       '<li>El paso 4 exige el soporte: el escrito, la nota de la llamada, el correo o el acta, según el canal.</li>'+
@@ -1351,14 +1354,14 @@ function pintaCaptura(){
       '<li>No hay prueba de humanidad ni límite de envíos: los sustituyen el soporte y la bitácora de quién capturó.</li>'+
       '<li>Misma serie de folios. El acuse dice cómo llegó y deja a la vista el aviso de denuncias cercanas, que resuelve el servidor.</li>'+
     '</ul>'+
-    '<h3>Lo que sigue abierto</h3>'+
+    '</div><div class="tarjeta"><h3>Lo que sigue abierto</h3>'+
     '<ul class="lista-exp">'+
       '<li>Desde qué fecha corren los plazos: el formulario y la maqueta cuentan desde la recepción original, como recomienda CP-1.</li>'+
       '<li>Quién captura (CP-2) y si la DGCORENADR captura aquí lo que recibe por su canal (CP-4).</li>'+
       '<li>Cómo se entregan el folio y la clave a quien denunció por teléfono o por escrito sin correo (CP-3).</li>'+
       '<li>Si se capturan denuncias anteriores o se migra la base histórica (CP-5).</li>'+
     '</ul>'+
-    '<h3>Lo capturado</h3>'+
+    '</div><div class="tarjeta"><h3>Lo capturado</h3>'+
     (!capturadas.length ? '<p>Este perfil no ve denuncias capturadas.</p>' :
       '<div class="desliza" role="region" aria-label="Lo capturado" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Folio</th><th scope="col">Canal</th><th scope="col">Recepción original</th><th scope="col">Folio de origen</th><th scope="col">Soporte</th></tr></thead><tbody>'+
       capturadas.map(function(d){
@@ -1480,9 +1483,9 @@ function pintaBusqueda(){
     '<h3>Abrir por folio</h3>'+
     '<div class="campo campo-folio"><label for="f-folio">Folio, consecutivo o folio de origen</label>'+
       '<input id="f-folio" type="search" autocomplete="off" onkeydown="if(event.key === \'Enter\') abreFolio()"></div>'+
-    '<p><button type="button" class="boton" onclick="abreFolio()">Abrir el expediente</button></p>'+
+    '<p><button type="button" class="boton boton-principal" onclick="abreFolio()">Abrir el expediente</button></p>'+
     '<p class="nota-listado" id="aviso-folio" role="status"></p>'+
-    '<h3>Descargar la bandeja</h3>'+
+    '</div><div class="tarjeta"><h3>Descargar la bandeja</h3>'+
     '<p>Lo que dejaste en la bandeja: vista «'+esc(v.nom)+'»'+(activos.length ? ', '+esc(activos.join('; ')) : ', sin filtros')+'. '+
       '<strong>'+lista.length+(lista.length === 1 ? ' denuncia' : ' denuncias')+'.</strong> <a href="#/bandeja/'+v.id+'">Cambiarlo en la bandeja</a></p>'+
     '<p><button type="button" class="boton" onclick="descargaBandeja(false)">Descargar sin datos personales (CSV)</button></p>'+
@@ -1493,7 +1496,7 @@ function pintaBusqueda(){
         '<p class="nota-listado">Lleva nombre, contacto y domicilio de quien denuncia. Queda en la bitácora, con el motivo (documento 22, §3.7).</p>'
       : '<p class="nota-listado">La descarga con datos de quien denuncia es solo de coordinación y directivos (documento 22, §3.7).</p>')+
     (permitida('tablero')
-      ? '<h3>Descargar los indicadores</h3><p>Los del tablero, con los filtros que tenga.</p>'+
+      ? '</div><div class="tarjeta"><h3>Descargar los indicadores</h3><p>Los del tablero, con los filtros que tenga.</p>'+
         '<p><button type="button" class="boton" onclick="descargaIndicadores()">Descargar los indicadores (CSV)</button></p>'
       : '')+
     '<p class="conteo" id="aviso-descarga" role="status"></p>'+
@@ -1539,7 +1542,7 @@ function pintaPersonal(){
     encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<h3>Personal de la '+esc(perfil.area)+'</h3>'+tablaPersonal(PERSONAL.filter(function(x){ return x.dg === perfil.area; }), true)+
     '<p class="nota-listado">La baja no borra: la persona ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora.</p>'+
-    '<h3>Dar de alta</h3>'+
+    '</div><div class="tarjeta"><h3>Dar de alta</h3>'+
     CAMPOS_ALTA.map(function(c){
       return '<div class="campo campo-alta"><label for="a-'+c.id+'">'+esc(c.nom)+'</label>'+
         (c.ayuda ? '<p class="nota-listado" id="ay-'+c.id+'">'+esc(c.ayuda)+'</p>' : '')+
@@ -1547,7 +1550,7 @@ function pintaPersonal(){
     }).join('')+
     '<div class="campo campo-alta"><label for="a-perfil">Perfil</label><select id="a-perfil"><option value="">Elige el perfil</option>'+
       PERFILES_ALTA.map(function(x){ return '<option value="'+x.id+'">'+esc(x.nom)+'</option>'; }).join('')+'</select></div>'+
-    '<p><button type="button" class="boton" onclick="altaPersonal()">Dar de alta</button></p>'+
+    '<p><button type="button" class="boton boton-principal" onclick="altaPersonal()">Dar de alta</button></p>'+
     '<p class="conteo" id="aviso-personal" role="status"></p>'+
     '<p class="nota-listado">Queda en la '+esc(perfil.area)+'. Directivos y administración los da de alta el SIA. En el sistema, la cuenta se activa con el correo institucional (SIA-23). En la maqueta, lo que se da de alta o de baja vive en la memoria de la página y se pierde al recargar.</p></div>';
 }
@@ -1805,7 +1808,7 @@ var PENDIENTES_ADMIN = [
 function inicioAdministracion(){
   return '<h3>Pendientes de configuración</h3><dl class="ficha">'+
       PENDIENTES_ADMIN.map(function(x){ return par(x[0], esc(x[1])); }).join('')+'</dl>'+
-    '<h3>Bitácora reciente</h3>'+tablaBitacora(bitacora.slice(0, 5))+
+    '</div><div class="tarjeta"><h3>Bitácora reciente</h3>'+tablaBitacora(bitacora.slice(0, 5))+
     '<p><a href="#/administracion">Ver la administración completa</a></p>';
 }
 
@@ -1824,22 +1827,22 @@ function pintaAdministracion(){
           '<td>'+esc(x.pantallas.map(function(s){ return porId(PANTALLAS, s).nom; }).join(', '))+'</td></tr>';
       }).join('')+'</tbody></table></div>'+
     '<p class="nota-listado">En el sistema, el perfil lo da la cuenta institucional (SIA-23). Perfiles y acciones son propuesta por acordar con las áreas.</p>'+
-    '<h3>Personal registrado</h3>'+tablaPersonal(PERSONAL, false)+
+    '</div><div class="tarjeta"><h3>Personal registrado</h3>'+tablaPersonal(PERSONAL, false)+
     '<p class="nota-listado">Cada coordinación da de alta y de baja a su personal: capturistas, atención y coordinación (DEC-252). El SIA da de alta directivos, administración y la primera coordinación de cada dirección general.</p>'+
-    '<h3>Catálogos</h3><dl class="ficha">'+
+    '</div><div class="tarjeta"><h3>Catálogos</h3><dl class="ficha">'+
       par('Materias', MATERIAS.length+', del formulario')+
       par('Estados del trámite', ESTADOS.length+': '+esc(ESTADOS.map(function(e){ return e.nom; }).join(', '))+'. Propuesta por acordar (MA-07, P-14)')+
       par('Canales', CANALES.length+': '+esc(CANALES.map(function(c){ return c.nom; }).join(', ')))+
       par('Marcas de revisión', MARCAS.length+': '+esc(MARCAS.map(function(m){ return m.nom; }).join(', ')))+
       par('Giros y supuestos de otra autoridad', 'Viven en el formulario; los giros esperan la respuesta a OBS-0024')+
     '</dl>'+
-    '<h3>Plazos y umbrales</h3>'+
+    '</div><div class="tarjeta"><h3>Plazos y umbrales</h3>'+
     '<div class="desliza" role="region" aria-label="Plazos y umbrales" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Qué</th><th scope="col">Cuánto</th><th scope="col">Quién lo fija</th></tr></thead><tbody>'+
       parametros().map(function(x){ return '<tr><th scope="row">'+esc(x[0])+'</th><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>'; }).join('')+
     '</tbody></table></div>'+
-    '<h3>Por configurar</h3><dl class="ficha">'+PENDIENTES_ADMIN.map(function(x){ return par(x[0], esc(x[1])); }).join('')+'</dl>'+
+    '</div><div class="tarjeta"><h3>Por configurar</h3><dl class="ficha">'+PENDIENTES_ADMIN.map(function(x){ return par(x[0], esc(x[1])); }).join('')+'</dl>'+
     '<p class="nota-listado">El correo a la persona anónima no lleva datos de la persona denunciada ni de terceros (documento 22, §7, condición 6).</p>'+
-    '<h3>Bitácora de accesos y cambios</h3>'+tablaBitacora(bitacora)+
+    '</div><div class="tarjeta"><h3>Bitácora de accesos y cambios</h3>'+tablaBitacora(bitacora)+
     '<p class="nota-listado">En la maqueta vive en la memoria de la página y se pierde al recargar. En el sistema la escribe el servidor y nadie la edita (documento 22, §4, regla 1, y §7).</p></div>';
 }
 

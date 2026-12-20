@@ -1591,3 +1591,15 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 | Mapa: filtros en su tarjeta; el mapa con su leyenda en una tarjeta y las cuentas de al lado como tarjetas | Pantalla de la maqueta | Misma lectura que el tablero |
 
 **Verificación de cierre.** Capturas a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 6: el resto de las pantallas (DEC-265)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Captura, Búsqueda, Personal, Administración e Inicio de administración: cada apartado en su tarjeta, en lugar de una tarjeta larga con subtítulos | Pantalla de la maqueta | Jerarquía y lectura por partes |
+| Botón principal en guinda lleno (`boton-principal`): «Abrir el formulario en modo captura», «Abrir el expediente», «Dar de alta». «Abrir el formulario» sale de la tarjeta, junto al encabezado | Pantalla de la maqueta | Color por consecuencia (`reglas-sedema`, interfaz §8.3) |
+| Botones, vistas de la bandeja, campos y «Ver como» miden 44 px de alto | Pantalla de la maqueta | Objetivo táctil de 44 px (`reglas-sedema` §4) |
+
+**Lo que queda.** El pase fue solo de forma: lo que cambie en la sesión con la DGIVA y la DGCORENADR se retoca después (DEC-265).
+
+**Verificación de cierre.** Capturas de antes y después de las once pantallas a 1366 y 390 px, en `diseno-admin/` de la carpeta del proyecto. La bandeja no se desborda a 1280, 1366 y 1700 px. Batería completa en verde.
