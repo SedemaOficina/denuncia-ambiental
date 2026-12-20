@@ -1538,3 +1538,17 @@ Liber resolvió los cuatro puntos «Para decidir» de la auditoría del mismo d�
 **Lo que queda.** La entrevista de producto, en espera por decisión de Liber. Informar a la DGIVA de la «Versión 39». El pendiente del 10 de diciembre sobre «canal» en la maqueta sigue abierto.
 
 **Verificación de cierre.** Batería completa en verde: 1 908 comprobaciones en 56 baterías, de ellas 281 sobre la versión publicada. Capturas de la barra a 1700, 1280 (plegada y abierta), 800 y 390 px, sin desborde horizontal.
+
+### 20 de diciembre de 2026 · pase de diseño de la maqueta, bloque 1: base común (DEC-265)
+
+Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradice DEC-255; se advirtió y quedó como DEC-265: se adelanta el pase de diseño, solo en forma.
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Encabezado de cada pantalla fuera de su tarjeta: título grande en guinda y una bajada; función única `encabezado()` en lugar de once copias del título | Pantalla de la maqueta | Jerarquía: el título y lo que hace la pantalla se leen antes que el contenido |
+| El título que recibe el foco al cambiar de pantalla ya no muestra anillo | Pantalla de la maqueta | No es un control; el anillo parecía un error |
+| Franja de maqueta y «Ver como» en un solo renglón; la nota de «Ver como» entra a la franja. Se retiran `.barra-perfil` y `.nota-simulada` | Pantalla de la maqueta | Los dos son cosa de la maqueta y ocupaban el primer tercio de la pantalla |
+| Tarjetas con sombra suave y separación entre ellas; subtítulos de tarjeta más grandes; encabezado de las tablas chicas como el de la bandeja | Pantalla de la maqueta | Base común para los bloques 2 a 6 |
+| Documentos 05 (DEC-265), 22 (versión 0.23) y CLAUDE.md | Documento | DEC-265 |
+
+**Verificación de cierre.** Capturas de antes y después de las once pantallas a 1366 y 390 px, sin error en consola. Batería completa en verde.

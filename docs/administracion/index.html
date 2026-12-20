@@ -80,12 +80,20 @@ a{color:var(--azul)}
    del formulario (DEC-137). Va al principio del contenido y no arriba de la
    barra lateral: así la barra mide el alto de la ventana y su pie, con la
    cuenta, queda siempre a la vista (DEC-263). */
-.franja-maqueta{background:repeating-linear-gradient(135deg,var(--gris) 0 14px,var(--gris-cl) 14px 28px);color:var(--blanco);font-size:var(--t-md);padding:10px 20px;margin-bottom:16px;border-radius:var(--r-caja)}
-.barra-perfil{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:10px 0;margin-bottom:24px}
-.barra-perfil .contenedor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.barra-perfil label{font-weight:600;font-size:var(--t-md)}
-.barra-perfil select{font:inherit;font-size:var(--t-md);padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto);min-height:40px}
-.nota-simulada{font-size:var(--t-sm);color:var(--gris)}
+/* La franja lleva también «Ver como»: los dos son cosa de la maqueta, no del
+   sistema, y juntos en un renglón dejan la pantalla a la vista (DEC-265). */
+.franja-maqueta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:repeating-linear-gradient(135deg,var(--gris) 0 14px,var(--gris-cl) 14px 28px);color:var(--blanco);font-size:var(--t-sm);line-height:1.4;padding:8px 8px 8px 16px;margin-bottom:28px;border-radius:var(--r-caja)}
+.franja-maqueta p{flex:1 1 380px}
+.ver-como{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ver-como label{font-weight:700}
+.ver-como select{font:inherit;font-size:var(--t-md);padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto);min-height:44px}
+/* Encabezado de la pantalla, sobre el fondo y fuera de la tarjeta: título
+   grande y una bajada corta. El título recibe el foco al cambiar de pantalla
+   para los lectores de pantalla; no es un control, así que no lleva anillo. */
+.encabezado-pagina{margin-bottom:20px}
+.encabezado-pagina h2{font-size:var(--t-2xl);line-height:1.2;color:var(--guinda)}
+.encabezado-pagina h2:focus{outline:none}
+.bajada{max-width:75ch;margin-top:6px;color:var(--gris)}
 
 /* ---------- Barra lateral estándar (estandares-sia/barra-lateral v1.4, DEC-263) ----------
    Adoptada tal cual, con dos ajustes a esta hoja: sus colores salen de las
@@ -139,9 +147,10 @@ a{color:var(--azul)}
 
 /* ---------- Componentes ---------- */
 main{padding:24px 0 48px}
-.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:24px}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tarjeta + .tarjeta{margin-top:20px}
 .tarjeta h2{font-size:var(--t-xl);color:var(--guinda);margin-bottom:6px}
-.tarjeta h3{font-size:var(--t-base);margin:18px 0 6px}
+.tarjeta h3{font-size:var(--t-lg);margin:28px 0 8px}
 .resumen{color:var(--gris);font-size:var(--t-md)}
 .pendiente{display:inline-block;background:var(--pend-bg);border:1px dashed var(--pend);color:var(--pend-txt);padding:2px 7px;border-radius:4px;font-size:var(--t-xs);font-weight:600}
 .boton{font:inherit;font-size:var(--t-md);font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--azul);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--azul);cursor:pointer}
@@ -245,6 +254,8 @@ main{padding:24px 0 48px}
 .num{text-align:right;padding-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tabla-chica td{padding:4px 6px;border-bottom:1px solid var(--linea)}
 .tabla-chica th{padding:4px 6px;border-bottom:1px solid var(--linea);text-align:left}
+/* Encabezado de columna como el de la bandeja: fondo guinda claro y filete dorado. */
+.tabla-chica thead th{background:var(--guinda-cl);font-weight:600;border-bottom:2px solid var(--dorado)}
 .tabla-chica .num{text-align:right}
 
 /* ---------- Mapa (bloque D) ---------- */
@@ -373,15 +384,14 @@ main{padding:24px 0 48px}
     <!-- La franja y «Ver como» van en el mismo ancho que la pantalla: el
          contenedor da el margen lateral y el tope de 1180 px (DEC-263). -->
     <div class="contenedor">
-      <div class="franja-maqueta" role="note"><p>Maqueta con datos ficticios. No está conectada a la base ni guarda nada; los perfiles son simulados.</p></div>
-      <h1 class="solo-lectores">Módulo de administración y seguimiento · Denuncia Ambiental Ciudadana</h1>
-      <div class="barra-perfil">
-        <div class="contenedor">
+      <div class="franja-maqueta">
+        <p role="note"><strong>Maqueta con datos ficticios.</strong> No está conectada a la base ni guarda nada. Los perfiles son simulados: en el sistema, cada persona tiene una cuenta y un perfil, que da la cuenta institucional (SIA-23).</p>
+        <div class="ver-como">
           <label for="perfil">Ver como</label>
           <select id="perfil" onchange="cambiaPerfil(this.value)"></select>
-          <span class="nota-simulada">Solo en la maqueta. En el sistema, cada persona tiene una cuenta y un perfil, que da la cuenta institucional (SIA-23).</span>
         </div>
       </div>
+      <h1 class="solo-lectores">Módulo de administración y seguimiento · Denuncia Ambiental Ciudadana</h1>
     </div>
     <div class="contenedor" id="pantalla"></div>
   </main>
@@ -840,6 +850,13 @@ function limpiaFiltros(id){
   document.querySelector('#pantalla .filtros input, #pantalla .filtros select').focus();
 }
 
+/* Encabezado de cada pantalla, fuera de su tarjeta: el título y lo que hace
+   la pantalla se leen antes que el contenido y no compiten con él (DEC-265).
+   «bajada» ya viene escapada o armada. */
+function encabezado(titulo, bajada){
+  return '<div class="encabezado-pagina"><h2 tabindex="-1">'+esc(titulo)+'</h2>'+(bajada ? '<p class="bajada">'+bajada+'</p>' : '')+'</div>';
+}
+
 function pintaBandeja(param){
   var p = porId(PANTALLAS, 'bandeja'), v = porId(VISTAS, param) || VISTAS[0], todas = visibles();
   if(bandeja.vista !== v.id) bandeja.pagina = 1;
@@ -851,9 +868,8 @@ function pintaBandeja(param){
      denuncias. */
   var abiertos = window.matchMedia('(min-width: 861px)').matches || Object.keys(bandeja.filtros).length || bandeja.texto;
   document.getElementById('pantalla').innerHTML =
+    encabezado(p.nom, esc(p.resumen)+' '+alcance+'.')+
     '<div class="tarjeta">'+
-      '<h2 tabindex="-1">'+esc(p.nom)+'</h2>'+
-      '<p class="resumen">'+esc(p.resumen)+' '+alcance+'.</p>'+
       '<nav class="vistas" aria-label="Vistas de la bandeja"><ul>'+VISTAS.map(function(x){
         return '<li><a href="#/bandeja/'+x.id+'"'+(x === v ? ' aria-current="page"' : '')+'>'+esc(x.nom)+
           ' <span class="cuenta">'+todas.filter(x.cumple).length+'</span></a></li>';
@@ -927,7 +943,7 @@ function personaDe(p){ return p.rol === 'atencion' ? (cuentaDe(p) || {nombre:''}
 function pintaInicio(){
   var p = porId(PANTALLAS, 'inicio'), persona = personaDe(perfil);
   var listas = LISTAS_INICIO.filter(function(l){ return l.roles.indexOf(perfil.rol) >= 0; });
-  var html = '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>';
+  var html = encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">';
   if(!listas.length){
     document.getElementById('pantalla').innerHTML = html+inicioAdministracion()+'</div>';
     return;
@@ -1116,7 +1132,7 @@ function pintaIndicadores(){
 function pintaTablero(){
   var p = porId(PANTALLAS, 'tablero'), base = visibles();
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<p><span class="pendiente">Cifras de las 40 denuncias de prueba: muestran cómo se leería el tablero, no son estadística</span></p>'+
     '<details class="plegable"'+(window.matchMedia('(min-width: 861px)').matches || Object.keys(tablero.filtros).length ? ' open' : '')+'><summary>Filtros</summary>'+
       '<div class="filtros" role="search" aria-label="Filtros del tablero">'+
@@ -1224,7 +1240,7 @@ function pintaMapaCuerpo(){
 function pintaMapa(){
   var p = porId(PANTALLAS, 'mapa'), base = visibles();
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<details class="plegable"'+(window.matchMedia('(min-width: 861px)').matches || Object.keys(mapa.filtros).length || mapa.zona ? ' open' : '')+'><summary>Filtros</summary>'+
       '<div class="filtros" role="search" aria-label="Filtros del mapa">'+
         FILTROS_MAPA.map(function(f){ return campoFiltro(f, base, mapa.filtros, 'filtraMapa'); }).join('')+
@@ -1256,7 +1272,7 @@ function pintaCaptura(){
   var capturadas = visibles().filter(function(d){ return d.canal !== 'en_linea'; })
     .sort(function(a, b){ return recepcion(a) < recepcion(b) ? 1 : -1; });
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<p class="acciones-captura"><a class="boton" href="'+FORMULARIO_CAPTURA+'">Abrir el formulario en modo captura</a>'+
       ' <a href="'+PUBLICADA_CAPTURA+'" target="_blank" rel="noopener">o en la versión publicada</a></p>'+
     '<h3>Qué cambia respecto del formulario en línea</h3>'+
@@ -1392,7 +1408,7 @@ function pintaBusqueda(){
   var activos = Object.keys(bandeja.filtros).map(function(k){ var f = porId(FILTROS, k); return f.nom+': '+f.texto(bandeja.filtros[k]); })
     .concat(bandeja.texto.trim() ? ['búsqueda: «'+bandeja.texto.trim()+'»'] : []);
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<h3>Abrir por folio</h3>'+
     '<div class="campo campo-folio"><label for="f-folio">Folio, consecutivo o folio de origen</label>'+
       '<input id="f-folio" type="search" autocomplete="off" onkeydown="if(event.key === \'Enter\') abreFolio()"></div>'+
@@ -1452,7 +1468,7 @@ function tablaPersonal(lista, deCoordinacion){
 function pintaPersonal(){
   var p = porId(PANTALLAS, 'personal');
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<h3>Personal de la '+esc(perfil.area)+'</h3>'+tablaPersonal(PERSONAL.filter(function(x){ return x.dg === perfil.area; }), true)+
     '<p class="nota-listado">La baja no borra: la persona ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora.</p>'+
     '<h3>Dar de alta</h3>'+
@@ -1529,7 +1545,7 @@ function cuentaActiva(){ return cuentaDe(perfil) || {nombre:'Sin cuenta activa',
 function pintaPerfil(){
   var c = cuentaActiva();
   document.getElementById('pantalla').innerHTML =
-    '<h2 tabindex="-1">Mi perfil</h2>'+
+    encabezado('Mi perfil', esc(porId(PANTALLAS, 'perfil').resumen))+
     '<section class="tarjeta"><dl class="ficha">'+par('Nombre', esc(c.nombre))+par('Correo institucional', esc(c.correo))+
       par('Perfil', esc(perfil.nom))+par('Dirección general', esc(c.dg || 'Toda la Secretaría'))+
       par('Área de la que depende', esc(c.area))+par('Cargo', esc(c.cargo))+'</dl>'+
@@ -1539,8 +1555,8 @@ function pintaPerfil(){
    tiene cada una en PANTALLAS: así no hay un segundo texto que se atrase. */
 function pintaAyuda(){
   document.getElementById('pantalla').innerHTML =
-    '<h2 tabindex="-1">Ayuda</h2>'+
-    '<section class="tarjeta"><p>Qué hace cada pantalla de este perfil.</p><dl class="ficha">'+
+    encabezado('Ayuda', 'Qué hace cada pantalla de este perfil.')+
+    '<section class="tarjeta"><dl class="ficha">'+
       PANTALLAS.filter(function(p){ return !p.fueraDelMenu && p.id !== 'ayuda' && permitida(p.id); })
         .map(function(p){ return par(p.nom, esc(p.resumen)); }).join('')+'</dl>'+
     '<p class="nota-listado"><span class="pendiente">Pendiente</span> La ayuda con los casos del día a día se redacta con las áreas, después de la sesión del documento 22, §9.</p></section>';
@@ -1650,7 +1666,7 @@ function cambiaSesion(entra){
   BARRA.cuenta.querySelector(entra ? '.sb-id' : '.sb-entrar').focus();
 }
 function pintaSinSesion(){
-  document.getElementById('pantalla').innerHTML = '<h2 tabindex="-1">Sesión cerrada</h2>'+
+  document.getElementById('pantalla').innerHTML = encabezado('Sesión cerrada', '')+
     '<section class="tarjeta"><p>Para entrar, usa «Iniciar sesión», al pie del menú. En el sistema, se entra con la cuenta institucional (SIA-23).</p></section>';
 }
 
@@ -1728,7 +1744,7 @@ function inicioAdministracion(){
 function pintaAdministracion(){
   var p = porId(PANTALLAS, 'administracion');
   document.getElementById('pantalla').innerHTML =
-    '<div class="tarjeta"><h2 tabindex="-1">'+esc(p.nom)+'</h2><p class="resumen">'+esc(p.resumen)+'</p>'+
+    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
     '<p class="nota-listado">En la maqueta todo esto se consulta, no se cambia: es la propuesta de lo que administra el SIA (documento 22, §3.8).</p>'+
     '<h3>Cuentas y perfiles</h3>'+
     '<div class="desliza" role="region" aria-label="Perfiles" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Perfil</th><th scope="col">Ve</th><th scope="col">Datos de quien denuncia</th><th scope="col">Acciones en el expediente</th><th scope="col">Pantallas</th></tr></thead><tbody>'+
@@ -1967,8 +1983,7 @@ function seccionVinculos(d){
 function pintaExpediente(param){
   var d = DENUNCIAS.filter(function(x){ return idDe(x) === param; })[0];
   if(!d || visibles().indexOf(d) < 0){
-    document.getElementById('pantalla').innerHTML = '<div class="tarjeta"><h2 tabindex="-1">Expediente</h2>'+
-      '<p class="resumen">'+esc(porId(PANTALLAS, 'expediente').resumen)+'</p>'+
+    document.getElementById('pantalla').innerHTML = encabezado('Expediente', esc(porId(PANTALLAS, 'expediente').resumen))+'<div class="tarjeta">'+
       '<p>'+(d ? 'Este perfil no ve la denuncia '+esc(d.datos.folio)+'.'
              : param ? 'No hay ninguna denuncia con el folio '+esc(param)+'.' : 'Elige una denuncia en la bandeja.')+'</p>'+
       '<p><a href="#/bandeja">Ir a la bandeja</a></p></div>';
