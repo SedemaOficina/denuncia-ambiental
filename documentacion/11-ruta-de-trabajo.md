@@ -1603,3 +1603,15 @@ Liber pidió pulir la maqueta del módulo «porque no tiene diseño». Contradic
 **Lo que queda.** El pase fue solo de forma: lo que cambie en la sesión con la DGIVA y la DGCORENADR se retoca después (DEC-265).
 
 **Verificación de cierre.** Capturas de antes y después de las once pantallas a 1366 y 390 px, en `diseno-admin/` de la carpeta del proyecto. La bandeja no se desborda a 1280, 1366 y 1700 px. Batería completa en verde.
+
+### 21 de diciembre de 2026 · pase de diseño de la maqueta: los datos dentro de las tarjetas (DEC-265)
+
+Liber señaló que la ficha de la sección «Denuncia» del expediente seguía sin diseño: etiquetas y valores sueltos, con subtítulos en gris.
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| En tarjetas y secciones, cada par etiqueta–valor es un renglón con separador de borde a borde; etiqueta en gris sin negritas, valor en negro | Pantalla de la maqueta | Que el ojo siga el renglón en fichas largas |
+| Los grupos del expediente («Cómo llegó», «Qué se denuncia», «Dónde ocurre»…) abren con un rótulo en versalitas, dorado legible, y un filete dorado hasta el borde | Pantalla de la maqueta | Que se vea dónde empieza cada parte |
+| En teléfono, la etiqueta arriba y el valor pegado debajo, con un solo separador por dato | Pantalla de la maqueta | Una columna |
+
+**Verificación de cierre.** Capturas del expediente, Administración y Mi perfil a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.

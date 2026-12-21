@@ -236,13 +236,23 @@ main{padding:24px 0 48px}
 .seccion-exp{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r-caja);padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:220px}
 .seccion-exp h3{font-size:var(--t-lg);color:var(--guinda);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--linea)}
 .seccion-exp h3:focus{outline:none}
-.tarjeta h4,.seccion-exp h4{font-size:var(--t-md);color:var(--gris);margin:16px 0 6px}
+.tarjeta h4{font-size:var(--t-md);color:var(--gris);margin:16px 0 6px}
+/* Cada grupo de datos del expediente abre con un rótulo en versalitas y un
+   filete dorado que corre hasta el borde: se ve dónde empieza cada parte. */
+.seccion-exp h4{display:flex;align-items:center;gap:12px;margin:28px 0 4px;font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dorado-txt)}
+.seccion-exp h4::after{content:"";flex:1 1 auto;height:1px;background:var(--dorado)}
 .ficha{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr);gap:6px 16px;font-size:var(--t-md)}
 /* Cada par va en un div por orden del HTML; para la cuadrícula, la etiqueta y
    el valor son columnas de un mismo renglón. */
 .ficha div{display:contents}
 .ficha dt{color:var(--gris);font-weight:600}
 .ficha dd{white-space:pre-line;overflow-wrap:anywhere}
+/* En tarjetas y secciones, cada dato es un renglón con su separador:
+   etiqueta en gris, valor en negro, y el ojo sigue el renglón. */
+.tarjeta .ficha,.seccion-exp .ficha{gap:0}
+.tarjeta .ficha dt,.seccion-exp .ficha dt{padding:9px 0;border-top:1px solid var(--linea);font-weight:500}
+.tarjeta .ficha dd,.seccion-exp .ficha dd{padding:9px 0 9px 16px;border-top:1px solid var(--linea)}
+.tarjeta .ficha div:first-child > *,.seccion-exp .ficha div:first-child > *{border-top:0}
 /* Evidencia (DEC-253): una miniatura por archivo, que se abre en un visor. */
 .galeria{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .archivo-ev{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px;border:1px solid var(--borde);border-radius:var(--r-caja);background:var(--blanco);color:var(--texto);font:inherit;font-size:var(--t-md);text-align:left;cursor:pointer}
@@ -398,6 +408,9 @@ main{padding:24px 0 48px}
   .mapa-rejilla{grid-template-columns:minmax(0,1fr)}
   .ficha{grid-template-columns:minmax(0,1fr);gap:2px}
   .ficha dd{margin-bottom:8px}
+  /* En una columna, el separador va arriba de la etiqueta y el valor queda pegado a ella. */
+  .tarjeta .ficha dt,.seccion-exp .ficha dt{padding:10px 0 2px}
+  .tarjeta .ficha dd,.seccion-exp .ficha dd{padding:0 0 10px;border-top:0;margin-bottom:0}
 }
 </style>
 </head>
