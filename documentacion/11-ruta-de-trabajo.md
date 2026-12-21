@@ -1615,3 +1615,14 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | En teléfono, la etiqueta arriba y el valor pegado debajo, con un solo separador por dato | Pantalla de la maqueta | Una columna |
 
 **Verificación de cierre.** Capturas del expediente, Administración y Mi perfil a 1366 y 390 px, sin error en consola. Baterías de la maqueta y de código en verde.
+
+### 21 de diciembre de 2026 · expediente ordenado por lo que revisa el personal (DEC-266)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| «Dónde ocurre» pasa de Denuncia a Ubicación: mapa y datos a dos columnas (una sola bajo 1200 px); debajo, «Lo que agregó el sistema» sin repetir coordenadas, alcaldía del punto, tipo de zona ni área | Pantalla de la maqueta | El lugar se revisaba en dos sitios |
+| «Pruebas» pasa a Evidencia: «Fotos y videos» en miniaturas, «Documentos» en renglones con su ícono, el soporte de la captura clicable (`abreSoporte`) y «Otras pruebas que ofrece». El visor sale de la sección | Pantalla de la maqueta | Los archivos se nombraban en Denuncia sin poder abrirse |
+| Hechos denunciados en recuadro; materia y alcaldía en el encabezado fijo | Pantalla de la maqueta | Lo primero que necesita quien atiende |
+| Batería 46: cada bloque del acuse, en su sección | Pruebas | DEC-266 |
+
+**Verificación de cierre.** Capturas a 1366 px de un expediente en línea y de uno capturado con soporte y documentos; visor del soporte abierto; sin error en consola. Batería completa en verde.

@@ -255,9 +255,15 @@ main{padding:24px 0 48px}
 .tarjeta .ficha div:first-child > *,.seccion-exp .ficha div:first-child > *{border-top:0}
 /* Evidencia (DEC-253): una miniatura por archivo, que se abre en un visor. */
 .galeria{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.archivo-ev{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px;border:1px solid var(--borde);border-radius:var(--r-caja);background:var(--blanco);color:var(--texto);font:inherit;font-size:var(--t-md);text-align:left;cursor:pointer}
-.archivo-ev:hover{background:var(--azul-cl)}
+/* El soporte se ve igual que un documento, con su clase para no contarse entre la evidencia. */
+.archivo-ev,.archivo-soporte{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px;border:1px solid var(--borde);border-radius:var(--r-caja);background:var(--blanco);color:var(--texto);font:inherit;font-size:var(--t-md);text-align:left;cursor:pointer}
+.archivo-ev:hover,.archivo-soporte:hover{background:var(--azul-cl)}
 .archivo-tit{font-weight:600;color:var(--azul)}
+.archivo-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+/* Documentos: un renglón por archivo, con su ícono chico. */
+.galeria-docs{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.galeria-docs .archivo-ev,.galeria-docs .archivo-soporte{flex-direction:row;align-items:center;gap:12px}
+.galeria-docs .miniatura{flex:0 0 72px;width:72px;margin:0}
 .miniatura{display:block;width:100%;height:auto;border-radius:4px;margin-bottom:4px}
 .vista-grande{display:block;width:100%;max-width:560px;height:auto;border-radius:4px;margin:8px 0 12px}
 .ev-fondo{fill:var(--fondo)}
@@ -330,7 +336,17 @@ main{padding:24px 0 48px}
 .mapa-lado{display:grid;gap:16px}
 .mapa-svg{display:block;width:100%;height:auto;max-height:680px;background:var(--fondo);border:1px solid var(--linea);border-radius:var(--r-caja)}
 .mapa-svg path,.mapa-svg circle{vector-effect:non-scaling-stroke}
-.mapa-exp{max-width:460px;margin-bottom:12px}
+.mapa-exp{margin-bottom:12px}
+/* Ubicación: mapa a la izquierda y datos a la derecha; en una columna angosta,
+   uno debajo de otro. Los datos, con la etiqueta arriba del valor. */
+.ubicacion-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.ubicacion-rejilla .ficha{grid-template-columns:minmax(0,1fr)}
+.seccion-exp .ubicacion-rejilla .ficha dt{padding:9px 0 2px}
+.seccion-exp .ubicacion-rejilla .ficha dd{padding:0 0 9px;border-top:0}
+.ubicacion-rejilla h4{margin-top:16px}
+.sin-mapa{padding:24px;background:var(--fondo);border:1px dashed var(--borde);border-radius:var(--r-caja);color:var(--gris)}
+/* Los hechos son lo primero que se lee: en un recuadro, como cita. */
+.seccion-exp .ficha .texto-hechos{margin:6px 0;padding:10px 14px;background:var(--guinda-cl);border-left:3px solid var(--guinda);border-radius:0 var(--r-ctrl) var(--r-ctrl) 0}
 .m-borde{fill:var(--blanco);stroke:var(--guinda);stroke-width:1.5px}
 .m-suelo{fill:var(--mapa-bg);stroke:none}
 .m-zona{fill:var(--azul-cl);stroke:var(--azul);stroke-width:1px}
@@ -385,6 +401,10 @@ main{padding:24px 0 48px}
 }
 
 /* ---------- Pantallas angostas ---------- */
+/* Bajo 1200 px la columna principal del expediente ya no da para mapa y datos lado a lado. */
+@media (max-width: 1199px){
+  .ubicacion-rejilla{grid-template-columns:minmax(0,1fr)}
+}
 /* En el teléfono cada denuncia es una ficha y cada dato lleva su etiqueta.
    Los títulos de columna quedan para el lector de pantalla, y los «role» de
    la tabla conservan su estructura aunque cambie cómo se dibuja. */
@@ -1887,6 +1907,10 @@ function plazoTexto(d){
        : 'Sin plazo fijado: el de informar a quien denuncia sigue abierto (P-07)';
 }
 
+/* Bloques del acuse que se muestran en otra sección del expediente. */
+var BLOQUES_FUERA = {lugar:'Ubicación', pruebas:'Evidencia'};
+function bloqueAcuse(d, id){ return d.acuse.bloques.filter(function(b){ return b.id === id; })[0] || {filas:[]}; }
+
 function seccionDenuncia(d){
   /* Lo capturado trae «Cómo llegó» en los bloques del acuse; aquí va solo lo
      que pone el módulo: cuándo se capturó y quién (AD-03). */
@@ -1899,8 +1923,12 @@ function seccionDenuncia(d){
       par('Materia declarada', esc(porId(MATERIAS, d.datos.materia).nom))+
       par('Materia confirmada', esc(porId(MATERIAS, conf).nom)+(conf !== d.datos.materia ? ' <span class="senal">Distinta de la declarada (D-20)</span>' : ''))+
     '</dl>'+
-    d.acuse.bloques.map(function(b){
-      return '<h4>'+esc(b.titulo)+'</h4><dl class="ficha">'+b.filas.map(function(f){ return par(f[0], esc(f[1])); }).join('')+'</dl>'+
+    /* «Dónde ocurre» va en Ubicación y «Pruebas», en Evidencia: cada dato,
+       en la sección donde se revisa (DEC-266). */
+    d.acuse.bloques.filter(function(b){ return BLOQUES_FUERA[b.id] === undefined; }).map(function(b){
+      return '<h4>'+esc(b.titulo)+'</h4><dl class="ficha">'+b.filas.map(function(f){
+        return f[0] === 'Hechos denunciados' ? '<div><dt>'+esc(f[0])+'</dt><dd class="texto-hechos">'+esc(f[1])+'</dd></div>' : par(f[0], esc(f[1]));
+      }).join('')+'</dl>'+
         (b.id === 'quien' ? '<p class="nota-listado">El género y la edad no se muestran por denuncia: solo en agregado (documento 22, §7).</p>' : '');
     }).join('')+
     '<h4>Acuse</h4><dl class="ficha">'+par('Fundamento que citó', esc(d.acuse.fundamento))+'</dl></section>';
@@ -1920,20 +1948,22 @@ function seccionUbicacion(d){
   var x = d.datos, sinPunto = !x.lat;
   var cerca = sinPunto ? [] : DENUNCIAS.filter(function(o){ return o !== d && o.datos.lat && distancia(x, o.datos) <= RADIO_CERCANAS; })
     .sort(function(a, b){ return distancia(x, a.datos) - distancia(x, b.datos); });
+  /* Mapa y datos lado a lado: lo que dijo quien denuncia —como lo dejó el
+     acuse— y, debajo, lo que agregó el sistema sin repetirlo (DEC-266). */
   return abreSeccion(2)+
-    (sinPunto ? '<p>Sin punto no hay mapa.</p>'
-      : '<div class="mapa-exp">'+mapaSvg([d].concat(cerca), encuadre(d), 'Mapa del punto de la denuncia y de las cercanas', d, x.capa_nombre)+leyendaMapa()+'</div>')+
-    '<dl class="ficha">'+
-      par('Coordenadas', sinPunto ? 'Sin punto' : esc(x.lat+', '+x.lon))+
-      par('Origen de la ubicación', x.ubicacion_origen === 'punto' ? 'El punto del formulario' : 'Solo la dirección: falta ubicar el punto (SIA-09)')+
-      par('Alcaldía del punto', esc(x.alcaldia || 'Sin punto'))+
-      par('Alcaldía de la dirección', esc(x.alcaldia_dir || 'Sin dirección')+(x.alcaldia_discrepa === 'si' ? ' <span class="senal">No coinciden (DEC-118)</span>' : ''))+
-      (x.colonia ? par('Colonia', esc(x.colonia+(x.colonia_cve ? ' ('+x.colonia_cve+')' : ''))) : '')+
-      par('Tipo de zona', esc([x.capa_clase, x.capa_categoria, x.capa_nombre].filter(Boolean).join(' · ') || 'Sin ubicar'))+
-      par('Área que recibe', esc(x.dg_nombre || 'Por determinar'))+
-      (x.dg_razon ? par('Por qué', esc(x.dg_razon)) : '')+
-      par('Remisión', esc(x.remite_a || 'Ninguna'))+
-    '</dl>'+
+    '<div class="ubicacion-rejilla">'+
+      (sinPunto ? '<p class="sin-mapa">Sin punto no hay mapa. El lugar se ubica con la dirección (SIA-09).</p>'
+        : '<div class="mapa-exp">'+mapaSvg([d].concat(cerca), encuadre(d), 'Mapa del punto de la denuncia y de las cercanas', d, x.capa_nombre)+leyendaMapa()+'</div>')+
+      '<div><dl class="ficha">'+bloqueAcuse(d, 'lugar').filas.map(function(f){ return par(f[0], esc(f[1])); }).join('')+'</dl>'+
+      '<h4>Lo que agregó el sistema</h4><dl class="ficha">'+
+        par('Origen de la ubicación', x.ubicacion_origen === 'punto' ? 'El punto del formulario' : 'Solo la dirección: falta ubicar el punto (SIA-09)')+
+        par('Alcaldía de la dirección', esc(x.alcaldia_dir || 'Sin dirección')+(x.alcaldia_discrepa === 'si' ? ' <span class="senal">No coinciden (DEC-118)</span>' : ''))+
+        (x.colonia ? par('Colonia', esc(x.colonia+(x.colonia_cve ? ' ('+x.colonia_cve+')' : ''))) : '')+
+        (x.capa_nombre ? par('Zona', esc([x.capa_categoria, x.capa_nombre].filter(Boolean).join(' · '))) : '')+
+        (x.dg_razon ? par('Por qué esa área', esc(x.dg_razon)) : '')+
+        par('Remisión', esc(x.remite_a || 'Ninguna'))+
+      '</dl></div>'+
+    '</div>'+
     '<h4>Denuncias cercanas</h4>'+
     (sinPunto ? '<p>Sin punto no se pueden buscar.</p>'
       : !cerca.length ? '<p>Ninguna a menos de '+RADIO_CERCANAS+' metros.</p>'
@@ -1999,17 +2029,42 @@ function dondeFoto(a, d){
    y dónde se tomaron, en palabras. Peso, huella y coordenadas son datos del
    sistema: no se muestran (DEC-254). */
 function seccionEvidencia(d){
-  var n = d.archivos.length;
+  var n = d.archivos.length, id = idDe(d);
+  /* Fotos y videos se revisan viéndolos: miniaturas. Los documentos se
+     revisan por su nombre: renglones. Los dos se abren en el visor (DEC-266). */
+  var media = [], docs = [];
+  d.archivos.forEach(function(a, i){ (ES_MEDIO[claseDe(a).nom] ? media : docs).push(i); });
+  function boton(i){
+    var a = d.archivos[i];
+    return '<li><button type="button" class="archivo-ev" aria-haspopup="dialog" onclick="abreArchivo(\''+id+'\','+i+')">'+dibujoDe(a, 'miniatura')+
+      '<span class="archivo-txt"><span class="archivo-tit">'+esc(nombreDe(d, i))+'</span>'+
+      '<span class="dato-sec">'+esc(claseDe(a).nom === 'Foto' ? cuandoFoto(a) : a.name)+'</span></span></button></li>';
+  }
+  function grupo(titulo, lista, clase){
+    return lista.length ? '<h4>'+titulo+' ('+lista.length+')</h4><ul class="galeria'+(clase ? ' '+clase : '')+'">'+lista.map(boton).join('')+'</ul>' : '';
+  }
+  var otras = bloqueAcuse(d, 'pruebas').filas.filter(function(f){ return f[0] !== 'Archivos adjuntos'; });
   return abreSeccion(3)+
-    (d.datos.soporte ? '<p>Soporte de la captura: <strong>'+esc(d.datos.soporte)+'</strong></p>' : '')+
+    (d.datos.soporte ? '<h4>Soporte de la captura</h4><ul class="galeria galeria-docs"><li><button type="button" class="archivo-soporte" aria-haspopup="dialog" onclick="abreSoporte(\''+id+'\')">'+
+      dibujoDe({name:d.datos.soporte}, 'miniatura')+'<span class="archivo-txt"><span class="archivo-tit">Soporte</span><span class="dato-sec">'+esc(d.datos.soporte)+'</span></span></button></li></ul>' : '')+
     (!n ? '<p>Sin archivos adjuntos.</p>' :
-      '<p>'+n+(n === 1 ? ' archivo' : ' archivos')+'. Da clic en uno para verlo en grande.</p><ul class="galeria">'+
-      d.archivos.map(function(a, i){
-        return '<li><button type="button" class="archivo-ev" aria-haspopup="dialog" onclick="abreArchivo(\''+idDe(d)+'\','+i+')">'+dibujoDe(a, 'miniatura')+
-          '<span class="archivo-tit">'+esc(nombreDe(d, i))+'</span>'+
-          '<span class="dato-sec">'+esc(claseDe(a).nom === 'Foto' ? cuandoFoto(a) : a.name)+'</span></button></li>';
-      }).join('')+'</ul><dialog class="visor" id="visor" aria-labelledby="visor-tit"></dialog>')+
+      '<p class="nota-listado">'+n+(n === 1 ? ' archivo' : ' archivos')+'. Da clic en uno para verlo en grande.</p>'+
+      grupo('Fotos y videos', media, '')+grupo('Documentos', docs, 'galeria-docs'))+
+    (otras.length ? '<h4>Otras pruebas que ofrece</h4><dl class="ficha">'+otras.map(function(f){ return par(f[0], esc(f[1])); }).join('')+'</dl>' : '')+
     '<p class="nota-listado">En la maqueta los archivos no viajan: cada dibujo está en su lugar.</p></section>';
+}
+/* Clases de evidencia que se revisan viéndolas. */
+var ES_MEDIO = {Foto:true, Video:true};
+/* El soporte de lo capturado por personal no es evidencia de quien denuncia:
+   se abre en el mismo visor, sin recorrido. */
+function abreSoporte(id){
+  var d = DENUNCIAS.filter(function(x){ return idDe(x) === id; })[0], a = {name:d.datos.soporte}, v = document.getElementById('visor');
+  v.innerHTML = '<h4 id="visor-tit" tabindex="-1">Soporte de la captura</h4>'+dibujoDe(a, 'vista-grande')+
+    '<dl class="ficha">'+par('Archivo', esc(a.name))+par('Tipo', esc(tipoDe(a)))+'</dl>'+
+    '<p class="acciones-visor"><button type="button" class="boton" onclick="document.getElementById(\'visor\').close()">Cerrar</button></p>'+
+    '<p class="nota-listado">En el sistema aquí se ve '+claseDe(a).ve+' y se descarga el original.</p>';
+  if(!v.open) v.showModal();
+  document.getElementById('visor-tit').focus();
 }
 
 /* El visor: el archivo en grande y lo que importa en palabras. Anterior y
@@ -2088,6 +2143,8 @@ function pintaExpediente(param){
         '<h2 tabindex="-1">Expediente '+esc(d.datos.folio)+'</h2>'+
         '<dl class="exp-datos">'+
           par('Estado', '<span class="estado">'+esc(porId(ESTADOS, d.tramite.estado).nom)+'</span>')+
+          par('Materia', esc(porId(MATERIAS, d.tramite.materia_confirmada).nom))+
+          par('Alcaldía', esc(d.datos.alcaldia || d.datos.alcaldia_dir || 'Sin alcaldía'))+
           par('Área que recibe', esc(d.tramite.area_actual || 'Por determinar'))+
           par('Remisión', esc(d.datos.remite_a || 'Ninguna'))+
           par('Persona asignada', esc(d.tramite.asignado || 'Sin asignar'))+
@@ -2112,7 +2169,9 @@ function pintaExpediente(param){
       '<div class="exp-cuerpo">'+
         seccionDenuncia(d)+seccionUbicacion(d)+seccionEvidencia(d)+seccionActuaciones(d)+seccionContacto(d)+seccionVinculos(d)+
       '</div>'+
-    '</div>';
+    '</div>'+
+    /* El visor de archivos, fuera de las secciones para que no tome su estilo. */
+    '<dialog class="visor" id="visor" aria-labelledby="visor-tit"></dialog>';
 }
 /* El índice no usa enlaces con «#»: la dirección la ocupa la pantalla. Lleva
    a la sección y le pasa el foco a su título. */

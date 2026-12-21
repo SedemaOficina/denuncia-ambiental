@@ -8,7 +8,8 @@
    2. Encabezado: estado, área, remisión, persona asignada y plazo vigente
       —el del Manual (DEC-84), en días hábiles desde la recepción original—,
       con «vencido» cuando se pasa.
-   3. Denuncia: todo lo capturado en el orden del acuse y el fundamento que
+   3. Todo lo capturado, cada bloque del acuse en su sección —el lugar en
+      Ubicación y las pruebas en Evidencia (DEC-266)—, y el fundamento que
       citó el acuse, que es el de DEC-232.
    4. El género y la edad no aparecen por denuncia (documento 22, §7).
    5. Directivos ve los datos de quien denuncia (DEC-256), pero no la sección
@@ -127,9 +128,14 @@ with sync_playwright() as pw:
         pl = plazo_esperado(x, cat['hoy'])
         if f not in v['h2'] or any(v['cab'].get(k) != w for k, w in esperado.items()) or not (v['cab'].get('Plazo vigente', '') == pl or (pl == 'P-07' and 'P-07' in v['cab'].get('Plazo vigente', ''))):
             malos['cabecera'].append((f, v['cab'], pl))
-        filas = [tuple(r) for b in x['acuse']['bloques'] for r in b['filas']]
-        vistas_filas = [tuple(r) for r in v['fichas']['1. Denuncia']]
-        if any(r not in vistas_filas for r in filas): malos['acuse'].append(f)
+        # Cada bloque del acuse, en la sección donde se revisa (DEC-266): «Dónde
+        # ocurre» en Ubicación, «Pruebas» en Evidencia —los nombres de los
+        # archivos los revisa la batería 54, una miniatura por archivo— y lo
+        # demás en Denuncia.
+        donde = {'lugar': '2. Ubicación', 'pruebas': '3. Evidencia'}
+        for b in x['acuse']['bloques']:
+            vistas_filas = [tuple(r) for r in v['fichas'][donde.get(b['id'], '1. Denuncia')]]
+            if any(tuple(r) not in vistas_filas for r in b['filas'] if r[0] != 'Archivos adjuntos'): malos['acuse'].append((f, b['id']))
         if ('Fundamento que citó', fundamento(x)) not in vistas_filas or x['acuse']['fundamento'] != fundamento(x): malos['fundamento'].append(f)
         if 'Datos estadísticos' in v['texto'] or re.search(r'\b(Mujer|Hombre|No binaria)\b|\d+ a \d+ años|Menor de 18|60 años o más', v['texto']):
             malos['genero'].append(f)
@@ -150,7 +156,7 @@ with sync_playwright() as pw:
     afirma(not malos['cabecera'], 'el encabezado dice estado, área, remisión, persona y el plazo que corre, con «vencido» si se pasa: %s' % malos['cabecera'][:1])
     vencidos = sum('vencido' in v['cab'].get('Plazo vigente', '') for v in vistas.values())
     afirma(0 < vencidos < 40, 'hay expedientes con el plazo vencido y otros en tiempo: %d vencidos' % vencidos)
-    afirma(not malos['acuse'], 'la sección «Denuncia» trae todo lo capturado, en el orden del acuse: %s' % malos['acuse'][:3])
+    afirma(not malos['acuse'], 'todo lo capturado está en el expediente, cada bloque del acuse en la sección donde se revisa: %s' % malos['acuse'][:3])
     afirma(not malos['fundamento'], 'el fundamento que citó el acuse es el de DEC-232 en cada ruta: %s' % malos['fundamento'][:3])
     afirma(not malos['genero'], 'el género y la edad no aparecen por denuncia (documento 22, §7): %s' % malos['genero'][:3])
     afirma(not malos['evidencia'], 'la evidencia trae una miniatura por archivo, y el soporte de lo capturado: %s' % malos['evidencia'][:3])
