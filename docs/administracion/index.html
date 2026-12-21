@@ -93,6 +93,15 @@ a{color:var(--azul)}
 .encabezado-pagina{margin-bottom:20px}
 .encabezado-pagina h2{font-size:var(--t-2xl);line-height:1.2;color:var(--guinda)}
 .encabezado-pagina h2:focus{outline:none}
+/* Claves de pendientes (DEC-267): solo en la fase de pruebas y solo con
+   «Mostrar pendientes» encendido. Cada una abre ese pendiente en el tablero
+   «Control del proyecto»; el estado del pendiente vive allá. */
+.claves-pend{display:none;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px;font-size:var(--t-xs);color:var(--pend-txt)}
+.app[data-pendientes="si"] .claves-pend{display:flex}
+.claves-pend a{display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border:1px solid var(--pend);border-radius:var(--r-ctrl);background:var(--pend-bg);color:var(--pend-txt);font-weight:700;text-decoration:none;letter-spacing:.02em}
+.claves-pend a:hover{background:var(--blanco)}
+.mostrar-pend{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+.mostrar-pend input{width:20px;height:20px;accent-color:var(--pend)}
 .bajada{max-width:75ch;margin-top:6px;color:var(--gris)}
 
 /* ---------- Barra lateral estándar (estandares-sia/barra-lateral v1.4, DEC-263) ----------
@@ -485,6 +494,7 @@ main{padding:24px 0 48px}
           <label for="perfil">Ver como</label>
           <select id="perfil" onchange="cambiaPerfil(this.value)"></select>
         </div>
+        <label class="mostrar-pend"><input type="checkbox" id="mostrar-pend" onchange="muestraClaves(this.checked)"> Mostrar pendientes</label>
       </div>
       <h1 class="solo-lectores">Módulo de administración y seguimiento · Denuncia Ambiental Ciudadana</h1>
     </div>
@@ -948,8 +958,60 @@ function limpiaFiltros(id){
 /* Encabezado de cada pantalla, fuera de su tarjeta: el título y lo que hace
    la pantalla se leen antes que el contenido y no compiten con él (DEC-265).
    «bajada» ya viene escapada o armada. */
-function encabezado(titulo, bajada){
-  return '<div class="encabezado-pagina"><h2 tabindex="-1">'+esc(titulo)+'</h2>'+(bajada ? '<p class="bajada">'+bajada+'</p>' : '')+'</div>';
+function encabezado(titulo, bajada, idPantalla){
+  return '<div class="encabezado-pagina"><h2 tabindex="-1">'+esc(titulo)+'</h2>'+(bajada ? '<p class="bajada">'+bajada+'</p>' : '')+
+    claves(CLAVES.pantalla[idPantalla])+'</div>';
+}
+
+/* ---------- Claves de pendientes (DEC-267) ----------
+   Mientras dura la fase de pruebas, cada pieza de la maqueta que depende de
+   un pendiente del tablero «Control del proyecto» lleva su clave; la clave
+   abre ese pendiente allá (#p-CLAVE). Aquí solo vive qué pieza depende de qué
+   pendiente: el texto, la respuesta y si ya se resolvió están en el tablero.
+   Al cerrar las pruebas se quitan esta tabla, claves(), muestraClaves(), el
+   interruptor de la franja y sus estilos. */
+var TABLERO_PENDIENTES = 'https://claude.ai/artifact/8qU22KC6qoWEV67bBnH4jq#p-';
+var CLAVES = {
+  pantalla: {
+    bandeja:        ['P-14'],
+    expediente:     ['MA-14'],
+    captura:        ['CP-2', 'CP-3', 'CP-4', 'CP-5'],
+    mapa:           ['MA-13'],
+    tablero:        ['MA-06', 'PB-20', 'PB-01'],
+    busqueda:       ['SIA-20'],
+    personal:       ['MA-05', 'PB-15'],
+    administracion: ['MA-11', 'SIA-20', 'MA-02', 'MA-01']
+  },
+  /* Por número de sección del expediente (SECCIONES_EXP). */
+  seccion: {
+    1: ['OBS-0016', 'PB-10'],
+    2: ['MA-13', 'MA-10', 'RN-07', 'PB-16'],
+    3: ['P-06'],
+    4: ['MA-03', 'P-14'],
+    5: ['P-07', 'MA-12', 'SIA-29'],
+    6: ['SIA-26']
+  },
+  /* Por nombre de lista de Inicio (LISTAS_INICIO). */
+  lista: {
+    'Nuevas':                ['MA-13'],
+    'Por notificar':         ['MA-12', 'SIA-29'],
+    'Con posible duplicado': ['SIA-26', 'P-21']
+  }
+};
+function claves(lista){
+  if(!lista) return '';
+  return '<div class="claves-pend">Pendientes en el tablero:'+lista.map(function(c){
+    return '<a href="'+TABLERO_PENDIENTES+c+'" target="_blank" rel="noopener" title="Abrir el pendiente '+c+' en el tablero">'+c+'</a>';
+  }).join('')+'</div>';
+}
+/* Se recuerda en este navegador, como el estado de la barra. */
+var CLAVE_MOSTRAR_PEND = 'maqueta-pendientes';
+function leeMostrarPend(){
+  try { return localStorage.getItem(CLAVE_MOSTRAR_PEND) === 'si'; } catch(e){ return false; /* sin almacenamiento: apagado */ }
+}
+function muestraClaves(si){
+  BARRA.app.dataset.pendientes = si ? 'si' : 'no';
+  try { localStorage.setItem(CLAVE_MOSTRAR_PEND, si ? 'si' : 'no'); } catch(e){ return; /* sin almacenamiento: no se recuerda */ }
 }
 
 function pintaBandeja(param){
@@ -963,7 +1025,7 @@ function pintaBandeja(param){
      denuncias. */
   var abiertos = window.matchMedia('(min-width: 861px)').matches || Object.keys(bandeja.filtros).length || bandeja.texto;
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen)+' '+alcance+'.')+
+    encabezado(p.nom, esc(p.resumen)+' '+alcance+'.', p.id)+
     '<div class="tarjeta">'+
       '<nav class="vistas" aria-label="Vistas de la bandeja"><ul>'+VISTAS.map(function(x){
         return '<li><a href="#/bandeja/'+x.id+'"'+(x === v ? ' aria-current="page"' : '')+'>'+esc(x.nom)+
@@ -1040,7 +1102,7 @@ function personaDe(p){ return p.rol === 'atencion' ? (cuentaDe(p) || {nombre:''}
 function pintaInicio(){
   var p = porId(PANTALLAS, 'inicio'), persona = personaDe(perfil);
   var listas = LISTAS_INICIO.filter(function(l){ return l.roles.indexOf(perfil.rol) >= 0; });
-  var html = encabezado(p.nom, esc(p.resumen));
+  var html = encabezado(p.nom, esc(p.resumen), p.id);
   if(!listas.length){
     document.getElementById('pantalla').innerHTML = html+'<div class="tarjeta">'+inicioAdministracion()+'</div>';
     return;
@@ -1054,7 +1116,7 @@ function pintaInicio(){
       }).sort(function(a, b){ return recepcion(a) < recepcion(b) ? 1 : -1; });
       /* Lo que corre contra el plazo lleva el filete y la cifra en ámbar, con
          su nombre a la vista: el color no lleva solo el mensaje (DEC-265). */
-      return '<section class="lista-inicio'+(l.urgente && lista.length ? ' lista-urgente' : '')+'"><h3><span class="cuenta-inicio">'+lista.length+'</span> '+esc(l.nom)+'</h3>'+
+      return '<section class="lista-inicio'+(l.urgente && lista.length ? ' lista-urgente' : '')+'"><h3><span class="cuenta-inicio">'+lista.length+'</span> '+esc(l.nom)+'</h3>'+claves(CLAVES.lista[l.nom])+
         '<p class="que-inicio">'+esc(l.que)+'</p>'+
         (lista.length ? '<ul class="renglones-inicio">'+lista.map(function(d){
           return '<li><div class="renglon-cabeza"><a class="folio" href="#/expediente/'+idDe(d)+'">'+esc(d.datos.folio)+'</a>'+
@@ -1235,7 +1297,7 @@ function pintaIndicadores(){
 function pintaTablero(){
   var p = porId(PANTALLAS, 'tablero'), base = visibles();
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+
+    encabezado(p.nom, esc(p.resumen), p.id)+
     '<p class="aviso-prueba"><span class="pendiente">Cifras de las 40 denuncias de prueba: muestran cómo se leería el tablero, no son estadística</span></p>'+
     '<div class="tarjeta">'+
     '<details class="plegable"'+(window.matchMedia('(min-width: 861px)').matches || Object.keys(tablero.filtros).length ? ' open' : '')+'><summary>Filtros</summary>'+
@@ -1344,7 +1406,7 @@ function pintaMapaCuerpo(){
 function pintaMapa(){
   var p = porId(PANTALLAS, 'mapa'), base = visibles();
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
+    encabezado(p.nom, esc(p.resumen), p.id)+'<div class="tarjeta">'+
     '<details class="plegable"'+(window.matchMedia('(min-width: 861px)').matches || Object.keys(mapa.filtros).length || mapa.zona ? ' open' : '')+'><summary>Filtros</summary>'+
       '<div class="filtros" role="search" aria-label="Filtros del mapa">'+
         FILTROS_MAPA.map(function(f){ return campoFiltro(f, base, mapa.filtros, 'filtraMapa'); }).join('')+
@@ -1376,7 +1438,7 @@ function pintaCaptura(){
   var capturadas = visibles().filter(function(d){ return d.canal !== 'en_linea'; })
     .sort(function(a, b){ return recepcion(a) < recepcion(b) ? 1 : -1; });
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+
+    encabezado(p.nom, esc(p.resumen), p.id)+
     '<p class="acciones-captura"><a class="boton boton-principal" href="'+FORMULARIO_CAPTURA+'">Abrir el formulario en modo captura</a>'+
       ' <a href="'+PUBLICADA_CAPTURA+'" target="_blank" rel="noopener">o en la versión publicada</a></p>'+
     '<div class="tarjeta"><h3>Qué cambia respecto del formulario en línea</h3>'+
@@ -1512,7 +1574,7 @@ function pintaBusqueda(){
   var activos = Object.keys(bandeja.filtros).map(function(k){ var f = porId(FILTROS, k); return f.nom+': '+f.texto(bandeja.filtros[k]); })
     .concat(bandeja.texto.trim() ? ['búsqueda: «'+bandeja.texto.trim()+'»'] : []);
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
+    encabezado(p.nom, esc(p.resumen), p.id)+'<div class="tarjeta">'+
     '<h3>Abrir por folio</h3>'+
     '<div class="campo campo-folio"><label for="f-folio">Folio, consecutivo o folio de origen</label>'+
       '<input id="f-folio" type="search" autocomplete="off" onkeydown="if(event.key === \'Enter\') abreFolio()"></div>'+
@@ -1572,7 +1634,7 @@ function tablaPersonal(lista, deCoordinacion){
 function pintaPersonal(){
   var p = porId(PANTALLAS, 'personal');
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
+    encabezado(p.nom, esc(p.resumen), p.id)+'<div class="tarjeta">'+
     '<h3>Personal de la '+esc(perfil.area)+'</h3>'+tablaPersonal(PERSONAL.filter(function(x){ return x.dg === perfil.area; }), true)+
     '<p class="nota-listado">La baja no borra: la persona ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora.</p>'+
     '</div><div class="tarjeta"><h3>Dar de alta</h3>'+
@@ -1848,7 +1910,7 @@ function inicioAdministracion(){
 function pintaAdministracion(){
   var p = porId(PANTALLAS, 'administracion');
   document.getElementById('pantalla').innerHTML =
-    encabezado(p.nom, esc(p.resumen))+'<div class="tarjeta">'+
+    encabezado(p.nom, esc(p.resumen), p.id)+'<div class="tarjeta">'+
     '<p class="nota-listado">En la maqueta todo esto se consulta, no se cambia: es la propuesta de lo que administra el SIA (documento 22, §3.8).</p>'+
     '<h3>Cuentas y perfiles</h3>'+
     '<div class="desliza" role="region" aria-label="Perfiles" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Perfil</th><th scope="col">Ve</th><th scope="col">Datos de quien denuncia</th><th scope="col">Acciones en el expediente</th><th scope="col">Pantallas</th></tr></thead><tbody>'+
@@ -1885,7 +1947,7 @@ function pintaAdministracion(){
    aquí salen sus títulos y el índice, para que no se separen. */
 var SECCIONES_EXP = ['Denuncia', 'Ubicación', 'Evidencia', 'Actuaciones', 'Contacto y notificación', 'Vínculos'];
 function abreSeccion(n){
-  return '<section class="seccion-exp" id="exp-sec-'+n+'"><h3 tabindex="-1">'+n+'. '+esc(SECCIONES_EXP[n - 1])+'</h3>';
+  return '<section class="seccion-exp" id="exp-sec-'+n+'"><h3 tabindex="-1">'+n+'. '+esc(SECCIONES_EXP[n - 1])+'</h3>'+claves(CLAVES.seccion[n]);
 }
 
 function fechaHora(iso){ return fechaCorta(iso)+', '+iso.slice(11, 16)+' h'; }
@@ -2140,7 +2202,7 @@ function pintaExpediente(param){
   document.getElementById('pantalla').innerHTML =
     '<div class="exp-encabezado">'+
         '<p class="migas"><a href="#/bandeja">Bandeja</a> <span aria-hidden="true">›</span> Expediente</p>'+
-        '<h2 tabindex="-1">Expediente '+esc(d.datos.folio)+'</h2>'+
+        '<h2 tabindex="-1">Expediente '+esc(d.datos.folio)+'</h2>'+claves(CLAVES.pantalla.expediente)+
         '<dl class="exp-datos">'+
           par('Estado', '<span class="estado">'+esc(porId(ESTADOS, d.tramite.estado).nom)+'</span>')+
           par('Materia', esc(porId(MATERIAS, d.tramite.materia_confirmada).nom))+
@@ -2228,6 +2290,8 @@ document.getElementById('perfil').innerHTML = PERFILES.map(function(p){
   return '<option value="'+p.id+'">'+esc(p.nom)+'</option>';
 }).join('');
 window.addEventListener('hashchange', function(){ muestra(true); });
+document.getElementById('mostrar-pend').checked = leeMostrarPend();
+muestraClaves(leeMostrarPend());
 pintaCuenta();
 muestra(false);
 fijaBarra(estadoPorDefecto(), false);

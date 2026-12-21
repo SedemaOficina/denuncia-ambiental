@@ -1626,3 +1626,14 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Batería 46: cada bloque del acuse, en su sección | Pruebas | DEC-266 |
 
 **Verificación de cierre.** Capturas a 1366 px de un expediente en línea y de uno capturado con soporte y documentos; visor del soporte abierto; sin error en consola. Batería completa en verde.
+
+### 21 de diciembre de 2026 · claves de pendientes en la maqueta (DEC-267)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Interruptor «Mostrar pendientes» en la franja, apagado de inicio y recordado en el navegador | Pantalla de la maqueta | Que Liber resuelva los pendientes recorriendo la maqueta |
+| Tabla `CLAVES` con 28 claves: por pantalla (en su encabezado), por sección del expediente y por lista de Inicio; cada una enlaza a `#p-CLAVE` del tablero | Pantalla de la maqueta | Una sola tabla, sin copiar textos del tablero |
+| Tablero «Control del proyecto»: `abrePendiente()` y entrada directa con `#p-CLAVE` | Tablero | Que la clave lleve al pendiente, no a la portada |
+| Batería 57: ocultas de inicio, interruptor, enlaces, claves documentadas y entradas con pieza | Pruebas | DEC-267 |
+
+**Verificación de cierre.** Capturas de Inicio y del expediente con las claves encendidas a 1440 px, sin error en consola; el tablero abre y resalta `#p-MA-13` y `#p-CP-3`. Batería completa en verde.
