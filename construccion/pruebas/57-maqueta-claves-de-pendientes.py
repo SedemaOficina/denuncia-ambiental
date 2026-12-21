@@ -10,7 +10,10 @@
       tabla CLAVES apunta a una pantalla, sección o lista que existe: no quedan
       claves sueltas ni entradas sin pieza.
    4. Las claves de cada pantalla, de cada sección del expediente y de cada
-      lista de Inicio aparecen donde dice la tabla; sin errores en consola."""
+      lista de Inicio aparecen donde dice la tabla; sin errores en consola.
+   5. Las marcadas «Resuelto» en el tablero (RESUELTAS) salen tachadas, con
+      «resuelto» para lectores de pantalla y sin dejar de abrir el pendiente;
+      cada una es una clave de la tabla."""
 import os, pathlib, re, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -22,7 +25,7 @@ fallos, notas = [], []
 def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + m)
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 TABLERO = 'https://claude.ai/artifact/8qU22KC6qoWEV67bBnH4jq#p-'
-VISIBLES = "(sel) => [...document.querySelectorAll(sel + ' .claves-pend a')].filter(a => a.offsetParent).map(a => a.textContent)"
+VISIBLES = "(sel) => [...document.querySelectorAll(sel + ' .claves-pend a')].filter(a => a.offsetParent).map(a => a.firstChild.nodeValue)"
 
 documentacion = '\n'.join(p.read_text(encoding='utf-8') for p in DOCS.glob('*.md'))
 
@@ -46,7 +49,7 @@ with sync_playwright() as pw:
     afirma(pg.is_checked('#mostrar-pend') and len(pg.evaluate(VISIBLES, '#pantalla')) > 0, 'al volver a abrir la maqueta siguen encendidas')
 
     # ---- 2. Enlace al pendiente en el tablero ----
-    ligas = pg.evaluate("() => [...document.querySelectorAll('.claves-pend a')].map(a => [a.textContent, a.getAttribute('href'), a.target, a.rel])")
+    ligas = pg.evaluate("() => [...document.querySelectorAll('.claves-pend a')].map(a => [a.firstChild.nodeValue, a.getAttribute('href'), a.target, a.rel])")
     malas = [l for l in ligas if l[1] != TABLERO + l[0] or l[2] != '_blank' or 'noopener' not in l[3]]
     afirma(not malas, 'cada clave abre su pendiente en el tablero (#p-CLAVE), en otra pestaña: %s' % malas[:2])
 
@@ -82,10 +85,21 @@ with sync_playwright() as pw:
         for p in perfiles:
             pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); location.hash = '#/inicio'; }", p); pg.wait_for_timeout(120)
             r = pg.evaluate("""(nom) => { const s = [...document.querySelectorAll('.lista-inicio')].find(x => x.querySelector('h3').textContent.endsWith(' ' + nom));
-              return s ? [...s.querySelectorAll('.claves-pend a')].map(a => a.textContent) : null; }""", nom)
+              return s ? [...s.querySelectorAll('.claves-pend a')].map(a => a.firstChild.nodeValue) : null; }""", nom)
             if r is not None: vista = r; break
         if vista != lista: malos.append((nom, vista, lista))
     afirma(not malos, 'cada pantalla, sección del expediente y lista de Inicio muestra sus claves: %s' % malos[:2])
+
+    # ---- 5. Resueltas, tachadas ----
+    resueltas = pg.evaluate("() => RESUELTAS")
+    afirma(all(c in todas for c in resueltas), 'cada clave resuelta es una clave de la tabla: %s' % [c for c in resueltas if c not in todas])
+    pg.evaluate("() => { RESUELTAS = ['MA-13']; document.getElementById('perfil').value = PERFILES[0].id; cambiaPerfil(PERFILES[0].id); location.hash = '#/expediente/2026-000101-9'; }"); pg.wait_for_timeout(200)
+    r = pg.evaluate("""() => [...document.querySelectorAll('#exp-sec-2 .claves-pend a')].map(a => [a.firstChild.nodeValue, a.className, a.textContent,
+      getComputedStyle(a).textDecorationLine, a.getAttribute('href')])""")
+    hecha = [x for x in r if x[0] == 'MA-13']; otras = [x for x in r if x[0] != 'MA-13']
+    afirma(len(hecha) == 1 and hecha[0][1] == 'resuelta' and hecha[0][2] == 'MA-13 (resuelto)' and hecha[0][3] == 'line-through'
+           and hecha[0][4] == TABLERO + 'MA-13' and all(x[1] == '' and x[3] == 'none' for x in otras),
+           'una clave resuelta sale tachada, dice «resuelto» a lectores de pantalla y sigue abriendo su pendiente; las demás no: %s' % r)
     afirma(not err, 'sin errores en consola: %s' % err[:2])
     nav.close()
 

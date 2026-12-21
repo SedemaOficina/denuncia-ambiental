@@ -100,6 +100,9 @@ a{color:var(--azul)}
 .app[data-pendientes="si"] .claves-pend{display:flex}
 .claves-pend a{display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border:1px solid var(--pend);border-radius:var(--r-ctrl);background:var(--pend-bg);color:var(--pend-txt);font-weight:700;text-decoration:none;letter-spacing:.02em}
 .claves-pend a:hover{background:var(--blanco)}
+/* Resuelta en el tablero: tachada y en gris; la palabra «resuelto» va para
+   lectores de pantalla, así el tachado no lleva solo el mensaje. */
+.claves-pend a.resuelta{text-decoration:line-through;border-color:var(--borde);background:var(--blanco);color:var(--gris);font-weight:500}
 .mostrar-pend{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
 .mostrar-pend input{width:20px;height:20px;accent-color:var(--pend)}
 .bajada{max-width:75ch;margin-top:6px;color:var(--gris)}
@@ -998,10 +1001,15 @@ var CLAVES = {
     'Con posible duplicado': ['SIA-26', 'P-21']
   }
 };
+/* Las que Liber marcó «Resuelto» en el tablero. La maqueta no puede leer
+   esas marcas: Claude las copia aquí cuando Liber pide actualizar las claves. */
+var RESUELTAS = [];
 function claves(lista){
   if(!lista) return '';
   return '<div class="claves-pend">Pendientes en el tablero:'+lista.map(function(c){
-    return '<a href="'+TABLERO_PENDIENTES+c+'" target="_blank" rel="noopener" title="Abrir el pendiente '+c+' en el tablero">'+c+'</a>';
+    var hecha = RESUELTAS.indexOf(c) >= 0;
+    return '<a'+(hecha ? ' class="resuelta"' : '')+' href="'+TABLERO_PENDIENTES+c+'" target="_blank" rel="noopener" title="'+(hecha ? 'Resuelto. ' : '')+'Abrir el pendiente '+c+' en el tablero">'+c+
+      (hecha ? '<span class="solo-lectores"> (resuelto)</span>' : '')+'</a>';
   }).join('')+'</div>';
 }
 /* Se recuerda en este navegador, como el estado de la barra. */
