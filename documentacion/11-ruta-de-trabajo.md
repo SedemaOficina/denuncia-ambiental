@@ -1647,3 +1647,13 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Entra el documento 23, borrador del aviso de privacidad, con su estado | Documentos | Sólo existía fuera del repositorio |
 
 **Verificación de cierre.** Batería completa en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · alcance del módulo y espera de la Dirección Jurídica (DEC-269)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Documentos 05 y 22 (versión 0.24): MA-03 y MA-05 respondidas, como propuesta para la sesión con las áreas | Documentos | Respuesta de Liber Saltijeral |
+| «Plásticos de un solo uso» conserva el hueco visible hasta que responda la Dirección Jurídica | Ninguno en pantalla | Decisión de Liber Saltijeral |
+| Documento 02, RN-23: sale el pendiente de OBS-0016 | Documentos | Lo había resuelto DEC-222 |
+
+**Verificación de cierre.** Batería completa en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».

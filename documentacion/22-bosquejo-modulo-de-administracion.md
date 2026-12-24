@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.23 · 20 de diciembre de 2026 · al día con las decisiones hasta DEC-265
+**Versión:** 0.24 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-269
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.23 a la 0.24** (alcance del registro y coordinación, DEC-269): MA-03 y MA-05 quedan respondidas por la Oficina de la Secretaría, como propuesta para la sesión con las áreas.
 
 **De la 0.22 a la 0.23** (pase de diseño adelantado, DEC-265): el paso 5 del apartado 9 empieza antes de la sesión con las áreas, solo en forma.
 
@@ -305,15 +307,15 @@ Mismo método que el formulario: primero maqueta, después servidor.
 
 ## 10. Preguntas que abre
 
-Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría; las demás son de las áreas. Sólo MA-04 está respondida (DEC-256).
+Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría; las demás son de las áreas. Están respondidas MA-03 y MA-05 (DEC-269), MA-04 (DEC-256) y MA-15 (DEC-263).
 
 | Clave | Pregunta | Recomendación |
 |---|---|---|
 | **MA-01** | ¿El módulo va en la misma dirección web que el formulario o en otra? | **Otra**, dentro del SIA y con el mismo control de acceso del tablero del SIA. Separa lo público de lo interno y evita exponer la entrada del personal en el sitio ciudadano |
 | **MA-02** | ¿Dónde vive la versión funcional de la etapa 2: en el servidor del SIA o en una solución provisional con hojas de cálculo? | **Servidor del SIA.** Una hoja de cálculo no da acceso por perfil ni bitácora de consultas, y son datos personales. La maqueta no depende de esta decisión |
-| **MA-03** | ¿Hasta dónde llega el registro: hasta el turnado y la visita, o hasta la resolución? | Hasta la resolución y su notificación, **como hitos con fecha**, sin gestionar los documentos del procedimiento |
+| **MA-03** | ¿Hasta dónde llega el registro: hasta el turnado y la visita, o hasta la resolución? | **Respondida (DEC-269), por acordar con las áreas:** hasta la resolución y su notificación, **como hitos con fecha**, sin gestionar los documentos del procedimiento |
 | **MA-04** | ¿La Oficina de la Secretaría consulta con o sin datos personales? | **Respondida (DEC-256): con ellos.** Directivos los ve y los descarga, con motivo y registro en bitácora. La recomendación era «sin ellos, salvo requerimiento registrado»; falta que la Unidad de Transparencia lo confirme (SIA-20) |
-| **MA-05** | ¿Se agrega el perfil de coordinación? | Sí: sin quien asigne, la bandeja no reparte trabajo |
+| **MA-05** | ¿Se agrega el perfil de coordinación? | **Respondida (DEC-269), por acordar con las áreas:** sí. Sin quien asigne, la bandeja no reparte trabajo |
 | **MA-06** | ¿El tablero tendrá una versión pública? | No en esta etapa; decidirlo junto con PB-20 |
 | **MA-07** | ¿Qué estados reconoce cada dirección general, y cuáles puede ver la ciudadanía? | Partir de la tabla del apartado 4 (P-14, PB-15) |
 | **MA-08** | ¿La DGCORENADR opera su bandeja en este módulo? | Sí, y debe verlo antes de construirse (PB-14, CP-4); también remite desde ahí las de Áreas Naturales Protegidas federales |
