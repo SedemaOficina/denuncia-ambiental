@@ -35,7 +35,7 @@
    "fecha_acuse": "2026-10-21T10:00:00-06:00",
    "fecha_hecho": "2026-10-12",
    "folio": "SEDEMA/DEN/2026/000101-9",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "Construyen un edificio de cinco pisos en un predio que era jardín y no hay letrero de autorización ambiental a la vista.",
    "identificacion": "nombre",
    "lat": "19.427800",
@@ -43,9 +43,9 @@
    "materia": "impacto",
    "nombre": "Fulana",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías de la obra tomadas desde la calle.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Predio con tapial de lámina verde, junto a una papelería.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -120,7 +120,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nPredio con tapial de lámina verde, junto a una papelería."
       ]
      ]
     },
@@ -150,7 +150,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -164,7 +164,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías de la obra tomadas desde la calle."
       ]
      ]
     },
@@ -196,11 +196,19 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-21T10:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     }
    ],
-   "materia_confirmada": "impacto",
+   "turnos": [],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -245,7 +253,6 @@
    "fecha_recepcion_original": "2026-10-19T10:07:00-06:00",
    "folio": "SEDEMA/DEN/2026/000102-7",
    "folio_origen": "OP-2026-0501",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
    "hechos": "En el predio de junto levantan varios pisos sin ningún permiso a la vista; ya lo habían reportado otros vecinos.",
    "identificacion": "nombre",
    "lat": "19.428000",
@@ -253,13 +260,13 @@
    "materia": "impacto",
    "nombre": "Mengano",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías de la obra tomadas desde la calle.",
    "privacidad": "si",
    "recepcion_fecha": "2026-10-19",
    "recepcion_hora": "10:07",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
-   "reporto_antes": "si",
+   "referencias": "Predio con tapial de lámina verde, junto a una papelería.",
+   "reporto_antes": "no",
    "sexo_genero": "mujer",
    "soporte": "nota-de-llamada.pdf",
    "telefono": "5500000001",
@@ -361,7 +368,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nPredio con tapial de lámina verde, junto a una papelería."
       ]
      ]
     },
@@ -384,10 +391,6 @@
       [
        "A quién se denuncia",
        "Una persona"
-      ],
-      [
-       "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
       ]
      ]
     },
@@ -401,7 +404,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías de la obra tomadas desde la calle."
       ]
      ]
     },
@@ -433,11 +436,19 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-20T01:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     }
    ],
-   "materia_confirmada": "impacto",
+   "turnos": [],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -488,12 +499,12 @@
    "nombre": "Zutana",
    "nombre_estab": "Negocio Ficticio 2",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Grabaciones del ruido hechas de noche.",
    "privacidad": "si",
    "recepcion_fecha": "2026-10-17",
    "recepcion_hora": "11:14",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Nave de lámina gris con portón corredizo, a media cuadra.",
    "reporto_antes": "no",
    "ruido_medicion": "si",
    "sexo_genero": "hombre",
@@ -602,7 +613,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nNave de lámina gris con portón corredizo, a media cuadra."
       ]
      ]
     },
@@ -638,7 +649,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Grabaciones del ruido hechas de noche."
       ]
      ]
     },
@@ -674,11 +685,19 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-18T17:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     }
    ],
-   "materia_confirmada": "ruido",
+   "turnos": [],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -714,15 +733,15 @@
    "fecha_acuse": "2026-10-17T09:24:00-06:00",
    "fecha_hecho": "2026-10-08",
    "folio": "SEDEMA/DEN/2026/000104-3",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "Queman llantas y basura en un terreno baldío los fines de semana; el humo es negro y muy espeso.",
    "identificacion": "nombre",
    "materia": "quema",
    "nombre": "Perengano",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Video de la quema del fin de semana.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Terreno sin barda, en la esquina, con pasto seco.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -791,7 +810,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nTerreno sin barda, en la esquina, con pasto seco."
       ]
      ]
     },
@@ -821,7 +840,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -835,7 +854,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Video de la quema del fin de semana."
       ]
      ]
     },
@@ -867,17 +886,25 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-17T09:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "por_ubicar",
-     "fecha": "2026-10-19T09:42:00-06:00",
-     "persona": "Sistema",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-19T10:42:00-06:00",
+     "nota": "Llegó con dirección y sin punto.",
+     "persona": "Sistema"
     }
    ],
-   "materia_confirmada": "quema",
+   "turnos": [],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -909,15 +936,15 @@
    "fecha_acuse": "2026-10-16T01:12:00-06:00",
    "fecha_hecho": "2026-10-07",
    "folio": "SEDEMA/DEN/2026/000105-0",
-   "hechos": "Un camión de carga sale todos los días del patio echando humo negro por el escape.",
+   "hechos": "Un camión de la alcaldía sale todos los días del campamento echando humo negro por el escape.",
    "identificacion": "anonima",
    "lat": "19.351400",
    "lon": "-99.072400",
    "materia": "vehiculo",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Video del camión al salir del patio.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Patio de camiones con reja blanca, frente a una parada de autobús.",
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
@@ -992,7 +1019,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nPatio de camiones con reja blanca, frente a una parada de autobús."
       ]
      ]
     },
@@ -1006,7 +1033,7 @@
       ],
       [
        "Hechos denunciados",
-       "Un camión de carga sale todos los días del patio echando humo negro por el escape."
+       "Un camión de la alcaldía sale todos los días del campamento echando humo negro por el escape."
       ],
       [
        "Tipo de servicio",
@@ -1036,7 +1063,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Video del camión al salir del patio."
       ]
      ]
     },
@@ -1064,29 +1091,49 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-16T01:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-17T09:24:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T10:24:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-18T17:36:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T11:36:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "recomendacion",
-     "fecha": "2026-10-20T01:48:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-20T12:48:00-06:00",
+     "nota": "La autoridad señalada es una alcaldía.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "vehiculo",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T10:24:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-16T10:24:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -1138,12 +1185,12 @@
    "nombre": "Mengana",
    "nombre_estab": "Negocio Ficticio 5",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Un vecino puede contar lo que le cobraron.",
    "privacidad": "si",
    "recepcion_fecha": "2026-10-13",
    "recepcion_hora": "14:35",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Entrada con techo verde y dos carriles para autos.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "soporte": "nota-de-llamada.pdf",
@@ -1152,7 +1199,8 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Bar, cantina o salón de fiestas",
+   "tipo_estab": "Otro",
+   "tipo_estab_otro": "Verificentro",
    "ubicacion_origen": "punto"
   },
   "archivos": [],
@@ -1224,7 +1272,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nEntrada con techo verde y dos carriles para autos."
       ]
      ]
     },
@@ -1234,7 +1282,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Bar, cantina o salón de fiestas · Negocio Ficticio 5"
+       "Otro: Verificentro · Negocio Ficticio 5"
       ],
       [
        "Hechos denunciados",
@@ -1256,7 +1304,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Un vecino puede contar lo que le cobraron."
       ]
      ]
     },
@@ -1288,17 +1336,37 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-14T17:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-18T01:30:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T10:30:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "verificacion",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T10:30:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-16T10:30:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -1340,7 +1408,7 @@
    "fecha_acuse": "2026-10-13T08:48:00-06:00",
    "fecha_hecho": "2026-10-04",
    "folio": "SEDEMA/DEN/2026/000107-6",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "El comercio sigue entregando bolsas de plástico y popotes de un solo uso a todos los clientes.",
    "identificacion": "nombre",
    "lat": "19.435000",
@@ -1349,9 +1417,9 @@
    "nombre": "Zutano",
    "nombre_estab": "Negocio Ficticio 6",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Una de las bolsas que entregan y el recibo de compra.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Local con toldo azul, a un lado de la farmacia.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
    "telefono": "5500000006",
@@ -1426,7 +1494,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nLocal con toldo azul, a un lado de la farmacia."
       ]
      ]
     },
@@ -1452,7 +1520,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -1466,7 +1534,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Una de las bolsas que entregan y el recibo de compra."
       ]
      ]
     },
@@ -1498,17 +1566,37 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-13T08:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-17T09:24:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T10:24:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "plasticos",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T10:24:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-16T10:24:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": [
@@ -1525,7 +1613,6 @@
    "alcaldia_discrepa": "si",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Soto",
-   "autoridad_denunciada": "Iztapalapa",
    "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
@@ -1553,7 +1640,7 @@
    "fecha_acuse": "2026-10-12T07:36:00-06:00",
    "fecha_hecho": "2026-10-03",
    "folio": "SEDEMA/DEN/2026/000108-4",
-   "hechos": "El restaurante saca su basura sin separar a la banqueta desde la noche anterior a la recolección.",
+   "hechos": "El negocio saca su basura sin separar a la banqueta desde la noche anterior a la recolección.",
    "identificacion": "nombre",
    "lat": "19.372000",
    "lon": "-99.158000",
@@ -1561,18 +1648,17 @@
    "nombre": "Perengana",
    "nombre_estab": "Negocio Ficticio 7",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Fotografías de las bolsas en la banqueta.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Local con cortina metálica gris; las bolsas quedan junto al poste.",
    "reporto_antes": "no",
-   "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
    "telefono": "5500000007",
    "temporalidad": "unico",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
-   "tipo_denunciado": "gobierno",
-   "tipo_estab": "Panadería o tortillería",
+   "tipo_denunciado": "empresa",
+   "tipo_estab": "Restaurante, fonda o cocina económica",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -1601,7 +1687,7 @@
    }
   ],
   "acuse": {
-   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
+   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
    "bloques": [
     {
      "id": "materia",
@@ -1639,7 +1725,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nLocal con cortina metálica gris; las bolsas quedan junto al poste."
       ]
      ]
     },
@@ -1649,11 +1735,11 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Panadería o tortillería · Negocio Ficticio 7"
+       "Restaurante, fonda o cocina económica · Negocio Ficticio 7"
       ],
       [
        "Hechos denunciados",
-       "El restaurante saca su basura sin separar a la banqueta desde la noche anterior a la recolección."
+       "El negocio saca su basura sin separar a la banqueta desde la noche anterior a la recolección."
       ],
       [
        "Temporalidad",
@@ -1661,11 +1747,7 @@
       ],
       [
        "A quién se denuncia",
-       "Una autoridad de gobierno · Iztapalapa"
-      ],
-      [
-       "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Una empresa o negocio"
       ]
      ]
     },
@@ -1679,7 +1761,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Fotografías de las bolsas en la banqueta."
       ]
      ]
     },
@@ -1711,17 +1793,37 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-12T07:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-16T20:48:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T10:48:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "rsu",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T10:48:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-16T10:48:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": [
@@ -1774,7 +1876,7 @@
    "num_ext": "27",
    "otras_pruebas": "Fotografías de la espuma en la coladera.",
    "privacidad": "si",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Local con cortina blanca; la coladera está justo enfrente.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "telefono": "5500000008",
@@ -1782,7 +1884,7 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Carnicería, pollería o pescadería",
+   "tipo_estab": "Lavandería o tintorería",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -1849,7 +1951,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nLocal con cortina blanca; la coladera está justo enfrente."
       ]
      ]
     },
@@ -1859,7 +1961,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Carnicería, pollería o pescadería · Negocio Ficticio 8"
+       "Lavandería o tintorería · Negocio Ficticio 8"
       ],
       [
        "Hechos denunciados",
@@ -1910,36 +2012,56 @@
    ]
   },
   "tramite": {
-   "estado": "returnada",
-   "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "estado": "sin_materia",
+   "area_actual": "DGIVA",
+   "asignado": "Persona de atención A (DGIVA)",
    "historial": [
     {
      "estado": "recibida",
      "fecha": "2026-10-10T23:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-13T14:03:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-13T10:03:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-16T04:42:00-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T11:42:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
-     "estado": "returnada",
-     "fecha": "2026-10-18T19:21:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "estado": "sin_materia",
+     "fecha": "2026-10-16T12:21:00-06:00",
+     "nota": "La información no basta para ubicar el origen de la descarga.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "descargas",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-13T10:03:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-13T10:03:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -1972,20 +2094,20 @@
    "fecha_recepcion_original": "2026-10-08T10:03:00-06:00",
    "folio": "SEDEMA/DEN/2026/000110-0",
    "folio_origen": "OP-2026-0509",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
-   "hechos": "La obra deja escombro y costales de cemento roto en la banqueta y nadie los recoge.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
+   "hechos": "La obra de remodelación del negocio deja escombro y costales de cemento roto en la banqueta.",
    "identificacion": "anonima",
    "lat": "19.427800",
    "lon": "-99.138000",
    "materia": "construccion",
    "nombre_estab": "Negocio Ficticio 9",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías del escombro en la banqueta.",
    "privacidad": "si",
    "recepcion_fecha": "2026-10-08",
    "recepcion_hora": "10:03",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Local en obra, con andamios en la fachada.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
    "soporte": "escrito-con-sello.pdf",
@@ -1993,7 +2115,7 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Lavandería o tintorería",
+   "tipo_estab": "Obra en construcción o demolición",
    "ubicacion_origen": "punto"
   },
   "archivos": [
@@ -2092,7 +2214,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nLocal en obra, con andamios en la fachada."
       ]
      ]
     },
@@ -2102,11 +2224,11 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Lavandería o tintorería · Negocio Ficticio 9"
+       "Obra en construcción o demolición · Negocio Ficticio 9"
       ],
       [
        "Hechos denunciados",
-       "La obra deja escombro y costales de cemento roto en la banqueta y nadie los recoge."
+       "La obra de remodelación del negocio deja escombro y costales de cemento roto en la banqueta."
       ],
       [
        "Temporalidad",
@@ -2118,7 +2240,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -2132,7 +2254,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías del escombro en la banqueta."
       ]
      ]
     },
@@ -2160,23 +2282,43 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-09T15:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-13T13:28:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-13T10:28:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-17T11:44:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T11:44:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "construccion",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-13T10:28:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-13T10:28:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -2218,16 +2360,16 @@
    "fecha_acuse": "2026-10-08T07:00:00-06:00",
    "fecha_hecho": "2026-10-01",
    "folio": "SEDEMA/DEN/2026/000111-8",
-   "hechos": "Camiones de volteo tiran cascajo en la orilla de la barranca por las noches.",
+   "hechos": "Camiones de la alcaldía tiran cascajo en la orilla de la barranca por las noches.",
    "identificacion": "nombre",
    "lat": "19.358600",
    "lon": "-99.068800",
    "materia": "cascajo",
    "nombre": "Zutana",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Fotografías de los montones de cascajo.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Al final de la calle, donde empieza la barranca.",
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
@@ -2302,7 +2444,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nAl final de la calle, donde empieza la barranca."
       ]
      ]
     },
@@ -2316,7 +2458,7 @@
       ],
       [
        "Hechos denunciados",
-       "Camiones de volteo tiran cascajo en la orilla de la barranca por las noches."
+       "Camiones de la alcaldía tiran cascajo en la orilla de la barranca por las noches."
       ],
       [
        "Temporalidad",
@@ -2342,7 +2484,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Fotografías de los montones de cascajo."
       ]
      ]
     },
@@ -2367,36 +2509,95 @@
    ]
   },
   "tramite": {
-   "estado": "recomendacion",
-   "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "estado": "returnada",
+   "area_actual": "",
+   "asignado": "",
    "historial": [
     {
      "estado": "recibida",
      "fecha": "2026-10-08T07:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-11T13:45:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T10:30:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-14T20:30:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
-     "estado": "recomendacion",
-     "fecha": "2026-10-18T03:15:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "estado": "returnada",
+     "fecha": "2026-10-14T12:30:00-06:00",
+     "nota": "El cascajo cae a la barranca, que se considera suelo de conservación.",
+     "persona": "Coordinación de prueba (DGIVA)",
+     "hecho": "Returnada a la DGCORENADR"
+    },
+    {
+     "estado": "returnada",
+     "fecha": "2026-10-16T13:00:00-06:00",
+     "nota": "El punto está en la calle, en suelo urbano, fuera de la zona que atiende esta dirección general.",
+     "persona": "Coordinación de prueba (DGCORENADR)",
+     "hecho": "Devuelta a la DGIVA"
+    },
+    {
+     "estado": "returnada",
+     "fecha": "2026-10-19T14:30:00-06:00",
+     "nota": "El daño que se denuncia está en la barranca, no en la calle.",
+     "persona": "Coordinación de prueba (DGIVA)",
+     "hecho": "Devuelta por las dos: resuelve la Oficina de la Secretaría"
     }
    ],
-   "materia_confirmada": "arbolado",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "enviado",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-09T10:30:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-09T10:30:00-06:00"
+    },
+    {
+     "area": "DGCORENADR",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "devuelto",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-14T12:30:00-06:00",
+     "motivo": "El cascajo cae a la barranca, que se considera suelo de conservación.",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-10-14T12:30:00-06:00",
+     "devuelto_en": "2026-10-16T13:00:00-06:00"
+    },
+    {
+     "area": "DGIVA",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "devuelto",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-10-16T13:00:00-06:00",
+     "motivo": "El punto está en la calle, en suelo urbano, fuera de la zona que atiende esta dirección general.",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-16T13:00:00-06:00",
+     "devuelto_en": "2026-10-19T14:30:00-06:00"
+    }
+   ],
+   "por_resolver": true,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -2410,6 +2611,7 @@
    "alcaldia_dir": "Iztacalco",
    "apellido_materno": "Ejemplo",
    "apellido_paterno": "Ruiz",
+   "autoridad_nivel": "alcaldia",
    "calle": "Calle 5",
    "capa_clase": "Suelo urbano",
    "capa_tipo": "Suelo urbano",
@@ -2436,29 +2638,30 @@
    "fecha_acuse": "2026-10-06T22:48:00-06:00",
    "fecha_hecho": "2026-10-01",
    "folio": "SEDEMA/DEN/2026/000112-6",
-   "hechos": "Cortaron tres árboles grandes del camellón sin poner aviso ni explicar el motivo.",
+   "hechos": "Trabajadores de la alcaldía cortaron tres árboles grandes del camellón sin explicar el motivo.",
    "identificacion": "nombre",
    "lat": "19.391200",
    "lon": "-99.063600",
    "materia": "arbolado",
    "nombre": "Perengano",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Fotografías de los tocones.",
    "privacidad": "si",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "En el camellón, frente a una escuela; quedan los tocones.",
    "reporto_antes": "no",
+   "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
    "telefono": "5500000011",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
-   "tipo_denunciado": "particular",
+   "tipo_denunciado": "gobierno",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
   "archivos": [],
   "acuse": {
-   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
+   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
    "bloques": [
     {
      "id": "materia",
@@ -2496,7 +2699,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nEn el camellón, frente a una escuela; quedan los tocones."
       ]
      ]
     },
@@ -2510,7 +2713,7 @@
       ],
       [
        "Hechos denunciados",
-       "Cortaron tres árboles grandes del camellón sin poner aviso ni explicar el motivo."
+       "Trabajadores de la alcaldía cortaron tres árboles grandes del camellón sin explicar el motivo."
       ],
       [
        "Temporalidad",
@@ -2518,7 +2721,11 @@
       ],
       [
        "A quién se denuncia",
-       "Una persona"
+       "Una autoridad de gobierno"
+      ],
+      [
+       "Datos del responsable",
+       "Dirección de Obras de prueba"
       ]
      ]
     },
@@ -2528,7 +2735,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Fotografías de los tocones."
       ]
      ]
     },
@@ -2560,23 +2767,43 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-06T22:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-11T18:32:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T10:32:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-16T14:16:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T11:16:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "arbolado",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-09T10:32:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-09T10:32:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": [
@@ -2623,7 +2850,7 @@
    "fecha_recepcion_original": "2026-10-04T13:24:00-06:00",
    "folio": "SEDEMA/DEN/2026/000113-4",
    "folio_origen": "OP-2026-0512",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "Están pavimentando el jardín del parque para hacer un estacionamiento de autos.",
    "identificacion": "nombre",
    "lat": "19.431400",
@@ -2631,12 +2858,12 @@
    "materia": "areas_verdes",
    "nombre": "Fulano",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías del jardín antes y después.",
    "privacidad": "si",
    "recepcion_fecha": "2026-10-04",
    "recepcion_hora": "13:24",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Por la entrada principal del parque, junto a los juegos.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -2740,7 +2967,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nPor la entrada principal del parque, junto a los juegos."
       ]
      ]
     },
@@ -2770,7 +2997,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -2784,7 +3011,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías del jardín antes y después."
       ]
      ]
     },
@@ -2816,29 +3043,49 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-05T14:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-09T13:27:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T10:27:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-13T12:18:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-13T11:18:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-17T11:09:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T12:09:00-06:00",
+     "nota": "Materia confirmada: Impacto ambiental de una obra.",
+     "persona": "Persona de atención A (DGIVA)"
     }
    ],
-   "materia_confirmada": "areas_verdes",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-09T10:27:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-09T10:27:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "impacto",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -2880,7 +3127,6 @@
    "fecha_acuse": "2026-10-04T06:24:00-06:00",
    "fecha_hecho": "2026-10-01",
    "folio": "SEDEMA/DEN/2026/000114-2",
-   "gestiones": "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde.",
    "hechos": "Derriban encinos con motosierra dentro del bosque y sacan la madera en camionetas.",
    "identificacion": "nombre",
    "lat": "19.296390",
@@ -2888,10 +3134,10 @@
    "materia": "tala",
    "nombre": "Fulana de las Mercedes Guadalupe",
    "num_ext": "S/N",
-   "otras_pruebas": "Fotografías de la malla y del letrero con el cobro.",
+   "otras_pruebas": "Video en el que se oye la motosierra.",
    "privacidad": "si",
-   "referencias": "En la parte alta del parque, junto a la barda norte, pasando la zona de juegos.",
-   "reporto_antes": "si",
+   "referencias": "Por la vereda que sube desde la entrada, a unos diez minutos a pie.",
+   "reporto_antes": "no",
    "sexo_genero": "mujer",
    "telefono": "5500000013",
    "temporalidad": "permanente",
@@ -2964,7 +3210,7 @@
       ],
       [
        "Referencias",
-       "Entre Ayuntamiento y Moneda\nEn la parte alta del parque, junto a la barda norte, pasando la zona de juegos."
+       "Entre Ayuntamiento y Moneda\nPor la vereda que sube desde la entrada, a unos diez minutos a pie."
       ]
      ]
     },
@@ -2987,10 +3233,6 @@
       [
        "A quién se denuncia",
        "Una persona"
-      ],
-      [
-       "Gestiones previas",
-       "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde."
       ]
      ]
     },
@@ -3004,7 +3246,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la malla y del letrero con el cobro."
+       "Video en el que se oye la motosierra."
       ]
      ]
     },
@@ -3036,29 +3278,67 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-04T06:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-08T13:18:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-08T10:18:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-12T20:12:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T11:12:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-17T03:06:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T12:06:00-06:00",
+     "nota": "Materia confirmada: Derribo o desmonte de vegetación.",
+     "persona": "Persona de atención B (DGIVA)"
+    },
+    {
+     "estado": "admitida",
+     "fecha": "2026-10-16T12:06:00-06:00",
+     "persona": "Coordinación de prueba (DGIVA)",
+     "hecho": "Se dio vista a la DGCORENADR",
+     "nota": "Los árboles derribados están junto al límite del suelo de conservación."
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-08T10:18:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-08T10:18:00-06:00"
+    },
+    {
+     "area": "DGCORENADR",
+     "origen": "DGIVA",
+     "tipo": "conocimiento",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T12:06:00-06:00",
+     "motivo": "Los árboles derribados están junto al límite del suelo de conservación.",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-10-16T12:06:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "tala",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -3091,18 +3371,17 @@
    "fecha_acuse": "2026-10-03T05:12:00-06:00",
    "fecha_hecho": "2026-10-01",
    "folio": "SEDEMA/DEN/2026/000115-9",
-   "gestiones": "Lo reporté a la alcaldía Coyoacán el 14 de septiembre y no hubo respuesta.",
    "hechos": "Rellenaron con tierra el canal que corría junto a las parcelas y el agua ya no pasa.",
    "identificacion": "anonima",
    "lat": "19.354350",
    "lon": "-99.171610",
    "materia": "agua_zona",
    "num_ext": "150",
-   "otras_pruebas": "Fotografías de los árboles derribados tomadas desde la calle.",
+   "otras_pruebas": "Fotografías del canal antes y después del relleno.",
    "privacidad": "si",
-   "referencias": "Casona con portón de madera; la obra se ve desde la calle por encima de la barda.",
+   "referencias": "Junto al puente peatonal; se ve la tierra recién puesta.",
    "remite_a": "PROFEPA",
-   "reporto_antes": "si",
+   "reporto_antes": "no",
    "sexo_genero": "mujer",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
@@ -3174,7 +3453,7 @@
       ],
       [
        "Referencias",
-       "Entre Fresno y Encino\nCasona con portón de madera; la obra se ve desde la calle por encima de la barda."
+       "Entre Fresno y Encino\nJunto al puente peatonal; se ve la tierra recién puesta."
       ]
      ]
     },
@@ -3197,10 +3476,6 @@
       [
        "A quién se denuncia",
        "Una persona"
-      ],
-      [
-       "Gestiones previas",
-       "Lo reporté a la alcaldía Coyoacán el 14 de septiembre y no hubo respuesta."
       ]
      ]
     },
@@ -3214,7 +3489,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los árboles derribados tomadas desde la calle."
+       "Fotografías del canal antes y después del relleno."
       ]
      ]
     },
@@ -3242,30 +3517,61 @@
     {
      "estado": "recibida",
      "fecha": "2026-10-03T05:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-07T18:24:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T10:24:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-12T07:36:00-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T11:36:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "remitida",
-     "fecha": "2026-10-16T20:48:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T12:48:00-06:00",
+     "nota": "A la PROFEPA, con el oficio OFICIO-PRUEBA-114.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
+    },
+    {
+     "estado": "remitida",
+     "fecha": "2026-10-17T12:48:00-06:00",
+     "persona": "Persona de atención A (DGCORENADR)",
+     "hecho": "Resultado notificado",
+     "nota": "Entregado en el correo."
     }
    ],
-   "materia_confirmada": "agua_zona",
-   "notificacion": null,
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-10-07T10:24:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-10-07T10:24:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "PROFEPA",
+   "oficio": "OFICIO-PRUEBA-114",
+   "notificacion": {
+    "medio": "correo",
+    "fecha": "2026-10-17T12:48:00-06:00",
+    "resultado": "entregado"
+   },
    "acumulada_en": null,
    "marcas": []
   }
@@ -3297,7 +3603,7 @@
    "fecha_acuse": "2026-10-01T21:00:00-06:00",
    "fecha_hecho": "2026-10-01",
    "folio": "SEDEMA/DEN/2026/000116-7",
-   "gestiones": "Lo comenté a los guardabosques de la caseta de la puerta 3 el 12 de septiembre. Dijeron que darían aviso, pero siguió ocurriendo.",
+   "gestiones": "Lo reporté a la alcaldía Tlalpan y no hubo respuesta.",
    "hechos": "Levantan casas de block en una zona que antes era bosque; cada semana aparece una nueva.",
    "identificacion": "nombre",
    "lat": "19.296200",
@@ -3305,9 +3611,9 @@
    "materia": "asentamiento",
    "nombre": "Perengana",
    "nombre_lugar": "Bosque de Tlalpan",
-   "otras_pruebas": "Tengo un video de dos minutos en el que se oye la motosierra; puedo entregarlo si me lo piden.",
+   "otras_pruebas": "Fotografías de las casas nuevas.",
    "privacidad": "si",
-   "referencias": "Se entra por la puerta 3, sobre Camino a Santa Teresa. A unos 200 metros del estacionamiento, subiendo por la vereda de la derecha, junto a los tanques de agua.",
+   "referencias": "El punto quedó en la entrada del camino; las casas están más adentro, en el bosque.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -3377,7 +3683,7 @@
       ],
       [
        "Referencias",
-       "Se entra por la puerta 3, sobre Camino a Santa Teresa. A unos 200 metros del estacionamiento, subiendo por la vereda de la derecha, junto a los tanques de agua."
+       "El punto quedó en la entrada del camino; las casas están más adentro, en el bosque."
       ]
      ]
     },
@@ -3407,7 +3713,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo comenté a los guardabosques de la caseta de la puerta 3 el 12 de septiembre. Dijeron que darían aviso, pero siguió ocurriendo."
+       "Lo reporté a la alcaldía Tlalpan y no hubo respuesta."
       ]
      ]
     },
@@ -3421,7 +3727,7 @@
       ],
       [
        "Otras pruebas",
-       "Tengo un video de dos minutos en el que se oye la motosierra; puedo entregarlo si me lo piden."
+       "Fotografías de las casas nuevas."
       ]
      ]
     },
@@ -3446,36 +3752,66 @@
    ]
   },
   "tramite": {
-   "estado": "sin_materia",
-   "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "estado": "returnada",
+   "area_actual": "DGCORENADR",
+   "asignado": "",
    "historial": [
     {
      "estado": "recibida",
      "fecha": "2026-10-01T21:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-06T18:15:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T10:15:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-11T15:30:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T11:30:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
-     "estado": "sin_materia",
+     "estado": "returnada",
      "fecha": "2026-10-16T12:45:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "nota": "El punto quedó en la entrada, en suelo urbano; por las referencias, las casas están en suelo de conservación.",
+     "persona": "Coordinación de prueba (DGIVA)",
+     "hecho": "Returnada a la DGCORENADR"
     }
    ],
-   "materia_confirmada": "asentamiento",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "enviado",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-06T10:15:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-06T10:15:00-06:00"
+    },
+    {
+     "area": "DGCORENADR",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "por_recibir",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-16T12:45:00-06:00",
+     "motivo": "El punto quedó en la entrada, en suelo urbano; por las referencias, las casas están en suelo de conservación."
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -3523,12 +3859,12 @@
    "materia": "terraceos",
    "nombre": "Fulana",
    "num_ext": "S/N",
-   "otras_pruebas": "Puedo señalar en el mapa la brecha por donde sacan la madera.",
+   "otras_pruebas": "Video de la máquina trabajando.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-29",
    "recepcion_hora": "09:52",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "A kilómetro y medio del panteón, por la brecha que sube al monte. Hay un claro grande a la derecha.",
+   "referencias": "Al final del camino de terracería; se ve el corte en el cerro.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "soporte": "escrito-con-sello.pdf",
@@ -3635,7 +3971,7 @@
       ],
       [
        "Referencias",
-       "Entre Juárez y Morelos\nA kilómetro y medio del panteón, por la brecha que sube al monte. Hay un claro grande a la derecha."
+       "Entre Juárez y Morelos\nAl final del camino de terracería; se ve el corte en el cerro."
       ]
      ]
     },
@@ -3671,7 +4007,7 @@
       ],
       [
        "Otras pruebas",
-       "Puedo señalar en el mapa la brecha por donde sacan la madera."
+       "Video de la máquina trabajando."
       ]
      ]
     },
@@ -3703,35 +4039,71 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-30T12:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-04T17:02:24-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T10:02:24-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-08T21:16:48-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-08T11:16:48-06:00",
+     "nota": "Asignada a Persona de atención A (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-13T01:31:12-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-13T12:31:12-06:00",
+     "nota": "Materia confirmada: Remoción de tierra o vegetación.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-17T05:45:36-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T13:45:36-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGCORENADR)"
+    },
+    {
+     "estado": "visita_programada",
+     "fecha": "2026-10-16T13:45:36-06:00",
+     "persona": "Coordinación de prueba (DGCORENADR)",
+     "hecho": "Se dio vista a la DGIVA",
+     "nota": "Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra."
     }
    ],
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-10-02T10:02:24-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-10-02T10:02:24-06:00"
+    },
+    {
+     "area": "DGIVA",
+     "origen": "DGCORENADR",
+     "tipo": "conocimiento",
+     "estado": "por_recibir",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-10-16T13:45:36-06:00",
+     "motivo": "Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra."
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "terraceos",
+   "visita_programada": "2026-10-16",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -3775,9 +4147,9 @@
    "materia": "agroquimicos",
    "nombre": "Mengano",
    "nombre_lugar": "Desierto de los Leones",
-   "otras_pruebas": "Puedo acompañar al personal al sitio.",
+   "otras_pruebas": "Fotografías de los peces muertos en el canal.",
    "privacidad": "si",
-   "referencias": "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida.",
+   "referencias": "Parcelas junto al canal, después del segundo puente.",
    "remite_a": "PROFEPA",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
@@ -3824,7 +4196,7 @@
       ],
       [
        "Referencias",
-       "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida."
+       "Parcelas junto al canal, después del segundo puente."
       ]
      ]
     },
@@ -3856,7 +4228,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Puedo acompañar al personal al sitio."
+       "Fotografías de los peces muertos en el canal."
       ]
      ]
     },
@@ -3888,17 +4260,37 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-29T04:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-10T07:18:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T10:18:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     }
    ],
-   "materia_confirmada": "agroquimicos",
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-10-09T10:18:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-10-09T10:18:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -3940,7 +4332,7 @@
    "fecha_acuse": "2026-09-27T20:24:00-06:00",
    "fecha_hecho": "2026-09-18",
    "folio": "SEDEMA/DEN/2026/000119-1",
-   "gestiones": "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde.",
+   "gestiones": "Lo reporté a la alcaldía Tlalpan y no hubo respuesta.",
    "hechos": "Cercaron con malla una parte del área verde protegida y cobran por entrar.",
    "identificacion": "nombre",
    "lat": "19.296390",
@@ -3950,7 +4342,7 @@
    "num_ext": "S/N",
    "otras_pruebas": "Fotografías de la malla y del letrero con el cobro.",
    "privacidad": "si",
-   "referencias": "En la parte alta del parque, junto a la barda norte, pasando la zona de juegos.",
+   "referencias": "La malla empieza junto a la barda norte.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -4025,7 +4417,7 @@
       ],
       [
        "Referencias",
-       "Entre Ayuntamiento y Moneda\nEn la parte alta del parque, junto a la barda norte, pasando la zona de juegos."
+       "Entre Ayuntamiento y Moneda\nLa malla empieza junto a la barda norte."
       ]
      ]
     },
@@ -4055,7 +4447,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde."
+       "Lo reporté a la alcaldía Tlalpan y no hubo respuesta."
       ]
      ]
     },
@@ -4101,35 +4493,55 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-27T20:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-02T13:31:12-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T10:31:12-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-07T06:38:24-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T11:38:24-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-11T23:45:36-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T12:45:36-06:00",
+     "nota": "Materia confirmada: Otra afectación a una zona protegida.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-16T16:52:48-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T13:52:48-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-02T10:31:12-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-02T10:31:12-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "ava",
+   "visita_programada": "2026-10-16",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -4164,18 +4576,18 @@
    "fecha_recepcion_original": "2026-09-25T12:13:00-06:00",
    "folio": "SEDEMA/DEN/2026/000120-9",
    "folio_origen": "OP-2026-0519",
-   "hechos": "Construyen un edificio de cinco pisos en un predio que era jardín y no hay letrero de autorización ambiental a la vista.",
+   "hechos": "La alcaldía construye oficinas en un predio que era jardín y no hay letrero de autorización ambiental.",
    "identificacion": "anonima",
    "lat": "19.358600",
    "lon": "-99.068800",
    "materia": "impacto",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Fotografías de la obra tomadas desde la calle.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-25",
    "recepcion_hora": "12:13",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Predio con tapial de lámina verde, junto a una papelería.",
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
@@ -4278,7 +4690,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nPredio con tapial de lámina verde, junto a una papelería."
       ]
      ]
     },
@@ -4292,7 +4704,7 @@
       ],
       [
        "Hechos denunciados",
-       "Construyen un edificio de cinco pisos en un predio que era jardín y no hay letrero de autorización ambiental a la vista."
+       "La alcaldía construye oficinas en un predio que era jardín y no hay letrero de autorización ambiental."
       ],
       [
        "Temporalidad",
@@ -4318,7 +4730,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Fotografías de la obra tomadas desde la calle."
       ]
      ]
     },
@@ -4346,35 +4758,55 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-26T12:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-10-01T11:45:36-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T10:45:36-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
      "fecha": "2026-10-06T11:19:12-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-11T10:52:48-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T12:52:48-06:00",
+     "nota": "Materia confirmada: Daño a un área verde.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-16T10:26:24-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T13:26:24-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
-   "materia_confirmada": "impacto",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-10-01T10:45:36-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-10-01T10:45:36-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "areas_verdes",
+   "visita_programada": "2026-10-16",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -4422,9 +4854,9 @@
    "nombre": "Fulano",
    "nombre_estab": "Negocio Ficticio 20",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Video del humo grabado por la tarde.",
    "privacidad": "si",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Local de una planta con chimenea metálica en la azotea.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "telefono": "5500000020",
@@ -4432,7 +4864,7 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Industria o fábrica",
+   "tipo_estab": "Panadería o tortillería",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -4503,7 +4935,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nLocal de una planta con chimenea metálica en la azotea."
       ]
      ]
     },
@@ -4513,7 +4945,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Industria o fábrica · Negocio Ficticio 20"
+       "Panadería o tortillería · Negocio Ficticio 20"
       ],
       [
        "Hechos denunciados",
@@ -4539,7 +4971,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Video del humo grabado por la tarde."
       ]
      ]
     },
@@ -4571,41 +5003,61 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-25T04:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-29T13:00:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-29T10:00:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-03T22:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-08T07:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-08T12:00:00-06:00",
+     "nota": "Materia confirmada: Emisiones a la atmósfera.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-12T16:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T13:00:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-17T01:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T14:00:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-29T10:00:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-29T10:00:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "emisiones",
+   "visita_programada": "2026-10-12",
+   "visita_practicada": "2026-10-16",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -4647,7 +5099,7 @@
    "fecha_acuse": "2026-09-24T02:48:00-06:00",
    "fecha_hecho": "2026-09-15",
    "folio": "SEDEMA/DEN/2026/000122-5",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "La maquinaria de la fábrica trabaja de noche y el ruido no deja dormir a los vecinos de la calle.",
    "identificacion": "nombre",
    "lat": "19.431400",
@@ -4656,9 +5108,9 @@
    "nombre": "Mengana",
    "nombre_estab": "Negocio Ficticio 21",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Grabaciones del ruido hechas de noche.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Nave de lámina gris con portón corredizo, a media cuadra.",
    "reporto_antes": "si",
    "ruido_medicion": "si",
    "sexo_genero": "mujer",
@@ -4667,7 +5119,7 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Bodega o almacén",
+   "tipo_estab": "Industria o fábrica",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -4734,7 +5186,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nNave de lámina gris con portón corredizo, a media cuadra."
       ]
      ]
     },
@@ -4744,7 +5196,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Bodega o almacén · Negocio Ficticio 21"
+       "Industria o fábrica · Negocio Ficticio 21"
       ],
       [
        "Hechos denunciados",
@@ -4760,7 +5212,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -4774,7 +5226,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Grabaciones del ruido hechas de noche."
       ]
      ]
     },
@@ -4810,41 +5262,61 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-24T02:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-28T16:00:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-28T10:00:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-03T05:12:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T11:12:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-07T18:24:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T12:24:00-06:00",
+     "nota": "Materia confirmada: Ruido o vibraciones.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-12T07:36:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T13:36:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-16T20:48:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T14:48:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
-   "materia_confirmada": "quema",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-28T10:00:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-28T10:00:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "ruido",
+   "visita_programada": "2026-10-12",
+   "visita_practicada": "2026-10-16",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -4886,16 +5358,16 @@
    "fecha_acuse": "2026-09-22T18:36:00-06:00",
    "fecha_hecho": "2026-09-13",
    "folio": "SEDEMA/DEN/2026/000123-3",
-   "hechos": "Queman llantas y basura en un terreno baldío los fines de semana; el humo es negro y muy espeso.",
+   "hechos": "Personal de la alcaldía quema ramas y hojas secas en el patio del campamento; el humo llega a las casas.",
    "identificacion": "nombre",
    "lat": "19.351400",
    "lon": "-99.072400",
    "materia": "quema",
    "nombre": "Zutano",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Video de la quema del fin de semana.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Terreno sin barda, en la esquina, con pasto seco.",
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
@@ -4970,7 +5442,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nTerreno sin barda, en la esquina, con pasto seco."
       ]
      ]
     },
@@ -4984,7 +5456,7 @@
       ],
       [
        "Hechos denunciados",
-       "Queman llantas y basura en un terreno baldío los fines de semana; el humo es negro y muy espeso."
+       "Personal de la alcaldía quema ramas y hojas secas en el patio del campamento; el humo llega a las casas."
       ],
       [
        "Temporalidad",
@@ -5010,7 +5482,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Video de la quema del fin de semana."
       ]
      ]
     },
@@ -5042,29 +5514,49 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-22T18:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-29T22:27:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-29T10:27:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-07T02:18:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T11:18:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "acumulada",
-     "fecha": "2026-10-14T06:09:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-14T12:09:00-06:00",
+     "nota": "Es el mismo hecho que otra denuncia ya registrada.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
-   "materia_confirmada": "quema",
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-29T10:27:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-29T10:27:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": "SEDEMA/DEN/2026/000104-3",
    "marcas": []
@@ -5115,12 +5607,12 @@
    "materia": "vehiculo",
    "nombre": "Perengana",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Video del camión al salir del patio.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-20",
    "recepcion_hora": "16:41",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Patio de camiones con reja blanca, frente a una parada de autobús.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "soporte": "escrito-con-sello.pdf",
@@ -5201,7 +5693,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nPatio de camiones con reja blanca, frente a una parada de autobús."
       ]
      ]
     },
@@ -5237,7 +5729,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Video del camión al salir del patio."
       ]
      ]
     },
@@ -5269,41 +5761,61 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-21T10:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-26T10:20:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T10:20:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-01T10:16:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T11:16:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-06T10:12:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T12:12:00-06:00",
+     "nota": "Materia confirmada: Vehículo contaminante.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-11T10:08:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T13:08:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-16T10:04:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T14:04:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-25T10:20:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-25T10:20:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "vehiculo",
+   "visita_programada": "2026-10-09",
+   "visita_practicada": "2026-10-16",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -5333,7 +5845,7 @@
    "fecha_acuse": "2026-09-20T02:12:00-06:00",
    "fecha_hecho": "2026-09-11",
    "folio": "SEDEMA/DEN/2026/000125-8",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "En el verificentro aprueban autos sin revisarlos si se paga una cantidad extra en la caja.",
    "identificacion": "anonima",
    "lat": "19.435000",
@@ -5341,16 +5853,17 @@
    "materia": "verificacion",
    "nombre_estab": "Negocio Ficticio 24",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Un vecino puede contar lo que le cobraron.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Entrada con techo verde y dos carriles para autos.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Tienda, abarrotes u otro comercio",
+   "tipo_estab": "Otro",
+   "tipo_estab_otro": "Verificentro",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -5417,7 +5930,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nEntrada con techo verde y dos carriles para autos."
       ]
      ]
     },
@@ -5427,7 +5940,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Tienda, abarrotes u otro comercio · Negocio Ficticio 24"
+       "Otro: Verificentro · Negocio Ficticio 24"
       ],
       [
        "Hechos denunciados",
@@ -5443,7 +5956,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -5457,7 +5970,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Un vecino puede contar lo que le cobraron."
       ]
      ]
     },
@@ -5485,47 +5998,67 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-20T02:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-24T13:36:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-24T10:36:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-29T01:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-29T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-03T12:24:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T12:24:00-06:00",
+     "nota": "Materia confirmada: Verificentro irregular.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-07T23:48:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T13:48:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-12T11:12:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T14:12:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-16T22:36:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T15:36:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-124.",
+     "persona": "Persona de atención A (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-24T10:36:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-24T10:36:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "verificacion",
+   "visita_programada": "2026-10-07",
+   "visita_practicada": "2026-10-12",
+   "expediente": "EXP-PRUEBA-124",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -5539,7 +6072,6 @@
    "alcaldia_dir": "Iztapalapa",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Pérez",
-   "autoridad_denunciada": "Iztapalapa",
    "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
@@ -5575,18 +6107,17 @@
    "nombre": "Mengano",
    "nombre_estab": "Negocio Ficticio 25",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Una de las bolsas que entregan y el recibo de compra.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Local con toldo azul, a un lado de la farmacia.",
    "reporto_antes": "no",
-   "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
    "telefono": "5500000025",
    "temporalidad": "unico",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
-   "tipo_denunciado": "gobierno",
-   "tipo_estab": "Panadería o tortillería",
+   "tipo_denunciado": "empresa",
+   "tipo_estab": "Tienda, abarrotes u otro comercio",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -5615,7 +6146,7 @@
    }
   ],
   "acuse": {
-   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
+   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
    "bloques": [
     {
      "id": "materia",
@@ -5653,7 +6184,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nLocal con toldo azul, a un lado de la farmacia."
       ]
      ]
     },
@@ -5663,7 +6194,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Panadería o tortillería · Negocio Ficticio 25"
+       "Tienda, abarrotes u otro comercio · Negocio Ficticio 25"
       ],
       [
        "Hechos denunciados",
@@ -5675,11 +6206,7 @@
       ],
       [
        "A quién se denuncia",
-       "Una autoridad de gobierno · Iztapalapa"
-      ],
-      [
-       "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Una empresa o negocio"
       ]
      ]
     },
@@ -5693,7 +6220,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Una de las bolsas que entregan y el recibo de compra."
       ]
      ]
     },
@@ -5725,47 +6252,67 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-18T18:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
      "fecha": "2026-09-23T10:00:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-28T02:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-28T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-02T18:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T12:00:00-06:00",
+     "nota": "Materia confirmada: Plásticos de un solo uso.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-07T10:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T13:00:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-12T02:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-12T14:00:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-16T18:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T15:00:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-125.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-23T10:00:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-23T10:00:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "plasticos",
+   "visita_programada": "2026-10-07",
+   "visita_practicada": "2026-10-12",
+   "expediente": "EXP-PRUEBA-125",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -5809,7 +6356,7 @@
    "fecha_recepcion_original": "2026-09-16T11:02:00-06:00",
    "folio": "SEDEMA/DEN/2026/000127-4",
    "folio_origen": "OP-2026-0526",
-   "hechos": "El restaurante saca su basura sin separar a la banqueta desde la noche anterior a la recolección.",
+   "hechos": "El negocio saca su basura sin separar a la banqueta desde la noche anterior a la recolección.",
    "identificacion": "nombre",
    "lat": "19.387600",
    "lon": "-99.060000",
@@ -5817,12 +6364,12 @@
    "nombre": "Zutana",
    "nombre_estab": "Negocio Ficticio 26",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Fotografías de las bolsas en la banqueta.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-16",
    "recepcion_hora": "11:02",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Local con cortina metálica gris; las bolsas quedan junto al poste.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "soporte": "correo-recibido.pdf",
@@ -5832,7 +6379,7 @@
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
    "tipo_estab": "Otro",
-   "tipo_estab_otro": "Taller de pruebas",
+   "tipo_estab_otro": "Comedor de prueba",
    "ubicacion_origen": "punto"
   },
   "archivos": [
@@ -5927,7 +6474,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nLocal con cortina metálica gris; las bolsas quedan junto al poste."
       ]
      ]
     },
@@ -5937,11 +6484,11 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Otro: Taller de pruebas · Negocio Ficticio 26"
+       "Otro: Comedor de prueba · Negocio Ficticio 26"
       ],
       [
        "Hechos denunciados",
-       "El restaurante saca su basura sin separar a la banqueta desde la noche anterior a la recolección."
+       "El negocio saca su basura sin separar a la banqueta desde la noche anterior a la recolección."
       ],
       [
        "Temporalidad",
@@ -5963,7 +6510,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Fotografías de las bolsas en la banqueta."
       ]
      ]
     },
@@ -5995,47 +6542,67 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-17T09:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-22T06:24:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-22T10:24:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-27T03:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-01T23:36:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T12:36:00-06:00",
+     "nota": "Materia confirmada: Residuos de un establecimiento.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-06T20:12:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T13:12:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-11T16:48:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T14:48:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-16T13:24:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T15:24:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-126.",
+     "persona": "Persona de atención A (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-22T10:24:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-22T10:24:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "rsu",
+   "visita_programada": "2026-10-06",
+   "visita_practicada": "2026-10-09",
+   "expediente": "EXP-PRUEBA-126",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -6077,7 +6644,7 @@
    "fecha_acuse": "2026-09-16T01:36:00-06:00",
    "fecha_hecho": "2026-09-07",
    "folio": "SEDEMA/DEN/2026/000128-2",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "Del local sale agua jabonosa con olor a químico directo a la coladera de la calle cada mañana.",
    "identificacion": "nombre",
    "lat": "19.427800",
@@ -6086,9 +6653,9 @@
    "nombre": "Perengano",
    "nombre_estab": "Negocio Ficticio 27",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías de la espuma en la coladera.",
    "privacidad": "si",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Local con cortina blanca; la coladera está justo enfrente.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
    "telefono": "5500000027",
@@ -6163,7 +6730,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nLocal con cortina blanca; la coladera está justo enfrente."
       ]
      ]
     },
@@ -6189,7 +6756,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -6203,7 +6770,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías de la espuma en la coladera."
       ]
      ]
     },
@@ -6235,47 +6802,67 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-16T01:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-21T02:48:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-21T10:48:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-26T04:00:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T11:00:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-10-01T05:12:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T12:12:00-06:00",
+     "nota": "Materia confirmada: Descargas al drenaje.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-06T06:24:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T13:24:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-11T07:36:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T14:36:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-16T08:48:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T15:48:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-127.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-21T10:48:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-21T10:48:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "descargas",
+   "visita_programada": "2026-10-06",
+   "visita_practicada": "2026-10-09",
+   "expediente": "EXP-PRUEBA-127",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -6289,7 +6876,6 @@
    "alcaldia_dir": "Iztapalapa",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Gómez",
-   "autoridad_denunciada": "Iztapalapa",
    "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
@@ -6317,7 +6903,7 @@
    "fecha_acuse": "2026-09-15T00:24:00-06:00",
    "fecha_hecho": "2026-09-06",
    "folio": "SEDEMA/DEN/2026/000129-0",
-   "hechos": "La obra deja escombro y costales de cemento roto en la banqueta y nadie los recoge.",
+   "hechos": "La obra de remodelación del negocio deja escombro y costales de cemento roto en la banqueta.",
    "identificacion": "nombre",
    "lat": "19.358600",
    "lon": "-99.068800",
@@ -6325,18 +6911,17 @@
    "nombre": "Fulano",
    "nombre_estab": "Negocio Ficticio 28",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Fotografías del escombro en la banqueta.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Local en obra, con andamios en la fachada.",
    "reporto_antes": "no",
-   "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
    "telefono": "5500000028",
    "temporalidad": "unico",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
-   "tipo_denunciado": "gobierno",
-   "tipo_estab": "Gasolinera o estación de servicio",
+   "tipo_denunciado": "empresa",
+   "tipo_estab": "Obra en construcción o demolición",
    "ubicacion_origen": "punto",
    "verificacion": "si"
   },
@@ -6365,7 +6950,7 @@
    }
   ],
   "acuse": {
-   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
+   "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
    "bloques": [
     {
      "id": "materia",
@@ -6403,7 +6988,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nLocal en obra, con andamios en la fachada."
       ]
      ]
     },
@@ -6413,11 +6998,11 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Gasolinera o estación de servicio · Negocio Ficticio 28"
+       "Obra en construcción o demolición · Negocio Ficticio 28"
       ],
       [
        "Hechos denunciados",
-       "La obra deja escombro y costales de cemento roto en la banqueta y nadie los recoge."
+       "La obra de remodelación del negocio deja escombro y costales de cemento roto en la banqueta."
       ],
       [
        "Temporalidad",
@@ -6425,11 +7010,7 @@
       ],
       [
        "A quién se denuncia",
-       "Una autoridad de gobierno · Iztapalapa"
-      ],
-      [
-       "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Una empresa o negocio"
       ]
      ]
     },
@@ -6443,7 +7024,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Fotografías del escombro en la banqueta."
       ]
      ]
     },
@@ -6468,36 +7049,80 @@
    ]
   },
   "tramite": {
-   "estado": "recomendacion",
+   "estado": "resuelta",
    "area_actual": "DGIVA",
    "asignado": "Persona de atención A (DGIVA)",
    "historial": [
     {
      "estado": "recibida",
      "fecha": "2026-09-15T00:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-24T02:48:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-18T10:36:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-10-03T05:12:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-24T11:48:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
-     "estado": "recomendacion",
-     "fecha": "2026-10-12T07:36:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "estado": "admitida",
+     "fecha": "2026-09-28T12:00:00-06:00",
+     "nota": "Materia confirmada: Residuos de la construcción.",
+     "persona": "Persona de atención A (DGIVA)"
+    },
+    {
+     "estado": "visita_programada",
+     "fecha": "2026-10-02T13:12:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
+    },
+    {
+     "estado": "visita_practicada",
+     "fecha": "2026-10-07T14:24:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
+    },
+    {
+     "estado": "en_procedimiento",
+     "fecha": "2026-10-12T15:36:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-128.",
+     "persona": "Persona de atención A (DGIVA)"
+    },
+    {
+     "estado": "resuelta",
+     "fecha": "2026-10-16T16:48:00-06:00",
+     "nota": "Sentido: No se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-18T10:36:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-18T10:36:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "construccion",
+   "visita_programada": "2026-10-02",
+   "visita_practicada": "2026-10-07",
+   "expediente": "EXP-PRUEBA-128",
+   "sentido": "No se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -6536,9 +7161,9 @@
    "lon": "-99.252281",
    "materia": "cascajo",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Fotografías de los montones de cascajo.",
    "privacidad": "si",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Al final de la calle, donde empieza la barranca.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "temporalidad": "recurrente",
@@ -6588,7 +7213,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nAl final de la calle, donde empieza la barranca."
       ]
      ]
     },
@@ -6620,7 +7245,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Fotografías de los montones de cascajo."
       ]
      ]
     },
@@ -6648,54 +7273,85 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-13T16:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-18T09:25:30-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-18T10:25:30-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-23T02:39:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-23T11:39:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-09-27T19:52:30-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T12:52:30-06:00",
+     "nota": "Materia confirmada: Depósito de residuos de la construcción.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
      "fecha": "2026-10-02T13:06:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-07T06:19:30-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T14:19:30-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-11T23:33:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T15:33:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-129.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "resuelta",
      "fecha": "2026-10-16T16:46:30-06:00",
+     "nota": "Sentido: Se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
+    },
+    {
+     "estado": "resuelta",
+     "fecha": "2026-10-17T16:46:30-06:00",
      "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "hecho": "Intento de notificación",
+     "nota": "El correo rebotó."
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-18T10:25:30-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-18T10:25:30-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "cascajo",
-   "notificacion": null,
+   "visita_programada": "2026-10-02",
+   "visita_practicada": "2026-10-07",
+   "expediente": "EXP-PRUEBA-129",
+   "sentido": "Se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
+   "notificacion": {
+    "medio": "correo",
+    "fecha": "2026-10-17T16:46:30-06:00",
+    "resultado": "rebotado"
+   },
    "acumulada_en": null,
    "marcas": []
   }
@@ -6739,7 +7395,7 @@
    "fecha_recepcion_original": "2026-09-11T15:30:00-06:00",
    "folio": "SEDEMA/DEN/2026/000131-6",
    "folio_origen": "OP-2026-0530",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "Cortaron tres árboles grandes del camellón sin poner aviso ni explicar el motivo.",
    "identificacion": "nombre",
    "lat": "19.431400",
@@ -6747,12 +7403,12 @@
    "materia": "arbolado",
    "nombre": "Zutano",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Fotografías de los tocones.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-11",
    "recepcion_hora": "15:30",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "En el camellón, frente a una escuela; quedan los tocones.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -6856,7 +7512,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nEn el camellón, frente a una escuela; quedan los tocones."
       ]
      ]
     },
@@ -6886,7 +7542,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -6900,7 +7556,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Fotografías de los tocones."
       ]
      ]
     },
@@ -6932,53 +7588,73 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-12T08:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-17T05:15:00-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-17T10:15:00-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-22T02:30:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-22T11:30:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-09-26T23:45:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T12:45:00-06:00",
+     "nota": "Materia confirmada: Daño a arbolado urbano.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-01T21:00:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T13:00:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-06T18:15:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T14:15:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-11T15:30:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T15:30:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-130.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2026-10-16T12:45:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T16:45:00-06:00",
+     "nota": "Sentido: No se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-17T10:15:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-17T10:15:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "arbolado",
+   "visita_programada": "2026-10-01",
+   "visita_practicada": "2026-10-06",
+   "expediente": "EXP-PRUEBA-130",
+   "sentido": "No se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -7020,16 +7696,16 @@
    "fecha_acuse": "2026-09-10T23:48:00-06:00",
    "fecha_hecho": "2026-09-01",
    "folio": "SEDEMA/DEN/2026/000132-4",
-   "hechos": "Están pavimentando el jardín del parque para hacer un estacionamiento de autos.",
+   "hechos": "La alcaldía está pavimentando el jardín del parque para hacer un estacionamiento de autos.",
    "identificacion": "nombre",
    "lat": "19.351400",
    "lon": "-99.072400",
    "materia": "areas_verdes",
    "nombre": "Perengana",
    "num_ext": "1200",
-   "otras_pruebas": "Fotografías de los tocones y de la lona de la obra.",
+   "otras_pruebas": "Fotografías del jardín antes y después.",
    "privacidad": "si",
-   "referencias": "Quedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio.",
+   "referencias": "Por la entrada principal del parque, junto a los juegos.",
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
@@ -7104,7 +7780,7 @@
       ],
       [
        "Referencias",
-       "Entre 5 de Mayo y 16 de Septiembre\nQuedan los tocones de los doce árboles en el camellón, frente a una tienda de autoservicio."
+       "Entre 5 de Mayo y 16 de Septiembre\nPor la entrada principal del parque, junto a los juegos."
       ]
      ]
     },
@@ -7118,7 +7794,7 @@
       ],
       [
        "Hechos denunciados",
-       "Están pavimentando el jardín del parque para hacer un estacionamiento de autos."
+       "La alcaldía está pavimentando el jardín del parque para hacer un estacionamiento de autos."
       ],
       [
        "Temporalidad",
@@ -7144,7 +7820,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los tocones y de la lona de la obra."
+       "Fotografías del jardín antes y después."
       ]
      ]
     },
@@ -7176,53 +7852,73 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-10T23:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-16T01:04:30-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-16T10:04:30-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-21T02:21:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-21T11:21:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-09-26T03:37:30-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T12:37:30-06:00",
+     "nota": "Materia confirmada: Daño a un área verde.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-10-01T04:54:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T13:54:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-06T06:10:30-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T14:10:30-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-11T07:27:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T15:27:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-131.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2026-10-16T08:43:30-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T16:43:30-06:00",
+     "nota": "Sentido: Se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-16T10:04:30-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-16T10:04:30-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "areas_verdes",
+   "visita_programada": "2026-10-01",
+   "visita_practicada": "2026-10-06",
+   "expediente": "EXP-PRUEBA-131",
+   "sentido": "Se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -7266,9 +7962,9 @@
    "materia": "tala",
    "nombre": "Fulana",
    "nombre_lugar": "Desierto de los Leones",
-   "otras_pruebas": "Puedo acompañar al personal al sitio.",
+   "otras_pruebas": "Video en el que se oye la motosierra.",
    "privacidad": "si",
-   "referencias": "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida.",
+   "referencias": "Por la vereda que sube desde la entrada, a unos diez minutos a pie.",
    "remite_a": "PROFEPA",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
@@ -7338,7 +8034,7 @@
       ],
       [
        "Referencias",
-       "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida."
+       "Por la vereda que sube desde la entrada, a unos diez minutos a pie."
       ]
      ]
     },
@@ -7374,7 +8070,7 @@
       ],
       [
        "Otras pruebas",
-       "Puedo acompañar al personal al sitio."
+       "Video en el que se oye la motosierra."
       ]
      ]
     },
@@ -7406,30 +8102,61 @@
     {
      "estado": "recibida",
      "fecha": "2025-09-10T15:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2025-09-21T02:12:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-19T10:12:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2025-10-01T12:48:00-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-01T11:48:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "remitida",
-     "fecha": "2025-10-11T23:24:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-10T12:24:00-06:00",
+     "nota": "A la PROFEPA, con el oficio OFICIO-PRUEBA-132.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
+    },
+    {
+     "estado": "remitida",
+     "fecha": "2025-10-11T12:24:00-06:00",
+     "persona": "Persona de atención A (DGCORENADR)",
+     "hecho": "Resultado notificado",
+     "nota": "Entregado en el domicilio."
     }
    ],
-   "materia_confirmada": "tala",
-   "notificacion": null,
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2025-09-19T10:12:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2025-09-19T10:12:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "PROFEPA",
+   "oficio": "OFICIO-PRUEBA-132",
+   "notificacion": {
+    "medio": "domicilio",
+    "fecha": "2025-10-11T12:24:00-06:00",
+    "resultado": "entregado"
+   },
    "acumulada_en": null,
    "marcas": []
   }
@@ -7473,7 +8200,7 @@
    "fecha_recepcion_original": "2026-09-07T10:51:00-06:00",
    "folio": "SEDEMA/DEN/2026/000134-0",
    "folio_origen": "OP-2026-0533",
-   "gestiones": "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde.",
+   "gestiones": "Lo reporté a la alcaldía Tlalpan y no hubo respuesta.",
    "hechos": "Rellenaron con tierra el canal que corría junto a las parcelas y el agua ya no pasa.",
    "identificacion": "nombre",
    "lat": "19.296390",
@@ -7481,12 +8208,12 @@
    "materia": "agua_zona",
    "nombre": "Mengano",
    "num_ext": "S/N",
-   "otras_pruebas": "Fotografías de la malla y del letrero con el cobro.",
+   "otras_pruebas": "Fotografías del canal antes y después del relleno.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-07",
    "recepcion_hora": "10:51",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "En la parte alta del parque, junto a la barda norte, pasando la zona de juegos.",
+   "referencias": "Junto al puente peatonal; se ve la tierra recién puesta.",
    "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "mujer",
@@ -7590,7 +8317,7 @@
       ],
       [
        "Referencias",
-       "Entre Ayuntamiento y Moneda\nEn la parte alta del parque, junto a la barda norte, pasando la zona de juegos."
+       "Entre Ayuntamiento y Moneda\nJunto al puente peatonal; se ve la tierra recién puesta."
       ]
      ]
     },
@@ -7620,7 +8347,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo informé a la administración del parque el 25 de agosto; me dijeron que no les corresponde."
+       "Lo reporté a la alcaldía Tlalpan y no hubo respuesta."
       ]
      ]
     },
@@ -7634,7 +8361,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la malla y del letrero con el cobro."
+       "Fotografías del canal antes y después del relleno."
       ]
      ]
     },
@@ -7666,62 +8393,82 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-08T07:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-13T02:21:20-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-11T10:21:20-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-17T21:18:40-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-17T11:18:40-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-09-22T16:16:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-22T12:16:00-06:00",
+     "nota": "Materia confirmada: Afectación a un cuerpo de agua.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-09-27T11:13:20-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T13:13:20-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-02T06:10:40-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-02T14:10:40-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-07T01:08:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-07T15:08:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-133.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2026-10-11T20:05:20-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T16:05:20-06:00",
+     "nota": "Sentido: Se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "notificada",
-     "fecha": "2026-10-16T15:02:40-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T09:02:40-06:00",
+     "nota": "Resultado entregado en el domicilio.",
+     "persona": "Persona de atención B (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2026-09-11T10:21:20-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2026-09-11T10:21:20-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "agua_zona",
+   "visita_programada": "2026-09-25",
+   "visita_practicada": "2026-10-02",
+   "expediente": "EXP-PRUEBA-133",
+   "sentido": "Se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": {
     "medio": "domicilio",
-    "fecha": "2026-10-16T15:02:40-06:00",
+    "fecha": "2026-10-16T09:02:40-06:00",
     "resultado": "entregado"
    },
    "acumulada_en": null,
@@ -7755,18 +8502,17 @@
    "fecha_acuse": "2025-09-07T23:12:00-06:00",
    "fecha_hecho": "2025-09-01",
    "folio": "SEDEMA/DEN/2025/000135-9",
-   "gestiones": "Lo reporté a la alcaldía Coyoacán el 14 de septiembre y no hubo respuesta.",
    "hechos": "Levantan casas de block en una zona que antes era bosque; cada semana aparece una nueva.",
    "identificacion": "anonima",
    "lat": "19.354350",
    "lon": "-99.171610",
    "materia": "asentamiento",
    "num_ext": "150",
-   "otras_pruebas": "Fotografías de los árboles derribados tomadas desde la calle.",
+   "otras_pruebas": "Fotografías de las casas nuevas.",
    "privacidad": "si",
-   "referencias": "Casona con portón de madera; la obra se ve desde la calle por encima de la barda.",
+   "referencias": "Se llega por el camino de terracería; las casas quedan entre los árboles.",
    "remite_a": "PROFEPA",
-   "reporto_antes": "si",
+   "reporto_antes": "no",
    "sexo_genero": "mujer",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
@@ -7838,7 +8584,7 @@
       ],
       [
        "Referencias",
-       "Entre Fresno y Encino\nCasona con portón de madera; la obra se ve desde la calle por encima de la barda."
+       "Entre Fresno y Encino\nSe llega por el camino de terracería; las casas quedan entre los árboles."
       ]
      ]
     },
@@ -7861,10 +8607,6 @@
       [
        "A quién se denuncia",
        "Una persona"
-      ],
-      [
-       "Gestiones previas",
-       "Lo reporté a la alcaldía Coyoacán el 14 de septiembre y no hubo respuesta."
       ]
      ]
     },
@@ -7878,7 +8620,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de los árboles derribados tomadas desde la calle."
+       "Fotografías de las casas nuevas."
       ]
      ]
     },
@@ -7906,30 +8648,61 @@
     {
      "estado": "recibida",
      "fecha": "2025-09-07T23:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2025-09-19T01:54:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-19T10:54:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2025-09-30T04:36:00-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-30T11:36:00-06:00",
+     "nota": "Asignada a Persona de atención A (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "remitida",
-     "fecha": "2025-10-11T07:18:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-10T12:18:00-06:00",
+     "nota": "A la PROFEPA, con el oficio OFICIO-PRUEBA-134.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
+    },
+    {
+     "estado": "remitida",
+     "fecha": "2025-10-11T12:18:00-06:00",
+     "persona": "Persona de atención A (DGCORENADR)",
+     "hecho": "Resultado notificado",
+     "nota": "Entregado en el correo."
     }
    ],
-   "materia_confirmada": "asentamiento",
-   "notificacion": null,
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2025-09-19T10:54:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2025-09-19T10:54:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "PROFEPA",
+   "oficio": "OFICIO-PRUEBA-134",
+   "notificacion": {
+    "medio": "correo",
+    "fecha": "2025-10-11T12:18:00-06:00",
+    "resultado": "entregado"
+   },
    "acumulada_en": null,
    "marcas": []
   }
@@ -7963,7 +8736,6 @@
    "fecha_acuse": "2026-09-05T22:00:00-06:00",
    "fecha_hecho": "2026-09-01",
    "folio": "SEDEMA/DEN/2026/000136-5",
-   "gestiones": "Lo comenté a los guardabosques de la caseta de la puerta 3 el 12 de septiembre. Dijeron que darían aviso, pero siguió ocurriendo.",
    "hechos": "Una máquina retroexcavadora está quitando la tierra del cerro y la cargan en camiones.",
    "identificacion": "nombre",
    "lat": "19.291400",
@@ -7971,10 +8743,10 @@
    "materia": "terraceos",
    "nombre": "Perengano",
    "nombre_lugar": "Bosque de Tlalpan",
-   "otras_pruebas": "Tengo un video de dos minutos en el que se oye la motosierra; puedo entregarlo si me lo piden.",
+   "otras_pruebas": "Video de la máquina trabajando.",
    "privacidad": "si",
-   "referencias": "Se entra por la puerta 3, sobre Camino a Santa Teresa. A unos 200 metros del estacionamiento, subiendo por la vereda de la derecha, junto a los tanques de agua.",
-   "reporto_antes": "si",
+   "referencias": "Al final del camino de terracería; se ve el corte en el cerro.",
+   "reporto_antes": "no",
    "sexo_genero": "mujer",
    "telefono": "5500000035",
    "temporalidad": "recurrente",
@@ -8019,7 +8791,7 @@
       ],
       [
        "Referencias",
-       "Se entra por la puerta 3, sobre Camino a Santa Teresa. A unos 200 metros del estacionamiento, subiendo por la vereda de la derecha, junto a los tanques de agua."
+       "Al final del camino de terracería; se ve el corte en el cerro."
       ]
      ]
     },
@@ -8042,10 +8814,6 @@
       [
        "A quién se denuncia",
        "Una persona"
-      ],
-      [
-       "Gestiones previas",
-       "Lo comenté a los guardabosques de la caseta de la puerta 3 el 12 de septiembre. Dijeron que darían aviso, pero siguió ocurriendo."
       ]
      ]
     },
@@ -8055,7 +8823,7 @@
      "filas": [
       [
        "Otras pruebas",
-       "Tengo un video de dos minutos en el que se oye la motosierra; puedo entregarlo si me lo piden."
+       "Video de la máquina trabajando."
       ]
      ]
     },
@@ -8087,62 +8855,82 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-05T22:00:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-10T23:20:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-10T10:20:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-16T00:40:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-16T11:40:00-06:00",
+     "nota": "Asignada a Persona de atención B (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "admitida",
-     "fecha": "2026-09-21T02:00:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-21T12:00:00-06:00",
+     "nota": "Materia confirmada: Remoción de tierra o vegetación.",
+     "persona": "Persona de atención B (DGCORENADR)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2026-09-26T03:20:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T13:20:00-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGCORENADR)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2026-10-01T04:40:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-01T14:40:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGCORENADR)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2026-10-06T06:00:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-06T15:00:00-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-135.",
+     "persona": "Persona de atención B (DGCORENADR)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2026-10-11T07:20:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-09T16:20:00-06:00",
+     "nota": "Sentido: Se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "notificada",
-     "fecha": "2026-10-16T08:40:00-06:00",
-     "persona": "Persona de atención B (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-10-16T09:40:00-06:00",
+     "nota": "Resultado entregado en el domicilio.",
+     "persona": "Persona de atención B (DGCORENADR)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-09-10T10:20:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-09-10T10:20:00-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "terraceos",
+   "visita_programada": "2026-09-25",
+   "visita_practicada": "2026-10-01",
+   "expediente": "EXP-PRUEBA-135",
+   "sentido": "Se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": {
     "medio": "domicilio",
-    "fecha": "2026-10-16T08:40:00-06:00",
+    "fecha": "2026-10-16T09:40:00-06:00",
     "resultado": "entregado"
    },
    "acumulada_en": null,
@@ -8181,6 +8969,7 @@
    "fecha_acuse": "2025-09-05T13:48:00-06:00",
    "fecha_hecho": "2025-09-01",
    "folio": "SEDEMA/DEN/2025/000137-5",
+   "gestiones": "Lo reporté a la alcaldía Milpa Alta y no hubo respuesta.",
    "hechos": "En las parcelas rocían un plaguicida de olor muy fuerte que mata a los peces del canal.",
    "identificacion": "nombre",
    "lat": "19.205200",
@@ -8188,10 +8977,10 @@
    "materia": "agroquimicos",
    "nombre": "Fulano",
    "num_ext": "S/N",
-   "otras_pruebas": "Puedo señalar en el mapa la brecha por donde sacan la madera.",
+   "otras_pruebas": "Fotografías de los peces muertos en el canal.",
    "privacidad": "si",
-   "referencias": "A kilómetro y medio del panteón, por la brecha que sube al monte. Hay un claro grande a la derecha.",
-   "reporto_antes": "no",
+   "referencias": "Parcelas junto al canal, después del segundo puente.",
+   "reporto_antes": "si",
    "resp_senas": "Dos personas en una camioneta blanca, entre semana por la mañana.",
    "sexo_genero": "hombre",
    "telefono": "5500000036",
@@ -8265,7 +9054,7 @@
       ],
       [
        "Referencias",
-       "Entre Juárez y Morelos\nA kilómetro y medio del panteón, por la brecha que sube al monte. Hay un claro grande a la derecha."
+       "Entre Juárez y Morelos\nParcelas junto al canal, después del segundo puente."
       ]
      ]
     },
@@ -8292,6 +9081,10 @@
       [
        "Datos del responsable",
        "Dos personas en una camioneta blanca, entre semana por la mañana."
+      ],
+      [
+       "Gestiones previas",
+       "Lo reporté a la alcaldía Milpa Alta y no hubo respuesta."
       ]
      ]
     },
@@ -8305,7 +9098,7 @@
       ],
       [
        "Otras pruebas",
-       "Puedo señalar en el mapa la brecha por donde sacan la madera."
+       "Fotografías de los peces muertos en el canal."
       ]
      ]
     },
@@ -8337,68 +9130,88 @@
     {
      "estado": "recibida",
      "fecha": "2025-09-05T13:48:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2025-09-10T06:13:12-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-10T10:13:12-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2025-09-14T22:38:24-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-12T11:38:24-06:00",
+     "nota": "Asignada a Persona de atención A (DGCORENADR).",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "admitida",
-     "fecha": "2025-09-19T15:03:36-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-19T12:03:36-06:00",
+     "nota": "Materia confirmada: Uso de agroquímicos prohibidos.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2025-09-24T07:28:48-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-24T13:28:48-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2025-09-28T23:54:00-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-26T14:54:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2025-10-03T16:19:12-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-03T15:19:12-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-136.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2025-10-08T08:44:24-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-08T16:44:24-06:00",
+     "nota": "Sentido: No se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     },
     {
      "estado": "notificada",
-     "fecha": "2025-10-13T01:09:36-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-13T09:09:36-06:00",
+     "nota": "Resultado entregado en el domicilio.",
+     "persona": "Persona de atención A (DGCORENADR)"
     },
     {
      "estado": "concluida",
-     "fecha": "2025-10-17T17:34:48-06:00",
-     "persona": "Persona de atención A (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-17T10:34:48-06:00",
+     "nota": "Cierre del expediente.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2025-09-10T10:13:12-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2025-09-10T10:13:12-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "agroquimicos",
+   "visita_programada": "2025-09-24",
+   "visita_practicada": "2025-09-26",
+   "expediente": "EXP-PRUEBA-136",
+   "sentido": "No se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": {
     "medio": "domicilio",
-    "fecha": "2025-10-17T17:34:48-06:00",
+    "fecha": "2025-10-13T09:09:36-06:00",
     "resultado": "entregado"
    },
    "acumulada_en": null,
@@ -8446,12 +9259,12 @@
    "materia": "ava",
    "nombre": "Mengana",
    "nombre_lugar": "Desierto de los Leones",
-   "otras_pruebas": "Puedo acompañar al personal al sitio.",
+   "otras_pruebas": "Fotografías de la malla y del letrero con el cobro.",
    "privacidad": "si",
    "recepcion_fecha": "2026-09-02",
    "recepcion_hora": "14:19",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida.",
+   "referencias": "La malla empieza junto a la barda norte.",
    "remite_a": "PROFEPA",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
@@ -8550,7 +9363,7 @@
       ],
       [
        "Referencias",
-       "Sobre el camino que va del ex convento hacia Cruz Blanca, a la izquierda, unos 800 metros después del último puesto de comida."
+       "La malla empieza junto a la barda norte."
       ]
      ]
     },
@@ -8586,7 +9399,7 @@
       ],
       [
        "Otras pruebas",
-       "Puedo acompañar al personal al sitio."
+       "Fotografías de la malla y del letrero con el cobro."
       ]
      ]
     },
@@ -8618,17 +9431,37 @@
     {
      "estado": "recibida",
      "fecha": "2026-09-03T05:36:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-27T07:48:00-06:00",
-     "persona": "Coordinación de prueba (DGCORENADR)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2026-09-25T10:48:00-06:00",
+     "nota": "Turnada a la DGCORENADR y recibida.",
+     "persona": "Coordinación de prueba (DGCORENADR)"
     }
    ],
-   "materia_confirmada": "ava",
+   "turnos": [
+    {
+     "area": "DGCORENADR",
+     "origen": "DGCORENADR",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGCORENADR)",
+     "turnado_en": "2026-09-25T10:48:00-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGCORENADR)",
+     "recibido_en": "2026-09-25T10:48:00-06:00"
+    }
+   ],
+   "por_resolver": false,
+   "materia_confirmada": "",
+   "visita_programada": "",
+   "visita_practicada": "",
+   "expediente": "",
+   "sentido": "",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": null,
    "acumulada_en": null,
    "marcas": []
@@ -8675,9 +9508,9 @@
    "materia": "impacto",
    "nombre": "Zutano",
    "num_ext": "27",
-   "otras_pruebas": "Fotografías de la espuma en la coladera.",
+   "otras_pruebas": "Fotografías de la obra tomadas desde la calle.",
    "privacidad": "si",
-   "referencias": "Local con cortina blanca y garrafones apilados en la entrada.",
+   "referencias": "Predio con tapial de lámina verde, junto a una papelería.",
    "reporto_antes": "no",
    "sexo_genero": "hombre",
    "telefono": "5500000038",
@@ -8751,7 +9584,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle 4 y la calle 6\nLocal con cortina blanca y garrafones apilados en la entrada."
+       "Entre la calle 4 y la calle 6\nPredio con tapial de lámina verde, junto a una papelería."
       ]
      ]
     },
@@ -8787,7 +9620,7 @@
       ],
       [
        "Otras pruebas",
-       "Fotografías de la espuma en la coladera."
+       "Fotografías de la obra tomadas desde la calle."
       ]
      ]
     },
@@ -8819,68 +9652,88 @@
     {
      "estado": "recibida",
      "fecha": "2025-09-02T21:24:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por el formulario en línea."
+     "nota": "Ingresó por el formulario en línea.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2025-09-07T20:15:36-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-05T10:15:36-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2025-09-12T19:07:12-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-12T11:07:12-06:00",
+     "nota": "Asignada a Persona de atención A (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2025-09-17T17:58:48-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-17T12:58:48-06:00",
+     "nota": "Materia confirmada: Impacto ambiental de una obra.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2025-09-22T16:50:24-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-22T13:50:24-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2025-09-27T15:42:00-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-26T14:42:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2025-10-02T14:33:36-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-02T15:33:36-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-138.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2025-10-07T13:25:12-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-07T16:25:12-06:00",
+     "nota": "Sentido: No se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "notificada",
-     "fecha": "2025-10-12T12:16:48-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-10T09:16:48-06:00",
+     "nota": "Resultado entregado en el domicilio.",
+     "persona": "Persona de atención A (DGIVA)"
     },
     {
      "estado": "concluida",
-     "fecha": "2025-10-17T11:08:24-06:00",
-     "persona": "Persona de atención A (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-17T10:08:24-06:00",
+     "nota": "Cierre del expediente.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2025-09-05T10:15:36-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2025-09-05T10:15:36-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "impacto",
+   "visita_programada": "2025-09-22",
+   "visita_practicada": "2025-09-26",
+   "expediente": "EXP-PRUEBA-138",
+   "sentido": "No se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": {
     "medio": "domicilio",
-    "fecha": "2025-10-17T11:08:24-06:00",
+    "fecha": "2025-10-10T09:16:48-06:00",
     "resultado": "entregado"
    },
    "acumulada_en": null,
@@ -8914,7 +9767,7 @@
    "fecha_recepcion_original": "2025-08-31T16:33:00-06:00",
    "folio": "SEDEMA/DEN/2025/000140-9",
    "folio_origen": "OP-2025-0539",
-   "gestiones": "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino.",
+   "gestiones": "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta.",
    "hechos": "De la chimenea del negocio sale humo gris todas las tardes y el olor llega a las casas de la cuadra.",
    "identificacion": "anonima",
    "lat": "19.431400",
@@ -8922,12 +9775,12 @@
    "materia": "emisiones",
    "nombre_estab": "Negocio Ficticio 39",
    "num_ext": "440",
-   "otras_pruebas": "Los vecinos de los dos edificios pueden dar testimonio.",
+   "otras_pruebas": "Video del humo grabado por la tarde.",
    "privacidad": "si",
    "recepcion_fecha": "2025-08-31",
    "recepcion_hora": "16:33",
    "recibio": "Persona de Oficialía de prueba",
-   "referencias": "Portón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta.",
+   "referencias": "Local de una planta con chimenea metálica en la azotea.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
    "soporte": "acta-de-comparecencia.pdf",
@@ -8935,7 +9788,7 @@
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
    "tipo_denunciado": "empresa",
-   "tipo_estab": "Bodega o almacén",
+   "tipo_estab": "Panadería o tortillería",
    "ubicacion_origen": "punto"
   },
   "archivos": [
@@ -9030,7 +9883,7 @@
       ],
       [
        "Referencias",
-       "Entre la calle Morelos y la calle Hidalgo\nPortón gris con letrero rojo. Los coches que pintan quedan estacionados sobre la banqueta."
+       "Entre la calle Morelos y la calle Hidalgo\nLocal de una planta con chimenea metálica en la azotea."
       ]
      ]
     },
@@ -9040,7 +9893,7 @@
      "filas": [
       [
        "¿Dentro de un establecimiento?",
-       "Bodega o almacén · Negocio Ficticio 39"
+       "Panadería o tortillería · Negocio Ficticio 39"
       ],
       [
        "Hechos denunciados",
@@ -9056,7 +9909,7 @@
       ],
       [
        "Gestiones previas",
-       "Lo reporté por teléfono a la alcaldía Cuauhtémoc en agosto. Me dieron número de reporte, pero nadie vino."
+       "Lo reporté a la alcaldía Cuauhtémoc y no hubo respuesta."
       ]
      ]
     },
@@ -9070,7 +9923,7 @@
       ],
       [
        "Otras pruebas",
-       "Los vecinos de los dos edificios pueden dar testimonio."
+       "Video del humo grabado por la tarde."
       ]
      ]
     },
@@ -9098,69 +9951,89 @@
     {
      "estado": "recibida",
      "fecha": "2025-09-01T13:12:00-06:00",
-     "persona": "Sistema",
-     "nota": "Ingresó por captura por personal."
+     "nota": "Ingresó por captura por personal.",
+     "persona": "Sistema"
     },
     {
      "estado": "turnada",
-     "fecha": "2025-09-06T15:16:48-06:00",
-     "persona": "Coordinación de prueba (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-05T10:16:48-06:00",
+     "nota": "Turnada a la DGIVA y recibida.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "en_analisis",
-     "fecha": "2025-09-11T17:21:36-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-11T11:21:36-06:00",
+     "nota": "Asignada a Persona de atención B (DGIVA).",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "admitida",
-     "fecha": "2025-09-16T19:26:24-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-16T12:26:24-06:00",
+     "nota": "Materia confirmada: Emisiones a la atmósfera.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_programada",
-     "fecha": "2025-09-21T21:31:12-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-19T13:31:12-06:00",
+     "nota": "Visita programada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "visita_practicada",
-     "fecha": "2025-09-26T23:36:00-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-09-26T14:36:00-06:00",
+     "nota": "Visita practicada.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "en_procedimiento",
-     "fecha": "2025-10-02T01:40:48-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-02T15:40:48-06:00",
+     "nota": "Expediente administrativo EXP-PRUEBA-139.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "resuelta",
-     "fecha": "2025-10-07T03:45:36-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-07T16:45:36-06:00",
+     "nota": "Sentido: Se acreditó el incumplimiento.",
+     "persona": "Coordinación de prueba (DGIVA)"
     },
     {
      "estado": "notificada",
-     "fecha": "2025-10-12T05:50:24-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-10T09:50:24-06:00",
+     "nota": "Resultado entregado en el correo.",
+     "persona": "Persona de atención B (DGIVA)"
     },
     {
      "estado": "concluida",
-     "fecha": "2025-10-17T07:55:12-06:00",
-     "persona": "Persona de atención B (DGIVA)",
-     "nota": "Movimiento de prueba."
+     "fecha": "2025-10-17T10:55:12-06:00",
+     "nota": "Cierre del expediente.",
+     "persona": "Coordinación de prueba (DGIVA)"
     }
    ],
+   "turnos": [
+    {
+     "area": "DGIVA",
+     "origen": "DGIVA",
+     "tipo": "atencion",
+     "estado": "recibido",
+     "turnado_por": "Coordinación de prueba (DGIVA)",
+     "turnado_en": "2025-09-05T10:16:48-06:00",
+     "motivo": "",
+     "recibido_por": "Coordinación de prueba (DGIVA)",
+     "recibido_en": "2025-09-05T10:16:48-06:00"
+    }
+   ],
+   "por_resolver": false,
    "materia_confirmada": "emisiones",
+   "visita_programada": "2025-09-19",
+   "visita_practicada": "2025-09-26",
+   "expediente": "EXP-PRUEBA-139",
+   "sentido": "Se acreditó el incumplimiento",
+   "autoridad": "",
+   "oficio": "",
    "notificacion": {
     "medio": "correo",
-    "fecha": "2025-10-17T07:55:12-06:00",
-    "resultado": "rebotado"
+    "fecha": "2025-10-10T09:50:24-06:00",
+    "resultado": "entregado"
    },
    "acumulada_en": null,
    "marcas": []

@@ -50,7 +50,10 @@ CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
 def recepcion(x): return x['datos'].get('fecha_recepcion_original') or x['datos']['fecha_acuse']
 def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
 def habiles(x, hoy):
-    fin = dia(x['tramite']['historial'][-1]['fecha'] if x['tramite']['estado'] in CIERRAN else hoy)
+    # El cierre es el primer renglón del estado final: después puede haber notas
+    # y avisos, que no lo mueven (DEC-270).
+    e = x['tramite']['estado']
+    fin = dia(next(h['fecha'] for h in x['tramite']['historial'] if h['estado'] == e) if e in CIERRAN else hoy)
     d, n = dia(recepcion(x)), 0
     while d < fin:
         d += datetime.timedelta(days=1)
@@ -63,6 +66,15 @@ def metros(a, b):
     return 2 * 6371000 * math.asin(math.sqrt(h))
 def normaliza(t):
     return ''.join(c for c in unicodedata.normalize('NFD', (t or '').lower()) if unicodedata.category(c) != 'Mn')
+# El turnado (DEC-270): el área ve lo que atiende —o lo que todavía no es de
+# ninguna— y, en solo consulta, lo que pasó por ella.
+def atiende(area, x): return x['tramite']['area_actual'] in (area, '')
+def ve_area(area, x): return atiende(area, x) or any(area in (t['area'], t['origen']) for t in x['tramite']['turnos'])
+def en_analisis(x): return x['tramite']['estado'] in ('turnada', 'en_analisis', 'returnada') and not x['tramite']['por_resolver']
+# Todo cierre se avisa; lo que no se entregó sigue por notificar.
+def por_notificar(x):
+    n = x['tramite']['notificacion']
+    return x['tramite']['estado'] in ('resuelta', 'remitida', 'acumulada', 'sin_materia', 'recomendacion') and not (n and n['resultado'] == 'entregado')
 def abierta(x): return x['tramite']['estado'] not in CIERRAN
 
 def reglas(umbral):
@@ -74,18 +86,21 @@ def reglas(umbral):
       'todas':         lambda x: True,
       'por_turnar':    lambda x: x['tramite']['estado'] == 'recibida',
       'por_ubicar':    lambda x: x['tramite']['estado'] == 'por_ubicar',
-      'en_analisis':   lambda x: x['tramite']['estado'] in ('turnada', 'en_analisis'),
+      'por_recibir':   lambda x, area=None: any(t['estado'] == 'por_recibir' and (t['tipo'] == 'atencion' or area in (None, t['area'])) for t in x['tramite']['turnos']),
+      'por_resolver':  lambda x: x['tramite']['por_resolver'],
+      'en_analisis':   en_analisis,
       'por_remitir':   lambda x: x['datos'].get('remite_a') == 'PROFEPA' and abierta(x),
       'duplicado':     lambda x: bool(parecidas(x)),
       'revision':      lambda x: bool(x['tramite']['marcas']),
       'alcaldia':      lambda x: x['datos'].get('alcaldia_discrepa') == 'si',
       'autoridad':     lambda x: x['datos'].get('tipo_denunciado') == 'gobierno',
       'anonimas':      lambda x: x['datos']['identificacion'] == 'anonima',
-      'por_notificar': lambda x: x['tramite']['estado'] == 'resuelta'}, parecidas
+      'por_notificar': por_notificar,
+      'compartidas':   lambda x: any(t['area'] != x['tramite']['turnos'][0]['origen'] for t in x['tramite']['turnos'])}, parecidas
 
 def ve(perfil, x):
     if perfil.get('soloCapturadas'): return x['canal'] != 'en_linea' and x['captura']['capturo'] == perfil['quien']
-    return not perfil.get('area') or x['tramite']['area_actual'] in (perfil['area'], '')
+    return not perfil.get('area') or ve_area(perfil['area'], x)
 
 with sync_playwright() as pw:
     nav = pw.chromium.launch(executable_path=CHROMIUM)
@@ -104,7 +119,7 @@ with sync_playwright() as pw:
     def encabezados(): return pg.evaluate("() => [...document.querySelectorAll('.tabla-bandeja th')].map(t => t.textContent)")
     afirma(encabezados() == COLUMNAS_DOC, 'las columnas son las del bosquejo, en su orden: %s' % encabezados())
     afirma([v['nom'] for v in cat['vistas']] == ['Todas'] + VISTAS_DOC,
-           'las vistas son «Todas» y las diez del bosquejo, con sus nombres y en su orden')
+           'las vistas son «Todas» y las trece del bosquejo, con sus nombres y en su orden')
     afirma(set(cat['cierran']) == CIERRAN, 'cierran el trámite los estados finales y la remisión: %s' % sorted(cat['cierran']))
     afirma('Los estados son una propuesta por acordar con la DGIVA y la DGCORENADR' in pg.inner_text('#pantalla'),
            'la bandeja dice en pantalla que los estados son una propuesta por acordar (MA-07, P-14)')
@@ -115,7 +130,7 @@ with sync_playwright() as pw:
         if 'bandeja' not in p['pantallas']: continue
         pg.evaluate("(id) => cambiaPerfil(id)", p['id'])
         chips = pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('.vistas a')].map(a => [a.getAttribute('href').split('/')[2], +a.querySelector('.cuenta').textContent]))")
-        esperado = {v: sum(1 for x in datos if ve(p, x) and REGLA[v](x)) for v in REGLA}
+        esperado = {v: sum(1 for x in datos if ve(p, x) and (REGLA[v](x, p.get('area')) if v == 'por_recibir' else REGLA[v](x))) for v in REGLA}
         if chips != esperado: malos.append((p['id'], chips, esperado))
     afirma(not malos, 'en cada perfil, cada vista cuenta lo que dice su regla: %s' % malos[:1])
     pares = [(x['datos']['folio'], [o['datos']['folio'] for o in parecidas(x)]) for x in datos if parecidas(x)]

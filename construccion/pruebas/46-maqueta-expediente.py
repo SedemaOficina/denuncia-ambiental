@@ -17,7 +17,7 @@
    6. Evidencia con una miniatura por archivo (el visor lo revisa la 54);
       actuaciones en orden; vínculos de
       acumulación en los dos sentidos; denuncias cercanas en el radio.
-   7. Acciones según el perfil; ninguna se ejecuta.
+   7. Acciones según el perfil; los pasos entre estados, en la batería 58.
    8. Una denuncia de otra área no se abre aunque se escriba su folio.
    9. Se llega desde la bandeja y «Atrás» regresa; en teléfono el encabezado
       no se queda fijo y no hay desplazamiento horizontal.
@@ -45,18 +45,15 @@ SECCIONES = ['%s. %s' % m for m in re.findall(r'(?m)^(\d)\. \*\*([^*]+?)\.\*\*',
 # Plazo que corre en cada estado (documento 22, §4; DEC-84). «suelo»: 93 días
 # en suelo urbano (DGIVA) y 90 en suelo de conservación (DGCORENADR).
 PLAZOS = {'recibida': (3, 'turnar'), 'por_ubicar': (3, 'turnar'), 'turnada': (10, 'analizar la competencia'),
-          'en_analisis': (10, 'analizar la competencia'), 'returnada': (5, 'returnar'),
+          'en_analisis': (10, 'analizar la competencia'), 'returnada': (10, 'analizar la competencia'),
           'admitida': ('suelo', 'el procedimiento completo'), 'visita_programada': ('suelo', 'el procedimiento completo'),
           'visita_practicada': ('suelo', 'el procedimiento completo'), 'en_procedimiento': ('suelo', 'el procedimiento completo')}
+# Lo que va a otra autoridad tiene cinco días para salir (DEC-270).
+REMITIR = 5
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
-# Acciones por rol: documento 22, §2 («Hace») y §3.3, con MA-10.
-TODAS = ['Cambiar el estado', 'Asignar o reasignar', 'Returnar a la otra dirección general', 'Remitir a otra autoridad',
-         'Acumular a otro expediente', 'Corregir el punto del mapa', 'Registrar la notificación', 'Agregar nota o documento',
-         'Descargar la ficha en PDF']
-ACCIONES = {'coordinacion': TODAS,
-            'atencion': ['Cambiar el estado', 'Corregir el punto del mapa', 'Registrar la notificación', 'Agregar nota o documento', 'Descargar la ficha en PDF'],
-            'capturista': ['Agregar nota o documento', 'Descargar la ficha en PDF'],
-            'directivos': ['Descargar la ficha en PDF']}
+# Lo que cada perfil tiene en cualquier estado; los pasos que dependen del
+# estado los revisa la batería 58 contra la tabla del documento 22, §4.
+SIEMPRE = {'coordinacion': ['Agregar nota', 'Descargar la ficha en PDF'], 'capturista': ['Agregar nota', 'Descargar la ficha en PDF']}
 
 def recepcion(x): return x['datos'].get('fecha_recepcion_original') or x['datos']['fecha_acuse']
 def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
@@ -75,10 +72,12 @@ def plazo_esperado(x, hoy):
     e = x['tramite']['estado']
     if e in PLAZOS:
         dias, para = PLAZOS[e]
+        if x['datos'].get('remite_a') and e in ('turnada', 'en_analisis', 'returnada'): dias, para = REMITIR, 'remitir a la ' + x['datos']['remite_a']
         total = {'DGIVA': 93, 'DGCORENADR': 90}[x['tramite']['area_actual']] if dias == 'suelo' else dias
         van = habiles(recepcion(x), hoy)
         return 'Para %s: %d días hábiles; van %d%s' % (para, total, van, ' · vencido' if van > total else '')
-    return 'Ninguno: el trámite se cerró' if e in CIERRAN else 'P-07'
+    avisada = (x['tramite']['notificacion'] or {}).get('resultado') == 'entregado'
+    return 'Ninguno: el trámite se cerró' + ('' if avisada else '; falta avisar a quien denunció') if e in CIERRAN else 'P-07'
 # El fundamento del acuse (DEC-232): el artículo del Reglamento Interior del
 # área que recibe —los dos si no hay punto— y el 331 de la Ley Ambiental si se
 # señaló a una autoridad y no va a la PROFEPA.
@@ -100,7 +99,7 @@ LEE = """() => {
     secciones: sec.map(s => s.querySelector('h3').textContent).filter(t => /^\\d\\./.test(t)),
     fichas: Object.fromEntries(sec.map(s => [s.querySelector('h3').textContent, fichas(s)])),
     actuaciones: [...document.querySelectorAll('.linea-tiempo li strong')].map(s => s.textContent),
-    cercanas: document.querySelectorAll('.lista-exp li').length,
+    cercanas: document.querySelectorAll('#exp-sec-2 .lista-exp li').length,
     acciones: [...document.querySelectorAll('.accion summary')].map(s => s.textContent)};
 }"""
 
@@ -143,14 +142,14 @@ with sync_playwright() as pw:
         if len(x['archivos']) != len(re.findall(r'(?m)^(Foto|Video|PDF|Word|Excel) \d+$', ev)):
             malos['evidencia'].append((f, len(x['archivos'])))
         if 'captura' in x and x['datos']['soporte'] not in ev: malos['evidencia'].append((f, 'soporte'))
-        if v['actuaciones'] != [cat['estados'][h['estado']] for h in t['historial']]: malos['actuaciones'].append(f)
+        if v['actuaciones'] != [h.get('hecho') or cat['estados'][h['estado']] for h in t['historial']]: malos['actuaciones'].append(f)
         vin = dict(v['fichas']['6. Vínculos'])
         acumuladas = [o['datos']['folio'] for o in datos if o['tramite']['acumulada_en'] == f]
         if vin['Acumulada en'] != (t['acumulada_en'] or 'No') or not all(a in vin['Acumuladas a ésta'] for a in acumuladas):
             malos['vinculos'].append(f)
         cerca = 0 if not x['datos'].get('lat') else sum(1 for o in datos if o is not x and o['datos'].get('lat') and metros(x['datos'], o['datos']) <= cat['radio'])
         if v['cercanas'] != cerca: malos['cercanas'].append((f, v['cercanas'], cerca))
-        if v['acciones'] != ACCIONES['coordinacion']: malos['acciones'].append(f)
+        if v['acciones'][-2:] != SIEMPRE['coordinacion']: malos['acciones'].append(f)
 
     afirma(len(SECCIONES) == 6 and not malos['secciones'], 'cada expediente tiene las seis secciones del bosquejo, en su orden: %s' % [SECCIONES, malos['secciones'][:1]])
     afirma(not malos['cabecera'], 'el encabezado dice estado, área, remisión, persona y el plazo que corre, con «vencido» si se pasa: %s' % malos['cabecera'][:1])
@@ -163,7 +162,7 @@ with sync_playwright() as pw:
     afirma(not malos['actuaciones'], 'las actuaciones son el historial completo, en orden: %s' % malos['actuaciones'][:3])
     afirma(not malos['vinculos'] and any(o['tramite']['acumulada_en'] for o in datos), 'la acumulación se ve en los dos expedientes: %s' % malos['vinculos'][:3])
     afirma(not malos['cercanas'], 'las denuncias cercanas son las que caen en el radio: %s' % malos['cercanas'][:3])
-    afirma(not malos['acciones'], 'coordinación tiene las nueve acciones del bosquejo')
+    afirma(not malos['acciones'], 'coordinación siempre puede agregar una nota y descargar la ficha: %s' % malos['acciones'][:3])
 
     # ---- 5. Datos personales por perfil ----
     personales = {x['datos']['folio']: [x['datos'][k] for k in ('nombre', 'apellido_paterno', 'correo', 'telefono', 'dom_calle') if x['datos'].get(k)] for x in datos}
@@ -173,26 +172,26 @@ with sync_playwright() as pw:
         f = x['datos']['folio']
         v = abre('directivos', ident)
         if any(p not in v['texto'] for p in personales[f] if p != x['datos'].get('correo')) \
-           or 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['directivos']:
+           or 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != (['Decidir qué dirección general la atiende'] if x['tramite']['por_resolver'] else []) + ['Descargar la ficha en PDF']:
             malos_c.append(f)
         # Solo lo de quien cada perfil de capturista simula: lo de las demás no lo abre.
         if 'captura' in x and x['captura']['capturo'] in simulada:
             v = abre(simulada[x['captura']['capturo']], ident)
-            if 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != ACCIONES['capturista'] \
+            if 'Solo la ven atención y coordinación' not in v['texto'] or v['acciones'] != SIEMPRE['capturista'] \
                or (x['datos']['identificacion'] == 'nombre' and x['datos']['nombre'] not in v['texto']):
                 malos_k.append(f)
-    afirma(not malos_c, 'directivos ve nombre, teléfono y domicilio de quien denuncia, no la sección de contacto, y solo descarga la ficha: %s' % malos_c[:3])
+    afirma(not malos_c, 'directivos ve nombre, teléfono y domicilio de quien denuncia, no la sección de contacto, y solo descarga la ficha o decide lo que las dos áreas devolvieron: %s' % malos_c[:3])
     afirma(not malos_k, 'capturista ve los datos de lo que capturó, no la sección de contacto, y solo agrega notas o descarga: %s' % malos_k[:3])
-    x = next(o for o in datos if o['tramite']['area_actual'] == 'DGIVA')
+    x = next(o for o in datos if o['tramite']['area_actual'] == 'DGIVA' and o['tramite']['estado'] == 'en_analisis')
     v = abre('atencion_dgiva', cat['ids'][datos.index(x)])
-    afirma(v['acciones'] == ACCIONES['atencion'] and '5. Contacto y notificación' in v['fichas'] and v['fichas']['5. Contacto y notificación'],
-           'atención ve el contacto y tiene sus cinco acciones: %s' % v['acciones'])
+    afirma(v['acciones'] == ['Admitir', 'Corregir el punto del mapa', 'Agregar nota', 'Descargar la ficha en PDF'] and '5. Contacto y notificación' in v['fichas'] and v['fichas']['5. Contacto y notificación'],
+           'atención ve el contacto y, en análisis, puede admitir: %s' % v['acciones'])
     pg.click('.accion summary >> nth=0')
-    afirma(pg.evaluate("() => { const d = document.querySelector('.accion'); return d.open && /Pide/.test(d.innerText) && /Deja registrado/.test(d.innerText); }"),
-           'cada acción, al abrirla, dice qué pediría y qué dejaría registrado')
+    afirma(pg.evaluate("() => { const d = document.querySelector('.accion'); return d.open && !!d.querySelector('label') && !!d.querySelector('button') && /Deja registrado/.test(d.innerText); }"),
+           'una acción, al abrirla, pide sus datos y dice qué deja registrado')
 
     # ---- 8. Acceso por área ----
-    otra = cat['ids'][next(i for i, o in enumerate(datos) if o['tramite']['area_actual'] == 'DGCORENADR')]
+    otra = cat['ids'][next(i for i, o in enumerate(datos) if o['tramite']['area_actual'] == 'DGCORENADR' and all(t['area'] == 'DGCORENADR' for t in o['tramite']['turnos']))]
     a1 = abre('atencion_dgiva', otra)['texto']
     a2 = abre('atencion_dgiva', '2026-999999-0')['texto']
     afirma('Este perfil no ve la denuncia' in a1 and 'No hay ninguna denuncia con el folio' in a2 and 'Denuncia' not in a1.split('Expediente', 1)[1][:40],

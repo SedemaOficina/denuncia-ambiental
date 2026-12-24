@@ -44,7 +44,7 @@ doc = DOC22.read_text(encoding='utf-8')
 sec5 = doc[doc.index('## 5. Tablero'):doc.index('## 6.')]
 GRUPOS = re.findall(r'(?m)^\| \*\*([^*]+)\*\* \|', sec5)
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
-PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'returnada': 5,
+PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'returnada': 10,
           'admitida': 'suelo', 'visita_programada': 'suelo', 'visita_practicada': 'suelo', 'en_procedimiento': 'suelo'}
 VALORACION = ['admitida', 'returnada', 'remitida', 'recomendacion', 'sin_materia', 'acumulada']
 
@@ -82,6 +82,7 @@ with sync_playwright() as pw:
         e = x['tramite']['estado']
         if e not in PLAZOS or not abierta(x): return False
         total = {'DGIVA': 93, 'DGCORENADR': 90}[x['tramite']['area_actual']] if PLAZOS[e] == 'suelo' else PLAZOS[e]
+        if x['datos'].get('remite_a') and e in ('turnada', 'en_analisis'): total = 5   # para remitir (DEC-270)
         return habiles(recepcion(x), cat['hoy']) > total
     def abre(perfil):
         pg.evaluate("(p) => { cambiaPerfil(p); location.hash = '#/tablero'; }", perfil); pg.wait_for_timeout(150)
@@ -125,8 +126,10 @@ with sync_playwright() as pw:
            'Returnadas': str(sum(bool(fecha(x, 'returnada')) for x in datos))}, 'remitidas y returnadas, por separado')
     afirma(i['Concluidas sin materia y acumuladas']['pares'] == {'Sin materia': str(sum(x['tramite']['estado'] == 'sin_materia' for x in datos)),
            'Acumuladas': str(sum(x['tramite']['estado'] == 'acumulada' for x in datos))}, 'sin materia y acumuladas')
-    distintas = sum(x['tramite']['materia_confirmada'] != x['datos']['materia'] for x in datos)
-    afirma(('%d de 40 distintas' % distintas) in i['Materia declarada frente a la confirmada']['texto'] and distintas > 0, 'materia declarada frente a la confirmada')
+    # La materia se confirma al admitir (DEC-270): antes no hay con qué comparar.
+    admitidas = [x for x in datos if x['tramite']['materia_confirmada']]
+    distintas = sum(x['tramite']['materia_confirmada'] != x['datos']['materia'] for x in admitidas)
+    afirma(('%d de %d distintas' % (distintas, len(admitidas))) in i['Materia declarada frente a la confirmada']['texto'] and distintas > 0, 'materia declarada frente a la confirmada')
 
     # ---- 7. Territorio ----
     alc = Counter(x['datos'].get('alcaldia') or x['datos'].get('alcaldia_dir') or 'Sin alcaldía' for x in datos)

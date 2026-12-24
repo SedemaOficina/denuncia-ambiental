@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.24 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-269
+**Versión:** 0.25 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-270
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.24 a la 0.25** (turnado entre áreas y pasos permitidos, DEC-270): el apartado 4 suma la tabla de pasos permitidos y las reglas del turnado; los apartados 2, 3.1 a 3.3, 6 y 7 se ajustan a ella, y el 10 suma MA-16 a MA-18. Es propuesta para la sesión con las áreas.
 
 **De la 0.23 a la 0.24** (alcance del registro y coordinación, DEC-269): MA-03 y MA-05 quedan respondidas por la Oficina de la Secretaría, como propuesta para la sesión con las áreas.
 
@@ -89,9 +91,9 @@ Cinco perfiles. Los cuatro primeros estaban previstos en AD-01 y SIA-23; **el de
 | Perfil | Quién | Ve | Hace | Datos personales de quien denuncia |
 |---|---|---|---|---|
 | **Capturista** | Personal de cada dirección general que recibe denuncias; uno o más en cada una (DEC-256) | Sólo lo que esa persona capturó, aunque por su punto vaya a la otra dirección general, y el aviso de denuncias cercanas | Registra denuncias recibidas por escrito, teléfono, correo o comparecencia | Sólo los de lo que captura |
-| **Atención** | Personal de la coordinación que sustancia, en cada dirección general | Las denuncias de su área | Analiza competencia, cambia estado, registra actuaciones y notificaciones | Sí, de su área |
-| **Coordinación** | Titular de cada coordinación o quien designe | Las de su área, con carga por persona | Asigna, reasigna, returna, remite, autoriza acumulación y conclusión; da de alta y de baja a su personal de captura, atención y coordinación | Sí, de su área |
-| **Directivos** | Oficina de la Secretaría, direcciones generales | Tablero, mapa y bandeja de toda la Secretaría | Filtra y exporta, también con datos personales, con motivo y registro en bitácora | **Sí**, de toda la Secretaría (DEC-256) |
+| **Atención** | Personal de la coordinación que sustancia, en cada dirección general | Las denuncias de su área y, sólo para consulta, las compartidas con la otra | Admite, programa y registra visitas, inicia el procedimiento, registra notificaciones y notas (§4) | Sí, de las que atiende su área |
+| **Coordinación** | Titular de cada coordinación o quien designe | Las de su área, con carga por persona, y, sólo para consulta, las compartidas con la otra | Turna, recibe, asigna, returna o devuelve, da vista, remite, acumula, resuelve y concluye; da de alta y de baja a su personal de captura, atención y coordinación | Sí, de su área |
+| **Directivos** | Oficina de la Secretaría, direcciones generales | Tablero, mapa y bandeja de toda la Secretaría | Filtra y exporta, también con datos personales, con motivo y registro en bitácora; la Oficina de la Secretaría decide qué área atiende cuando las dos devolvieron (DEC-270) | **Sí**, de toda la Secretaría (DEC-256) |
 | **Administración** | Sistema de Información Ambiental | Usuarios, catálogos, parámetros y bitácora | Da de alta las cuentas de directivos, administración y la primera coordinación de cada dirección general; actualiza catálogos | No, salvo por requerimiento registrado |
 
 Reglas comunes: cuenta institucional nominal, nunca compartida; toda consulta de un expediente y todo cambio quedan en bitácora; el perfil y el área los asigna la coordinación de cada dirección general a su personal, y el SIA a los demás (DEC-252).
@@ -108,6 +110,8 @@ Lo que cada persona debe atender hoy, según su perfil: denuncias nuevas de su �
 
 **Lo que la maqueta propone, por acordar (DEC-245).** Las listas no son estados: juntan denuncias de varios estados. Atención ve las nuevas de su área y, en lo demás, sólo lo que tiene a su cargo. Coordinación ve toda su área y, en lugar de «Asignadas», «Por asignar»: lo turnado sin persona. Captura ve lo que capturó y lo que parece duplicado. «Por vencer» es lo que vence dentro de dos días hábiles, cifra de prueba.
 
+**Lo que cambió, por acordar (DEC-270).** Inicio se divide en dos partes. **Pendientes** es lo que toca hacer hoy; coordinación tiene además «Por recibir» —lo que envió la otra dirección general— y «Por asignar» incluye lo returnado que ya se recibió. **Seguimiento** tiene una lista por etapa: por resolver, en análisis, admitidas y en visita, en procedimiento, resueltas, cerradas y las que están con la otra dirección general. Cada denuncia que ve el área está en «Nuevas» o en una sola de esas listas; antes, la mitad de las abiertas de la DGIVA no aparecía en ninguna. «Por notificar» incluye todo cierre sin aviso, no sólo lo resuelto.
+
 ### 3.2 Bandeja
 
 Listado con folio, fecha de recepción, canal, materia, alcaldía, tipo de zona, área que recibe, remisión si la hay, estado, persona asignada y días hábiles transcurridos. Filtros combinables y búsqueda por folio, nombre del establecimiento, calle y texto de los hechos.
@@ -120,14 +124,17 @@ Listado con folio, fecha de recepción, canal, materia, alcaldía, tipo de zona,
 |---|---|---|
 | Por turnar | Recibidas sin turnar, con el plazo de tres días hábiles corriendo | Manual Administrativo, DEC-84 |
 | Por ubicar | Llegaron con dirección y sin punto, y el servidor no pudo ubicarlas | DEC-123, SIA-09 |
-| En análisis de competencia | Turnadas, dentro de los diez días hábiles | Manual Administrativo |
-| Por remitir a la PROFEPA | Áreas Naturales Protegidas federales: la DGCORENADR las recibe y las remite | DEC-226, DEC-235 |
+| Por recibir | Las envió la otra dirección general, para atenderlas o para conocimiento, y falta confirmar de recibido | §4; DEC-270 |
+| Por resolver | Las dos direcciones generales las devolvieron: decide la Oficina de la Secretaría | §4; DEC-270 |
+| En análisis de competencia | Turnadas o returnadas, dentro de los diez días hábiles, que no se reinician | Manual Administrativo |
+| Por remitir a la PROFEPA | Áreas Naturales Protegidas federales: la DGCORENADR las recibe y tiene cinco días hábiles para remitirlas | DEC-226, DEC-235 |
 | Posible duplicado | Misma materia, punto cercano y fechas próximas | P-21, control 4; D-12 |
 | Marcadas para revisión | Prueba de humanidad sin verificar, ráfaga o baja completitud | Documento 15; SIA-15, SIA-26 |
 | Alcaldía que no coincide | La alcaldía de la dirección difiere de la del punto | DEC-118 |
 | Autoridad señalada como responsable | Siguen la vía de recomendación del artículo 331 de la Ley Ambiental | RN-24 bis; DEC-232 |
 | Anónimas | Sin nombre ni domicilio; el resultado se notifica en su correo | RN-17, RN-21, DEC-233 |
-| Por notificar | Resueltas cuyo resultado no se ha notificado en el domicilio o en el correo | Propuesta de esta versión |
+| Por notificar | Resueltas, remitidas, acumuladas o cerradas de otra forma, cuyo resultado no se ha notificado en el domicilio o en el correo | Propuesta; DEC-270 |
+| Compartidas entre las dos áreas | Pasaron de una dirección general a la otra, o una se las compartió a la otra | §4; DEC-270 |
 
 Los plazos de esta bandeja son internos: el formulario no los menciona a la persona (DEC-138).
 
@@ -144,9 +151,11 @@ Una sola pantalla por denuncia. Encabezado fijo con folio, estado, área que rec
 5. **Contacto y notificación.** Registro de cada comunicación con quien denuncia y de la información adicional recibida, y de la **notificación del resultado**: en el domicilio que registró o, en la anónima, en su correo (DEC-233). El correo lo envía el servidor y el envío y su resultado quedan aquí (SIA-29). Una aclaración pedida a la persona anónima que no conteste no detiene el trámite (RN-21). Sólo perfiles de atención y coordinación.
 6. **Vínculos.** Expedientes acumulados, número del expediente administrativo si se abre, y oficio de remisión cuando sale de la Secretaría.
 
-**Acciones**, según perfil: cambiar estado, asignar, returnar a la otra dirección general, remitir a otra autoridad, acumular, corregir el punto —con la ubicación original conservada—, registrar la notificación, agregar nota o documento, descargar ficha en PDF.
+**Acciones**, según perfil y según el estado: el expediente muestra sólo los pasos que siguen, los de la tabla de pasos permitidos del apartado 4 (DEC-270). No hay una acción para «cambiar el estado» a cualquier otro. Además, corregir el punto —con la ubicación original conservada—, agregar nota y descargar la ficha en PDF.
 
 **Lo que la maqueta propone, por acordar (DEC-244).** El plazo vigente del encabezado es el del estado en que va la denuncia, contado desde la recepción original; el del procedimiento completo se lee del área que recibe —93 días hábiles en la DGIVA y 90 en la DGCORENADR—, porque el reparto de competencias sigue el tipo de suelo (DEC-84). El género y la edad no se muestran por denuncia, y, hasta DEC-256, consulta tampoco veía el lugar donde se tomó cada foto. Las denuncias cercanas usan un radio de prueba de 500 metros. Las acciones se reparten así: coordinación, todas; atención, cambiar estado, corregir el punto —lo propone y coordinación lo autoriza (MA-10)—, registrar la notificación, agregar nota y descargar la ficha; captura, agregar nota y descargar; consulta, descargar.
+
+**Lo que cambió, por acordar (DEC-270).** Las acciones ya se pueden probar en la maqueta: piden sus datos, avisan lo que falta y dejan la actuación con fecha, persona y nota; lo registrado se pierde al recargar. Corregir el punto y descargar la ficha sólo se describen. La sección 4 muestra los días que la denuncia pasó en cada área. La sección 2 separa lo que dijo quien denuncia de lo que calculó el sistema. Las denuncias que atiende la otra dirección general se abren en **sólo consulta**: sin acciones y sin los datos de quien denuncia.
 
 ### 3.4 Captura por personal
 
@@ -194,7 +203,7 @@ Alta y baja del personal de cada dirección general, a cargo de su coordinación
 | 2 | Por ubicar | Sin punto; falta determinar el área | El mismo de turnado | Recibida |
 | 3 | Turnada | Asignada a la coordinación de una dirección general | 10 días hábiles para analizar | En revisión |
 | 4 | En análisis de competencia | Con persona asignada | — | En revisión |
-| 5a | Returnada | Corresponde a la otra dirección general; **conserva el folio** | 5 días hábiles | En revisión |
+| 5a | Returnada | Corresponde a la otra dirección general; **conserva el folio** | Sigue el de 10 días para analizar, sin reiniciarse (DEC-270; por confirmar con la Dirección Jurídica) | En revisión |
 | 5b | Remitida a otra autoridad | No es competencia de la Secretaría; sale con oficio. En un Área Natural Protegida federal es el camino normal: llega marcada para la PROFEPA (DEC-226, DEC-235) | 5 días hábiles | Remitida a (autoridad) |
 | 6 | Admitida | Expediente integrado | 93 o 90 días hábiles, según el tipo de suelo | En atención |
 | 7 | Visita programada | Con fecha interna | — | En atención |
@@ -205,6 +214,47 @@ Alta y baja del personal de cada dirección general, a cargo de su coordinación
 | 12 | Concluida | Cierre del expediente | — | Concluida |
 
 Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, cuando los hechos no se acreditan o la información no basta; **Recomendación emitida**, para la vía del artículo 331.
+
+### Pasos permitidos entre estados (DEC-270)
+
+**Propuesta por acordar con las áreas; no es todavía una regla.** El expediente ofrece sólo los pasos de esta tabla que aplican al estado en que va la denuncia y al perfil que la abre. En el sistema, el servidor debe rechazar cualquier otro. «—» quiere decir que el estado no cambia.
+
+| Paso | Desde | A | Quién | Qué se registra |
+|---|---|---|---|---|
+| Turnar | Recibida, Por ubicar | Turnada | Coordinación | Área y, si no es la que da el punto, el motivo; sin punto, también el punto que ubicó |
+| Confirmar de recibido | Turnada, Returnada | — | Coordinación | Quién la recibió y cuándo; sólo si está por recibir |
+| Confirmar que se conoce | Cualquiera | — | Coordinación | Que el área conoce la denuncia que le compartieron |
+| Asignar | Turnada, Returnada, En análisis de competencia | En análisis de competencia | Coordinación | Persona de atención; antes hay que confirmar de recibido |
+| Reasignar | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Coordinación | Persona anterior y nueva |
+| Admitir | En análisis de competencia | Admitida | Atención | Materia confirmada |
+| Returnar a la otra dirección general | Turnada, En análisis de competencia | Returnada | Coordinación | Motivo; queda por recibir en la otra área |
+| Devolver a la otra dirección general | Turnada, Returnada, En análisis de competencia | Returnada | Coordinación | Motivo; una vez por área, sólo lo que vino de la otra |
+| Decidir qué dirección general la atiende | Returnada | — | Directivos | Área y motivo; sólo si las dos la devolvieron, y ya no se puede devolver |
+| Dar vista a la otra dirección general | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Coordinación | Motivo; no cambia quién la atiende |
+| Remitir a otra autoridad | En análisis de competencia | Remitida a otra autoridad | Coordinación | Autoridad, oficio y motivo |
+| Acumular a otro expediente | En análisis de competencia | Acumulada | Coordinación | Folio principal y motivo |
+| Emitir recomendación | En análisis de competencia | Recomendación emitida | Coordinación | Motivo; sólo si se señaló a una autoridad |
+| Programar la visita | Admitida | Visita programada | Atención | Fecha, sólo de uso interno |
+| Registrar la visita practicada | Visita programada | Visita practicada | Atención | Fecha |
+| Iniciar el procedimiento | Visita practicada | En procedimiento | Atención | Número del expediente administrativo |
+| Concluir sin materia | En análisis de competencia, Visita practicada | Concluida sin materia | Coordinación | Motivo |
+| Registrar la resolución | En procedimiento | Resuelta | Coordinación | Fecha y sentido |
+| Registrar la notificación | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Notificada, si estaba resuelta y se entregó | Atención, Coordinación | Medio, fecha y resultado; si no se entregó, sigue por notificar |
+| Cerrar sin poder notificar | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Concluida, si estaba resuelta | Coordinación | Motivo; sólo después de un intento fallido |
+| Concluir | Notificada | Concluida | Coordinación | Fecha de cierre |
+| Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones |
+| Corregir el punto del mapa | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Atención, Coordinación | Punto original y corregido (MA-10) |
+| Agregar nota | Cualquiera | — | Atención, Coordinación, Capturista | La nota |
+| Descargar la ficha en PDF | Cualquiera | — | Atención, Coordinación, Capturista, Directivos | La consulta, en la bitácora |
+
+**El turnado entre las dos direcciones generales.** Se tomó como referencia la forma de turnar del SIGO, sin unir los sistemas ni compartir base.
+
+- Lo que se envía a la otra área queda **por recibir** hasta que su coordinación confirma o lo devuelve con un motivo.
+- El área que envió la conserva en **sólo consulta**: ve en qué va, sin acciones y sin los datos de quien denuncia.
+- Cada área puede devolver una denuncia **una sola vez**. Si las dos la devuelven, decide la **Oficina de la Secretaría**, y el área elegida ya no puede devolverla.
+- **Dar vista** comparte la denuncia para conocimiento, sin cambiar quién la atiende.
+- El plazo total **no se reinicia**; aparte se cuentan los días que la tuvo cada área, desde que se le envía, y juntos suman el total. Que no se reinicie está por confirmar con la Dirección Jurídica.
+- Todo cierre se avisa a quien denunció, no sólo la resolución. Un aviso que no se entregó sigue por notificar hasta un nuevo intento o hasta que la coordinación lo cierre con su motivo. Falta que la Dirección Jurídica confirme el alcance del artículo 332 de la Ley Ambiental en estos cierres.
 
 Cinco reglas del ciclo:
 
@@ -252,9 +302,9 @@ Cinco grupos. Todos se filtran por año, mes, área, canal, materia y alcaldía.
 El formulario captura la denuncia; el módulo agrega su trámite. Deben entrar al contrato de datos de la fase 2 (SIA-02, SIA-03) aunque se construyan después:
 
 - **Trámite:** estado, fecha y hora de cada cambio, persona que lo hizo, nota.
-- **Turnado:** área actual e historial de áreas, fecha de turnado, constancia (D-13). El área inicial y la remisión ya vienen del formulario (`dg`, `remite_a`, DEC-235).
+- **Turnado:** área actual y un renglón por cada turno —área, de cuál viene, si es para atender o para conocimiento, quién y cuándo la envió, quién y cuándo la recibió, o cuándo la devolvió, y el motivo— (D-13, DEC-270). El área inicial y la remisión ya vienen del formulario (`dg`, `remite_a`, DEC-235).
 - **Análisis:** materia confirmada, persona asignada, motivo de returnado o remisión, autoridad de destino, oficio.
-- **Resultado:** fecha de visita, sentido de la resolución, tipo de conclusión, número de expediente administrativo.
+- **Resultado:** fechas de la visita programada y de la practicada, sentido de la resolución, tipo de conclusión, número de expediente administrativo. Cada uno se pide en el paso donde nace, y la materia confirmada, al admitir (DEC-270).
 - **Notificación:** medio —domicilio o correo—, fecha, y en el correo el resultado del envío (DEC-233, SIA-29).
 - **Vínculos:** expediente principal cuando hay acumulación.
 - **Canal y origen:** los de AD-03 —canal, origen, fecha de recepción original, folio de origen, quién recibió, quién capturó, fecha de captura y soporte—.
@@ -269,6 +319,7 @@ Las fechas van en ISO 8601 con la zona de la Ciudad, como la de recepción (DEC-
 El módulo concentra datos personales de quien denuncia y señalamientos sobre terceros. Siete condiciones de diseño, a confirmar con la Unidad de Transparencia (SIA-20):
 
 1. Acceso por perfil y por área. Directivos ve los datos personales de toda la Secretaría, y cada capturista sólo los de lo que capturó (DEC-256, que responde MA-04 y cambia lo que aquí se proponía: que el perfil de consulta nunca los viera).
+   La dirección general que envió una denuncia a la otra, o a la que se la compartieron, la consulta sin los datos de quien denuncia, también en la descarga (DEC-270).
 2. Bitácora de consultas, no sólo de cambios.
 3. La identidad de quien denuncia no aparece en ningún documento que el módulo genere para la persona denunciada (RN-19).
 4. Exportación con datos personales restringida a coordinación y directivos, con motivo, y registrada.
@@ -326,6 +377,9 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-13** | ¿Quién ubica las denuncias que llegan sin punto y que el servidor no pudo ubicar (SIA-09)? Mientras no tienen punto no son de ningún área | Que las vean las dos direcciones generales en «Por ubicar» y que la turne la que la ubique, como hace la maqueta (DEC-243). La alternativa es que las ubique quien capture (MA-09). *Pregunta nueva de esta versión* |
 | **MA-14** | ¿Cómo se corrige un dato después de enviada la denuncia? Hoy el bosquejo sólo prevé corregir el punto. Faltan: la persona pide rectificar su nombre o su domicilio; el capturista transcribió mal; el personal cambió un estado o turnó por error; la persona desiste; o pierde su acuse | **Una sola acción «Corregir un dato»** en el expediente, para atención y coordinación, que pide motivo, conserva el valor anterior y deja quién, cuándo y por qué en las actuaciones; el estado sólo se revierte con autorización de coordinación; el desistimiento se registra como actuación y no borra; el acuse se vuelve a descargar con la consulta por folio y clave (SIA-27). Qué prevén la ley de datos personales y el procedimiento de denuncia lo confirma la unidad jurídica |
 | **MA-15** | ¿La maqueta adopta, en el pase de diseño (DEC-255), el menú lateral estándar de la Secretaría (`estandares-sia/barra-lateral`), con la cuenta dentro del menú? Hoy el menú va arriba y la cuenta en la esquina superior derecha (DEC-260) | **Resuelta (DEC-263, 20 dic 2026):** sí, y desde ya, no en el pase de diseño. La cuenta queda al pie del menú, en la variante directa del estándar, con «Mi perfil» y «Cerrar sesión» |
+| **MA-16** | Si las dos direcciones generales se devuelven una denuncia, ¿quién decide? | Que cada una pueda devolverla una sola vez, con motivo, y que después decida la Oficina de la Secretaría, sin nueva devolución (DEC-270). *Pregunta nueva de esta versión* |
+| **MA-17** | ¿El plazo se reinicia cuando la denuncia pasa a la otra dirección general? | Que no: el total corre desde la recepción original y aparte se mide el tiempo de cada área. Por confirmar con la Dirección Jurídica (DEC-270). *Pregunta nueva de esta versión* |
+| **MA-18** | ¿Todo cierre se avisa a quien denunció —remisión, acumulación, conclusión sin materia, recomendación—, y no sólo la resolución? | Que sí. La Dirección Jurídica debe confirmar el alcance del artículo 332 de la Ley Ambiental en estos cierres (DEC-270). *Pregunta nueva de esta versión* |
 
 ---
 

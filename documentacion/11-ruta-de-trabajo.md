@@ -1657,3 +1657,17 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Documento 02, RN-23: sale el pendiente de OBS-0016 | Documentos | Lo había resuelto DEC-222 |
 
 **Verificación de cierre.** Batería completa en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · turnado entre áreas y pasos permitidos en la maqueta (DEC-270)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Turnos por denuncia: por recibir, recibida, enviada o devuelta con motivo; vista para conocimiento; sólo consulta para quien envió; decisión de la Oficina de la Secretaría si las dos devuelven | Pantalla de la maqueta | La denuncia returnada desaparecía para quien la envió, y nadie confirmaba que la recibió |
+| `ACCIONES` pasa a ser la tabla de pasos permitidos: se ofrecen según estado y perfil, validan sus datos y se ejecutan en la memoria de la página. Sale «Cambiar el estado» | Pantalla de la maqueta | Se podía saltar de cualquier estado a cualquier otro |
+| «Por notificar» reúne todo cierre sin aviso y lo rebotado; cinco días para remitir; días de cada área, que suman el plazo total | Pantalla de la maqueta | Había cierres que nadie avisaba |
+| Inicio en Pendientes y Seguimiento; vistas «Por recibir», «Por resolver» y «Compartidas entre las dos áreas» | Pantalla de la maqueta | Doce de las veinticuatro abiertas de la DGIVA no salían en ninguna lista |
+| El alto del encabezado fijo se mide al momento (M1); Ubicación, por origen del dato (M3); relatos, referencias, pruebas y giros por materia (M8) | Pantalla y datos de prueba | Revisión independiente del 24 de diciembre |
+| Batería 58, nueva: recorrido desde las dos direcciones generales. Las 44 a 48 y la 52 se ajustan a las reglas nuevas | Pruebas | DEC-270 |
+| Documento 22, versión 0.25: tabla de pasos, reglas del turnado y MA-16 a MA-18 | Documentos | Propuesta para la sesión con las áreas |
+
+**Verificación de cierre.** Capturas de Inicio y de expedientes por recibir, por resolver y en sólo consulta, a 1280 y 390 px. Batería completa en verde. El formulario sigue en «Versión 39».

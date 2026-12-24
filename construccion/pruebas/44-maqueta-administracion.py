@@ -134,14 +134,16 @@ with sync_playwright() as pw:
     # El menú sigue siempre el orden de PANTALLAS; lo que cambia es cuáles.
     afirma(all(set(x['menu']) == set(x['esperado']) for x in perf), 'cada perfil ve en el menú sus pantallas, más Ayuda, y solo ésas')
     cuenta = {x['id']: x['cifra'] for x in perf}
+    # Y, en solo consulta, las que pasaron por ella hacia la otra (DEC-270).
+    def ve_area(area): return sum(x['area_actual'] in (area, '') or any(area in (t['area'], t['origen']) for t in x['turnos']) for x in T)
     quien = pg.evaluate("() => Object.fromEntries(PERFILES.filter(p => p.soloCapturadas).map(p => [p.id, capturistaDe(p)]))")
     personal = pg.evaluate("() => PERSONAL")
     # Sin punto no hay área todavía: la ven las dos direcciones generales.
-    afirma(cuenta['atencion_dgiva'] == sum(t['area_actual'] in ('DGIVA', '') for t in T)
-           and cuenta['atencion_dgcorenadr'] == sum(t['area_actual'] in ('DGCORENADR', '') for t in T)
+    afirma(cuenta['atencion_dgiva'] == ve_area('DGIVA')
+           and cuenta['atencion_dgcorenadr'] == ve_area('DGCORENADR')
            and all(cuenta[k] == sum(x['canal'] != 'en_linea' and x['captura']['capturo'] == q for x in datos) for k, q in quien.items())
            and cuenta['directivos'] == 40,
-           'cada perfil cuenta sus denuncias, y las que no tienen punto las ven las dos direcciones generales: %s' % cuenta)
+           'cada perfil cuenta sus denuncias y las compartidas, y las que no tienen punto las ven las dos direcciones generales: %s' % cuenta)
     afirma(('simula a %s y ve solo lo que capturó' % quien['capturista_dgiva']) in next(x for x in perf if x['id'] == 'capturista_dgiva')['texto']
            and 'Ve todas las denuncias de la Secretaría.' in next(x for x in perf if x['id'] == 'directivos')['texto'],
            'cada capturista dice a quién simula y que ve solo lo que capturó; directivos, que ve todas')

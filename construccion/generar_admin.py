@@ -63,9 +63,9 @@ HECHOS = {
   'vehiculo':     'Un camión de carga sale todos los días del patio echando humo negro por el escape.',
   'verificacion': 'En el verificentro aprueban autos sin revisarlos si se paga una cantidad extra en la caja.',
   'plasticos':    'El comercio sigue entregando bolsas de plástico y popotes de un solo uso a todos los clientes.',
-  'rsu':          'El restaurante saca su basura sin separar a la banqueta desde la noche anterior a la recolección.',
+  'rsu':          'El negocio saca su basura sin separar a la banqueta desde la noche anterior a la recolección.',
   'descargas':    'Del local sale agua jabonosa con olor a químico directo a la coladera de la calle cada mañana.',
-  'construccion': 'La obra deja escombro y costales de cemento roto en la banqueta y nadie los recoge.',
+  'construccion': 'La obra de remodelación del negocio deja escombro y costales de cemento roto en la banqueta.',
   'cascajo':      'Camiones de volteo tiran cascajo en la orilla de la barranca por las noches.',
   'arbolado':     'Cortaron tres árboles grandes del camellón sin poner aviso ni explicar el motivo.',
   'areas_verdes': 'Están pavimentando el jardín del parque para hacer un estacionamiento de autos.',
@@ -76,10 +76,68 @@ HECHOS = {
   'agroquimicos': 'En las parcelas rocían un plaguicida de olor muy fuerte que mata a los peces del canal.',
   'ava':          'Cercaron con malla una parte del área verde protegida y cobran por entrar.'
 }
+# Cuando se señala a una autoridad, el relato lo dice.
+HECHOS_AUTORIDAD = {
+  'impacto':      'La alcaldía construye oficinas en un predio que era jardín y no hay letrero de autorización ambiental.',
+  'quema':        'Personal de la alcaldía quema ramas y hojas secas en el patio del campamento; el humo llega a las casas.',
+  'vehiculo':     'Un camión de la alcaldía sale todos los días del campamento echando humo negro por el escape.',
+  'cascajo':      'Camiones de la alcaldía tiran cascajo en la orilla de la barranca por las noches.',
+  'arbolado':     'Trabajadores de la alcaldía cortaron tres árboles grandes del camellón sin explicar el motivo.',
+  'areas_verdes': 'La alcaldía está pavimentando el jardín del parque para hacer un estacionamiento de autos.'
+}
+# Cómo se encuentra el lugar y qué otras pruebas se ofrecen, también por
+# materia: con los textos de los escenarios del formulario, una fuga de agua
+# jabonosa traía las señas de un taller de pintura.
+REFERENCIAS = {
+  'impacto':      'Predio con tapial de lámina verde, junto a una papelería.',
+  'emisiones':    'Local de una planta con chimenea metálica en la azotea.',
+  'ruido':        'Nave de lámina gris con portón corredizo, a media cuadra.',
+  'quema':        'Terreno sin barda, en la esquina, con pasto seco.',
+  'vehiculo':     'Patio de camiones con reja blanca, frente a una parada de autobús.',
+  'verificacion': 'Entrada con techo verde y dos carriles para autos.',
+  'plasticos':    'Local con toldo azul, a un lado de la farmacia.',
+  'rsu':          'Local con cortina metálica gris; las bolsas quedan junto al poste.',
+  'descargas':    'Local con cortina blanca; la coladera está justo enfrente.',
+  'construccion': 'Local en obra, con andamios en la fachada.',
+  'cascajo':      'Al final de la calle, donde empieza la barranca.',
+  'arbolado':     'En el camellón, frente a una escuela; quedan los tocones.',
+  'areas_verdes': 'Por la entrada principal del parque, junto a los juegos.',
+  'tala':         'Por la vereda que sube desde la entrada, a unos diez minutos a pie.',
+  'agua_zona':    'Junto al puente peatonal; se ve la tierra recién puesta.',
+  'asentamiento': 'Se llega por el camino de terracería; las casas quedan entre los árboles.',
+  'terraceos':    'Al final del camino de terracería; se ve el corte en el cerro.',
+  'agroquimicos': 'Parcelas junto al canal, después del segundo puente.',
+  'ava':          'La malla empieza junto a la barda norte.'
+}
+PRUEBAS = {
+  'impacto':      'Fotografías de la obra tomadas desde la calle.',
+  'emisiones':    'Video del humo grabado por la tarde.',
+  'ruido':        'Grabaciones del ruido hechas de noche.',
+  'quema':        'Video de la quema del fin de semana.',
+  'vehiculo':     'Video del camión al salir del patio.',
+  'verificacion': 'Un vecino puede contar lo que le cobraron.',
+  'plasticos':    'Una de las bolsas que entregan y el recibo de compra.',
+  'rsu':          'Fotografías de las bolsas en la banqueta.',
+  'descargas':    'Fotografías de la espuma en la coladera.',
+  'construccion': 'Fotografías del escombro en la banqueta.',
+  'cascajo':      'Fotografías de los montones de cascajo.',
+  'arbolado':     'Fotografías de los tocones.',
+  'areas_verdes': 'Fotografías del jardín antes y después.',
+  'tala':         'Video en el que se oye la motosierra.',
+  'agua_zona':    'Fotografías del canal antes y después del relleno.',
+  'asentamiento': 'Fotografías de las casas nuevas.',
+  'terraceos':    'Video de la máquina trabajando.',
+  'agroquimicos': 'Fotografías de los peces muertos en el canal.',
+  'ava':          'Fotografías de la malla y del letrero con el cobro.'
+}
+# El giro de cada establecimiento, el que corresponde a lo que se denuncia.
+GIROS = {'emisiones': 'Panadería o tortillería', 'ruido': 'Industria o fábrica', 'rsu': 'Restaurante, fonda o cocina económica',
+         'descargas': 'Lavandería o tintorería', 'plasticos': 'Tienda, abarrotes u otro comercio', 'verificacion': 'Otro',
+         'construccion': 'Obra en construcción o demolición'}
+OTROS_GIROS = {'verificacion': 'Verificentro', 'rsu': 'Comedor de prueba'}
 # Dónde se apoya cada grupo de materias: escenarios del panel, por zona.
 BASES = {'zonas': ['sin_calle', 'conservacion', 'anp_coadmin', 'ava', 'anp_federal'],
          'otras': ['urbano', 'gobierno', 'otro_giro']}
-CON_ESTABLECIMIENTO = {'emisiones', 'ruido', 'rsu', 'descargas', 'plasticos', 'verificacion', 'construccion'}
 CANAL = {2: 'oficialia', 9: 'oficialia', 16: 'oficialia', 23: 'oficialia', 30: 'oficialia',
          1: 'telefono', 5: 'telefono', 19: 'telefono', 33: 'telefono', 12: 'correo', 26: 'correo', 37: 'comparecencia', 39: 'comparecencia'}
 SOPORTE = {'oficialia': 'escrito-con-sello.pdf', 'telefono': 'nota-de-llamada.pdf', 'correo': 'correo-recibido.pdf',
@@ -115,6 +173,30 @@ OTROS_ARCHIVOS = {2: {'name': 'video-del-lugar.mp4', 'size': 18350080}, 9: {'nam
 # hábiles se cuenten igual que si fueran de este año.
 ANIO_ANTERIOR = {32, 34, 36, 38, 39}
 UN_ANIO = datetime.timedelta(weeks=52)
+# Una en análisis en la que se señala a una autoridad: la que puede terminar en
+# recomendación.
+AUTORIDAD = 11
+# ---- El turnado entre las dos direcciones generales (DEC-270) ----
+# La 15 llegó a la DGIVA porque el punto quedó en la entrada, en suelo urbano,
+# y las casas están en el bosque: la returnó y la DGCORENADR no la ha recibido.
+# La 10 la devolvieron las dos y espera a la Oficina de la Secretaría.
+RETURNADA, POR_RESOLVER = 15, 10
+REFERENCIAS_DE = {RETURNADA: 'El punto quedó en la entrada del camino; las casas están más adentro, en el bosque.'}
+MOTIVO_RETURNO = {RETURNADA: 'El punto quedó en la entrada, en suelo urbano; por las referencias, las casas están en suelo de conservación.',
+                  POR_RESOLVER: 'El cascajo cae a la barranca, que se considera suelo de conservación.'}
+MOTIVO_DEVOLUCION = 'El punto está en la calle, en suelo urbano, fuera de la zona que atiende esta dirección general.'
+MOTIVO_SEGUNDA = 'El daño que se denuncia está en la barranca, no en la calle.'
+# Compartidas con la otra área, sólo para que la conozca: la 13 ya la recibió;
+# la 16, todavía no.
+COMPARTIDA = {13: ('Los árboles derribados están junto al límite del suelo de conservación.', True),
+              16: ('Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra.', False)}
+# Quien analiza confirmó una materia distinta de la declarada (D-20).
+MATERIA_CONFIRMADA = {12: 'impacto', 19: 'areas_verdes'}
+# El resultado se notifica también cuando se remite, se acumula o se cierra de
+# otra forma (falla D1): estas ya se notificaron; las demás, faltan. A la 29 le
+# rebotó el correo y sigue por notificar (D2).
+CIERRE_NOTIFICADO = {14, 32, 34}
+REBOTADA = 29
 
 def plan():
     """Una especificacion por denuncia, en el orden de los folios."""
@@ -135,11 +217,13 @@ def plan():
             m, base, d = otra['materia'], otra['base'], (otra['desplaza'][0] + 0.0002, otra['desplaza'][1] + 0.0002)
         anonima = i % 5 == 4
         corre = UN_ANIO if i in ANIO_ANTERIOR else datetime.timedelta(0)
-        resp = 'gobierno' if base == 'gobierno' else ('empresa' if m in CON_ESTABLECIMIENTO else ('nose' if i % 3 == 0 else 'particular'))
-        p.append({'i': i, 'base': base, 'materia': m, 'hechos': HECHOS_DUPLICADO if i in DUPLICA else HECHOS[m], 'desplaza': d,
+        resp = 'empresa' if m in GIROS else ('gobierno' if base == 'gobierno' or i == AUTORIDAD else ('nose' if i % 3 == 0 else 'particular'))
+        p.append({'i': i, 'base': base, 'materia': m, 'desplaza': d,
+                  'hechos': HECHOS_DUPLICADO if i in DUPLICA else HECHOS_AUTORIDAD[m] if resp == 'gobierno' else HECHOS[m],
+                  'referencias': REFERENCIAS_DE.get(i, REFERENCIAS[m]), 'pruebas': PRUEBAS[m], 'reporto': i % 3 == 0,
                   'sin_punto': i == SIN_PUNTO, 'punto_otra_alcaldia': i == ALCALDIA_DISTINTA,
                   'anonima': anonima, 'nombre': NOMBRE_LARGO if i == LARGO else NOMBRES[i % len(NOMBRES)],
-                  'establecimiento': m in CON_ESTABLECIMIENTO, 'otro_giro': i == 26, 'responsable': resp,
+                  'giro': 'Otro' if i == 26 else GIROS.get(m, ''), 'otro_giro': OTROS_GIROS.get(m, ''), 'responsable': resp,
                   'fecha_ms': int((HOY - corre - datetime.timedelta(days=round(i * 1.3, 2), hours=i % 7)).timestamp() * 1000),
                   'consecutivo': 101 + i, 'archivos': i % SIN_ARCHIVOS_CADA != 5, 'otro_archivo': OTROS_ARCHIVOS.get(i), 'en_barranca': EN_BARRANCA.get(i)})
     return p
@@ -166,10 +250,10 @@ ARMA = r"""(plan) => {
     if (r.otro_archivo) archivos = archivos.concat([r.otro_archivo]);
     if (r.materia !== 'vehiculo') g('veh_servicio', ''); else g('veh_servicio', 'carga');
     /* Establecimiento y responsable, coherentes con la materia. */
-    if (r.establecimiento) {
-      const giros = TIPOS_ESTAB.filter(t => t !== 'Otro');
-      g('es_estab', 'si'); g('tipo_estab', r.otro_giro ? 'Otro' : giros[r.i % giros.length]);
-      g('tipo_estab_otro', r.otro_giro ? 'Taller de pruebas' : ''); g('nombre_estab', 'Negocio Ficticio ' + r.i);
+    if (r.giro) {
+      if (TIPOS_ESTAB.indexOf(r.giro) < 0) { fuera.push(r.i + ': el giro «' + r.giro + '» no está en el formulario'); continue; }
+      g('es_estab', 'si'); g('tipo_estab', r.giro);
+      g('tipo_estab_otro', r.giro === 'Otro' ? r.otro_giro : ''); g('nombre_estab', 'Negocio Ficticio ' + r.i);
     } else { g('es_estab', 'no'); g('tipo_estab', ''); g('tipo_estab_otro', ''); g('nombre_estab', ''); }
     g('tipo_denunciado', r.responsable);
     if (r.responsable === 'nose') g('resp_senas', 'Dos personas en una camioneta blanca, entre semana por la mañana.');
@@ -207,6 +291,9 @@ ARMA = r"""(plan) => {
       g('lat', la.toFixed(6)); g('lon', lo.toFixed(6)); g('coord_pegar', la.toFixed(6) + ', ' + lo.toFixed(6));
     }
     actualizaAvisoAlcaldia();
+    g('referencias', r.referencias); g('otras_pruebas', r.pruebas);
+    g('reporto_antes', r.reporto ? 'si' : 'no');
+    g('gestiones', r.reporto ? 'Lo reporté a la alcaldía ' + (val('alcaldia') || val('alcaldia_dir')) + ' y no hubo respuesta.' : '');
     g('ubicacion_origen', val('lat') ? 'punto' : 'direccion');   /* como al enviar */
     const recibida = horaDeLaCiudad(new Date(r.fecha_ms));
     const cons = String(r.consecutivo).padStart(6, '0');
@@ -272,16 +359,20 @@ def entre_marcas(texto, inicio, fin, nuevo):
     return texto[:a[0]] + nuevo + texto[b:]
 
 def tramite(r, datos, estados_ids):
-    """Lo que el modulo agrega: estado, area actual, asignacion, historial,
-    notificacion y marcas de revision. Ciclo principal del bosquejo, con los
-    casos laterales."""
+    """Lo que el módulo agrega: estado, área actual, turnos entre áreas,
+    asignación, historial, notificación y marcas de revisión. Ciclo principal
+    del bosquejo, con los casos laterales. Cada dato aparece desde el paso en
+    que nace: la materia confirmada, al admitir; las fechas de la visita, al
+    programarla y practicarla; el expediente, al iniciar el procedimiento, y el
+    sentido, al resolver (documento 22, §4)."""
     i, dg = r['i'], datos.get('dg', '')
+    otra = 'DGCORENADR' if dg == 'DGIVA' else 'DGIVA'
     camino = ['recibida', 'turnada', 'en_analisis', 'admitida', 'visita_programada', 'visita_practicada',
               'en_procedimiento', 'resuelta', 'notificada', 'concluida']
-    especial = {SIN_PUNTO: 'por_ubicar', 8: 'returnada', 15: 'sin_materia', 22: 'acumulada'}
+    especial = {SIN_PUNTO: 'por_ubicar', 8: 'sin_materia', RETURNADA: 'returnada', POR_RESOLVER: 'returnada', 22: 'acumulada'}
     if i in especial: final = especial[i]
     elif datos.get('remite_a'): final = 'remitida' if i % 2 == 0 else 'turnada'
-    elif datos.get('tipo_denunciado') == 'gobierno' and i % 2 == 0: final = 'recomendacion'
+    elif datos.get('tipo_denunciado') == 'gobierno' and i % 2 == 0 and i < 28: final = 'recomendacion'
     else: final = camino[min(len(camino) - 1, i // 4)]
     if final not in estados_ids:
         sys.exit('ERROR: el estado «%s» no existe en ESTADOS de la maqueta.' % final)
@@ -290,24 +381,73 @@ def tramite(r, datos, estados_ids):
     if final == 'por_ubicar': pasos = ['recibida', 'por_ubicar']
     elif final in camino: pasos = camino[:camino.index(final) + 1]
     else: pasos = ['recibida', 'turnada', 'en_analisis', final]   # salidas laterales del ciclo
-    area = dg
-    if final == 'returnada': area = 'DGCORENADR' if dg == 'DGIVA' else 'DGIVA'
+    if i == POR_RESOLVER: pasos += ['returnada', 'returnada']
     recibida = datetime.datetime.fromisoformat(datos['fecha_acuse'])
     hueco = (HOY - (UN_ANIO if i in ANIO_ANTERIOR else datetime.timedelta(0)) - recibida) / max(1, len(pasos))
-    historial = []
-    for n, e in enumerate(pasos):
-        quien = 'Sistema' if e in ('recibida', 'por_ubicar') else COORDINACION[dg] if e in ('turnada', 'returnada', 'remitida', 'acumulada') \
-                else PERSONAL.get(area or 'DGIVA')[i % 2]
-        historial.append({'estado': e, 'fecha': (recibida + hueco * n).isoformat(timespec='seconds'), 'persona': quien,
-                          'nota': 'Movimiento de prueba.' if n else 'Ingresó por ' + ('el formulario en línea' if r['canal'] == 'en_linea' else 'captura por personal') + '.'})
-    asignado = PERSONAL.get(area, [''])[i % 2] if final not in ('recibida', 'por_ubicar', 'turnada') else ''
+    fechas = [(recibida + hueco * n).isoformat(timespec='seconds') for n in range(len(pasos))]
+    # Los movimientos del personal, en días y horas de oficina y en orden.
+    for n in range(1, len(pasos)):
+        f = datetime.datetime.fromisoformat(fechas[n]).replace(hour=9 + n % 8)
+        f -= datetime.timedelta(days=max(0, f.weekday() - 4))
+        fechas[n] = max(f, datetime.datetime.fromisoformat(fechas[n - 1]) + datetime.timedelta(minutes=20)).isoformat(timespec='seconds')
+    fecha = dict(zip(pasos, fechas))
+    atiende = PERSONAL[dg][i % 2] if dg else ''
+    confirmada = MATERIA_CONFIRMADA.get(i, datos['materia']) if 'admitida' in pasos else ''
+    expediente = 'EXP-PRUEBA-%03d' % (100 + i) if 'en_procedimiento' in pasos else ''
+    sentido = ('Se acreditó el incumplimiento' if i % 2 else 'No se acreditó el incumplimiento') if 'resuelta' in pasos else ''
+    oficio = 'OFICIO-PRUEBA-%03d' % (100 + i) if final == 'remitida' else ''
+    notas = {'recibida': 'Ingresó por ' + ('el formulario en línea' if r['canal'] == 'en_linea' else 'captura por personal') + '.',
+             'por_ubicar': 'Llegó con dirección y sin punto.', 'turnada': 'Turnada a la %s y recibida.' % dg,
+             'en_analisis': 'Asignada a %s.' % atiende, 'admitida': 'Materia confirmada: %s.' % NOMBRE_MATERIA.get(confirmada, ''),
+             'visita_programada': 'Visita programada.', 'visita_practicada': 'Visita practicada.',
+             'en_procedimiento': 'Expediente administrativo %s.' % expediente, 'resuelta': 'Sentido: %s.' % sentido,
+             'notificada': 'Resultado entregado %s.' % ('en el correo' if datos['identificacion'] == 'anonima' else 'en el domicilio'),
+             'concluida': 'Cierre del expediente.', 'remitida': 'A la %s, con el oficio %s.' % (datos.get('remite_a', ''), oficio),
+             'acumulada': 'Es el mismo hecho que otra denuncia ya registrada.', 'sin_materia': 'La información no basta para ubicar el origen de la descarga.',
+             'recomendacion': 'La autoridad señalada es una alcaldía.', 'returnada': MOTIVO_RETURNO.get(i, '')}
+    de_atencion = ('admitida', 'visita_programada', 'visita_practicada', 'en_procedimiento', 'notificada')
+    historial = [{'estado': e, 'fecha': f, 'nota': notas[e],
+                  'persona': 'Sistema' if e in ('recibida', 'por_ubicar') else atiende if e in de_atencion else COORDINACION[dg]}
+                 for e, f in zip(pasos, fechas)]
+    turnos = []
+    def turna(area, origen, quien, cuando, motivo='', tipo='atencion', recibe=True):
+        turnos.append({'area': area, 'origen': origen, 'tipo': tipo, 'estado': 'recibido' if recibe else 'por_recibir',
+                       'turnado_por': quien, 'turnado_en': cuando, 'motivo': motivo})
+        if recibe: turnos[-1].update({'recibido_por': COORDINACION[area], 'recibido_en': cuando})
+    if 'turnada' in pasos: turna(dg, dg, COORDINACION[dg], fecha['turnada'])
+    area = dg
+    if i == RETURNADA:
+        area = otra
+        turnos[-1]['estado'] = 'enviado'
+        turna(otra, dg, COORDINACION[dg], fecha['returnada'], MOTIVO_RETURNO[i], recibe=False)
+        historial[-1]['hecho'] = 'Returnada a la ' + otra
+    if i == POR_RESOLVER:
+        area = ''
+        turnos[-1]['estado'] = 'enviado'
+        turna(otra, dg, COORDINACION[dg], fechas[-3], MOTIVO_RETURNO[i])
+        turnos[-1].update({'estado': 'devuelto', 'devuelto_en': fechas[-2]})
+        turna(dg, otra, COORDINACION[otra], fechas[-2], MOTIVO_DEVOLUCION)
+        turnos[-1].update({'estado': 'devuelto', 'devuelto_en': fechas[-1]})
+        historial[-3]['hecho'] = 'Returnada a la ' + otra
+        historial[-2].update({'hecho': 'Devuelta a la ' + dg, 'nota': MOTIVO_DEVOLUCION, 'persona': COORDINACION[otra]})
+        historial[-1].update({'hecho': 'Devuelta por las dos: resuelve la Oficina de la Secretaría', 'nota': MOTIVO_SEGUNDA})
+    if i in COMPARTIDA:
+        motivo, enterada = COMPARTIDA[i]
+        turna(otra, dg, COORDINACION[dg], fechas[-1], motivo, 'conocimiento', enterada)
+        historial.append({'estado': final, 'fecha': fechas[-1], 'persona': COORDINACION[dg], 'hecho': 'Se dio vista a la ' + otra, 'nota': motivo})
     notif = None
-    if final in ('notificada', 'concluida'):
-        anon = datos.get('identificacion') == 'anonima'
-        notif = {'medio': 'correo' if anon else 'domicilio', 'fecha': historial[-1]['fecha'],
-                 'resultado': 'rebotado' if anon and i % 2 else 'entregado'}
-    return {'estado': final, 'area_actual': area, 'asignado': asignado, 'historial': historial,
-            'materia_confirmada': MATERIAS_IDS[(MATERIAS_IDS.index(datos['materia']) + 1) % len(MATERIAS_IDS)] if i in (10, 21) else datos['materia'],
+    medio = 'correo' if datos['identificacion'] == 'anonima' else 'domicilio'
+    if 'notificada' in pasos: notif = {'medio': medio, 'fecha': fecha['notificada'], 'resultado': 'entregado'}
+    elif i in CIERRE_NOTIFICADO or i == REBOTADA:
+        cuando = (datetime.datetime.fromisoformat(fechas[-1]) + datetime.timedelta(days=1)).isoformat(timespec='seconds')
+        notif = {'medio': medio, 'fecha': cuando, 'resultado': 'rebotado' if i == REBOTADA else 'entregado'}
+        historial.append({'estado': final, 'fecha': cuando, 'persona': atiende, 'hecho': 'Intento de notificación' if i == REBOTADA else 'Resultado notificado',
+                          'nota': 'El correo rebotó.' if i == REBOTADA else 'Entregado %s.' % ('en el correo' if medio == 'correo' else 'en el domicilio')})
+    return {'estado': final, 'area_actual': area, 'asignado': atiende if 'en_analisis' in pasos and final != 'returnada' else '',
+            'historial': historial, 'turnos': turnos, 'por_resolver': i == POR_RESOLVER,
+            'materia_confirmada': confirmada, 'visita_programada': fecha.get('visita_programada', '')[:10],
+            'visita_practicada': fecha.get('visita_practicada', '')[:10], 'expediente': expediente, 'sentido': sentido,
+            'autoridad': datos['remite_a'] if final == 'remitida' else '', 'oficio': oficio,
             'notificacion': notif, 'acumulada_en': None, 'marcas': [MARCA[i]] if i in MARCA else []}
 
 # ---------------------------------------------------------------------------
@@ -344,6 +484,7 @@ with sync_playwright() as pw:
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     MATERIAS_IDS = pg.evaluate("() => MATERIAS.map(m => m.id)")
     materias = pg.evaluate("() => MATERIAS.map(m => ({id: m.id, nom: m.nom}))")
+    NOMBRE_MATERIA = {m['id']: m['nom'] for m in materias}
     GRUPO = pg.evaluate("() => Object.fromEntries(MATERIAS.map(m => [m.id, m.g]))")
     canales = pg.evaluate("() => CANALES_CAPTURA.map(c => ({id: c.id, nom: c.nom}))")
     canales_ids = ['en_linea'] + [c['id'] for c in canales]

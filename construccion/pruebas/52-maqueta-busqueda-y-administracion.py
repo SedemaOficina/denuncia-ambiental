@@ -75,9 +75,11 @@ with sync_playwright() as pw:
            'sin motivo no hay descarga con datos personales ni registro')
     pg.fill('#f-motivo', 'Revisión de prueba')
     filas = baja('Descargar con datos personales (CSV)')
-    suyas = [x for x in datos if x['tramite']['area_actual'] in ('DGIVA', '')]
+    # Las que atiende y, sin los datos de quien denuncia, las compartidas (DEC-270).
+    suyas = [x for x in datos if x['tramite']['area_actual'] in ('DGIVA', '') or any('DGIVA' in (t['area'], t['origen']) for t in x['tramite']['turnos'])]
+    consulta = {x['datos']['folio'] for x in suyas if x['tramite']['area_actual'] not in ('DGIVA', '')}
     quien = {x['datos']['folio']: {f[0]: f[1] for b in x['acuse']['bloques'] if b['id'] == 'quien' for f in b['filas']} for x in suyas}
-    bien = all([f[12], f[13], f[14]] == [quien[f[0]].get(k, '') for k in PERSONALES] for f in filas[1:])
+    bien = all([f[12], f[13], f[14]] == (['Solo consulta'] * 3 if f[0] in consulta else [quien[f[0]].get(k, '') for k in PERSONALES]) for f in filas[1:])
     afirma(filas[0] == COLUMNAS + PERSONALES and len(filas) - 1 == len(suyas) and bien,
            'coordinación descarga su área con nombre, contacto y domicilio, tal como los dice el acuse')
     b = pg.evaluate("() => bitacora[0]")
