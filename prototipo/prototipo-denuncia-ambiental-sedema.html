@@ -6958,7 +6958,7 @@ function render(){
   else if(paso===7) h=pAcuse();
   else if(paso===8) h=pLimite();
   $('app').innerHTML = (cfg.validar && paso>=2 && paso<=5
-    ? '<p class="leyenda-oblig">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>' : '') + h;
+    ? '<p class="leyenda-oblig">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios; los demás son opcionales.</p>' : '') + h;
   if(paso===2) iniciaMapa();
   if(paso===4) pintaArchivos();
   ajustaTextos();

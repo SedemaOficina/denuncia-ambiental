@@ -125,7 +125,7 @@ with sync_playwright() as pw:
       return l ? l.innerText : ''; }""")
     pg.wait_for_timeout(250)
     afirma('obligatorios' in leyenda and 'esquema' not in leyenda,
-           'la leyenda dice sólo que son obligatorios: %r' % leyenda)
+           'la leyenda dice qué es obligatorio y que lo demás es opcional: %r' % leyenda)
 
     # ---- 6. Todo campo obligatorio lleva su marca en pantalla ----
     #    El asterisco lo ponía cada constructor por su cuenta, y los dos que no
