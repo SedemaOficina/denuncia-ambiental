@@ -193,6 +193,9 @@ MOTIVO_SEGUNDA = 'El daño que se denuncia está en la barranca, no en la calle.
 # la 16, todavía no.
 COMPARTIDA = {13: ('Los árboles derribados están junto al límite del suelo de conservación.', True),
               16: ('Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra.', False)}
+# La otra dirección general le escribió a la que la conoce y falta contestar
+# (DEC-275).
+MENSAJE = {16: '¿Tienen otra denuncia de esos camiones en suelo urbano? Serviría para la visita.'}
 # Quien analiza confirmó una materia distinta de la declarada (D-20).
 MATERIA_CONFIRMADA = {12: 'impacto', 19: 'areas_verdes'}
 # El resultado se notifica también cuando se remite, se acumula o se cierra de
@@ -362,6 +365,10 @@ def entre_marcas(texto, inicio, fin, nuevo):
         sys.exit('ERROR: no se encontraron, una sola vez y en orden, las marcas «%s» … «%s» en la maqueta.' % (inicio[:50], fin[:50]))
     return texto[:a[0]] + nuevo + texto[b:]
 
+def es_habil(f):
+    """Con el calendario de la maqueta (DEC-275)."""
+    return f.weekday() < 5 and not any(x['de'] <= f.isoformat() <= x['a'] for x in INHABILES)
+
 def tramite(r, datos, estados_ids):
     """Lo que el módulo agrega: estado, área actual, turnos entre áreas,
     asignación, historial, notificación y marcas de revisión. Ciclo principal
@@ -393,7 +400,7 @@ def tramite(r, datos, estados_ids):
     # Los movimientos del personal, en días y horas de oficina y en orden.
     for n in range(1, len(pasos)):
         f = datetime.datetime.fromisoformat(fechas[n]).replace(hour=9 + n % 8)
-        f -= datetime.timedelta(days=max(0, f.weekday() - 4))
+        while not es_habil(f.date()): f -= datetime.timedelta(days=1)
         fechas[n] = max(f, datetime.datetime.fromisoformat(fechas[n - 1]) + datetime.timedelta(minutes=20)).isoformat(timespec='seconds')
     fecha = dict(zip(pasos, fechas))
     atiende = PERSONAL[dg][i % 2] if dg else ''
@@ -440,6 +447,11 @@ def tramite(r, datos, estados_ids):
         motivo, enterada = COMPARTIDA[i]
         turna(otra, dg, COORDINACION[dg], fechas[-1], motivo, 'conocimiento', enterada)
         historial.append({'estado': final, 'fecha': fechas[-1], 'persona': COORDINACION[dg], 'hecho': 'Se dio vista a la ' + otra, 'nota': motivo})
+    mensajes = []
+    if i in MENSAJE:
+        cuando = (HOY - datetime.timedelta(days=1)).isoformat(timespec='seconds')
+        mensajes.append({'de': dg, 'persona': COORDINACION[dg], 'fecha': cuando, 'texto': MENSAJE[i]})
+        historial.append({'estado': final, 'fecha': cuando, 'persona': COORDINACION[dg], 'hecho': 'Mensaje a la ' + otra, 'nota': MENSAJE[i]})
     notif = None
     medio = 'correo' if datos['identificacion'] == 'anonima' else 'domicilio'
     if 'notificada' in pasos: notif = {'medio': medio, 'fecha': fecha['notificada'], 'resultado': 'entregado'}
@@ -449,7 +461,7 @@ def tramite(r, datos, estados_ids):
         historial.append({'estado': final, 'fecha': cuando, 'persona': atiende, 'hecho': 'Intento de notificación' if i == REBOTADA else 'Resultado notificado',
                           'nota': 'El correo rebotó.' if i == REBOTADA else 'Entregado %s.' % ('en el correo' if medio == 'correo' else 'en el domicilio')})
     return {'estado': final, 'area_actual': area, 'asignado': CORREO[atiende] if 'en_analisis' in pasos and final != 'returnada' else '',
-            'historial': historial, 'turnos': turnos, 'por_resolver': i == POR_RESOLVER,
+            'historial': historial, 'turnos': turnos, 'mensajes': mensajes, 'por_resolver': i == POR_RESOLVER,
             'materia_confirmada': confirmada, 'visita_programada': fecha.get('visita_programada', '')[:10],
             'visita_practicada': fecha.get('visita_practicada', '')[:10], 'expediente': expediente,
             'resolucion': fecha.get('resuelta', '')[:10], 'sentido': sentido,
@@ -483,6 +495,7 @@ with sync_playwright() as pw:
     estados_ids = pg.evaluate("() => ESTADOS.map(e => e.id)")
     CIERRAN = pg.evaluate("() => ESTADOS.filter(e => e.cierra).map(e => e.id)")
     marcas_ids = pg.evaluate("() => MARCAS.map(m => m.id)")
+    INHABILES = pg.evaluate("() => INHABILES")
     personal = pg.evaluate("() => PERSONAL")
     CORREO = {x['nombre']: x['correo'] for x in personal}
     PERSONAL = {dg: [x['nombre'] for x in personal if x['dg'] == dg and x['perfil'] == 'atencion'] for dg in ('DGIVA', 'DGCORENADR')}

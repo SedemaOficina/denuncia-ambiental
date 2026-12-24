@@ -15,6 +15,7 @@
    4. Cada denuncia de las listas abre su expediente.
    5. En teléfono no hay desplazamiento horizontal."""
 import datetime, json, math, os, pathlib, sys
+from inhabiles import es_habil
 from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -37,7 +38,7 @@ PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'ret
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
 SEGUIMIENTO = ['Por resolver', 'En análisis', 'Admitidas y en visita', 'En procedimiento', 'Resueltas', 'Cerradas', 'Con la otra dirección general']
 LISTAS = {'atencion': ['Asignadas', 'Por vencer', 'Vencidas', 'Por notificar', 'Nuevas'] + SEGUIMIENTO,
-          'coordinacion': ['Nuevas', 'Por recibir', 'Por asignar', 'Por remitir, resolver o concluir', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
+          'coordinacion': ['Nuevas', 'Por recibir', 'Mensajes por contestar', 'Por asignar', 'Por remitir, resolver o concluir', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
           'capturista': ['Capturadas', 'Con posible duplicado']}
 
 def recepcion(x): return x['datos'].get('fecha_recepcion_original') or x['datos']['fecha_acuse']
@@ -46,7 +47,7 @@ def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
         d += datetime.timedelta(days=1)
-        n += d.weekday() < 5
+        n += es_habil(d)
     return n
 def metros(a, b):
     r = math.pi / 180
@@ -123,6 +124,7 @@ with sync_playwright() as pw:
         for v in vistas:
             if v['nom'] == 'Con la otra dirección general': esperado = {x['datos']['folio'] for x in ajenas}
             elif v['nom'] == 'Por recibir': esperado = {x['datos']['folio'] for x in datos if any(t['estado'] == 'por_recibir' and t['area'] == p['area'] for t in x['tramite']['turnos'])}
+            elif v['nom'] == 'Mensajes por contestar': esperado = {x['datos']['folio'] for x in datos if x['tramite']['mensajes'] and x['tramite']['mensajes'][-1]['de'] != p['area'] and abierta(x) and ve_area(p['area'], x)}
             else: esperado = {x['datos']['folio'] for x in suyas if REGLA[v['nom']](x) and (v['nom'] in ['Nuevas'] + SEGUIMIENTO or not persona or x['tramite']['asignado'] == persona)}
             if set(v['folios']) != esperado or v['cuenta'] != len(esperado): malos.append((p['id'], v['nom'], sorted(v['folios']), sorted(esperado)))
             if v['nom'] in total: total[v['nom']] += v['cuenta']

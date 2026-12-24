@@ -23,6 +23,7 @@
       no se queda fijo y no hay desplazamiento horizontal.
   10. Los archivos solo traen campos que el formulario define para las fotos."""
 import datetime, json, math, os, pathlib, re, sys
+from inhabiles import es_habil
 from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -62,7 +63,7 @@ def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
         d += datetime.timedelta(days=1)
-        n += d.weekday() < 5
+        n += es_habil(d)
     return n
 def metros(a, b):
     r = math.pi / 180

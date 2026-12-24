@@ -14,6 +14,7 @@
    5. Las etapas y la ruta corresponden al turno.
    6. En teléfono, nada se desplaza a lo ancho; sin errores en consola."""
 import datetime, json, os, pathlib, re, sys
+from inhabiles import es_habil
 from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -35,7 +36,7 @@ def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
 def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
-        d += datetime.timedelta(days=1); n += d.weekday() < 5
+        d += datetime.timedelta(days=1); n += es_habil(d)
     return n
 ESTUDIO = ('turnada', 'en_analisis', 'returnada')
 def restan(x, hoy):
@@ -84,6 +85,11 @@ with sync_playwright() as pw:
         if inicio and [i[0] for i in inicio] != [s[0] for k in ('pendientes', 'seguimiento') for s in barra[k][1:]]: malos.append((p, 'listas', inicio))
     afirma(not malos and listas > 40, 'las %d listas de la barra son las de Inicio, con el mismo número en los tres lugares: %s' % (listas, malos[:2]))
 
+    ve('coordinacion_dgiva', '#/pendientes')
+    pg.locator('#pantalla tbody a').last.click(); pg.wait_for_timeout(100)
+    r = pg.evaluate("() => [scrollY, document.activeElement.tagName, location.hash.includes('expediente')]")
+    afirma(r == [0, 'H2', True], 'al abrir una denuncia del final de la lista, el expediente empieza por arriba: %s' % r)
+
     # ---- 3. Urgencia y semáforo ----
     por_folio = {x['datos']['folio']: x for x in datos}
     malos, vistos = [], set()
@@ -131,6 +137,9 @@ with sync_playwright() as pw:
     hace(A, caso, 'returnar', motivo='Motivo de prueba')
     r = pg.inner_text('#aviso-enterados')
     afirma('(DGCORENADR)' in r and 'Persona de atención A (DGIVA)' in r, 'al returnar se enteran la otra coordinación y la persona que la tenía: %s' % r)
+    ve(B, '#/expediente/2026-' + caso)
+    r = [pg.get_attribute('#accion-devolver summary', 'class'), pg.get_attribute('.accion-directa', 'class')]
+    afirma('boton-mal' in r[0] and 'boton-ok' in r[1], 'confirmar va en verde y devolver en rojo: %s' % r)
     hace(B, caso, 'devolver', motivo='Motivo de prueba'); hace(A, caso, 'Confirmar de recibido')
     r = hace(A, caso, 'devolver', motivo='Motivo de prueba')
     afirma('Directivo de prueba' in r and any(x[1] == caso for x in nuevos('directivos')), 'cuando las dos la devuelven se entera la Oficina de la Secretaría: %s' % r)
@@ -167,7 +176,7 @@ with sync_playwright() as pw:
         const lista = deLaParte('Pendientes');
         visibles().forEach(d => { const q = queSigue(d); if(q.que) toca.add(d);
           if(q.mio && !lista.includes(d)) mal.push([p.id, idDe(d), d.tramite.estado, q.que, 'falta']);
-          if(p.rol !== 'atencion' && d.tramite.por_resolver && !q.mio && lista.includes(d)) mal.push([p.id, idDe(d), 'sobra']); }); });
+          if(p.rol !== 'atencion' && d.tramite.por_resolver && !q.mio && !porContestar(d) && lista.includes(d)) mal.push([p.id, idDe(d), 'sobra']); }); });
       const sin = DENUNCIAS.filter(d => { const x = asignadaA(d); let mio = false;
         PERFILES.filter(p => p.pantallas.includes('pendientes')).forEach(p => { perfil = p; if(visibles().includes(d) && queSigue(d).mio) mio = true; });
         return toca.has(d) && !mio && !(x && x.cuenta === 'activa'); }).map(idDe);
@@ -206,6 +215,17 @@ with sync_playwright() as pw:
     afirma(len(suyas) > 0 and en_lista == len(suyas) and r == {'mal': [], 'sin': []}, 'si se da de baja a quien las tenía, sus %d denuncias abiertas pasan a la coordinación para reasignarlas: %s' % (len(suyas), r))
     ve('coordinacion_dgiva', '#/expediente/' + suyas[0])
     afirma('boton-principal' in (pg.get_attribute('#accion-reasignar summary', 'class') or '') and 'Te toca: reasignar' in pg.inner_text('.exp-sigue h3'), 'y su expediente lo pide, con «Reasignar» como botón principal')
+    # Cambia de dirección general: la da de alta la otra coordinación, con su misma cuenta.
+    n = pg.evaluate("() => PERSONAL.length")
+    ve('coordinacion_dgcorenadr', '#/personal'); pg.click('button:has-text("Agregar persona")')
+    for k, v in (('nombre', 'Persona de atención A'), ('cargo', 'Función de prueba'), ('correo', 'Atencion.A.dgiva@ejemplo.local')): pg.fill('#a-' + k, v)
+    pg.select_option('#a-area', 'DGCORENADR-26'); pg.select_option('#a-perfil', 'atencion'); pg.click('button:has-text("Enviar invitación")')
+    dicho = pg.inner_text('#aviso-personal')
+    x = pg.evaluate("() => { const x = PERSONAL.find(p => p.correo === 'atencion.a.dgiva@ejemplo.local'); x.cuenta = 'activa'; return x; }")
+    r = pg.evaluate(COTEJO)
+    afirma('Ya había tenido cuenta' in dicho and x['dg'] == 'DGCORENADR' and pg.evaluate("() => PERSONAL.length") == n and r == {'mal': [], 'sin': []}
+           and pg.evaluate("(l) => l.every(i => asignadaDeBaja(DENUNCIAS.find(d => idDe(d) === i)))", suyas),
+           'quien cambia de dirección general conserva su cuenta y no se lleva las denuncias de la anterior: %s' % r)
     pg.evaluate("""() => PERSONAL.push({nombre:'Persona de atención A (DGCORENADR)', dg:'DGIVA', area:'DGIVA-05', estructura:false, cargo:'Homónimo de prueba', correo:'homonimo@ejemplo.local', perfil:'atencion', cuenta:'activa'})""")
     def avisos_de(correo): return pg.evaluate("(c) => avisos.filter(a => a.para === c).length", correo)
     otro = 'atencion.a.dgcorenadr@ejemplo.local'

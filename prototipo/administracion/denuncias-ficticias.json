@@ -201,6 +201,7 @@
     }
    ],
    "turnos": [],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -443,6 +444,7 @@
     }
    ],
    "turnos": [],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -694,6 +696,7 @@
     }
    ],
    "turnos": [],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -902,6 +905,7 @@
     }
    ],
    "turnos": [],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -1132,6 +1136,7 @@
      "recibido_en": "2026-10-16T10:24:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -1367,6 +1372,7 @@
      "recibido_en": "2026-10-16T10:30:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -1598,6 +1604,7 @@
      "recibido_en": "2026-10-16T10:24:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -1826,6 +1833,7 @@
      "recibido_en": "2026-10-16T10:48:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -2065,6 +2073,7 @@
      "recibido_en": "2026-10-13T10:03:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -2324,6 +2333,7 @@
      "recibido_en": "2026-10-13T10:28:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -2604,6 +2614,7 @@
      "devuelto_en": "2026-10-19T14:30:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": true,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -2811,6 +2822,7 @@
      "recibido_en": "2026-10-09T10:32:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -3095,6 +3107,7 @@
      "recibido_en": "2026-10-09T10:27:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "impacto",
    "visita_programada": "",
@@ -3349,6 +3362,7 @@
      "recibido_en": "2026-10-16T12:06:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "tala",
    "visita_programada": "",
@@ -3578,6 +3592,7 @@
      "recibido_en": "2026-10-07T10:24:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -3824,6 +3839,7 @@
      "motivo": "El punto quedó en la entrada, en suelo urbano; por las referencias, las casas están en suelo de conservación."
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -4094,6 +4110,13 @@
      "persona": "Coordinación de prueba (DGCORENADR)",
      "hecho": "Se dio vista a la DGIVA",
      "nota": "Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra."
+    },
+    {
+     "estado": "visita_programada",
+     "fecha": "2026-10-20T10:00:00-06:00",
+     "persona": "Coordinación de prueba (DGCORENADR)",
+     "hecho": "Mensaje a la DGIVA",
+     "nota": "¿Tienen otra denuncia de esos camiones en suelo urbano? Serviría para la visita."
     }
    ],
    "turnos": [
@@ -4116,6 +4139,14 @@
      "turnado_por": "Coordinación de prueba (DGCORENADR)",
      "turnado_en": "2026-10-16T13:45:36-06:00",
      "motivo": "Los camiones salen hacia una colonia de suelo urbano, donde tiran la tierra."
+    }
+   ],
+   "mensajes": [
+    {
+     "de": "DGCORENADR",
+     "persona": "Coordinación de prueba (DGCORENADR)",
+     "fecha": "2026-10-20T10:00:00-06:00",
+     "texto": "¿Tienen otra denuncia de esos camiones en suelo urbano? Serviría para la visita."
     }
    ],
    "por_resolver": false,
@@ -4306,6 +4337,7 @@
      "recibido_en": "2026-10-09T10:18:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -4546,6 +4578,7 @@
      "recibido_en": "2026-10-05T10:56:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -4813,6 +4846,7 @@
      "recibido_en": "2026-10-01T10:45:36-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "areas_verdes",
    "visita_programada": "2026-10-16",
@@ -5065,6 +5099,7 @@
      "recibido_en": "2026-09-29T10:00:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "emisiones",
    "visita_programada": "2026-10-12",
@@ -5307,6 +5342,7 @@
      "recibido_en": "2026-10-02T10:12:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -5548,6 +5584,7 @@
      "recibido_en": "2026-09-29T10:27:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -5809,6 +5846,7 @@
      "recibido_en": "2026-09-25T10:20:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "vehiculo",
    "visita_programada": "2026-10-09",
@@ -6053,6 +6091,7 @@
      "recibido_en": "2026-09-24T10:36:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "verificacion",
    "visita_programada": "2026-10-07",
@@ -6308,6 +6347,7 @@
      "recibido_en": "2026-09-23T10:00:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "plasticos",
    "visita_programada": "2026-10-07",
@@ -6600,6 +6640,7 @@
      "recibido_en": "2026-09-22T10:24:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "rsu",
    "visita_programada": "2026-10-06",
@@ -6861,6 +6902,7 @@
      "recibido_en": "2026-09-21T10:48:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "descargas",
    "visita_programada": "2026-10-06",
@@ -7122,6 +7164,7 @@
      "recibido_en": "2026-09-18T10:36:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "construccion",
    "visita_programada": "2026-10-02",
@@ -7347,6 +7390,7 @@
      "recibido_en": "2026-09-18T10:25:30-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "cascajo",
    "visita_programada": "2026-10-02",
@@ -7657,6 +7701,7 @@
      "recibido_en": "2026-09-17T10:15:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "arbolado",
    "visita_programada": "2026-10-01",
@@ -7868,7 +7913,7 @@
     },
     {
      "estado": "turnada",
-     "fecha": "2026-09-16T10:04:30-06:00",
+     "fecha": "2026-09-15T10:04:30-06:00",
      "nota": "Turnada a la DGIVA y recibida.",
      "persona": "Coordinación de prueba (DGIVA)"
     },
@@ -7916,12 +7961,13 @@
      "tipo": "atencion",
      "estado": "recibido",
      "turnado_por": "Coordinación de prueba (DGIVA)",
-     "turnado_en": "2026-09-16T10:04:30-06:00",
+     "turnado_en": "2026-09-15T10:04:30-06:00",
      "motivo": "",
      "recibido_por": "Coordinación de prueba (DGIVA)",
-     "recibido_en": "2026-09-16T10:04:30-06:00"
+     "recibido_en": "2026-09-15T10:04:30-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "areas_verdes",
    "visita_programada": "2026-10-01",
@@ -8156,6 +8202,7 @@
      "recibido_en": "2025-09-19T10:12:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -8472,6 +8519,7 @@
      "recibido_en": "2026-09-11T10:21:20-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "agua_zona",
    "visita_programada": "2026-09-25",
@@ -8705,6 +8753,7 @@
      "recibido_en": "2025-09-19T10:54:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -8882,7 +8931,7 @@
     },
     {
      "estado": "en_analisis",
-     "fecha": "2026-09-16T11:40:00-06:00",
+     "fecha": "2026-09-15T11:40:00-06:00",
      "nota": "Asignada a Persona de atención B (DGCORENADR).",
      "persona": "Coordinación de prueba (DGCORENADR)"
     },
@@ -8936,6 +8985,7 @@
      "recibido_en": "2026-09-10T10:20:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "terraceos",
    "visita_programada": "2026-09-25",
@@ -9218,6 +9268,7 @@
      "recibido_en": "2025-09-10T10:13:12-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "agroquimicos",
    "visita_programada": "2025-09-24",
@@ -9473,6 +9524,7 @@
      "recibido_en": "2026-09-25T10:48:00-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "",
    "visita_programada": "",
@@ -9743,6 +9795,7 @@
      "recibido_en": "2025-09-05T10:15:36-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "impacto",
    "visita_programada": "2025-09-22",
@@ -9990,7 +10043,7 @@
     },
     {
      "estado": "admitida",
-     "fecha": "2025-09-16T12:26:24-06:00",
+     "fecha": "2025-09-15T12:26:24-06:00",
      "nota": "Materia confirmada: Emisiones a la atmósfera.",
      "persona": "Persona de atención B (DGIVA)"
     },
@@ -10044,6 +10097,7 @@
      "recibido_en": "2025-09-05T10:16:48-06:00"
     }
    ],
+   "mensajes": [],
    "por_resolver": false,
    "materia_confirmada": "emisiones",
    "visita_programada": "2025-09-19",

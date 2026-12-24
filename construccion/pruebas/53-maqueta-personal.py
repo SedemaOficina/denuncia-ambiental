@@ -153,11 +153,11 @@ with sync_playwright() as pw:
     # ---- 1. Administración ve todo, sin cambiar nada ----
     pg.evaluate("() => { cambiaPerfil('administracion'); location.hash = '#/administracion'; }"); pg.wait_for_timeout(150)
     adm = pg.evaluate("""() => { const t = document.querySelector('[aria-label="Personal registrado"]');
-      return {filas: [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(c => c.innerText.trim())), botones: document.querySelectorAll('#pantalla button').length,
+      return {filas: [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(c => c.innerText.trim())), botones: document.querySelectorAll('#pantalla table button').length,
         unidades: ['DGIVA', 'DGCORENADR'].map(d => document.querySelectorAll('[aria-label="Unidades de la ' + d + '"] tbody tr').length)}; }""")
     afirma(len(adm['filas']) == cuantas(pg) and adm['botones'] == 0 and adm['unidades'] == [12, 28]
            and ['Fulana de Prueba Alta', 'DGIVA', 'JUD de Seguimiento a Denuncias', 'Función nueva de prueba', 'fulana.alta@ejemplo.local', 'Atención', 'Activa'] in adm['filas'],
-           'administración ve al personal y las dos estructuras, sin botones: %s' % adm['unidades'])
+           'administración ve al personal y las dos estructuras, sin botones para cambiarlas: %s' % adm['unidades'])
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
 
     # ---- 6. Teléfono ----

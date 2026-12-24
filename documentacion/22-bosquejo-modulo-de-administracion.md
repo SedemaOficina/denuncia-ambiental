@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.28 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-274
+**Versión:** 0.29 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-275
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.28 a la 0.29** (calendario, papeleta y mensajes, DEC-275): el 3.1 suma «Mensajes por contestar»; el 3.3, la fecha límite, los mensajes entre las dos direcciones generales y la papeleta de turno; el 3.8, el calendario de días inhábiles, que sí se puede cambiar; el 4, el paso «Enviar mensaje…» y a quién avisa, y el 10 pone al día MA-11 y agrega MA-23. Es propuesta para la sesión con las áreas.
 
 **De la 0.27 a la 0.28** (pantallas y reglas tomadas del SIGO, DEC-274): el apartado 3 suma «Avisos», «Pendientes» y «Seguimiento» y la barra lateral v1.6; el 3.3 dice dónde van las acciones, las etapas y la ruta; el 3.9, que los puestos de estructura son fijos y que el alta manda una invitación; el 4 suma a quién se avisa en cada paso, y el 10, MA-19 a MA-22. Es propuesta para la sesión con las áreas.
 
@@ -122,6 +124,8 @@ Lo que cada persona debe atender hoy, según su perfil: denuncias nuevas de su �
 
 **Pendientes y Seguimiento (DEC-274).** Las listas de Inicio se abren en una tabla que dice, por denuncia, **qué falta** y a quién le toca, y cuánto queda del plazo. Pendientes va de lo más vencido a lo que no tiene plazo. El semáforo siempre lleva texto: vencida, en rojo; por vencer, en ámbar; en tiempo, en verde. Todo lo que dice «Te toca» está en Pendientes: coordinación tiene por eso, además, «Por remitir, resolver o concluir». Si quien la tenía ya no tiene cuenta activa, la denuncia pasa a «Por asignar» para que la coordinación la reasigne. Lo que espera la decisión de la Oficina de la Secretaría no es pendiente de las direcciones generales, aunque su plazo esté vencido: lo siguen en «Por resolver».
 
+**Mensajes por contestar (DEC-275).** Pendientes de coordinación suma las denuncias en las que la otra dirección general escribió al último. Junto al semáforo va la **fecha límite**, para no contar los días a mano.
+
 **Avisos (DEC-274).** Una pantalla con lo que otras personas hicieron y a quien entró le interesa, con su número en el menú. Abrir el expediente deja leídos sus avisos. Las reglas están en el apartado 4.
 
 ### 3.2 Bandeja
@@ -150,7 +154,7 @@ Listado con folio, fecha de recepción, canal, materia, alcaldía, tipo de zona,
 
 Los plazos de esta bandeja son internos: el formulario no los menciona a la persona (DEC-138).
 
-**Lo que la maqueta propone, por acordar (DEC-243).** Una denuncia sin punto todavía no es de ningún área: la ven las dos direcciones generales hasta que alguien la ubica (MA-13). «Posible duplicado» usa cifras de prueba —50 metros y 15 días— que fija la DGIVA (SIA-26), y sólo compara denuncias abiertas. Los días hábiles se cuentan desde la recepción original hasta hoy o hasta el cierre, sin sábados ni domingos, mientras falte el calendario de días inhábiles (MA-11). Cierran el trámite, y dejan de contar días, la remisión a otra autoridad, la conclusión, la acumulación, la conclusión sin materia y la recomendación. «Marcadas para revisión» reúne las marcas que pondría el servidor al recibir: prueba de humanidad sin verificar, ráfaga y baja completitud (documento 15; las dos últimas esperan los controles 5 y 6 de P-21).
+**Lo que la maqueta propone, por acordar (DEC-243).** Una denuncia sin punto todavía no es de ningún área: la ven las dos direcciones generales hasta que alguien la ubica (MA-13). «Posible duplicado» usa cifras de prueba —50 metros y 15 días— que fija la DGIVA (SIA-26), y sólo compara denuncias abiertas. Los días hábiles se cuentan desde la recepción original hasta hoy o hasta el cierre, sin sábados ni domingos, ni los inhábiles del calendario (DEC-275). Cierran el trámite, y dejan de contar días, la remisión a otra autoridad, la conclusión, la acumulación, la conclusión sin materia y la recomendación. «Marcadas para revisión» reúne las marcas que pondría el servidor al recibir: prueba de humanidad sin verificar, ráfaga y baja completitud (documento 15; las dos últimas esperan los controles 5 y 6 de P-21).
 
 ### 3.3 Expediente
 
@@ -170,6 +174,10 @@ Una sola pantalla por denuncia. Encabezado fijo con folio, estado, área que rec
 **Lo que cambió, por acordar (DEC-270).** Las acciones ya se pueden probar en la maqueta: piden sus datos, avisan lo que falta y dejan la actuación con fecha, persona y nota; lo registrado se pierde al recargar. Corregir el punto y descargar la ficha sólo se describen. La sección 4 muestra los días que la denuncia pasó en cada área. La sección 2 separa lo que dijo quien denuncia de lo que calculó el sistema. Las denuncias que atiende la otra dirección general se abren en **sólo consulta**: sin acciones y sin los datos de quien denuncia.
 
 **Dónde está cada cosa (DEC-274).** Las acciones van arriba, antes de las secciones, en un cuadro que dice **«Te toca»** o «Sigue», con el plazo. El paso que avanza el trámite es el botón principal; aparte, «Si no procede» y «También puedes». Los que no piden datos se hacen con un clic, y cada uno dice antes a quién va a avisar. Debajo, las **siete etapas** del trámite, con la que va, y la **ruta del turno**: quién la envió, quién la recibió y quién la atiende.
+
+**Mensajes entre las dos direcciones generales (DEC-275).** En una denuncia que pasó de una a otra o que se compartió, las dos coordinaciones se escriben desde el expediente mientras siga abierta. El mensaje se ve arriba, avisa a la otra área y queda en las actuaciones; no se cambia ni se borra. No lleva datos de quien denuncia: la pantalla lo recuerda, porque el área que solo consulta no debe conocerlos.
+
+**Papeleta de turno (DEC-275).** Una hoja de media carta para lo que se entrega en físico: folio, a qué área va y para qué, materia, alcaldía, quién la turnó, fecha límite y espacio para el sello de recibido. No lleva datos de quien denuncia. La imprime la coordinación desde el expediente, y la impresión queda en la bitácora.
 
 ### 3.4 Captura por personal
 
@@ -197,7 +205,9 @@ Descarga en hoja de cálculo de la bandeja filtrada y de los indicadores. **La e
 
 Cuentas y perfiles; catálogos que el área puede actualizar sin tocar código —materias, giros (pendiente de OBS-0024), supuestos de otra autoridad, estados—; calendario de días inhábiles, sin el cual ningún plazo se cuenta bien; plazos y umbrales de los controles contra el abuso; plantilla del correo de notificación de la anónima; bitácora de accesos y cambios.
 
-**Lo que la maqueta propone (DEC-249).** Todo se consulta y nada se cambia. Los plazos y umbrales se leen de donde los usa la maqueta, con quién fija cada uno y cuáles son cifras de prueba. La bitácora registra también las consultas al expediente, con datos personales o sin ellos, y no sólo los cambios.
+**Calendario de días inhábiles (DEC-275, que modifica DEC-249).** Es lo único que se cambia en esta pantalla. Trae los días de 2026 y el 1 de enero de 2027 del Acuerdo de la Jefatura de Gobierno publicado en la Gaceta Oficial 1790 Bis, del 30 de enero de 2026. Administración agrega un día inhábil o habilita uno, siempre con el acuerdo que lo sustenta; el sistema dice de cuántas denuncias cambió la fecha límite, y queda en la bitácora. **Tres cuidados:** el numeral segundo, fracción II, del Acuerdo no suspende las visitas de verificación; la DGIVA ha habilitado días de un periodo inhábil por acuerdo propio (Gaceta Oficial 1403 Bis, 17 de julio de 2024), y el 2 de noviembre no está en el Acuerdo de 2026.
+
+**Lo que la maqueta propone (DEC-249).** Lo demás se consulta y no se cambia. Los plazos y umbrales se leen de donde los usa la maqueta, con quién fija cada uno y cuáles son cifras de prueba. La bitácora registra también las consultas al expediente, con datos personales o sin ellos, y no sólo los cambios.
 
 ### 3.9 Personal
 
@@ -207,7 +217,7 @@ Alta y baja del personal de cada dirección general, a cargo de su coordinación
 
 **La cuenta (DEC-274).** El alta manda una invitación al correo institucional, que vence en 72 horas y se puede reenviar o cancelar. Hasta que la persona entra, no recibe asignaciones. La baja pide motivo, y la persona puede volver a invitarse.
 
-**Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas no comparten correo, porque la cuenta es nominal. La asignación y los avisos identifican a la persona por su correo, no por su nombre, que puede repetirse; el correo de quien está de baja no se reutiliza: se le vuelve a invitar (DEC-274). La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
+**Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas no comparten correo, porque la cuenta es nominal. La asignación y los avisos identifican a la persona por su correo, no por su nombre, que puede repetirse; el correo de quien está de baja no se da a otra persona (DEC-274). Si regresa o pasa a otra unidad o a la otra dirección general, se le da de alta con su mismo correo: conserva su cuenta y su historial, y las denuncias que tenía se quedan en la dirección general de antes, por reasignar (DEC-275). La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
 
 ---
 
@@ -263,6 +273,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 | Concluir | Notificada | Concluida | Coordinación | Fecha de cierre |
 | Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones |
 | Corregir el punto del mapa | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Atención, Coordinación | Punto original y corregido (MA-10) |
+| Enviar mensaje a la otra dirección general | Cualquiera | — | Coordinación | El mensaje; sólo en una denuncia que pasó de una a otra o se compartió, y mientras siga abierta |
 | Agregar nota | Cualquiera | — | Atención, Coordinación, Capturista | La nota |
 | Descargar la ficha en PDF | Cualquiera | — | Atención, Coordinación, Capturista, Directivos | La consulta, en la bitácora |
 
@@ -295,6 +306,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 | Cerrar sin poder notificar | La persona asignada | — |
 | Concluir | La persona asignada | — |
 | Regresar al estado anterior | La persona asignada | — |
+| Enviar mensaje a la otra dirección general | La coordinación de la otra dirección general | — |
 | Agregar nota | La coordinación del área; la persona asignada | — |
 
 Por correo se propone mandar **al momento** solo lo que cambia de manos entre áreas —envíos y devoluciones de la otra dirección general y la decisión de la Oficina de la Secretaría— y las invitaciones; lo demás, en un **resumen diario**. Depende del servicio de correo del SIA (SIA-29).
@@ -425,7 +437,7 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-08** | ¿La DGCORENADR opera su bandeja en este módulo? | Sí, y debe verlo antes de construirse (PB-14, CP-4); también remite desde ahí las de Áreas Naturales Protegidas federales |
 | **MA-09** | ¿Quién captura lo que llega por otros canales? | CP-2, abierta |
 | **MA-10** | ¿Quién puede corregir el punto del mapa y returnar? | Atención propone, coordinación autoriza |
-| **MA-11** | ¿Qué calendario de días inhábiles se usa? | El que publique la Secretaría para cada año, cargado por el SIA |
+| **MA-11** | ¿Qué calendario de días inhábiles se usa? | El del Acuerdo que publica cada año la Jefatura de Gobierno en la Gaceta Oficial, cargado por el SIA (DEC-275). El de 2026 ya está. Faltan el de 2027, cuando se publique, y el de 2025; de ese año solo están los días que fija el artículo 71 de la Ley de Procedimiento Administrativo de la Ciudad de México. Por confirmar con la DGIVA qué plazos corren en días inhábiles |
 | **MA-12** | ¿Quién redacta y firma el correo con que se notifica el resultado a la persona anónima, y desde qué cuenta sale? | La dirección general que recibe, con plantilla acordada con la Unidad de Transparencia y una cuenta institucional del SIA (SIA-29). *Pregunta de la versión 0.2* |
 | **MA-13** | ¿Quién ubica las denuncias que llegan sin punto y que el servidor no pudo ubicar (SIA-09)? Mientras no tienen punto no son de ningún área | Que las vean las dos direcciones generales en «Por ubicar» y que la turne la que la ubique, como hace la maqueta (DEC-243). La alternativa es que las ubique quien capture (MA-09). *Pregunta nueva de esta versión* |
 | **MA-14** | ¿Cómo se corrige un dato después de enviada la denuncia? Hoy el bosquejo sólo prevé corregir el punto. Faltan: la persona pide rectificar su nombre o su domicilio; el capturista transcribió mal; el personal cambió un estado o turnó por error; la persona desiste; o pierde su acuse | **Una sola acción «Corregir un dato»** en el expediente, para atención y coordinación, que pide motivo, conserva el valor anterior y deja quién, cuándo y por qué en las actuaciones; el estado sólo se revierte con autorización de coordinación; el desistimiento se registra como actuación y no borra; el acuse se vuelve a descargar con la consulta por folio y clave (SIA-27). Qué prevén la ley de datos personales y el procedimiento de denuncia lo confirma la unidad jurídica |
@@ -437,6 +449,7 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-20** | ¿Son esas las unidades de cada dirección general, y qué perfil lleva cada puesto? | Usar la estructura del SIGO, que cada dirección general la confirme y que el perfil lo asigne su coordinación (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-21** | ¿Cuánto dura la invitación para activar la cuenta? | 72 horas, cifra de prueba; la fija el SIA (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-22** | ¿Una persona de atención puede dar un paso en una denuncia asignada a otra de su misma dirección general? | Que sí, para cubrir ausencias, y que quede quién lo hizo; el botón principal se destaca solo a quien la tiene asignada (DEC-274). *Pregunta nueva de esta versión* |
+| **MA-23** | ¿La papeleta de turno sirve para la entrega en físico, y qué debe llevar? | La del SIGO, en media carta y sin datos de quien denuncia (DEC-275). *Pregunta nueva de esta versión* |
 
 ---
 

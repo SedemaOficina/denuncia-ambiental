@@ -53,7 +53,7 @@ Registro de lo que costó una vuelta y podría volverse regla de las skills (`re
 
 ## 2026-12-24 · El comprobador del estándar no puede revisar una página con política de seguridad estricta
 - **Qué pasó:** `comprobar-formulario.mjs` mete axe-core como guion en la página; con la política de huellas, el navegador lo bloquea y el comprobador se detiene antes de terminar.
-- **Regla propuesta:** el comprobador abre la página con la opción de Playwright que omite la política (`bypassCSP`) para axe, y en otra pasada, sin omitirla, confirma que la consola queda limpia.
+- **Regla propuesta:** el comprobador ejecuta axe con `page.evaluate`, que la política no bloquea, en lugar de agregarlo como etiqueta `<script>`; así la página se revisa con su política puesta.
 - **Skill destino:** estándar `formularios` → `herramientas/comprobar-formulario.mjs`.
 - **Tipo:** corrige una existente.
-- **Estado:** pendiente. En el proyecto, axe se corrió aparte con esa opción (DEC-276).
+- **Estado:** pendiente. En el proyecto, axe se corrió aparte de esa forma (DEC-276).

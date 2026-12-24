@@ -129,7 +129,7 @@ with sync_playwright() as pw:
     # ---- 5. Perfiles ----
     perf = pg.evaluate("""() => PERFILES.map(p => { cambiaPerfil(p.id);
       return {id: p.id, menu: [...document.querySelectorAll('#sb-nav .sb-item')].map(a => a.hasAttribute('href') ? a.getAttribute('href').slice(2) : a.getAttribute('aria-controls').slice(7)),
-              esperado: p.pantallas.filter(x => x !== 'expediente').concat(['ayuda']), cifra: visibles().length,
+              esperado: p.pantallas.filter(x => x !== 'expediente' && x !== 'papeleta').concat(['ayuda']), cifra: visibles().length,
               texto: document.getElementById('pantalla').innerText}; })""")
     # El menú sigue siempre el orden de PANTALLAS; lo que cambia es cuáles.
     afirma(all(set(x['menu']) == set(x['esperado']) for x in perf), 'cada perfil ve en el menú sus pantallas, más Ayuda, y solo ésas')
