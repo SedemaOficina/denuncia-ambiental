@@ -14,7 +14,7 @@ deja correr las del paso 2 tambien sobre la publicada, sin depender de la red:
 2. La politica de seguridad se vuelve a sellar con la huella de ese guion.
 
 Leaflet, las tipografias y los iconos ya viajan dentro de la pagina (estandar de
-formularios, DEC-275): no hay nada mas que sustituir.
+formularios, DEC-276): no hay nada mas que sustituir.
 
 No toca docs/index.html: la copia vive en construccion/publicada-pruebas.html
 y git la ignora, como al artefacto. pruebas.py la arma antes de correr.

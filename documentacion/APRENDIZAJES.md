@@ -36,3 +36,24 @@ Registro de lo que costó una vuelta y podría volverse regla de las skills (`re
 - **Skill destino:** estándar `barra-lateral` (ESTANDAR.md, «Adopción en un sistema existente») y reglas-sedema → references/interfaz.md §8.10.
 - **Tipo:** regla nueva.
 - **Estado:** pendiente. En el proyecto, corregido en la maqueta (DEC-263).
+
+## 2026-12-24 · Al adoptar el estándar, lo que lee la pantalla desde fuera se rompe en silencio
+- **Qué pasó:** al pasar el formulario al Estándar de formularios (DEC-276), `generar_admin.py` seguía buscando los bloques de la revisión por su clase anterior. No falló: escribió `null` en el identificador de cada bloque de las cuarenta denuncias de prueba. Se vio al leer las diferencias, no en las pruebas.
+- **Regla propuesta:** al migrar un formulario, antes de cambiar clases se buscan los guiones y sistemas que leen su pantalla, y cada lector se detiene con error si no encuentra lo que busca.
+- **Skill destino:** formulario-sia → SKILL.md, §6 «Formulario que ya existe».
+- **Tipo:** regla nueva.
+- **Estado:** pendiente. En el proyecto, `generar_admin.py` ya se detiene (DEC-276).
+
+## 2026-12-24 · Los botones de acercar del mapa quedan en 30 px si Leaflet va después del estándar
+- **Qué pasó:** el módulo `mapa` del estándar pone los botones de acercar y alejar en 44 px con la misma fuerza que la hoja de Leaflet. Si esa hoja se carga después, gana y quedan en 30 px; el orden no está escrito en la guía del módulo.
+- **Regla propuesta:** la guía del módulo `mapa` dice que la hoja de Leaflet se carga antes que las del estándar, y `comprobar-formulario` mide esos botones.
+- **Skill destino:** estándar `formularios` → `codigo/modulos/mapa` y `docs/06-codigo-y-contrato-html.md`.
+- **Tipo:** corrige una existente.
+- **Estado:** pendiente. En el proyecto, corregido con el orden de las hojas (DEC-276).
+
+## 2026-12-24 · El comprobador del estándar no puede revisar una página con política de seguridad estricta
+- **Qué pasó:** `comprobar-formulario.mjs` mete axe-core como guion en la página; con la política de huellas, el navegador lo bloquea y el comprobador se detiene antes de terminar.
+- **Regla propuesta:** el comprobador abre la página con la opción de Playwright que omite la política (`bypassCSP`) para axe, y en otra pasada, sin omitirla, confirma que la consola queda limpia.
+- **Skill destino:** estándar `formularios` → `herramientas/comprobar-formulario.mjs`.
+- **Tipo:** corrige una existente.
+- **Estado:** pendiente. En el proyecto, axe se corrió aparte con esa opción (DEC-276).

@@ -189,7 +189,7 @@ with sync_playwright() as pw:
     pg = nav.new_context(viewport={'width':390,'height':900}).new_page()
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     fe = pg.evaluate("""() => { cargaEscenario('urbano'); guarda('conoce_fecha','si'); guarda('fecha_hecho',''); irA(3);
-      const i = document.getElementById('f_fecha_hecho'), m = i.parentElement.querySelector('.fecha-marcador');
+      const i = document.getElementById('f_fecha_hecho'), m = i.parentElement.querySelector('.marcador-fecha');
       const vis = () => !!m && getComputedStyle(m).display !== 'none';
       const r = {vacia: i.hasAttribute('data-sin-fecha'), marcador: vis(), texto: m ? m.textContent : '',
                  oculto: getComputedStyle(i).color === 'rgba(0, 0, 0, 0)'};

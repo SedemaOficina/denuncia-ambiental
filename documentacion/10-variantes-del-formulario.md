@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Variantes del formulario
 
-**Versión:** 2.0 · 20 de diciembre de 2026
+**Versión:** 2.0 · 24 de diciembre de 2026
 **Generado automáticamente** de las estructuras `BIFURCACIONES` y `ESCENARIOS` del prototipo, que son las mismas que gobiernan el panel de validación. Documento y comportamiento no pueden discrepar.
 
 El formulario no es un camino único: hay **dieciocho puntos donde cambia de forma** según lo que se responde. Este documento los enumera y describe los doce escenarios que el panel de validación carga con un toque, para recorrer cada rama sin capturar todo a mano.
@@ -27,7 +27,7 @@ El formulario no es un camino único: hay **dieciocho puntos donde cambia de for
 | 5 | **Denuncia de ruido presentada con datos** | Ruido con datos · Otro caso | Solo en ruido y con datos se pregunta si acepta que la medición se haga desde su domicilio; en ruido anónima se avisa que no podrá medirse desde su casa. |
 | 5 | **¿Vive fuera de la Ciudad de México?** | Casilla sin marcar · marcada | Sin marcar: alcaldía en lista, colonia del catálogo y código postal de la Ciudad. Marcada: entidad federativa en lista, municipio y colonia escritos, y cualquier código postal de cinco dígitos. |
 | 5 | **¿Tu domicilio se identifica por manzana y lote?** | Sí · No | «Sí» pide manzana y lote del domicilio, obligatorios. |
-| Todos | **Obligatoriedad** | Desactivada · Activa | Activa, cada paso exige sus campos obligatorios antes de continuar y los demás se marcan como opcionales. |
+| Todos | **Obligatoriedad** | Desactivada · Activa | Activa, cada paso exige sus campos obligatorios antes de continuar y los marca con un asterisco. |
 | Portada | **Borrador guardado** | Existe · No existe | Si existe, la portada ofrece retomarlo o descartarlo. |
 
 ### Cuántas combinaciones son

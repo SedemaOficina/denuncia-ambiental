@@ -152,7 +152,7 @@ No se comenta lo obvio ni se deja código comentado: para eso está el control d
 
 ### 3.5 Accesibilidad y estilo
 
-Las decisiones de las auditorías de estilo, heurística y accesibilidad son parte de las convenciones, no una revisión posterior: paleta y tipografía institucionales, contraste mínimo AA, foco visible,controles reales en lugar de divs con `onclick`, y etiqueta asociada a cada control.
+Las decisiones de las auditorías de estilo, heurística y accesibilidad son parte de las convenciones, no una revisión posterior: paleta y tipografía institucionales, contraste mínimo AA, foco visible,controles reales, sin código dentro de las etiquetas (DEC-276), y etiqueta asociada a cada control.
 
 ---
 
@@ -186,7 +186,9 @@ Una regla nueva se coloca en su bloque, **no al final del archivo**. Añadir al 
 
 **Regla 8 · `@media` y `@supports` sólo redeclaran lo que cambia.** Dentro de una adaptación se escribe únicamente la propiedad que varía en ese contexto. Repetir ahí la declaración completa del componente es duplicarlo, y a partir de ese momento hay dos lugares que mantener.
 
-**Regla 9 · Sin estilos en línea repetidos.** Un estilo en línea se admite sólo para una geometría irrepetible —el ancho de una columna concreta de una tabla—. En cuanto aparece dos veces, se convierte en clase con nombre.
+**Regla 9 · Sin estilos en línea.** Desde DEC-276 no se admite ninguno en el formulario: la política de seguridad de la versión publicada los bloquea. Lo que el código calcula se asigna como propiedad del elemento.
+
+**Regla 10 · El estándar no se edita aquí.** Las hojas del Estándar de formularios viven en `construccion/terceros/estandar-formularios-1.9.5/` y entran al prototipo con `traer_estandar.py`. Lo propio del formulario va en su bloque, después. Si al estándar le falta algo, se anota en `APRENDIZAJES.md` y se propone (DEC-276).
 
 **Verificación, en cada cierre de bloque de cambios**
 
@@ -197,7 +199,7 @@ Una regla nueva se coloca en su bloque, **no al final del archivo**. Añadir al 
 3. Ningún `!important` fuera del bloque de movimiento reducido.
 4. Ninguna clase declarada y no usada, considerando también las que se construyen por concatenación en el código.
 5. Ningún valor de color fuera de `:root`.
-6. Recuento de estilos en línea: los repetidos, convertidos en clase.
+6. Ningún estilo en línea (batería 61).
 
 ---
 
@@ -225,7 +227,7 @@ Lo que se elimina se anota en la bitácora de este documento, con el motivo. **N
 
 El prototipo vive en un solo archivo por una razón: se abre con doble clic, se envía por correo y se revisa sin instalar nada. Esa ventaja se pierde en cuanto haya servidor.
 
-**Punto de corte: al iniciar la Fase 4.** La separación queda así:
+**Punto de corte: al iniciar la Fase 4.** Desde DEC-276 el archivo único ya usa las hojas, los iconos y el marcado del Estándar de formularios; lo que falta es separarlo y adoptar su motor de validación. La separación queda así:
 
 ```
 /publico
@@ -1701,3 +1703,34 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | `CLAUDE.md`, «Cómo se trabaja», punto 7: lo probado y revisado se une y se publica sin pedir visto bueno | Documentos | Instrucción permanente de Liber Saltijeral |
 
 **Verificación de cierre.** Batería 36 en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · las pantallas del SIGO en la maqueta (DEC-274)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Barra lateral v1.6, con «Avisos», «Pendientes» y «Seguimiento» y sus números; la maqueta abre en la coordinación de la DGIVA | Maqueta | Instrucción de Liber Saltijeral |
+| Pantallas «Avisos», «Pendientes» y «Seguimiento» | Maqueta | Ídem |
+| Expediente: acciones arriba, en «Te toca»; siete etapas y ruta del turno | Maqueta | Las acciones quedaban al lado y no se veían |
+| «Personal»: estructura fija del SIGO, alta con invitación, baja con motivo | Maqueta | Ídem |
+| «Te toca» y «Pendientes» coinciden en todos los perfiles; lista nueva «Por remitir, resolver o concluir» | Maqueta | Revisión independiente: seis denuncias decían «Te toca» y no estaban en ninguna lista |
+| Tras una baja, la denuncia le toca a la coordinación, para reasignarla | Maqueta | Ídem: quedaban sin nadie que las siguiera |
+| La asignación y los avisos van por correo institucional, no por nombre | Maqueta y generador | Ídem: el aviso llegaba a dos personas del mismo nombre |
+| Los botones de un clic dicen debajo a quién avisan; al retirar un envío, la otra área ya no lee el motivo | Maqueta | Ídem |
+| Documento 22, versión 0.28: tabla de avisos por paso y MA-19 a MA-22 | Documentos | DEC-274 |
+| Batería 59 nueva; 53 rehecha; 44, 46, 55 y 58 al día con los botones y la barra | Pruebas | DEC-274 |
+
+**Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · el formulario ciudadano sobre el Estándar de formularios (DEC-276)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Hojas, tipografías, iconos y diez módulos del Estándar de formularios 1.9.5, fijados en `construccion/terceros/` e incrustados con `traer_estandar.py` | Pantalla y construcción | Instrucción de Liber Saltijeral |
+| Botones, opciones, listas con búsqueda, campos, avisos, ventanas, barra de pasos, archivos, revisión y acuse en pantalla con el marcado del estándar | Pantalla del formulario | Ídem |
+| El avance guardado, sin datos personales; sin «(opcional)»; revisión abierta con un «Editar» por bloque | Comportamiento validado | Aprobado por Liber Saltijeral; se informa a la DGIVA (DEC-230) |
+| Sin código ni estilos en línea; política de seguridad con huellas en la versión publicada (`sello_csp.py`); Leaflet y tipografías dentro del archivo | Seguridad | FRM-77 y reglas de seguridad del estándar |
+| `generar_admin.py`: lee los bloques de la revisión con sus nombres nuevos; el soporte de una captura aparece en «Pruebas» | Maqueta | La revisión cambió de marcado |
+| Batería 61 nueva; 08 y 16 rehechas para la revisión abierta; las demás, al día con los nombres de las piezas | Pruebas | DEC-276 |
+| Documento 20, versión 1.3: SIA-19 avanza y SIA-34 nueva | Documentos | Lo que solo puede poner el servidor |
+
+**Verificación de cierre.** Batería completa en verde. axe-core en todas las pantallas, a 320 y 1280 px, sin hallazgos; sin desplazamiento horizontal a 320, 390, 768 y 1280 px; capturas revisadas en teléfono y escritorio. Todo por emulación en Chromium: falta probar en iPhone y Android físicos, Safari, Firefox y con lector de pantalla. El formulario pasa a «Versión 40».

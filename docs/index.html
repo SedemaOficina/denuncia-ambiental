@@ -14,11 +14,14 @@
      búsqueda de direcciones y, en modo revisión, la hoja de observaciones.
      La versión publicada la endurece con la huella de cada guion
      (construccion/sello_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-zPzezMsJA8a3fE/E8guJDXaPzpJnb0Tn99Uson4tDDg='; style-src 'sha256-+kL3izush/trbGJXIUebblZHQ1HMunE+1J649pxj8os=' 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-HTATfxwwG/PNk0JPaCdPX9/tsh+bqZU1v4rb0fm6MTo='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-VeZGT4PDXal2TCIQ4/CuICbZyqB+lQ9bPode4kersw0='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-+kL3izush/trbGJXIUebblZHQ1HMunE+1J649pxj8os=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denuncia Ambiental · versión de prueba — SEDEMA</title>
 <!-- Estándar de formularios del SIA y Leaflet: los escribe
      construccion/traer_estandar.py desde construccion/terceros/. No se editan aquí. -->
+<style data-tercero="leaflet-1.9.4">
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 <style data-tercero="estandar-formularios-1.9.5">
 /* =========================================================
    tokens.css · Estándar de formularios del SIA (SEDEMA) · v1.9.5
@@ -1584,9 +1587,6 @@ a{color:var(--azul)}
 .plegable[open] .plegable-titulo::after{transform:rotate(-135deg)}
 .plegable[open] .plegable-titulo{border-bottom:var(--b-1) solid var(--linea);margin-bottom:var(--e-3)}
 </style>
-<style data-tercero="leaflet-1.9.4">
-.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style>
 <style>
 /* =========================================================
    Hoja propia del formulario de denuncia ambiental.
@@ -1614,7 +1614,7 @@ a{color:var(--azul)}
 }
 
 /* ---------- Encabezado y campos ---------- */
-.cabecera-enlace{display:block;max-width:100%;border-radius:var(--r-ctrl)}
+.cabecera-enlace{display:flex;align-items:center;min-height:var(--objetivo-min);max-width:100%;border-radius:var(--r-ctrl)}
 /* Cuando la primera pregunta sigue directo al título del paso, sin texto de
    entrada, el título no queda encima de ella (DEC-214). */
 .titulo-paso + .campo,.titulo-paso + .grupo{margin-top:var(--e-4)}
@@ -1622,13 +1622,13 @@ a{color:var(--azul)}
   background:var(--guinda);border-radius:var(--r-pill);font-family:var(--fuente-cuerpo);font-size:var(--t-sm);color:var(--blanco);vertical-align:middle}
 /* El campo de fecha no admite marcador y en iPhone se veía en blanco. Se le
    sobrepone uno, igual en todos los navegadores, mientras esté vacío (DEC-217). */
-.fecha-caja{position:relative}
-.fecha-marcador{position:absolute;top:50%;left:var(--e-3);transform:translateY(-50%);color:var(--gris-cl);pointer-events:none}
+.caja-fecha{position:relative}
+.marcador-fecha{position:absolute;top:50%;left:var(--e-3);transform:translateY(-50%);color:var(--gris-cl);pointer-events:none}
 .control[data-sin-fecha]{color:transparent}
 .control[data-sin-fecha]:focus{color:var(--texto)}
-.control:not([data-sin-fecha]) + .fecha-marcador,.control:focus + .fecha-marcador{display:none}
+.control:not([data-sin-fecha]) + .marcador-fecha,.control:focus + .marcador-fecha{display:none}
 @supports (grid-template-rows: subgrid){
-  :where(.fila,.fila-3,.fila-2-1) .fecha-caja{grid-row:3}
+  :where(.fila,.fila-3,.fila-2-1) .caja-fecha{grid-row:3}
 }
 /* La lista de opciones del <select> se dibuja igual que la del combo donde el
    navegador lo permite; donde no, queda la del sistema, en claro (DEC-126). */
@@ -1796,10 +1796,10 @@ a{color:var(--azul)}
 .rev-bloque .rev-titulo{margin-bottom:0}
 .derivado{font-size:var(--t-xs);font-style:italic;color:var(--gris-cl)}
 .acuse-dato + .acuse-dato{border-top:var(--b-1) solid var(--linea)}
-.acuse-nota{display:block;margin-top:var(--e-1);font-size:var(--t-sm);color:var(--gris)}
-.acuse-sigue{margin-top:var(--e-6);font-size:var(--t-lg);color:var(--guinda)}
+.nota-dato-acuse{display:block;margin-top:var(--e-1);font-size:var(--t-sm);color:var(--gris)}
+.sigue-acuse{margin-top:var(--e-6);font-size:var(--t-lg);color:var(--guinda)}
 .nota-acuse{margin-top:var(--e-2);font-size:var(--t-sm);color:var(--gris)}
-.acuse .aviso,.acuse-detalle{text-align:left}
+.acuse .aviso,.detalle-acuse{text-align:left}
 
 /* La zona de carga sin archivo, cuando es obligatorio. */
 .zona-carga[aria-invalid="true"]{border-color:var(--error)}
@@ -1945,7 +1945,7 @@ a{color:var(--azul)}
 </style>
 </head>
 <body>
-<p class="entorno-pruebas" role="note">Versión de prueba con datos ficticios. No envía denuncias ni guarda datos en la Secretaría.</p>
+<aside class="entorno-pruebas" aria-label="Versión de prueba">Versión de prueba con datos ficticios. No envía denuncias ni guarda datos en la Secretaría.</aside>
 <div data-tercero="iconos-1.9.5" hidden>
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <!-- Catálogo cerrado de iconos del estándar. Trazos propios, sin relleno,
@@ -2002,7 +2002,7 @@ a{color:var(--azul)}
   </div>
 </header>
 
-<div id="franjaBorrador"></div>
+<section id="franjaBorrador" aria-label="Avance guardado"></section>
 
 <main class="pagina">
   <div class="barra-fija" id="barraFija" hidden>
@@ -2079,7 +2079,7 @@ a{color:var(--azul)}
 </footer>
 
 <!-- ============ PANEL DE VALIDACIÓN (solo prototipo) ============ -->
-<div id="panel" class="panel-val">
+<div id="panel" class="panel-val" role="region" aria-label="Panel de validación">
   <button type="button" class="panel-boton" aria-label="Panel de validación" aria-expanded="false" aria-controls="panelCuerpo" data-clic="alternaPanel"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-ajustar"></use></svg><span class="panel-boton-txt">Panel de validación</span></button>
   <div class="panel-cuerpo" id="panelCuerpo" hidden>
     <p class="panel-nota">Este panel es una herramienta de trabajo de la Secretaría: no forma parte del formulario y no se publica. Sirve para revisar en una misma sesión cómo se comporta el formulario ante distintos casos.</p>
@@ -2656,7 +2656,7 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-273', fecha:'24 de diciembre de 2026', nombre:'Versión 40 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-276', fecha:'24 de diciembre de 2026', nombre:'Versión 40 · Validación DGIVA'};
 
 /* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
@@ -3015,7 +3015,7 @@ function sincronizaPanel(){
 }
 
 function abreVariantes(){
-  var h = '<div class="tabla-marco"><table class="comp"><thead><tr><th class="col-corta">Paso</th><th class="col-media">Qué se responde</th><th class="col-media">Opciones</th><th>Cómo cambia el formulario</th></tr></thead><tbody>'+
+  var h = '<div class="tabla-marco" tabindex="0" role="region" aria-label="Preguntas que abren ramas"><table class="comp"><thead><tr><th class="col-corta">Paso</th><th class="col-media">Qué se responde</th><th class="col-media">Opciones</th><th>Cómo cambia el formulario</th></tr></thead><tbody>'+
     BIFURCACIONES.map(function(b){
       return '<tr><td>'+esc(b.paso)+'</td><td><strong>'+esc(b.pregunta)+'</strong></td><td>'+esc(conteoRama(b.opciones))+'</td><td>'+esc(b.efecto)+'</td></tr>';
     }).join('')+'</tbody></table></div>';
@@ -3358,7 +3358,7 @@ function abreMapeo(){
       ' · '+m.llena.length+' campos que llena la persona · '+m.ocultos.length+' datos que viajan sin verse · '+m.visibles.length+' que se muestran como información</p>';
 
   h += '<h3 class="mapeo-sec" id="mapeoLlena">1. Campos que llena la persona</h3>'+
-    '<div class="tabla-marco"><table class="comp"><thead><tr><th class="col-media">Campo</th><th>Obligatorio</th>'+
+    '<div class="tabla-marco" tabindex="0" role="region" aria-label="Campos del formulario"><table class="comp"><thead><tr><th class="col-media">Campo</th><th>Obligatorio</th>'+
     '<th class="col-corta">Dato personal</th><th>Uso declarado</th></tr></thead><tbody>';
   /* El paso 6 tambien: ahi vive la prueba de humanidad, que el mapeo
      anterior omitia porque solo recorria del 1 al 5 (DEC-128). */
@@ -3375,7 +3375,7 @@ function abreMapeo(){
 
   function tabla(lista, id, titulo, nota){
     var r = '<h3 class="mapeo-sec" id="'+id+'">'+titulo+'</h3><p class="texto-gris">'+nota+'</p>'+
-      '<div class="tabla-marco"><table class="comp"><thead><tr><th class="col-media">Dato</th><th class="col-media">Quién lo pone</th>'+
+      '<div class="tabla-marco" tabindex="0" role="region" aria-labelledby="'+id+'"><table class="comp"><thead><tr><th class="col-media">Dato</th><th class="col-media">Quién lo pone</th>'+
       '<th class="col-corta">Dato personal</th><th>Para qué sirve</th></tr></thead><tbody>';
     ['denuncia','foto'].forEach(function(por){
       var xs = lista.filter(function(x){ return x.por === por; });
@@ -3803,7 +3803,7 @@ function pUbicacion(){
     '<h3 class="titulo-bloque">'+'Marca el lugar en el mapa'+marca_opc(esObligatorio('lat'))+'</h3>'+
     '<p class="ayuda">'+
       (sinDir
-        ? 'Como el sitio no tiene dirección, el punto es la única forma de saber dónde está. '+voz('De él depende qué área de la Secretaría atiende tu denuncia.', 'De él depende qué área de la Secretaría atiende la denuncia.')+''
+        ? 'Como el sitio no tiene dirección, el punto es la única forma de saber dónde está. '+voz('De él depende qué área de la Secretaría atiende tu denuncia.', 'De él depende qué área de la Secretaría atiende la denuncia.')
         : 'Con el punto sabemos desde ahora qué área la atiende. <strong>Si no puedes marcarlo, basta la dirección.</strong> '+
           '<span class="solo-local">Al terminar de escribir la dirección, el punto se coloca solo; si quedó fuera de lugar, arrástralo.</span>')+'</p>'+
 
@@ -3888,7 +3888,7 @@ function cajaCapas(){
        facultades federales de inspección (DEC-89). */
     h += aviso('', 
       'Esta Área Natural Protegida es de competencia federal. '+voz('Puedes presentar aquí tu denuncia: la recibe', 'La denuncia se captura aquí: la recibe')+' la Dirección General de la Comisión de Recursos Naturales y Desarrollo Rural y la remite a la PROFEPA. '+
-      ''+voz('También puedes presentarla directamente ante la PROFEPA:', 'La persona también puede presentarla directamente ante la PROFEPA:')+''+
+      voz('También puedes presentarla directamente ante la PROFEPA:', 'La persona también puede presentarla directamente ante la PROFEPA:')+''+
       ' <a href="'+esc(CONTACTOS.profepa.sitio.url)+'" target="_blank" rel="noopener noreferrer">'+esc(CONTACTOS.profepa.sitio.txt)+'</a>.'+
       (val('concurrencia')?'<br><br>El punto también se encuentra dentro del Área Natural Protegida local «'+esc(val('concurrencia'))+'», por lo que existe concurrencia de competencias y la Secretaría puede intervenir en el ámbito local.':''));
   }
@@ -4105,7 +4105,7 @@ function pHechos(){
      cuánto escribir, escribe poco, y una descripción pobre da un expediente débil.
      El ejemplo sale del catálogo de materias, así que corresponde a lo que la
      persona eligió denunciar y no es una frase genérica. */
-  campoArea('hechos',''+voz('Cuenta qué pasó o qué está pasando', 'Qué pasó o qué está pasando')+'',esObligatorio('hechos'),'',6,
+  campoArea('hechos',voz('Cuenta qué pasó o qué está pasando', 'Qué pasó o qué está pasando'),esObligatorio('hechos'),'',6,
     'Qué se hace, quién lo hace, en qué horario, con qué frecuencia y qué efecto produce: humo, ruido, descarga, derrame, derribo, poda, tiro de residuos.')+
 
   /* La descripción de la tarjeta dice solo lo que se ve —humo o ruido— porque
@@ -4118,7 +4118,7 @@ function pHechos(){
      pantalla no se alarga y el expediente no pierde el dato. */
   (val('materia')==='vehiculo'
     ? '<div class="fila">'+campoSelect('veh_servicio','¿Es transporte público o de carga?', SERVICIO_VEHICULO, esObligatorio('veh_servicio'),
-        ''+voz('Fíjate en la placa o en el rótulo de la unidad. Si no alcanzaste a verlos, «No lo sé» basta.', 'Está en la placa o en el rótulo de la unidad. Si la persona no los vio, «No lo sé» basta.')+'')+'</div>'
+        voz('Fíjate en la placa o en el rótulo de la unidad. Si no alcanzaste a verlos, «No lo sé» basta.', 'Está en la placa o en el rótulo de la unidad. Si la persona no los vio, «No lo sé» basta.'))+'</div>'
     : '')+
 
   /* La temporalidad es obligatoria (DEC-202): su título va dentro del campo
@@ -4162,16 +4162,16 @@ function pHechos(){
      desplegables. */
   '<div class="fila">'+
   campoSelect('tipo_denunciado','¿Quién es responsable de los hechos?', TIPOS_DENUNCIADO, esObligatorio('tipo_denunciado'),
-    ''+voz('Si no lo sabes, elige «No lo sé»: no impide presentar la denuncia.', 'Si la persona no lo sabe, elige «No lo sé»: no impide presentar la denuncia.')+'','cambiaResponsable')+
+    voz('Si no lo sabes, elige «No lo sé»: no impide presentar la denuncia.', 'Si la persona no lo sabe, elige «No lo sé»: no impide presentar la denuncia.'),'cambiaResponsable')+
   '</div>'+
   anidado(bloqueDenunciado())+
 
   /* Sin la pregunta de permisos: verificarlos le toca a la inspección, y
      pedirlos empujaba a buscar documentos de un tercero (OBS-0027, DEC-191). */
   '<h3 class="titulo-bloque">Gestiones previas</h3>'+
-  campoSiNo('reporto_antes',''+voz('¿Ya reportaste estos hechos ante otra autoridad?', '¿La persona ya reportó estos hechos ante otra autoridad?')+'','Alcaldía, PAOT, policía u otra.')+
+  campoSiNo('reporto_antes',voz('¿Ya reportaste estos hechos ante otra autoridad?', '¿La persona ya reportó estos hechos ante otra autoridad?'),'Alcaldía, PAOT, policía u otra.')+
   (val('reporto_antes')==='si'
-    ? anidado(campoArea('gestiones',''+voz('¿Ante quién, cuándo y qué respuesta recibiste?', '¿Ante quién, cuándo y qué respuesta recibió?')+'',esObligatorio('gestiones'),'',2))
+    ? anidado(campoArea('gestiones',voz('¿Ante quién, cuándo y qué respuesta recibiste?', '¿Ante quién, cuándo y qué respuesta recibió?'),esObligatorio('gestiones'),'',2))
     : '')+
 
   '<div class="acciones"><button type="button" class="btn-atras" data-clic="irA|2">'+icono('flecha-izq')+'Regresar</button>'+
@@ -4250,7 +4250,7 @@ function heredaEstablecimiento(){
 function bloqueAutoridad(){
   var n = val('autoridad_nivel'), lista = AUTORIDADES[n] || [];
   var ayuda = n==='alcaldia' ? 'Escribe o elige la alcaldía.'
-            : n==='otra'     ? ''+voz('Escríbela como la conozcas.', 'Escríbela como la conozca la persona.')+''
+            : n==='otra'     ? voz('Escríbela como la conozcas.', 'Escríbela como la conozca la persona.')
             : 'Nombre o sigla, como SEDEMA o CONAGUA.';
   return lista.length
     ? campoLista('autoridad_denunciada','¿Cuál?', ayuda, lista)
@@ -4356,7 +4356,7 @@ function bloqueDenunciado(){
       /* Ámbito y «¿Cuál?» en un renglón (DEC-212). Con «No lo sé» no se
          pregunta cuál ni el área: quien no sabe el ámbito no sabe lo demás (DEC-209). */
       '<div class="fila">'+campoSelect('autoridad_nivel','¿De qué ámbito es la autoridad?', NIVELES_AUTORIDAD, esObligatorio('autoridad_nivel'),
-        ''+voz('Si no lo sabes, elige «No lo sé».', 'Si la persona no lo sabe, elige «No lo sé».')+'',
+        voz('Si no lo sabes, elige «No lo sé».', 'Si la persona no lo sabe, elige «No lo sé».'),
         'cambiaNivelAutoridad')+
         (val('autoridad_nivel') && val('autoridad_nivel')!=='nose' ? bloqueAutoridad() : '')+
       '</div>'+
@@ -4369,7 +4369,7 @@ function bloqueDenunciado(){
   // No lo sé
   /* Sin el aviso «No saber quién es el responsable…» (DEC-220): lo dice la
      ayuda de la pregunta y la del campo dice qué observar. */
-  return campoArea('resp_senas',''+voz('¿Qué has observado de quien lo hace?', '¿Qué ha observado la persona de quien lo hace?')+'',esObligatorio('resp_senas'),'Vehículos y sus placas, uniformes o logotipos, cuántas personas son, en qué horario llegan, si siempre son los mismos.',3);
+  return campoArea('resp_senas',voz('¿Qué has observado de quien lo hace?', '¿Qué ha observado la persona de quien lo hace?'),esObligatorio('resp_senas'),'Vehículos y sus placas, uniformes o logotipos, cuántas personas son, en qué horario llegan, si siempre son los mismos.',3);
 }
 
 /* El soporte de la captura (AD-03): uno, obligatorio, y cuál depende del
@@ -4405,7 +4405,7 @@ function pEvidencia(){
   '<div class="lista-arch" id="listaArch" aria-live="polite"></div>'+
   renglonError('archivos')+'</div>'+
   (cfg.captura ? campoSoporte() : '')+
-  campoArea('otras_pruebas',''+voz('Describe otras pruebas que no puedas adjuntar', 'Otras pruebas que ofrece la persona y no se adjuntan')+'',esObligatorio('otras_pruebas'),'',2)+
+  campoArea('otras_pruebas',voz('Describe otras pruebas que no puedas adjuntar', 'Otras pruebas que ofrece la persona y no se adjuntan'),esObligatorio('otras_pruebas'),'',2)+
   '<div class="acciones"><button type="button" class="btn-atras" data-clic="irA|3">'+icono('flecha-izq')+'Regresar</button>'+
   '<button type="button" class="btn btn-primario" data-clic="continua|4">Continuar</button></div></div>';
   return h;
@@ -4533,8 +4533,8 @@ function pDenunciante(){
     /* Para qué sirven los datos y que no se difunden lo dice el aviso de
        privacidad; repetirlo aquí era un segundo aviso sin valor legal (DEC-133). */
     if(val('materia')==='ruido')
-      h += campoSiNo('ruido_medicion',''+voz('¿Aceptas que la medición del ruido se haga desde tu domicilio?', '¿Acepta que la medición del ruido se haga desde su domicilio?')+'',
-        'El ruido se mide desde el lugar donde se percibe. '+voz('Si aceptas, personal de la Secretaría podría acudir a tu domicilio para hacer la medición.', 'Si acepta, personal de la Secretaría podría acudir a su domicilio para hacer la medición.')+'');
+      h += campoSiNo('ruido_medicion',voz('¿Aceptas que la medición del ruido se haga desde tu domicilio?', '¿Acepta que la medición del ruido se haga desde su domicilio?'),
+        'El ruido se mide desde el lugar donde se percibe. '+voz('Si aceptas, personal de la Secretaría podría acudir a tu domicilio para hacer la medición.', 'Si acepta, personal de la Secretaría podría acudir a su domicilio para hacer la medición.'));
   }
   /* En la anónima no hay domicilio: se dice, para que quien quiera la
      medición en su casa sepa qué elegir (OBS-0032, DEC-192). */
@@ -4550,10 +4550,10 @@ function pDenunciante(){
        identifican a nadie. Sin «Prefiero no decirlo»: dejarla en blanco es
        la manera de no contestar. */
     '<p class="ayuda-bloque">'+voz('Opcionales. No te identifican ni forman parte de tu denuncia.', 'Opcionales. No identifican a la persona ni forman parte de su denuncia.')+'</p>'+
-    campoSelect('sexo_genero',''+voz('¿Con qué género te identificas?', '¿Con qué género se identifica?')+'',
+    campoSelect('sexo_genero',voz('¿Con qué género te identificas?', '¿Con qué género se identifica?'),
       [{v:'mujer',t:'Mujer'},{v:'hombre',t:'Hombre'},{v:'no_binaria',t:'No binaria'},
        {v:'otro',t:'Otro'}],esObligatorio('sexo_genero'),'')+
-    campoSelect('edad_rango',''+voz('¿En qué rango de edad estás?', '¿En qué rango de edad está?')+'',
+    campoSelect('edad_rango',voz('¿En qué rango de edad estás?', '¿En qué rango de edad está?'),
       [{v:'-18',t:'Menor de 18 años'},{v:'18-29',t:'18 a 29 años'},{v:'30-44',t:'30 a 44 años'},
        {v:'45-59',t:'45 a 59 años'},{v:'60+',t:'60 años o más'}],esObligatorio('edad_rango'),'')+
 
@@ -4721,7 +4721,7 @@ function pasosQueSiguen(){
     avisa = {t: voz('No dejaste ', 'No dejó ') + medio + voz(', así que no se te podrá notificar el resultado. Puedes preguntar por el avance con tu número de registro.', ', así que no se le podrá notificar el resultado. Puede preguntar por el avance con su número de registro.')};
   /* Ante una autoridad no hay inspeccion sino recomendaciones (art. 331). */
   if(val('tipo_denunciado')==='gobierno') return [revisa,
-    {t:''+voz('Como señalaste a una autoridad,', 'Como señaló a una autoridad,')+' la Secretaría valora los hechos y, de resultar procedente, emite las recomendaciones que correspondan conforme al artículo 331 de la Ley Ambiental, en lugar de instaurar un procedimiento de inspección.',
+    {t:voz('Como señalaste a una autoridad,', 'Como señaló a una autoridad,')+' la Secretaría valora los hechos y, de resultar procedente, emite las recomendaciones que correspondan conforme al artículo 331 de la Ley Ambiental, en lugar de instaurar un procedimiento de inspección.',
      pend:'Vía de respuesta por confirmar'},
     avisa];
   return [revisa, {t:'Si procede, se integra el expediente y se programa la visita de inspección.'},
@@ -4754,8 +4754,8 @@ function fundamentoAcuse(){
    cruce ya ofrece. */
 function otrasVias(){
   if(val('remite_a')) return '';
-  return ''+voz('Si quieres una respuesta fundada y motivada de la Procuraduría Ambiental y del Ordenamiento Territorial (PAOT), puedes presentar además tu denuncia ante ella. ', 'Si la persona quiere una respuesta fundada y motivada de la Procuraduría Ambiental y del Ordenamiento Territorial (PAOT), puede presentar además su denuncia ante ella. ')+'' +
-    ''+voz('Si los hechos pueden constituir un delito, puedes denunciarlos también ante la Fiscalía General de Justicia de la Ciudad de México.', 'Si los hechos pueden constituir un delito, puede denunciarlos también ante la Fiscalía General de Justicia de la Ciudad de México.')+'';
+  return voz('Si quieres una respuesta fundada y motivada de la Procuraduría Ambiental y del Ordenamiento Territorial (PAOT), puedes presentar además tu denuncia ante ella. ', 'Si la persona quiere una respuesta fundada y motivada de la Procuraduría Ambiental y del Ordenamiento Territorial (PAOT), puede presentar además su denuncia ante ella. ')+'' +
+    voz('Si los hechos pueden constituir un delito, puedes denunciarlos también ante la Fiscalía General de Justicia de la Ciudad de México.', 'Si los hechos pueden constituir un delito, puede denunciarlos también ante la Fiscalía General de Justicia de la Ciudad de México.');
 }
 
 function pAcuse(){
@@ -4778,7 +4778,7 @@ function pAcuse(){
       '<div class="acuse-dato"><span class="acuse-etq">Clave de consulta</span>'+
         '<div class="acuse-fila"><span class="acuse-valor" id="claveTxt">'+esc(val('clave_consulta'))+'</span>'+
         '<button type="button" class="btn-enlace" aria-label="Copiar la clave de consulta" data-clic="copiaDato|clave_consulta">'+icono('copiar', 'icono-sm')+'<span>Copiar</span></button></div>'+
-        '<span class="acuse-nota">'+voz('Guárdala junto con el número de registro: no puede reponerse.', 'Entrégala a la persona junto con el número de registro: no puede reponerse.')+'</span></div>'+
+        '<span class="nota-dato-acuse">'+voz('Guárdala junto con el número de registro: no puede reponerse.', 'Entrégala a la persona junto con el número de registro: no puede reponerse.')+'</span></div>'+
     '</div>'+
     '<p class="texto-gris">'+esc(cfg.captura ? llegadaTexto() : 'Recibida el '+fechaRecepcionTexto())+'</p>'+
     /* Sin correo, el acuse se lo lleva la persona (DEC-139). */
@@ -4786,7 +4786,7 @@ function pAcuse(){
       '<button type="button" class="btn btn-primario" data-clic="descargaAcuse">Descargar acuse (PDF)</button>'+
       '</div>'+
     '<p id="notaAcuse" class="nota-acuse" aria-live="polite">'+voz('Incluye tu número de registro, la fecha y todo lo que capturaste.', 'Incluye el número de registro, la fecha y todo lo capturado.')+'</p>'+
-    '<div class="acuse-detalle"><h3 class="acuse-sigue">¿Qué sigue?</h3><ol class="secuencia">'+
+    '<div class="detalle-acuse"><h3 class="sigue-acuse">¿Qué sigue?</h3><ol class="secuencia">'+
       pasosQueSiguen().map(function(p){ return '<li class="secuencia-item">'+esc(p.t)+(p.pend ? ' <span class="pendiente">'+esc(p.pend)+'</span>' : '')+'</li>'; }).join('')+
     '</ol>'+
     '<h3 class="rotulo">'+voz('Puedes seguir aportando información', 'La persona puede seguir aportando información')+'</h3>'+
@@ -4796,7 +4796,7 @@ function pAcuse(){
     '<p class="texto-gris">'+voz('Tu denuncia la atiende ', 'La denuncia la atiende ')+''+
       '<strong>'+esc(val('dg_nombre')||'la Secretaría del Medio Ambiente')+'</strong>. '+
       (val('remite_a') ? ''
-        : ''+voz('Para preguntar por el avance, comunícate con la ', 'Para preguntar por el avance, la persona puede comunicarse con la ')+'<strong>Jefatura de Unidad Departamental de Seguimiento a Denuncias</strong>'+voz(' de esa dirección general, con tu número de registro. ', ' de esa dirección general, con su número de registro. ')+'')+
+        : voz('Para preguntar por el avance, comunícate con la ', 'Para preguntar por el avance, la persona puede comunicarse con la ')+'<strong>Jefatura de Unidad Departamental de Seguimiento a Denuncias</strong>'+voz(' de esa dirección general, con tu número de registro. ', ' de esa dirección general, con su número de registro. '))+
       /* La DGIVA confirmó sus datos (DEC-188); la DGCORENADR, todavía no. */
       (val('dg')==='DGCORENADR' ? '<span class="pendiente">Domicilio, horario y teléfono de esta unidad, por confirmar</span>' : '')+'</p>'+
     (vias ? '<h3 class="rotulo">Otras vías</h3><p class="texto-gris">'+esc(vias)+'</p>' : '')+
@@ -4818,7 +4818,17 @@ function marca_opc(oblig){
   return oblig ? '&nbsp;<span class="marca-oblig" aria-hidden="true">*</span><span class="solo-lector"> (obligatorio)</span>' : '';
 }
 
+/* Donde no hay una sugerencia del navegador que corresponda, se apaga; y en la
+   captura por personal, en todos: los datos son de la persona denunciante y el
+   navegador los llenaría con los de quien captura. */
+function autollenado(extra){
+  extra = extra || '';
+  if(!cfg.captura && extra.indexOf('autocomplete=') >= 0) return extra;
+  return extra.replace(/autocomplete="[^"]*"/, '')+' autocomplete="off"';
+}
+
 function campo(k,etq,tipo,oblig,ayuda,extra){
+  extra = autollenado(extra);
   var t = tipo==='fecha' ? 'date' : (tipo==='tel' ? 'tel' : (tipo==='email' ? 'email' : 'text'));
   var id='f_'+k, idA='a_'+k, idE='e_'+k;
   /* Lo que ocurre al salir del campo no se pide campo por campo: lo pone
@@ -4830,10 +4840,10 @@ function campo(k,etq,tipo,oblig,ayuda,extra){
   if(CAMPOS_DIRECCION.indexOf(k) >= 0) alSalir.push('buscaDireccionSola');
   if(alSalir.length) extra = (extra||'') + ' data-salida="'+alSalir.join(';')+'"';
   var esFecha = t === 'date';
-  var control = '<input class="control" type="'+t+'" id="'+id+'" name="'+k+'" '+(maxDe(k) ? 'maxlength="'+maxDe(k)+'" ' : '')+(extra||'')+marcadorDe(k,extra)+
+  var control = '<input class="control" type="'+t+'" id="'+id+'" name="'+k+'" '+(maxDe(k) ? 'maxlength="'+maxDe(k)+'" ' : '')+extra+marcadorDe(k,extra)+
       (esFecha && !val(k) ? ' data-sin-fecha' : '')+' aria-describedby="'+idA+' '+idE+'" aria-invalid="false" value="'+esc(val(k))+'" '+
       'data-entrada="escribe|'+k+'"'+(esFecha ? ' data-cambio="escribe|'+k+'"' : '')+'>';
-  if(esFecha) control = '<div class="fecha-caja">'+control+'<span class="fecha-marcador" aria-hidden="true">dd/mm/aaaa</span></div>';
+  if(esFecha) control = '<div class="caja-fecha">'+control+'<span class="marcador-fecha" aria-hidden="true">dd/mm/aaaa</span></div>';
   return '<div class="campo" id="c_'+k+'"'+atributosDato(k)+'><label class="etiqueta" for="'+id+'">'+esc(etq)+marca_opc(oblig)+'</label>'+
     '<div class="ayuda" id="'+idA+'">'+(ayuda?esc(ayuda):'')+'</div>'+
     control+
@@ -5074,7 +5084,7 @@ function campoSelect(k,etq,ops,oblig,ayuda,alCambiar){
   var id='f_'+k, idA='a_'+k, idE='e_'+k;
   return '<div class="campo" id="c_'+k+'"'+atributosDato(k)+'><label class="etiqueta" for="'+id+'">'+esc(etq)+marca_opc(oblig)+'</label>'+
     '<div class="ayuda" id="'+idA+'">'+(ayuda?esc(ayuda):'')+'</div>'+
-    '<div class="select"><select class="control control-select" id="'+id+'" name="'+k+'"'+(AUTOLLENADO_SELECT[k] ? ' autocomplete="'+AUTOLLENADO_SELECT[k]+'"' : ' autocomplete="off"')+(val(k)?'':' data-vacio')+' aria-describedby="'+idA+' '+idE+'" aria-invalid="false" '+
+    '<div class="select"><select class="control control-select" id="'+id+'" name="'+k+'"'+(AUTOLLENADO_SELECT[k] && !cfg.captura ? ' autocomplete="'+AUTOLLENADO_SELECT[k]+'"' : ' autocomplete="off"')+(val(k)?'':' data-vacio')+' aria-describedby="'+idA+' '+idE+'" aria-invalid="false" '+
       'data-cambio="eligeOpcion|'+k+(alCambiar ? ';'+alCambiar : '')+'">'+
     '<option value="">Selecciona…</option>'+
     ops.map(function(o){
@@ -5377,7 +5387,7 @@ FORMATO.dom_cp = {
   get re(){ return fueraCdmx() ? /^\d{5}$/ : FORMATO.cp.re; },
   msg: function(v){
     if(fueraCdmx() || !/^\d{5}$/.test(v)) return 'El código postal va a cinco dígitos.';
-    return 'Ese código postal no es de la Ciudad de México. '+voz('Si vives fuera de la Ciudad, marca la casilla de arriba.', 'Si la persona vive fuera de la Ciudad, marca la casilla de arriba.')+'';
+    return 'Ese código postal no es de la Ciudad de México. '+voz('Si vives fuera de la Ciudad, marca la casilla de arriba.', 'Si la persona vive fuera de la Ciudad, marca la casilla de arriba.');
   }
 };
 
@@ -6808,10 +6818,10 @@ function descargaAcuse(b){
     });
   }).then(function(){
     if(b){ b.removeAttribute('aria-disabled'); b.removeAttribute('aria-busy'); b.textContent = 'Descargar de nuevo'; }
-    var n = $('notaAcuse'); if(n) n.textContent = ''+voz('Listo: revisa tus descargas. Guárdalo junto con tu número de registro.', 'Listo: revisa tus descargas y entrega el PDF a la persona.')+'';
+    var n = $('notaAcuse'); if(n) n.textContent = voz('Listo: revisa tus descargas. Guárdalo junto con tu número de registro.', 'Listo: revisa tus descargas y entrega el PDF a la persona.');
   }).catch(function(){
     if(b){ b.removeAttribute('aria-disabled'); b.removeAttribute('aria-busy'); b.textContent = 'Descargar acuse (PDF)'; }
-    var n = $('notaAcuse'); if(n) n.textContent = ''+voz('No se pudo generar el PDF. Anota tu número de registro y vuelve a intentarlo.', 'No se pudo generar el PDF. Anota el número de registro y vuelve a intentarlo.')+'';
+    var n = $('notaAcuse'); if(n) n.textContent = voz('No se pudo generar el PDF. Anota tu número de registro y vuelve a intentarlo.', 'No se pudo generar el PDF. Anota el número de registro y vuelve a intentarlo.');
   });
 }
 

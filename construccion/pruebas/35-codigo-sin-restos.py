@@ -17,7 +17,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 PROTO = RAIZ.parent / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html'
 MAQUETA = RAIZ.parent / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
 # El Estándar de formularios y Leaflet viajan completos dentro de la página
-# (DEC-275). Vienen de construccion/terceros/, tienen sus propias pruebas en su
+# (DEC-276). Vienen de construccion/terceros/, tienen sus propias pruebas en su
 # repositorio y no se editan aquí; se audita lo que escribe este proyecto.
 def propio(t):
     return re.sub(r'<(style|script) data-tercero="[^"]+">.*?</\1>', ' ', t, flags=re.S)

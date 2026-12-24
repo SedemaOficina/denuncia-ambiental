@@ -15,6 +15,7 @@
    4. Cada denuncia de las listas abre su expediente.
    5. En teléfono no hay desplazamiento horizontal."""
 import datetime, json, math, os, pathlib, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -28,7 +29,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 # Plazo que corre en cada estado (documento 22, §4; DEC-84); «suelo»: 93 en la
 # DGIVA, 90 en la DGCORENADR.
 PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'returnada': 10,
@@ -36,7 +37,7 @@ PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'ret
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
 SEGUIMIENTO = ['Por resolver', 'En análisis', 'Admitidas y en visita', 'En procedimiento', 'Resueltas', 'Cerradas', 'Con la otra dirección general']
 LISTAS = {'atencion': ['Asignadas', 'Por vencer', 'Vencidas', 'Por notificar', 'Nuevas'] + SEGUIMIENTO,
-          'coordinacion': ['Nuevas', 'Por recibir', 'Por asignar', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
+          'coordinacion': ['Nuevas', 'Por recibir', 'Por asignar', 'Por remitir, resolver o concluir', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
           'capturista': ['Capturadas', 'Con posible duplicado']}
 
 def recepcion(x): return x['datos'].get('fecha_recepcion_original') or x['datos']['fecha_acuse']
@@ -87,8 +88,9 @@ with sync_playwright() as pw:
       'Nuevas':        lambda x: x['tramite']['estado'] in ('recibida', 'por_ubicar'),
       'Asignadas':     abierta,
       'Por asignar':   lambda x: en_analisis(x) and not x['tramite']['asignado'] and not any(t['tipo'] == 'atencion' and t['estado'] == 'por_recibir' for t in x['tramite']['turnos']),
-      'Por vencer':    lambda x: plazo(x) is not None and plazo(x)[1] <= plazo(x)[0] and plazo(x)[0] - plazo(x)[1] <= cat['aviso'],
-      'Vencidas':      lambda x: plazo(x) is not None and plazo(x)[1] > plazo(x)[0],
+      'Por remitir, resolver o concluir': lambda x: x['tramite']['estado'] in ('en_procedimiento', 'notificada') or (en_analisis(x) and x['tramite']['asignado'] and x['datos'].get('remite_a')),
+      'Por vencer':    lambda x: not x['tramite']['por_resolver'] and plazo(x) is not None and plazo(x)[1] <= plazo(x)[0] and plazo(x)[0] - plazo(x)[1] <= cat['aviso'],
+      'Vencidas':      lambda x: not x['tramite']['por_resolver'] and plazo(x) is not None and plazo(x)[1] > plazo(x)[0],
       'Por notificar': por_notificar,
       'Por resolver':  lambda x: x['tramite']['por_resolver'],
       'En análisis':   en_analisis,

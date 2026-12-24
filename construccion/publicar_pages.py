@@ -47,8 +47,8 @@ s = s.replace('<meta charset="UTF-8">',
 # 3. Aviso de version de prueba
 # Usa la franja de entorno de pruebas del estándar, a todo lo ancho: se lee como
 # marca de entorno y no como un aviso más del formulario (DEC-137).
-AVISO = ('<p class="entorno-pruebas" role="note">Versión de prueba con datos ficticios. '
-         'No envía denuncias ni guarda datos en la Secretaría.</p>\n')
+AVISO = ('<aside class="entorno-pruebas" aria-label="Versión de prueba">Versión de prueba con datos ficticios. '
+         'No envía denuncias ni guarda datos en la Secretaría.</aside>\n')
 if s.count('<body>\n') != 1:
     sys.exit('ERROR: no se encontro <body> para poner el aviso de version de prueba.')
 s = s.replace('<body>\n', '<body>\n' + AVISO, 1)

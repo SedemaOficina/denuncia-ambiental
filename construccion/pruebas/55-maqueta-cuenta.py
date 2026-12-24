@@ -51,19 +51,20 @@ with sync_playwright() as pw:
     pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(500)
     perfiles = pg.evaluate("() => PERFILES.map(p => ({id: p.id, nom: p.nom, rol: p.rol, area: p.area || ''}))")
     personal = pg.evaluate("() => PERSONAL")
+    unidades = pg.evaluate("() => Object.fromEntries(ESTRUCTURA.map(u => [u.id, u.nom]))")
 
     # ---- 1 y 2. Cada perfil, su cuenta y Mi perfil ----
     malos = []
     for p in perfiles:
         pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); }", p['id']); pg.wait_for_timeout(60)
-        c = next((x for x in personal if x['perfil'] == p['rol'] and x['dg'] == p['area'] and x['activa']), None)
+        c = next((x for x in personal if x['perfil'] == p['rol'] and x['dg'] == p['area'] and x['cuenta'] == 'activa'), None)
         v = pg.evaluate(CUENTA)
         esperado = c and {'avatar': iniciales(c['nombre']), 'nombre': c['nombre'], 'rol': p['nom'], 'liga': '#/perfil', 'salir': 'Cerrar sesión'}
         if v != esperado: malos.append((p['id'], v, esperado))
         pg.click('#sb-cuenta .sb-id'); pg.wait_for_timeout(60)
         datos = pg.evaluate(PERFIL)
         esp = c and {'Nombre': c['nombre'], 'Correo institucional': c['correo'], 'Perfil': p['nom'],
-                     'Dirección general': c['dg'] or 'Toda la Secretaría', 'Área de la que depende': c['area'], 'Cargo': c['cargo']}
+                     'Dirección general': c['dg'] or 'Toda la Secretaría', 'Área de la que depende': unidades.get(c['area'], c['area']), 'Cargo': c['cargo']}
         if datos != esp: malos.append((p['id'] + ' · Mi perfil', datos, esp))
     afirma(not malos, 'cada perfil tiene su cuenta al pie del menú —iniciales, nombre y perfil— y «Mi perfil» muestra sus datos: %s' % malos[:1])
     r = pg.evaluate("() => [location.hash, document.querySelector('#sb-cuenta .sb-id').getAttribute('aria-current'), document.querySelector('#pantalla h2').textContent]")
@@ -81,22 +82,29 @@ with sync_playwright() as pw:
     r = pg.evaluate("() => [document.querySelectorAll('#sb-nav .sb-item').length > 1, document.activeElement.classList.contains('sb-id')]")
     afirma(r == [True, True], '«Iniciar sesión» vuelve a entrar con el menú completo y el foco en la cuenta: %s' % r)
 
-    # ---- 4. Uso diario: expandida, plegada y encima ----
-    afirma(pg.evaluate("() => document.querySelector('.app').dataset.sb") == 'expandida', 'a 1700 px, en Inicio, la barra arranca expandida')
+    # ---- 4. Abierta, contraída y encima (barra lateral v1.6, DEC-274) ----
+    SB = "() => [document.querySelector('.app').dataset.sb, document.querySelector('.sb-colapsar').getAttribute('aria-expanded')]"
+    afirma(pg.evaluate(SB) == ['expandida', 'true'], 'a 1700 px, en Inicio, la barra arranca abierta')
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
     med = abre(nav, 1280)
-    r = med.evaluate("() => [document.querySelector('.app').dataset.sb, document.querySelector('.sb-colapsar').getAttribute('aria-expanded')]")
-    afirma(r == ['colapsada', 'false'], 'a 1280 px arranca plegada y su botón lo dice: %s' % r)
-    med.click('.sb-colapsar'); med.wait_for_timeout(250)
-    r = med.evaluate("""() => { const a = document.querySelector('.sb').getBoundingClientRect(), c = document.querySelector('.contenido').getBoundingClientRect();
-      return [document.querySelector('.app').dataset.sb, a.right > c.left]; }""")
-    afirma(r == ['expandida', True], 'al abrirla va encima del contenido, sin empujarlo: %s' % r)
-    med.keyboard.press('Escape'); med.wait_for_timeout(150)
-    r = med.evaluate("() => [document.querySelector('.app').dataset.sb, document.activeElement.classList.contains('sb-colapsar')]")
-    afirma(r == ['colapsada', True], 'Escape la pliega y el foco vuelve a su botón: %s' % r)
-    med.click('.sb-item[href="#/bandeja"]'); med.wait_for_timeout(150)
+    afirma(med.evaluate(SB) == ['expandida', 'true'], 'a 1280 px, en Inicio, también arranca abierta: %s' % med.evaluate(SB))
+    med.click('.sb-item[href="#/bandeja"]'); med.wait_for_timeout(250); med.mouse.move(900, 600); med.wait_for_timeout(600)
+    afirma(med.evaluate(SB) == ['colapsada', 'false'], 'en la bandeja, que tiene once columnas, se contrae para dejarle el ancho: %s' % med.evaluate(SB))
     afirma(med.evaluate("() => [...document.querySelectorAll('.sb [aria-current=page]')].map(a => a.getAttribute('href'))") == ['#/bandeja'],
            'en el menú, la pantalla actual se marca con aria-current, y sólo ella')
+    ENCIMA = """() => { const a = document.querySelector('.sb').getBoundingClientRect(), c = document.querySelector('.contenido').getBoundingClientRect();
+      return [document.querySelector('.app').dataset.sb, a.right > c.left]; }"""
+    med.focus('.sb-item[aria-controls="sb-sub-pendientes"]'); med.keyboard.press('Enter'); med.wait_for_timeout(250)
+    r = med.evaluate(ENCIMA) + [med.evaluate("() => !document.getElementById('sb-sub-pendientes').hidden")]
+    afirma(r == ['encima', True, True], 'contraída, «Pendientes» la abre encima del contenido, sin empujarlo, con sus listas: %s' % r)
+    med.keyboard.press('Escape'); med.wait_for_timeout(150)
+    r = med.evaluate("() => [document.querySelector('.app').dataset.sb, document.activeElement.classList.contains('sb-colapsar')]")
+    afirma(r == ['colapsada', True], 'Escape la contrae y el foco vuelve a su botón: %s' % r)
+    med.mouse.move(30, 500); med.wait_for_timeout(500)
+    r = [med.evaluate(ENCIMA)]
+    med.mouse.move(900, 600); med.wait_for_timeout(600)
+    r.append(med.evaluate(ENCIMA)[0])
+    afirma(r == [['encima', True], 'colapsada'], 'al pasar el ratón se abre encima y al salir se contrae: %s' % r)
 
     # ---- 5. Teléfono ----
     tel = abre(nav, 390, 760)

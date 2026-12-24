@@ -45,7 +45,7 @@ ARTICULO = {'DGIVA': 'artículo 191, fracción XXX', 'DGCORENADR': 'artículo 18
 LEE = """(e) => { cargaEscenario(e); guarda('verificacion','si'); irA(6);
   const rev = document.getElementById('app').textContent;
   enviar();
-  const sig = document.querySelector('.acuse-detalle');
+  const sig = document.querySelector('.detalle-acuse');
   const tras = t => { const h = [...sig.querySelectorAll('h3')].find(x => x.textContent.trim() === t);
                       return h ? h.nextElementSibling.textContent : null; };
   const pasos = [...sig.querySelectorAll('ol li')].map(li => { const c = li.cloneNode(true);

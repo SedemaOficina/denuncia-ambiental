@@ -26,7 +26,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 
 # ---- 1. Ningún color vive fuera de la paleta ----
 # La hoja del estándar y la propia declaran sus variables en :root; Leaflet y el
-# estándar llegan completos de construccion/terceros/ y no se editan (DEC-275).
+# estándar llegan completos de construccion/terceros/ y no se editan (DEC-276).
 css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style(?: data-tercero="estandar[^"]*")?>(.*?)</style>', FUENTE, re.S)), flags=re.S)
 raices = re.findall(r':root\{[^}]*\}', css)
 raiz, resto = '\n'.join(raices), re.sub(r':root\{[^}]*\}', '', css)

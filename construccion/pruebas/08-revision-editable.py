@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""La pantalla de revisión: todo se puede corregir (DEC-85, DEC-275).
+"""La pantalla de revisión: todo se puede corregir (DEC-85, DEC-276).
 
    Tenía veinticuatro renglones y sólo siete con botón de corregir, sin regla
-   visible: lo que parecía es que el resto no se podía cambiar. Desde DEC-275
+   visible: lo que parecía es que el resto no se podía cambiar. Desde DEC-276
    el botón es uno por bloque —FRM-05 del estándar— y aterriza en el primer
    dato de ese bloque, no al principio del paso; lo que calcula el punto del
    mapa sigue diciendo por qué no se corrige ahí."""

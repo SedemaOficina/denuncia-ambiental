@@ -42,9 +42,9 @@ with sync_playwright() as pw:
     b = pg.evaluate("""() => { const c = document.getElementById('c_lat'); const h = c.querySelector('h3').innerText, a = c.querySelector('.ayuda').innerText;
       return {h, a, ast: !!c.querySelector('h3 .marca-oblig'), oblig: esObligatorio('lat'), caja: document.getElementById('panelCapas').innerText, pasa: valida(2)}; }""")
     afirma(b['oblig'] is False and not b['ast'], 'con dirección, el punto no es obligatorio ni lleva asterisco')
-    # Con o sin dirección, el título es el mismo (DEC-171); sin asterisco se entiende opcional (DEC-275).
+    # Con o sin dirección, el título es el mismo (DEC-171); sin asterisco se entiende opcional (DEC-276).
     afirma(b['h'].strip() == 'Marca el lugar en el mapa',
-           'el título es el mismo con o sin dirección y aquí va sin asterisco (DEC-171, DEC-275): «%s»' % b['h'])
+           'el título es el mismo con o sin dirección y aquí va sin asterisco (DEC-171, DEC-276): «%s»' % b['h'])
     afirma('basta la dirección' in b['a'], 'y la ayuda dice que basta la dirección')
     afirma('alcald' not in b['a'].lower(), 'sin volver a mencionar la alcaldía, que ya se escribió arriba')
     afirma('Ubicar en el mapa' not in b['caja'] and 'Puedes continuar' in b['caja'],

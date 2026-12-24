@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""La revisión final, abierta y por bloques (DEC-275; antes plegada, M-10).
+"""La revisión final, abierta y por bloques (DEC-276; antes plegada, M-10).
 
    Hasta la Versión 39 cada bloque mostraba una línea y guardaba el detalle a un
    clic. El estándar de formularios (FRM-05) pide lo contrario: que la persona

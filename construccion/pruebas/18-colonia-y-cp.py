@@ -236,8 +236,8 @@ with sync_playwright() as pw:
     afirma(lc['calle'] == 'section-lugar address-line1' and lc['cp'] == 'section-lugar postal-code' and lc['alc'] == 'section-lugar address-level2',
            'la dirección del lugar se ofrece al autollenado, aparte del domicilio: %s' % [lc['calle'], lc['cp'], lc['alc']])
     afirma([lc['nombre'], lc['pat'], lc['tel'], lc['correo'], lc['dcalle'], lc['dcp'], lc['dalc']] ==
-           ['given-name', 'family-name', 'tel', 'email', 'address-line1', 'postal-code', 'address-level2'] and lc['mat'] != 'off',
-           'nombre, teléfono, correo y domicilio declaran lo que son para que el navegador los llene')
+           ['given-name', 'family-name', 'tel', 'email', 'address-line1', 'postal-code', 'address-level2'] and lc['mat'] == 'off',
+           'nombre, teléfono, correo y domicilio declaran lo que son; el apellido materno, que no tiene nombre en el navegador, se apaga (DEC-276)')
 
     afirma(err == [], 'sin errores propios en consola: %s' % err[:2])
     pg.close(); nav.close()

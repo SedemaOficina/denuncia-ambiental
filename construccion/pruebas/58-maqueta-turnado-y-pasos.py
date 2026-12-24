@@ -27,6 +27,7 @@
       un expediente abierto de la misma área y un envío se puede retirar.
       Tampoco se abren ahí las fotos ni los documentos (DEC-272)."""
 import csv, io, json, os, pathlib, re, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -41,7 +42,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 doc = DOC22.read_text(encoding='utf-8')
 tabla = doc[doc.index('| Paso | Desde | A | Quién | Qué se registra |'):]
 PASOS = [[c.strip() for c in r.strip('|').split('|')] for r in tabla[:tabla.index('\n\n')].split('\n')[2:]]
@@ -78,11 +79,16 @@ with sync_playwright() as pw:
     def ve(perfil, h):
         pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; cambiaPerfil(p); location.hash = h; muestra(false); }", [perfil, h]); pg.wait_for_timeout(60)
     def abre(perfil, corto): ve(perfil, '#/expediente/2026-' + corto)
-    def ofrece(): return pg.evaluate("() => [...document.querySelectorAll('.accion summary')].map(s => s.textContent)")
+    # Los botones van por renglones (DEC-274): se comparan en el orden de la tabla.
+    def ofrece(): return pg.evaluate("() => { const v = [...document.querySelectorAll('.accion summary, .accion-directa')].map(s => s.textContent); return ACCIONES.map(a => a.nom).filter(n => v.includes(n)).concat(v.filter(n => !ACCIONES.some(a => a.nom === n))); }")
     def texto(): return pg.inner_text('#pantalla')
     def tramite(corto): return pg.evaluate("(c) => DENUNCIAS.find(d => idDe(d) === '2026-' + c).tramite", corto)
     def hace(accion, **campos):
         """Abre la acción, llena sus campos y la registra; regresa el aviso."""
+        directa = pg.locator('.accion-directa', has_text=re.compile('^' + re.escape(accion) + '$'))
+        if directa.count():
+            directa.click(); pg.wait_for_timeout(60)
+            return pg.evaluate("() => (document.getElementById('aviso-accion') || {}).textContent || ''")
         caja = pg.locator('.accion', has=pg.locator('summary', has_text=re.compile('^' + re.escape(accion) + '$')))
         if not caja.evaluate("d => d.open"): caja.locator('summary').click()
         for k, v in campos.items():
@@ -149,10 +155,10 @@ with sync_playwright() as pw:
     abre('coordinacion_dgiva', caso)
     afirma('Motivo de prueba dos' in texto() and 'Asignar' not in ofrece(), 'la DGIVA lee por qué se la devolvieron')
     hace('Confirmar de recibido')
-    hace('Asignar', persona='Persona de atención A (DGIVA)')
+    hace('Asignar', persona='atencion.a.dgiva@ejemplo.local')
     hace('Dar vista a la otra dirección general', motivo='Motivo de prueba tres')
     t = tramite(caso)
-    afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and t['asignado'].startswith('Persona de atención A') and t['turnos'][-1]['tipo'] == 'conocimiento',
+    afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and t['asignado'] == 'atencion.a.dgiva@ejemplo.local' and t['turnos'][-1]['tipo'] == 'conocimiento',
            'la recibe, la asigna y la comparte, sin dejar de atenderla')
     afirma(folio in listas('coordinacion_dgcorenadr')['Por recibir'], 'la compartida llega a «Por recibir» de la otra área')
     abre('coordinacion_dgcorenadr', caso)
@@ -166,7 +172,7 @@ with sync_playwright() as pw:
     # Y desde la DGCORENADR.
     abre('coordinacion_dgcorenadr', '000118-3')
     hace('Returnar a la otra dirección general', motivo='Motivo de prueba cuatro')
-    abre('coordinacion_dgiva', '000118-3'); hace('Confirmar de recibido'); hace('Asignar', persona='Persona de atención B (DGIVA)')
+    abre('coordinacion_dgiva', '000118-3'); hace('Confirmar de recibido'); hace('Asignar', persona='atencion.b.dgiva@ejemplo.local')
     t = tramite('000118-3')
     afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and 'Returnada a la DGIVA' in [h.get('hecho') for h in t['historial']],
            'una de la DGCORENADR se returna y la DGIVA la recibe y la asigna')
@@ -235,7 +241,7 @@ with sync_playwright() as pw:
     # ---- Remisión y acumulación ----
     abre('coordinacion_dgcorenadr', '000138-1')
     afirma('Para remitir a la PROFEPA: 5 días hábiles' in texto(), 'lo que va a la PROFEPA corre contra cinco días')
-    hace('Asignar', persona='Persona de atención A (DGCORENADR)')
+    hace('Asignar', persona='atencion.a.dgcorenadr@ejemplo.local')
     valor = pg.evaluate("() => document.getElementById('ac-remitir-autoridad').value")
     hace('Remitir a otra autoridad', oficio='OFICIO-PRUEBA-900', motivo='Motivo de prueba doce')
     afirma(valor == 'PROFEPA' and tramite('000138-1')['estado'] == 'remitida' and 'OFICIO-PRUEBA-900, a PROFEPA' in texto(), 'se remite con su oficio, y la autoridad ya viene puesta')

@@ -93,7 +93,7 @@ Los recoge la revisión jurídica y ninguno tiene decisión tomada. Se enuncian 
 - **Metadatos de las fotografías.** El formulario pide expresamente no editarlas «para conservar la fecha y la ubicación con que fueron tomadas», y ningún documento trata esos metadatos como dato personal. En la ruta anónima, una fotografía tomada desde la ventana de quien denuncia lleva su domicilio dentro del archivo.
 - **Datos de terceros señalados.** Se recaban nombre, señas, domicilio y área de alguien sobre quien se formula un señalamiento no acreditado. El aviso que el ciudadano lee no los menciona, y no está definido qué versión del expediente se entrega al emplazarlo.
 - **El consentimiento y la protesta de decir verdad** van en una sola casilla. Son actos de naturaleza distinta y el consentimiento debe poder revocarse por separado.
-- **El borrador** queda catorce días en el navegador, con todo lo capturado, sin declararlo. En un equipo compartido, cualquiera lo recupera —incluida la denuncia anónima—.
+- **El borrador** queda catorce días en el navegador, con todo lo capturado, sin declararlo. En un equipo compartido, cualquiera lo recupera —incluida la denuncia anónima—. *Atendido el 24 de diciembre de 2026: el borrador ya no guarda datos personales (DEC-276).*
 - **La dirección de red** que el control de abuso necesita registrar es un dato personal y no está en el catálogo ni en el aviso.
 - **El rango «Menor de 18 años»** existe y no hay ninguna previsión sobre consentimiento ni interés superior.
 - **La vista al Órgano Interno de Control** cuando se señala a una persona servidora pública. El formulario capta el señalamiento y la ruta prevista es la recomendación del artículo 331.

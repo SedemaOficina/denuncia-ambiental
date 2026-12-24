@@ -302,7 +302,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -326,10 +327,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "nota-de-llamada.pdf"
       ]
      ]
     },
@@ -399,6 +396,10 @@
      "id": "pruebas",
      "titulo": "Pruebas",
      "filas": [
+      [
+       "Soporte",
+       "nota-de-llamada.pdf"
+      ],
       [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
@@ -548,7 +549,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGIVA)"
+   "capturo": "Capturista A (DGIVA)",
+   "cuenta": "capturista.a.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -572,10 +574,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "escrito-con-sello.pdf"
       ]
      ]
     },
@@ -645,6 +643,10 @@
      "id": "pruebas",
      "titulo": "Pruebas",
      "filas": [
+      [
+       "Soporte",
+       "escrito-con-sello.pdf"
+      ],
       [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg\nvideo-del-lugar.mp4"
@@ -1090,7 +1092,7 @@
   "tramite": {
    "estado": "recomendacion",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -1210,7 +1212,8 @@
   },
   "archivos": [],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -1234,10 +1237,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "nota-de-llamada.pdf"
       ]
      ]
     },
@@ -1307,6 +1306,10 @@
      "id": "pruebas",
      "titulo": "Pruebas",
      "filas": [
+      [
+       "Soporte",
+       "nota-de-llamada.pdf"
+      ],
       [
        "Otras pruebas",
        "Un vecino puede contar lo que le cobraron."
@@ -2022,7 +2025,7 @@
   "tramite": {
    "estado": "sin_materia",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -2156,7 +2159,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -2180,10 +2184,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "escrito-con-sello.pdf"
       ]
      ]
     },
@@ -2258,6 +2258,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "escrito-con-sello.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg\nescrito-de-vecinos.pdf"
       ],
@@ -2286,7 +2290,7 @@
   "tramite": {
    "estado": "en_analisis",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -2773,7 +2777,7 @@
   "tramite": {
    "estado": "en_analisis",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -2912,7 +2916,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGIVA)"
+   "capturo": "Capturista A (DGIVA)",
+   "cuenta": "capturista.a.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -2936,10 +2941,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "correo-recibido.pdf"
       ]
      ]
     },
@@ -3018,6 +3019,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "correo-recibido.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -3050,7 +3055,7 @@
   "tramite": {
    "estado": "admitida",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -3286,7 +3291,7 @@
   "tramite": {
    "estado": "admitida",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -3526,7 +3531,7 @@
   "tramite": {
    "estado": "remitida",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "asignado": "atencion.a.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -3920,7 +3925,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGIVA)"
+   "capturo": "Capturista A (DGIVA)",
+   "cuenta": "capturista.a.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 188, fracción XXXVIII.",
@@ -3944,10 +3950,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "escrito-con-sello.pdf"
       ]
      ]
     },
@@ -4018,6 +4020,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "escrito-con-sello.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg\nacta-de-asamblea-vecinal.docx"
       ],
@@ -4050,7 +4056,7 @@
   "tramite": {
    "estado": "visita_programada",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "asignado": "atencion.a.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -4506,7 +4512,7 @@
   "tramite": {
    "estado": "en_analisis",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -4630,7 +4636,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
@@ -4654,10 +4661,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "nota-de-llamada.pdf"
       ]
      ]
     },
@@ -4732,6 +4735,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "nota-de-llamada.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -4760,7 +4767,7 @@
   "tramite": {
    "estado": "visita_programada",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -5006,7 +5013,7 @@
   "tramite": {
    "estado": "visita_practicada",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -5266,7 +5273,7 @@
   "tramite": {
    "estado": "en_analisis",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -5501,7 +5508,7 @@
   "tramite": {
    "estado": "acumulada",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -5619,7 +5626,8 @@
   },
   "archivos": [],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -5643,10 +5651,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "escrito-con-sello.pdf"
       ]
      ]
     },
@@ -5721,6 +5725,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "escrito-con-sello.pdf"
+      ],
+      [
        "Otras pruebas",
        "Video del camión al salir del patio."
       ]
@@ -5749,7 +5757,7 @@
   "tramite": {
    "estado": "visita_practicada",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -5987,7 +5995,7 @@
   "tramite": {
    "estado": "en_procedimiento",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -6242,7 +6250,7 @@
   "tramite": {
    "estado": "en_procedimiento",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -6403,7 +6411,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGIVA)"
+   "capturo": "Capturista A (DGIVA)",
+   "cuenta": "capturista.a.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -6427,10 +6436,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "correo-recibido.pdf"
       ]
      ]
     },
@@ -6501,6 +6506,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "correo-recibido.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -6533,7 +6542,7 @@
   "tramite": {
    "estado": "en_procedimiento",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -6794,7 +6803,7 @@
   "tramite": {
    "estado": "en_procedimiento",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -7049,7 +7058,7 @@
   "tramite": {
    "estado": "resuelta",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -7267,7 +7276,7 @@
   "tramite": {
    "estado": "resuelta",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -7445,7 +7454,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGIVA)"
+   "capturo": "Capturista A (DGIVA)",
+   "cuenta": "capturista.a.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -7469,10 +7479,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "escrito-con-sello.pdf"
       ]
      ]
     },
@@ -7551,6 +7557,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "escrito-con-sello.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -7583,7 +7593,7 @@
   "tramite": {
    "estado": "resuelta",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -7848,7 +7858,7 @@
   "tramite": {
    "estado": "resuelta",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -8099,7 +8109,7 @@
   "tramite": {
    "estado": "remitida",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "asignado": "atencion.a.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -8253,7 +8263,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -8277,10 +8288,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "nota-de-llamada.pdf"
       ]
      ]
     },
@@ -8359,6 +8366,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "nota-de-llamada.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -8391,7 +8402,7 @@
   "tramite": {
    "estado": "notificada",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -8647,7 +8658,7 @@
   "tramite": {
    "estado": "remitida",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "asignado": "atencion.a.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -8855,7 +8866,7 @@
   "tramite": {
    "estado": "notificada",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención B (DGCORENADR)",
+   "asignado": "atencion.b.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -9131,7 +9142,7 @@
   "tramite": {
    "estado": "concluida",
    "area_actual": "DGCORENADR",
-   "asignado": "Persona de atención A (DGCORENADR)",
+   "asignado": "atencion.a.dgcorenadr@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -9307,7 +9318,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista A (DGCORENADR)"
+   "capturo": "Capturista A (DGCORENADR)",
+   "cuenta": "capturista.a.dgcorenadr@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 188, fracción XXXVIII.",
@@ -9331,10 +9343,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "acta-de-comparecencia.pdf"
       ]
      ]
     },
@@ -9400,6 +9408,10 @@
      "id": "pruebas",
      "titulo": "Pruebas",
      "filas": [
+      [
+       "Soporte",
+       "acta-de-comparecencia.pdf"
+      ],
       [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
@@ -9655,7 +9667,7 @@
   "tramite": {
    "estado": "concluida",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención A (DGIVA)",
+   "asignado": "atencion.a.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",
@@ -9825,7 +9837,8 @@
    }
   ],
   "captura": {
-   "capturo": "Capturista B (DGIVA)"
+   "capturo": "Capturista B (DGIVA)",
+   "cuenta": "capturista.b.dgiva@ejemplo.local"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -9849,10 +9862,6 @@
       [
        "Quién recibió",
        "Persona de Oficialía de prueba"
-      ],
-      [
-       "Soporte",
-       "acta-de-comparecencia.pdf"
       ]
      ]
     },
@@ -9927,6 +9936,10 @@
      "titulo": "Pruebas",
      "filas": [
       [
+       "Soporte",
+       "acta-de-comparecencia.pdf"
+      ],
+      [
        "Archivos adjuntos",
        "evidencia-01.jpg\nevidencia-02.jpg"
       ],
@@ -9955,7 +9968,7 @@
   "tramite": {
    "estado": "concluida",
    "area_actual": "DGIVA",
-   "asignado": "Persona de atención B (DGIVA)",
+   "asignado": "atencion.b.dgiva@ejemplo.local",
    "historial": [
     {
      "estado": "recibida",

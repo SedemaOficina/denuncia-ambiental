@@ -70,10 +70,10 @@ with sync_playwright() as pw:
       cfg.validar = prev; render();
       return r;
     }""")
-    # Desde DEC-275 solo lo obligatorio lleva marca (modifica DEC-191).
+    # Desde DEC-276 solo lo obligatorio lleva marca (modifica DEC-191).
     # Desde DEC-202 «¿Cómo se reconoce el sitio?» es obligatorio también con dirección.
     afirma(marcas == ['obligatorio','opcional','obligatorio'],
-           'la calle y cómo se reconoce el sitio llevan asterisco; entre calles, sin marca (DEC-275): %s' % marcas)
+           'la calle y cómo se reconoce el sitio llevan asterisco; entre calles, sin marca (DEC-276): %s' % marcas)
 
     # --- 3. Lo capturado se conserva al volver al paso ---
     pg.fill('#f_referencias', 'Frente a la escuela primaria')
