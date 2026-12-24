@@ -217,15 +217,27 @@ with sync_playwright() as pw:
     afirma('boton-principal' in (pg.get_attribute('#accion-reasignar summary', 'class') or '') and 'Te toca: reasignar' in pg.inner_text('.exp-sigue h3'), 'y su expediente lo pide, con «Reasignar» como botón principal')
     # Cambia de dirección general: la da de alta la otra coordinación, con su misma cuenta.
     n = pg.evaluate("() => PERSONAL.length")
-    ve('coordinacion_dgcorenadr', '#/personal'); pg.click('button:has-text("Agregar persona")')
-    for k, v in (('nombre', 'Persona de atención A'), ('cargo', 'Función de prueba'), ('correo', 'Atencion.A.dgiva@ejemplo.local')): pg.fill('#a-' + k, v)
-    pg.select_option('#a-area', 'DGCORENADR-26'); pg.select_option('#a-perfil', 'atencion'); pg.click('button:has-text("Enviar invitación")')
-    dicho = pg.inner_text('#aviso-personal')
-    x = pg.evaluate("() => { const x = PERSONAL.find(p => p.correo === 'atencion.a.dgiva@ejemplo.local'); x.cuenta = 'activa'; return x; }")
+    ve('coordinacion_dgcorenadr', '#/personal')
+    def alta(nombre, correo, perfil):
+        if not pg.locator('#forma-personal').count(): pg.click('button:has-text("Agregar persona")')
+        for k, v in (('nombre', nombre), ('cargo', 'Función de prueba'), ('correo', correo)): pg.fill('#a-' + k, v)
+        pg.select_option('#a-area', 'DGCORENADR-26'); pg.select_option('#a-perfil', perfil); pg.click('button:has-text("Enviar invitación")')
+        return pg.evaluate("() => document.getElementById('error-personal') ? document.getElementById('error-personal').textContent : document.getElementById('aviso-personal').textContent")
+    r = alta('Otra Persona de Prueba', 'atencion.a.dgiva@ejemplo.local', 'atencion')
+    afirma('es de la cuenta de Persona de atención A (DGIVA)' in r and pg.evaluate("() => PERSONAL.length") == n, 'el correo de una baja no se da a otra persona: %s' % r)
+    dicho = alta('persona de atencion A (DGIVA)', 'Atencion.A.dgiva@ejemplo.local', 'atencion')
+    x = pg.evaluate("() => { const l = registrosDe('atencion.a.dgiva@ejemplo.local'); l[1].cuenta = 'activa'; return l; }")
     r = pg.evaluate(COTEJO)
-    afirma('Ya había tenido cuenta' in dicho and x['dg'] == 'DGCORENADR' and pg.evaluate("() => PERSONAL.length") == n and r == {'mal': [], 'sin': []}
-           and pg.evaluate("(l) => l.every(i => asignadaDeBaja(DENUNCIAS.find(d => idDe(d) === i)))", suyas),
-           'quien cambia de dirección general conserva su cuenta y no se lleva las denuncias de la anterior: %s' % r)
+    afirma('Ya había tenido cuenta' in dicho and [(y['dg'], y['cuenta'], y['nombre']) for y in x] == [('DGIVA', 'baja', 'Persona de atención A (DGIVA)'), ('DGCORENADR', 'activa', 'Persona de atención A (DGIVA)')]
+           and r == {'mal': [], 'sin': []} and pg.evaluate("(l) => l.every(i => asignadaDeBaja(DENUNCIAS.find(d => idDe(d) === i)))", suyas),
+           'quien cambia de dirección general conserva su cuenta y su nombre, no se lleva las denuncias de la anterior y ésta conserva la baja: %s' % r)
+    # Quien captura, igual: en la nueva no ve lo que capturó en la anterior.
+    pg.evaluate("() => PERSONAL.forEach(p => { if(p.correo.startsWith('capturista.a.')) { p.cuenta = 'baja'; p.motivo = 'Cambio de área'; } })")
+    ve('coordinacion_dgcorenadr', '#/personal'); alta('Capturista A (DGIVA)', 'capturista.a.dgiva@ejemplo.local', 'capturista')
+    pg.evaluate("() => { registrosDe('capturista.a.dgiva@ejemplo.local')[1].cuenta = 'activa'; }")
+    ve('capturista_dgcorenadr', '#/expediente/2026-000103-5')
+    r = pg.evaluate("() => [cuentaDe(perfil).correo, visibles().filter(d => d.captura.dg !== 'DGCORENADR').length]"), pg.inner_text('#pantalla')
+    afirma(r[0] == ['capturista.a.dgiva@ejemplo.local', 0] and 'no ve la denuncia' in r[1], 'quien captura y cambia de dirección general deja de ver lo que capturó en la anterior: %s' % r[0])
     pg.evaluate("""() => PERSONAL.push({nombre:'Persona de atención A (DGCORENADR)', dg:'DGIVA', area:'DGIVA-05', estructura:false, cargo:'Homónimo de prueba', correo:'homonimo@ejemplo.local', perfil:'atencion', cuenta:'activa'})""")
     def avisos_de(correo): return pg.evaluate("(c) => avisos.filter(a => a.para === c).length", correo)
     otro = 'atencion.a.dgcorenadr@ejemplo.local'

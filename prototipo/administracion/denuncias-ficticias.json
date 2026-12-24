@@ -304,7 +304,8 @@
   ],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -552,7 +553,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGIVA)",
-   "cuenta": "capturista.a.dgiva@ejemplo.local"
+   "cuenta": "capturista.a.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -1218,7 +1220,8 @@
   "archivos": [],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -2169,7 +2172,8 @@
   ],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -2929,7 +2933,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGIVA)",
-   "cuenta": "capturista.a.dgiva@ejemplo.local"
+   "cuenta": "capturista.a.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -3942,7 +3947,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGIVA)",
-   "cuenta": "capturista.a.dgiva@ejemplo.local"
+   "cuenta": "capturista.a.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 188, fracción XXXVIII.",
@@ -4670,7 +4676,8 @@
   ],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX; Ley Ambiental de la Ciudad de México, artículo 331.",
@@ -5664,7 +5671,8 @@
   "archivos": [],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -6452,7 +6460,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGIVA)",
-   "cuenta": "capturista.a.dgiva@ejemplo.local"
+   "cuenta": "capturista.a.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -7499,7 +7508,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGIVA)",
-   "cuenta": "capturista.a.dgiva@ejemplo.local"
+   "cuenta": "capturista.a.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -8311,7 +8321,8 @@
   ],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",
@@ -9370,7 +9381,8 @@
   ],
   "captura": {
    "capturo": "Capturista A (DGCORENADR)",
-   "cuenta": "capturista.a.dgcorenadr@ejemplo.local"
+   "cuenta": "capturista.a.dgcorenadr@ejemplo.local",
+   "dg": "DGCORENADR"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 188, fracción XXXVIII.",
@@ -9891,7 +9903,8 @@
   ],
   "captura": {
    "capturo": "Capturista B (DGIVA)",
-   "cuenta": "capturista.b.dgiva@ejemplo.local"
+   "cuenta": "capturista.b.dgiva@ejemplo.local",
+   "dg": "DGIVA"
   },
   "acuse": {
    "fundamento": "Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México, artículo 191, fracción XXX.",

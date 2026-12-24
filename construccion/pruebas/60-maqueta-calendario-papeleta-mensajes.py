@@ -85,30 +85,33 @@ with sync_playwright() as pw:
     afirma(r[3] == 2 and pg.evaluate("(i) => limiteDe(DENUNCIAS.find(d => idDe(d) === i))", abierta[0]) == abierta[3], 'y se puede habilitar: las fechas vuelven')
 
     # ---- 4. La papeleta ----
+    # Una por cada turno en pie: el de atención, si alguien la atiende, y los de conocimiento.
     malos, vistas = [], 0
     for x in datos:
         t = x['tramite']; ident = x['datos']['folio'].replace('SEDEMA/DEN/', '').replace('/', '-')
-        if not t['turnos']: continue
+        personales = [x['datos'][k] for k in PERSONALES if x['datos'].get(k)]
         for perfil, area in ((A, 'DGIVA'), (B, 'DGCORENADR')):
             suya = t['area_actual'] in ('', area) or any(area in (k['area'], k['origen']) for k in t['turnos'])
-            ve(perfil, '#/papeleta/' + ident); vistas += 1
-            hay = pg.locator('.papeleta').count()
-            v = pg.inner_text('#pantalla')
-            personales = [x['datos'][k] for k in PERSONALES if x['datos'].get(k)]
-            if hay != suya or (hay and (x['datos']['folio'] not in v or 'Recibe en la ' + t['turnos'][-1]['area'] not in v or any(re.search(r'\b%s\b' % re.escape(p), v) for p in personales))): malos.append((ident, perfil, hay, suya))
-    afirma(not malos and vistas > 40, 'la papeleta trae folio y área, sin datos de quien denuncia, y solo la abre quien ve la denuncia (%d): %s' % (vistas, malos[:2]))
-    ve(A, '#/expediente/2026-000103-5')
-    sin_turno = pg.locator('a:has-text("Papeleta de turno")').count()
-    ve(B, '#/expediente/2026-000117-5')
-    pg.click('a:has-text("Papeleta de turno")'); pg.wait_for_timeout(80)
+            for n, k in enumerate(t['turnos'], 1):
+                debe = suya and (k['tipo'] == 'conocimiento' or (k['estado'] in ('por_recibir', 'recibido') and not t['por_resolver']))
+                ve(perfil, '#/papeleta/%s-%d' % (ident, n)); vistas += 1
+                hay = pg.locator('.papeleta').count(); v = pg.inner_text('#pantalla')
+                if hay != debe or (hay and (x['datos']['folio'] not in v or 'Recibe en la ' + k['area'] not in v or {'atencion': 'Para atención'}.get(k['tipo'], 'Para conocimiento') not in v
+                                            or any(re.search(r'\b%s\b' % re.escape(p), v) for p in personales))): malos.append((ident, n, perfil, hay, debe))
+    afirma(not malos and vistas > 40, 'cada turno en pie tiene su papeleta, con folio y área y sin datos de quien denuncia, y solo la abre quien ve la denuncia (%d): %s' % (vistas, malos[:2]))
+    def ligas(perfil, ident): ve(perfil, '#/expediente/2026-' + ident); return pg.locator('a:has-text("Papeleta para")').all_inner_texts()
+    r = ligas(A, '000103-5'), ligas(A, '000111-8'), ligas(B, '000117-5')
+    afirma(r == ([], [], ['Papeleta para atención', 'Papeleta para conocimiento']), 'el expediente ofrece las de sus turnos, y ninguna si no se ha turnado o espera a la Oficina de la Secretaría: %s' % (r,))
+    pg.evaluate("() => { DENUNCIAS.find(d => idDe(d) === '2026-000117-5').tramite.turnos.slice(-1)[0].motivo = 'Motivo de prueba muy largo. '.repeat(22).slice(0, 600); }")
+    pg.click('a:has-text("Papeleta para conocimiento")'); pg.wait_for_timeout(80)
     pg.evaluate("() => { window.print = () => { window.impresa = true; }; }"); pg.click('button:has-text("Imprimir")')
     pg.emulate_media(media='print')
     r = pg.evaluate("() => ({barra: getComputedStyle(document.querySelector('.sb')).display, boton: document.querySelector('.no-imprime').offsetHeight, hoja: document.querySelector('.papeleta').offsetHeight, impresa: window.impresa, bitacora: bitacora.some(b => b.que === 'Imprime la papeleta de SEDEMA/DEN/2026/000117-5')})")
     paginas = len(re.findall(rb'/Type\s*/Page\b', pg.pdf(prefer_css_page_size=True)))
     pg.emulate_media(media='screen')
-    afirma(sin_turno == 0 and r['barra'] == 'none' and r['boton'] == 0 and r['hoja'] > 0 and r['impresa'] and r['bitacora'] and paginas == 1,
-           'sale desde el expediente ya turnado, sin menú ni botones, en %d hoja, y queda en la bitácora: %s' % (paginas, r))
-    ve('atencion_dgiva', '#/papeleta/2026-000117-5')
+    afirma(r['barra'] == 'none' and r['boton'] == 0 and r['hoja'] > 0 and r['impresa'] and r['bitacora'] and paginas == 1,
+           'sale sin menú ni botones, en %d hoja aunque el motivo use los 600 caracteres, y queda en la bitácora: %s' % (paginas, r))
+    ve('atencion_dgiva', '#/papeleta/2026-000117-5-1')
     afirma(pg.locator('.papeleta').count() == 0, 'los demás perfiles no la abren')
 
     # ---- 5. Los mensajes ----
@@ -129,6 +132,10 @@ with sync_playwright() as pw:
     afirma('Escribe este dato' in r[1] and por_contestar(otra), 'un mensaje vacío no se manda: %s' % r)
     r = escribe(otra, 'Respuesta de prueba')
     afirma(('(%s)' % de) in r[0] and not por_contestar(otra) and por_contestar(quien), 'al contestar se avisa a la %s y le toca a ella: %s' % (de, r[0]))
+    ve(quien, '#/expediente/2026-' + caso)
+    b = pg.locator('#accion-mensaje summary').get_attribute('class'), 'También te toca contestar' in pg.inner_text('.exp-sigue') or 'Te toca: contestar' in pg.inner_text('.exp-sigue')
+    ve(quien, '#/pendientes/por_contestar')
+    afirma('boton-principal' in b[0] and b[1] and 'contestar el mensaje' in pg.inner_text('#pantalla tbody').lower(), 'a quien le toca contestar se lo dicen la lista y el expediente, con el botón destacado: %s' % (b,))
     ve(quien, '#/avisos'); aviso = 'Mensaje' in pg.inner_text('#pantalla') and caso in pg.inner_text('#pantalla')
     ve(quien, '#/expediente/2026-' + caso)
     v = pg.evaluate("() => [document.querySelectorAll('.mensajes li').length, document.querySelector('.mensajes').innerText, document.querySelector('#pantalla').innerText.split('Respuesta de prueba').length - 1]")
@@ -143,7 +150,7 @@ with sync_playwright() as pw:
     tel = nav.new_context(viewport={'width':360,'height':760}).new_page()
     tel.goto(MAQUETA.as_uri()); tel.wait_for_timeout(400)
     anchos = {}
-    for p, h in (('administracion', '#/administracion'), (B, '#/papeleta/2026-000117-5'), (A, '#/pendientes/por_contestar'), (B, '#/expediente/2026-000117-5')):
+    for p, h in (('administracion', '#/administracion'), (B, '#/papeleta/2026-000117-5-1'), (A, '#/pendientes/por_contestar'), (B, '#/expediente/2026-000117-5')):
         tel.evaluate("([p, h]) => { location.hash = h; cambiaPerfil(p); }", [p, h]); tel.wait_for_timeout(150)
         anchos[p + h] = tel.evaluate("() => document.documentElement.scrollWidth - innerWidth")
     afirma(max(anchos.values()) <= 0, 'a 360 px nada se desplaza a lo ancho: %s' % anchos)
