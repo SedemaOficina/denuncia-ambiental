@@ -35,7 +35,7 @@ PLAZOS = {'recibida': 3, 'por_ubicar': 3, 'turnada': 10, 'en_analisis': 10, 'ret
           'admitida': 'suelo', 'visita_programada': 'suelo', 'visita_practicada': 'suelo', 'en_procedimiento': 'suelo'}
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
 SEGUIMIENTO = ['Por resolver', 'En análisis', 'Admitidas y en visita', 'En procedimiento', 'Resueltas', 'Cerradas', 'Con la otra dirección general']
-LISTAS = {'atencion': ['Nuevas', 'Asignadas', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
+LISTAS = {'atencion': ['Asignadas', 'Por vencer', 'Vencidas', 'Por notificar', 'Nuevas'] + SEGUIMIENTO,
           'coordinacion': ['Nuevas', 'Por recibir', 'Por asignar', 'Por vencer', 'Vencidas', 'Por notificar'] + SEGUIMIENTO,
           'capturista': ['Capturadas', 'Con posible duplicado']}
 
@@ -124,7 +124,7 @@ with sync_playwright() as pw:
             else: esperado = {x['datos']['folio'] for x in suyas if REGLA[v['nom']](x) and (v['nom'] in ['Nuevas'] + SEGUIMIENTO or not persona or x['tramite']['asignado'] == persona)}
             if set(v['folios']) != esperado or v['cuenta'] != len(esperado): malos.append((p['id'], v['nom'], sorted(v['folios']), sorted(esperado)))
             if v['nom'] in total: total[v['nom']] += v['cuenta']
-    afirma(not malos, 'cada lista tiene lo que dice su regla, y atención sólo lo suyo en los pendientes, fuera de «Nuevas»: %s' % malos[:1])
+    afirma(not malos, 'cada lista tiene lo que dice su regla, y atención sólo lo suyo en los pendientes: %s' % malos[:1])
     afirma(total['Por vencer'] > 0 and total['Vencidas'] > 0, 'con los datos de prueba hay denuncias por vencer y vencidas: %s' % total)
 
     pg.evaluate("() => { cambiaPerfil('coordinacion_dgiva'); location.hash = '#/inicio'; }"); pg.wait_for_timeout(120)

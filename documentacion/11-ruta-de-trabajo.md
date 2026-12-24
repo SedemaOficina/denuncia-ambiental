@@ -1671,3 +1671,16 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Documento 22, versión 0.25: tabla de pasos, reglas del turnado y MA-16 a MA-18 | Documentos | Propuesta para la sesión con las áreas |
 
 **Verificación de cierre.** Capturas de Inicio y de expedientes por recibir, por resolver y en sólo consulta, a 1280 y 390 px. Batería completa en verde. El formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · revisión independiente de la maqueta (DEC-271)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| El soporte de la captura no se abre en sólo consulta | Pantalla de la maqueta | El escrito original puede traer los datos de quien denuncia |
+| `deshaceUltimoPaso` quita el aviso al regresar; `campoPasada` valida cada fecha contra el paso del que depende; se guarda la fecha de la resolución | Pantalla de la maqueta | Se podía cerrar sin avisar del resultado nuevo y registrar fechas en desorden |
+| «Retirar el envío»; acumular sólo a un expediente abierto de la misma área; sólo la Oficina de la Secretaría decide, con aviso al entrar | Pantalla de la maqueta | Revisión independiente; propuesta para las áreas |
+| «Nuevas» pasa a Seguimiento para atención; folios de Inicio de 44 px | Pantalla de la maqueta | Atención no turna, y los folios medían 22 px |
+| Dos denuncias de la DGIVA pasan a análisis vencido | Datos de prueba | Tres de las cuatro vencidas eran de la DGCORENADR |
+| Batería 58: un apartado más, con los ocho casos | Pruebas | DEC-271 |
+
+**Verificación de cierre.** Batería completa en verde. El formulario sigue en «Versión 39».

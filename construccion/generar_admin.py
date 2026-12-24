@@ -181,6 +181,9 @@ AUTORIDAD = 11
 # y las casas están en el bosque: la returnó y la DGCORENADR no la ha recibido.
 # La 10 la devolvieron las dos y espera a la Oficina de la Secretaría.
 RETURNADA, POR_RESOLVER = 15, 10
+# Dos de la DGIVA que siguen en análisis con el plazo vencido, para que las
+# vencidas no sean casi todas de una sola dirección general.
+DEMORADAS = (18, 21)
 REFERENCIAS_DE = {RETURNADA: 'El punto quedó en la entrada del camino; las casas están más adentro, en el bosque.'}
 MOTIVO_RETURNO = {RETURNADA: 'El punto quedó en la entrada, en suelo urbano; por las referencias, las casas están en suelo de conservación.',
                   POR_RESOLVER: 'El cascajo cae a la barranca, que se considera suelo de conservación.'}
@@ -369,7 +372,8 @@ def tramite(r, datos, estados_ids):
     otra = 'DGCORENADR' if dg == 'DGIVA' else 'DGIVA'
     camino = ['recibida', 'turnada', 'en_analisis', 'admitida', 'visita_programada', 'visita_practicada',
               'en_procedimiento', 'resuelta', 'notificada', 'concluida']
-    especial = {SIN_PUNTO: 'por_ubicar', 8: 'sin_materia', RETURNADA: 'returnada', POR_RESOLVER: 'returnada', 22: 'acumulada'}
+    especial = {SIN_PUNTO: 'por_ubicar', 8: 'sin_materia', RETURNADA: 'returnada', POR_RESOLVER: 'returnada', 22: 'acumulada',
+                **dict.fromkeys(DEMORADAS, 'en_analisis')}
     if i in especial: final = especial[i]
     elif datos.get('remite_a'): final = 'remitida' if i % 2 == 0 else 'turnada'
     elif datos.get('tipo_denunciado') == 'gobierno' and i % 2 == 0 and i < 28: final = 'recomendacion'
@@ -446,7 +450,8 @@ def tramite(r, datos, estados_ids):
     return {'estado': final, 'area_actual': area, 'asignado': atiende if 'en_analisis' in pasos and final != 'returnada' else '',
             'historial': historial, 'turnos': turnos, 'por_resolver': i == POR_RESOLVER,
             'materia_confirmada': confirmada, 'visita_programada': fecha.get('visita_programada', '')[:10],
-            'visita_practicada': fecha.get('visita_practicada', '')[:10], 'expediente': expediente, 'sentido': sentido,
+            'visita_practicada': fecha.get('visita_practicada', '')[:10], 'expediente': expediente,
+            'resolucion': fecha.get('resuelta', '')[:10], 'sentido': sentido,
             'autoridad': datos['remite_a'] if final == 'remitida' else '', 'oficio': oficio,
             'notificacion': notif, 'acumulada_en': None, 'marcas': [MARCA[i]] if i in MARCA else []}
 

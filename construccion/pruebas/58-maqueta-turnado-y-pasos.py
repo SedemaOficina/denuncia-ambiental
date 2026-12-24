@@ -20,7 +20,11 @@
       seguimiento.
    9. El índice lleva a cada sección sin que el encabezado fijo la tape.
   10. En Ubicación, cada dato está con quien lo dio; y los textos de prueba
-      concuerdan con la materia."""
+      concuerdan con la materia.
+  11. Lo que halló la revisión independiente (DEC-271): el soporte no se abre
+      en solo consulta, regresar quita el aviso, las fechas van en orden, solo
+      la Oficina de la Secretaría decide y se le avisa al entrar, se acumula a
+      un expediente abierto de la misma área y un envío se puede retirar."""
 import csv, io, json, os, pathlib, re, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -48,6 +52,7 @@ def falta_avisar(x):
     t = x['tramite']; n = t['notificacion']
     return t['estado'] in ('resuelta', 'remitida', 'acumulada', 'sin_materia', 'recomendacion') and not (n and n['resultado'] == 'entregado')
 SI = {'Confirmar de recibido': lambda x, a: vigente(x) and vigente(x)['estado'] == 'por_recibir',
+      'Retirar el envío': lambda x, a: vigente(x) and vigente(x)['estado'] == 'por_recibir' and vigente(x)['origen'] == a and not any(t['estado'] == 'devuelto' for t in x['tramite']['turnos']),
       'Confirmar que se conoce': lambda x, a: any(t['tipo'] == 'conocimiento' and t['estado'] == 'por_recibir' and t['area'] == a for t in x['tramite']['turnos']),
       'Asignar': lambda x, a: tiene(x) and not x['tramite']['asignado'], 'Reasignar': lambda x, a: x['tramite']['asignado'],
       'Returnar a la otra dirección general': lambda x, a: tiene(x) and not ajena(x), 'Devolver a la otra dirección general': lambda x, a: ajena(x),
@@ -55,7 +60,7 @@ SI = {'Confirmar de recibido': lambda x, a: vigente(x) and vigente(x)['estado'] 
       'Dar vista a la otra dirección general': lambda x, a: tiene(x) and not any(t['tipo'] == 'conocimiento' for t in x['tramite']['turnos']),
       'Emitir recomendación': lambda x, a: x['datos'].get('tipo_denunciado') == 'gobierno', 'Corregir el punto del mapa': lambda x, a: tiene(x),
       'Registrar la notificación': lambda x, a: falta_avisar(x), 'Cerrar sin poder notificar': lambda x, a: falta_avisar(x) and x['tramite']['notificacion']}
-CONSULTA = {'Confirmar que se conoce', 'Descargar la ficha en PDF'}
+CONSULTA = {'Confirmar que se conoce', 'Retirar el envío', 'Descargar la ficha en PDF'}
 ROLES = {'atencion': 'Atención', 'coordinacion': 'Coordinación', 'directivos': 'Directivos'}
 PERSONALES = ('nombre', 'apellido_paterno', 'correo', 'telefono', 'dom_calle')
 
@@ -68,7 +73,7 @@ with sync_playwright() as pw:
     def empieza(): pg.goto(MAQUETA.as_uri() + '#/bandeja'); pg.reload(); pg.wait_for_timeout(400)
     empieza()
     cat = pg.evaluate("""() => ({hoy: HOY, estados: Object.fromEntries(ESTADOS.map(e => [e.id, e.nom])),
-      acciones: ACCIONES.map(a => ({nom: a.nom, de: a.de || null, a: a.a || null, roles: a.roles}))})""")
+      acciones: ACCIONES.map(a => ({nom: a.nom, de: a.de || null, a: a.a || null, regresa: !!a.regresa, roles: a.roles}))})""")
     def ve(perfil, h):
         pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; cambiaPerfil(p); location.hash = h; muestra(false); }", [perfil, h]); pg.wait_for_timeout(60)
     def abre(perfil, corto): ve(perfil, '#/expediente/2026-' + corto)
@@ -95,7 +100,7 @@ with sync_playwright() as pw:
     def del_doc(v): return 'Cualquiera' if v == 'Cualquiera' else set(v.split(', '))
     malos = [(p[0], a['nom']) for p, a in zip(PASOS, cat['acciones'])
              if p[0] != a['nom'] or del_doc(p[1]) != nombres(a['de']) or set(p[3].split(', ')) != {{'capturista': 'Capturista'}.get(r) or ROLES[r] for r in a['roles']}
-             or (a['a'] in cat['estados'] and p[2] != cat['estados'][a['a']]) or (a['a'] is None and not (p[2] == '—' or ', si estaba resuelta' in p[2]))]
+             or (a['a'] in cat['estados'] and p[2] != cat['estados'][a['a']]) or (a['regresa'] != (p[2] == 'El anterior')) or (a['a'] is None and not a['regresa'] and not (p[2] == '—' or ', si estaba resuelta' in p[2]))]
     afirma(len(PASOS) == len(cat['acciones']) and not malos, 'los %d pasos de la maqueta son los del documento 22, con sus estados y sus perfiles: %s' % (len(PASOS), malos[:2]))
     malos, vistos = [], set()
     for x in datos:
@@ -127,8 +132,8 @@ with sync_playwright() as pw:
     x = next(d for d in datos if d['datos']['folio'].endswith(caso))
     personales = [x['datos'][k] for k in PERSONALES if x['datos'].get(k)]
     v = texto()
-    afirma('Solo consulta: la atiende la DGCORENADR' in v and not any(p in v for p in personales) and ofrece() == ['Descargar la ficha en PDF'],
-           'quien la envió la conserva en solo consulta, sin datos de quien denuncia y sin acciones: %s' % ofrece())
+    afirma('Solo consulta: la atiende la DGCORENADR' in v and not any(p in v for p in personales) and ofrece() == ['Retirar el envío', 'Descargar la ficha en PDF'],
+           'quien la envió la conserva en solo consulta, sin datos de quien denuncia, y solo puede retirar el envío: %s' % ofrece())
     a, b = listas('coordinacion_dgiva'), listas('coordinacion_dgcorenadr')
     afirma(folio in a['Con la otra dirección general'] and folio not in a['Nuevas'] and folio in b['Por recibir'] and folio not in b['Por asignar'],
            'en Inicio, sale de lo pendiente de una y entra a «Por recibir» de la otra')
@@ -234,7 +239,7 @@ with sync_playwright() as pw:
     hace('Remitir a otra autoridad', oficio='OFICIO-PRUEBA-900', motivo='Motivo de prueba doce')
     afirma(valor == 'PROFEPA' and tramite('000138-1')['estado'] == 'remitida' and 'OFICIO-PRUEBA-900, a PROFEPA' in texto(), 'se remite con su oficio, y la autoridad ya viene puesta')
     abre('coordinacion_dgiva', '000112-6'); hace('Acumular a otro expediente', principal='SEDEMA/DEN/2026/999999-9', motivo='Motivo de prueba')
-    afirma(tramite('000112-6')['estado'] == 'en_analisis' and 'No hay otra denuncia con ese folio' in texto(), 'no se acumula a un folio que no existe')
+    afirma(tramite('000112-6')['estado'] == 'en_analisis' and 'otro expediente abierto que atienda la DGIVA' in texto(), 'no se acumula a un folio que no existe')
     hace('Acumular a otro expediente', principal='SEDEMA/DEN/2026/000131-6', motivo='Motivo de prueba')
     afirma(tramite('000112-6')['acumulada_en'] == 'SEDEMA/DEN/2026/000131-6', 'y sí a uno que existe')
     abre('coordinacion_dgiva', '000104-3'); hace('Turnar', punto='10, 10', area='DGIVA', motivo='Motivo de prueba')
@@ -286,6 +291,61 @@ with sync_playwright() as pw:
                 if not all(r): malos.append((ancho, c, n, r))
     pg.set_viewport_size({'width': 1280, 'height': 900})
     afirma(not malos, 'desde el índice, el título de cada sección queda a la vista, debajo del encabezado fijo: %s' % malos[:3])
+
+    # ---- 11. La revisión independiente (DEC-271) ----
+    empieza()
+    abre('coordinacion_dgiva', '000117-5')
+    v = texto(); pg.evaluate("() => abreSoporte('2026-000117-5')")
+    afirma(pg.locator('.archivo-soporte').count() == 0 and not pg.evaluate("() => document.getElementById('visor').open") and 'Solo lo abre el área que atiende' in v,
+           'en solo consulta el soporte de la captura no se abre y se dice por qué')
+    abre('coordinacion_dgcorenadr', '000117-5')
+    afirma(pg.locator('.archivo-soporte').count() == 1, 'y el área que la atiende sí lo abre')
+    abre('coordinacion_dgiva', '000130-8'); hace('Regresar al estado anterior', motivo='Motivo de prueba')
+    hace('Registrar la resolución', fecha='2026-10-21', sentido='Otro sentido')
+    afirma(tramite('000130-8')['notificacion'] is None and 'Cerrar sin poder notificar' not in ofrece() and '000130-8' in listas('coordinacion_dgiva')['Por notificar'],
+           'resuelta otra vez, el intento anterior no sirve para cerrarla sin avisar')
+    abre('coordinacion_dgiva', '000134-0'); hace('Concluir'); hace('Regresar al estado anterior', motivo='Motivo de prueba')
+    afirma(tramite('000134-0')['estado'] == 'notificada' and tramite('000134-0')['notificacion']['resultado'] == 'entregado', 'y al regresar a «Notificada» el aviso entregado se conserva')
+    abre('coordinacion_dgiva', '000131-6'); hace('Registrar la notificación', fecha='2026-09-13', resultado='entregado')
+    a = tramite('000131-6')['estado'] == 'resuelta' and 'anterior a la resolución' in texto()
+    abre('atencion_dgcorenadr', '000117-5'); hace('Registrar la visita practicada', fecha='2026-09-30')
+    b = tramite('000117-5')['estado'] == 'visita_programada' and 'anterior a la admisión' in texto()
+    abre('coordinacion_dgiva', '000125-8'); hace('Registrar la resolución', fecha='2026-09-21', sentido='Otro sentido')
+    c = tramite('000125-8')['estado'] == 'en_procedimiento' and 'anterior al inicio del procedimiento' in texto()
+    abre('coordinacion_dgiva', '000109-2'); hace('Registrar la notificación', fecha='2026-10-10', resultado='entregado')
+    e = tramite('000109-2')['notificacion'] is None
+    afirma(a and b and c and e, 'ninguna fecha puede ser anterior a la del paso del que depende: %s' % [a, b, c, e])
+    ve('directivos', '#/bandeja')
+    afirma('1 denuncia espera su decisión' in texto(), 'la Oficina de la Secretaría lo ve al entrar')
+    pg.click('text=Ver por resolver'); pg.wait_for_timeout(60)
+    afirma('000111-8' in texto() and 'espera su decisión' not in texto(), 'y el aviso la lleva a la vista')
+    pg.evaluate("() => { PERSONAL.find(x => x.perfil === 'directivos').area = 'Dirección general de prueba'; }")
+    abre('directivos', '000111-8'); a = ofrece(); ve('directivos', '#/bandeja'); b = texto()
+    pg.evaluate("() => { PERSONAL.find(x => x.perfil === 'directivos').area = OFICINA; }")
+    afirma('Decidir qué dirección general la atiende' not in a and 'espera su decisión' not in b, 'un directivo de una dirección general no decide entre las dos: %s' % a)
+    for folio, que in (('2026/000109-2', 'cerrado'), ('2026/000117-5', 'de la otra área')):
+        abre('coordinacion_dgiva', '000112-6'); hace('Acumular a otro expediente', principal='SEDEMA/DEN/' + folio, motivo='Motivo de prueba')
+        afirma(tramite('000112-6')['estado'] == 'en_analisis', 'no se acumula a un expediente ' + que)
+    abre('coordinacion_dgiva', '000112-6'); antes = tramite('000112-6'); hace('Returnar a la otra dirección general', motivo='Motivo de prueba')
+    hace('Retirar el envío', motivo='Motivo de prueba catorce'); t = tramite('000112-6')
+    afirma(all(t[k] == antes[k] for k in ('estado', 'area_actual', 'asignado')) and len(t['turnos']) == len(antes['turnos']) and 'Motivo de prueba catorce' in texto()
+           and '000112-6' not in listas('coordinacion_dgcorenadr')['Por recibir'], 'un envío retirado vuelve a como estaba y queda en las actuaciones')
+    abre('coordinacion_dgiva', '000104-3'); hace('Turnar', punto='19.43, -99.13', area='DGCORENADR'); hace('Retirar el envío', motivo='Motivo de prueba')
+    t = tramite('000104-3')
+    afirma(t['estado'] == 'por_ubicar' and not t['punto'] and not t['area_actual'] and not t['turnos'], 'también el primer turno, y vuelve a estar por ubicar')
+    abre('coordinacion_dgcorenadr', '000116-7'); hace('Confirmar de recibido'); abre('coordinacion_dgiva', '000116-7')
+    afirma('Retirar el envío' not in ofrece(), 'recibida, ya no se retira')
+    abre('coordinacion_dgcorenadr', '000116-7'); hace('Devolver a la otra dirección general', motivo='Motivo de prueba')
+    afirma('Retirar el envío' not in ofrece(), 'ni se retira una devolución')
+    invariantes('después de regresar y retirar')
+    empieza()
+    v = {a: len(listas('coordinacion_' + a)['Vencidas']) for a in ('dgiva', 'dgcorenadr')}
+    afirma(v['dgiva'] == v['dgcorenadr'], 'las vencidas de prueba se reparten entre las dos áreas: %s' % v)
+    pg.set_viewport_size({'width': 390, 'height': 844}); ve('atencion_dgiva', '#/inicio')
+    alto = pg.evaluate("() => Math.min(...[...document.querySelectorAll('.lista-inicio a.folio')].map(a => a.getBoundingClientRect().height).filter(Boolean))")
+    grupo = pg.evaluate("() => [...document.querySelectorAll('.listas-inicio')].findIndex(g => [...g.querySelectorAll('h3')].some(h => /Nuevas/.test(h.textContent)))")
+    pg.set_viewport_size({'width': 1280, 'height': 900})
+    afirma(alto >= 44 and grupo == 1, 'en el teléfono los folios de Inicio miden al menos 44 px, y para atención «Nuevas» es seguimiento: %s' % [alto, grupo])
 
     # ---- 10. Ubicación y textos de prueba ----
     malos = []
