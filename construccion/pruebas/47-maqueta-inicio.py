@@ -15,6 +15,7 @@
    4. Cada denuncia de las listas abre su expediente.
    5. En teléfono no hay desplazamiento horizontal."""
 import datetime, json, math, os, pathlib, sys
+from inhabiles import es_habil
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -45,7 +46,7 @@ def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
         d += datetime.timedelta(days=1)
-        n += d.weekday() < 5
+        n += es_habil(d)
     return n
 def metros(a, b):
     r = math.pi / 180

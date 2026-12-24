@@ -24,6 +24,7 @@
    9. En teléfono, fichas con etiqueta, filtros plegados y sin desplazamiento
       horizontal."""
 import datetime, json, math, os, pathlib, re, sys, unicodedata
+from inhabiles import es_habil
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -57,7 +58,7 @@ def habiles(x, hoy):
     d, n = dia(recepcion(x)), 0
     while d < fin:
         d += datetime.timedelta(days=1)
-        n += d.weekday() < 5
+        n += es_habil(d)
     return n
 def metros(a, b):
     r = math.pi / 180

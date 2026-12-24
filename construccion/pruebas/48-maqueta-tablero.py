@@ -25,6 +25,7 @@
    9. En teléfono, sin desplazamiento horizontal y con los filtros plegados."""
 import datetime, json, os, pathlib, re, sys
 from collections import Counter
+from inhabiles import es_habil
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -54,7 +55,7 @@ def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
         d += datetime.timedelta(days=1)
-        n += d.weekday() < 5
+        n += es_habil(d)
     return n
 def abierta(x): return x['tramite']['estado'] not in CIERRAN
 def fecha(x, e): return next((h['fecha'] for h in x['tramite']['historial'] if h['estado'] == e), '')

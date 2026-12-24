@@ -14,6 +14,7 @@
    5. Las etapas y la ruta corresponden al turno.
    6. En teléfono, nada se desplaza a lo ancho; sin errores en consola."""
 import datetime, json, os, pathlib, re, sys
+from inhabiles import es_habil
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -34,7 +35,7 @@ def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
 def habiles(desde, hasta):
     d, n = dia(desde), 0
     while d < dia(hasta):
-        d += datetime.timedelta(days=1); n += d.weekday() < 5
+        d += datetime.timedelta(days=1); n += es_habil(d)
     return n
 ESTUDIO = ('turnada', 'en_analisis', 'returnada')
 def restan(x, hoy):
