@@ -14,7 +14,7 @@
      búsqueda de direcciones y, en modo revisión, la hoja de observaciones.
      La versión publicada la endurece con la huella de cada guion
      (construccion/sello_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-crUlf95aXFSfptxlX9qDDW3JNUa7Z+aBGpEGg0Cmg7Q='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-+kL3izush/trbGJXIUebblZHQ1HMunE+1J649pxj8os=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-G0hT1VudqH9jxqs1wnVyGhf4RTPU3qH6OtCLy0Eovas='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-+kL3izush/trbGJXIUebblZHQ1HMunE+1J649pxj8os=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denuncia Ambiental · versión de prueba — SEDEMA</title>
 <!-- Estándar de formularios del SIA y Leaflet: los escribe
@@ -6881,13 +6881,17 @@ function leeBorrador(){
     borraBorrador(); borradorDanado = true; return null;
   }
   if(Date.now() - (b.t||0) > 1000*60*60*24*14){ borraBorrador(); return null; }
+  /* Un avance de una version anterior traia los datos personales: se quitan
+     del navegador al abrir la pagina, sin esperar a que se retome (DEC-276). */
+  b.estado = sinDatosPersonales(b.estado);
+  try{ localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(b)); }catch(e){ /* sin espacio: se sigue con lo leido, ya limpio */ }
   return b;
 }
 function retomaBorrador(){
   var b = leeBorrador(); if(!b){ render(); return; }
   /* Los datos personales no se guardaron: quien iba en la revisión vuelve al
-     paso 5 a escribirlos. Un avance de una versión anterior los traía. */
-  estado = sinDatosPersonales(b.estado); paso = Math.min(b.paso, 5); responsableHeredado = false;
+     paso 5 a escribirlos. */
+  estado = b.estado; paso = Math.min(b.paso, 5); responsableHeredado = false;
   /* Un borrador anterior a DEC-235 trae «FEDERAL» como area: la recibe la
      DGCORENADR y se remite a la PROFEPA. */
   if(estado.dg === 'FEDERAL'){ estado.dg = 'DGCORENADR'; estado.remite_a = 'PROFEPA'; }
