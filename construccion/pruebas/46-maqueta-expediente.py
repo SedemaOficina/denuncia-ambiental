@@ -100,7 +100,7 @@ LEE = """() => {
     fichas: Object.fromEntries(sec.map(s => [s.querySelector('h3').textContent, fichas(s)])),
     actuaciones: [...document.querySelectorAll('.linea-tiempo li strong')].map(s => s.textContent),
     cercanas: document.querySelectorAll('#exp-sec-2 .lista-exp li').length,
-    acciones: [...document.querySelectorAll('.accion summary')].map(s => s.textContent)};
+    acciones: [...document.querySelectorAll('.accion summary, .accion-directa')].map(s => s.textContent)};
 }"""
 
 with sync_playwright() as pw:

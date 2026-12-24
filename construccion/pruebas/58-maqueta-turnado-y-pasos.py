@@ -78,11 +78,16 @@ with sync_playwright() as pw:
     def ve(perfil, h):
         pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; cambiaPerfil(p); location.hash = h; muestra(false); }", [perfil, h]); pg.wait_for_timeout(60)
     def abre(perfil, corto): ve(perfil, '#/expediente/2026-' + corto)
-    def ofrece(): return pg.evaluate("() => [...document.querySelectorAll('.accion summary')].map(s => s.textContent)")
+    # Los botones van por renglones (DEC-274): se comparan en el orden de la tabla.
+    def ofrece(): return pg.evaluate("() => { const v = [...document.querySelectorAll('.accion summary, .accion-directa')].map(s => s.textContent); return ACCIONES.map(a => a.nom).filter(n => v.includes(n)).concat(v.filter(n => !ACCIONES.some(a => a.nom === n))); }")
     def texto(): return pg.inner_text('#pantalla')
     def tramite(corto): return pg.evaluate("(c) => DENUNCIAS.find(d => idDe(d) === '2026-' + c).tramite", corto)
     def hace(accion, **campos):
         """Abre la acción, llena sus campos y la registra; regresa el aviso."""
+        directa = pg.locator('.accion-directa', has_text=re.compile('^' + re.escape(accion) + '$'))
+        if directa.count():
+            directa.click(); pg.wait_for_timeout(60)
+            return pg.evaluate("() => (document.getElementById('aviso-accion') || {}).textContent || ''")
         caja = pg.locator('.accion', has=pg.locator('summary', has_text=re.compile('^' + re.escape(accion) + '$')))
         if not caja.evaluate("d => d.open"): caja.locator('summary').click()
         for k, v in campos.items():

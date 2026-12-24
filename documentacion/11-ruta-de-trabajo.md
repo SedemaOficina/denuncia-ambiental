@@ -1701,3 +1701,16 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | `CLAUDE.md`, «Cómo se trabaja», punto 7: lo probado y revisado se une y se publica sin pedir visto bueno | Documentos | Instrucción permanente de Liber Saltijeral |
 
 **Verificación de cierre.** Batería 36 en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · las pantallas del SIGO en la maqueta (DEC-274)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Barra lateral v1.6, con «Avisos», «Pendientes» y «Seguimiento» y sus números; la maqueta abre en la coordinación de la DGIVA | Maqueta | Instrucción de Liber Saltijeral |
+| Pantallas «Avisos», «Pendientes» y «Seguimiento» | Maqueta | Ídem |
+| Expediente: acciones arriba, en «Te toca»; siete etapas y ruta del turno | Maqueta | Las acciones quedaban al lado y no se veían |
+| «Personal»: estructura fija del SIGO, alta con invitación, baja con motivo | Maqueta | Ídem |
+| Documento 22, versión 0.28: tabla de avisos por paso y MA-19 a MA-21 | Documentos | DEC-274 |
+| Batería 59 nueva; 53 rehecha; 44, 46, 55 y 58 al día con los botones y la barra | Pruebas | DEC-274 |
+
+**Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario sigue en «Versión 39».

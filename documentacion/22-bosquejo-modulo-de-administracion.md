@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.27 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-272
+**Versión:** 0.28 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-274
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.27 a la 0.28** (pantallas y reglas tomadas del SIGO, DEC-274): el apartado 3 suma «Avisos», «Pendientes» y «Seguimiento» y la barra lateral v1.6; el 3.3 dice dónde van las acciones, las etapas y la ruta; el 3.9, que los puestos de estructura son fijos y que el alta manda una invitación; el 4 suma a quién se avisa en cada paso, y el 10, MA-19 a MA-21. Es propuesta para la sesión con las áreas.
 
 **De la 0.26 a la 0.27** (archivos en sólo consulta, DEC-272): el apartado 4 dice que el área que sólo consulta no abre fotos ni documentos hasta que opine la Unidad de Transparencia.
 
@@ -106,7 +108,9 @@ Reglas comunes: cuenta institucional nominal, nunca compartida; toda consulta de
 
 ## 3. Qué pantallas tiene
 
-Nueve pantallas, en el menú lateral estándar del SIA (`estandares-sia/barra-lateral` v1.4), agrupadas en Trabajo, Consulta y Sistema, más «Ayuda», fija en Sistema. Al pie del menú, la cuenta con la que se entró —iniciales, nombre y perfil— lleva a «Mi perfil», con nombre, correo, perfil, dirección general, área y cargo, y junto a ella «Cerrar sesión» (DEC-263, que modifica DEC-260). Las tres primeras son el trabajo diario; las demás se usan por semana o por mes.
+Doce pantallas, en el menú lateral estándar del SIA (`estandares-sia/barra-lateral` v1.6), agrupadas en Denuncias, Consulta y Sistema, más «Ayuda», fija en Sistema. Al pie del menú, la cuenta con la que se entró —iniciales, nombre y perfil— lleva a «Mi perfil», con nombre, correo, perfil, dirección general, área y cargo, y junto a ella «Cerrar sesión» (DEC-263, que modifica DEC-260). Las del grupo Denuncias son el trabajo diario; las demás se usan por semana o por mes.
+
+**Como en el SIGO (DEC-274).** El menú separa **Pendientes**, lo que le toca hacer a quien entró, y **Seguimiento**, todo lo demás que lleva su área, por etapa. Cada uno se despliega con las mismas listas de Inicio y su número, y avisa cuántas están vencidas. El menú arranca abierto en pantallas anchas y se contrae solo donde estorba —bandeja, búsqueda, mapa, expediente y personal—; contraído, se abre al pasar el ratón o con el teclado. Se copian el diseño y las reglas del SIGO, sin unir los sistemas ni compartir base.
 
 ### 3.1 Inicio
 
@@ -115,6 +119,10 @@ Lo que cada persona debe atender hoy, según su perfil: denuncias nuevas de su �
 **Lo que la maqueta propone, por acordar (DEC-245).** Las listas no son estados: juntan denuncias de varios estados. Atención ve las nuevas de su área y, en lo demás, sólo lo que tiene a su cargo. Coordinación ve toda su área y, en lugar de «Asignadas», «Por asignar»: lo turnado sin persona. Captura ve lo que capturó y lo que parece duplicado. «Por vencer» es lo que vence dentro de dos días hábiles, cifra de prueba.
 
 **Lo que cambió, por acordar (DEC-270).** Inicio se divide en dos partes. **Pendientes** es lo que toca hacer hoy; coordinación tiene además «Por recibir» —lo que envió la otra dirección general— y «Por asignar» incluye lo returnado que ya se recibió. **Seguimiento** tiene una lista por etapa: nuevas —para atención, que no turna; para coordinación son un pendiente (DEC-271)—, por resolver, en análisis, admitidas y en visita, en procedimiento, resueltas, cerradas y las que están con la otra dirección general. Cada denuncia que ve el área está en «Nuevas» o en una sola de esas listas; antes, la mitad de las abiertas de la DGIVA no aparecía en ninguna. «Por notificar» incluye todo cierre sin aviso, no sólo lo resuelto.
+
+**Pendientes y Seguimiento (DEC-274).** Las listas de Inicio se abren en una tabla que dice, por denuncia, **qué falta** y a quién le toca, y cuánto queda del plazo. Pendientes va de lo más vencido a lo que no tiene plazo. El semáforo siempre lleva texto: vencida, en rojo; por vencer, en ámbar; en tiempo, en verde.
+
+**Avisos (DEC-274).** Una pantalla con lo que otras personas hicieron y a quien entró le interesa, con su número en el menú. Abrir el expediente deja leídos sus avisos. Las reglas están en el apartado 4.
 
 ### 3.2 Bandeja
 
@@ -161,6 +169,8 @@ Una sola pantalla por denuncia. Encabezado fijo con folio, estado, área que rec
 
 **Lo que cambió, por acordar (DEC-270).** Las acciones ya se pueden probar en la maqueta: piden sus datos, avisan lo que falta y dejan la actuación con fecha, persona y nota; lo registrado se pierde al recargar. Corregir el punto y descargar la ficha sólo se describen. La sección 4 muestra los días que la denuncia pasó en cada área. La sección 2 separa lo que dijo quien denuncia de lo que calculó el sistema. Las denuncias que atiende la otra dirección general se abren en **sólo consulta**: sin acciones y sin los datos de quien denuncia.
 
+**Dónde está cada cosa (DEC-274).** Las acciones van arriba, antes de las secciones, en un cuadro que dice **«Te toca»** o «Sigue», con el plazo. El paso que avanza el trámite es el botón principal; aparte, «Si no procede» y «También puedes». Los que no piden datos se hacen con un clic, y cada uno dice antes a quién va a avisar. Debajo, las **siete etapas** del trámite, con la que va, y la **ruta del turno**: quién la envió, quién la recibió y quién la atiende.
+
 ### 3.4 Captura por personal
 
 El mismo formulario, con las diferencias ya descritas en AD-03: primer paso con canal, fecha y hora de recepción original, folio de origen y quién recibió; soporte obligatorio según el canal; datos de contacto que pueden marcarse «no proporcionado»; sin prueba de humanidad ni límite de envíos; aviso de denuncias cercanas al guardar; misma serie de folios (documento 19). Hereda del formulario sus reglas de captura: obligatoriedad desde `OBLIG` (DEC-237), longitudes desde `LIMITES` y rechazo de letras al azar (DEC-224, DEC-235, DEC-237).
@@ -191,7 +201,11 @@ Cuentas y perfiles; catálogos que el área puede actualizar sin tocar código �
 
 ### 3.9 Personal
 
-Alta y baja del personal de cada dirección general, a cargo de su coordinación (DEC-252): nombre completo, área de la que depende, cargo, correo institucional y perfil —capturista, atención o coordinación—. Directivos, administración y la primera coordinación de cada dirección general las da de alta el SIA.
+Alta y baja del personal de cada dirección general, a cargo de su coordinación (DEC-252): nombre completo, unidad de la que depende, función, correo institucional y perfil —capturista, atención o coordinación—. Directivos, administración, la titular de la dirección general y la primera coordinación de cada una las da de alta el SIA.
+
+**Puestos de estructura fijos (DEC-274).** La estructura es la del catálogo del SIGO: 12 unidades de la DGIVA y 28 de la DGCORENADR, contando la propia dirección general. La coordinación no crea ni renombra unidades; dice **quién ocupa cada puesto**, uno por unidad, y agrega aparte al personal de apoyo, que cuelga de una unidad del catálogo. Una unidad que falte o sobre la corrige el SIA. Del SIGO se tomaron solo los nombres de las unidades, ninguno de personas.
+
+**La cuenta (DEC-274).** El alta manda una invitación al correo institucional, que vence en 72 horas y se puede reenviar o cancelar. Hasta que la persona entra, no recibe asignaciones. La baja pide motivo, y la persona puede volver a invitarse.
 
 **Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas activas no comparten correo, porque la cuenta es nominal. La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
 
@@ -251,6 +265,39 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 | Corregir el punto del mapa | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Atención, Coordinación | Punto original y corregido (MA-10) |
 | Agregar nota | Cualquiera | — | Atención, Coordinación, Capturista | La nota |
 | Descargar la ficha en PDF | Cualquiera | — | Atención, Coordinación, Capturista, Directivos | La consulta, en la bitácora |
+
+### A quién se avisa en cada paso (DEC-274)
+
+**Propuesta por acordar con las áreas.** El aviso aparece en la pantalla «Avisos» de cada persona, nunca en la de quien hizo el paso. La última columna marca los pasos que dejan la denuncia «Por notificar»: a quien denunció no le llega nada en automático.
+
+| Paso | Se avisa a | Queda por notificar a quien denunció |
+|---|---|---|
+| Turnar | La coordinación de la dirección general que la recibe | — |
+| Confirmar de recibido | Quien la envió | — |
+| Retirar el envío | La coordinación a la que se le había enviado | — |
+| Confirmar que se conoce | Quien la envió | — |
+| Asignar | La persona asignada | — |
+| Reasignar | La persona asignada; la persona que la tenía | — |
+| Admitir | La coordinación del área | — |
+| Returnar a la otra dirección general | La coordinación de la dirección general que la recibe; la persona que la tenía | — |
+| Devolver a la otra dirección general | La coordinación de la dirección general que la recibe; la Oficina de la Secretaría, si las dos ya la devolvieron; la persona que la tenía | — |
+| Decidir qué dirección general la atiende | La coordinación de la DGIVA; la coordinación de la DGCORENADR | — |
+| Dar vista a la otra dirección general | La coordinación de la otra dirección general | — |
+| Remitir a otra autoridad | La persona asignada | Sí |
+| Acumular a otro expediente | La persona asignada | Sí |
+| Emitir recomendación | La persona asignada | Sí |
+| Programar la visita | La coordinación del área | — |
+| Registrar la visita practicada | La coordinación del área | — |
+| Iniciar el procedimiento | La coordinación del área | — |
+| Concluir sin materia | La persona asignada | Sí |
+| Registrar la resolución | La persona asignada | Sí |
+| Registrar la notificación | La coordinación del área; la persona asignada | — |
+| Cerrar sin poder notificar | La persona asignada | — |
+| Concluir | La persona asignada | — |
+| Regresar al estado anterior | La persona asignada | — |
+| Agregar nota | La coordinación del área; la persona asignada | — |
+
+Por correo se propone mandar **al momento** solo lo que cambia de manos entre áreas —envíos y devoluciones de la otra dirección general y la decisión de la Oficina de la Secretaría— y las invitaciones; lo demás, en un **resumen diario**. Depende del servicio de correo del SIA (SIA-29).
 
 **El turnado entre las dos direcciones generales.** Se tomó como referencia la forma de turnar del SIGO, sin unir los sistemas ni compartir base.
 
@@ -386,6 +433,9 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-16** | Si las dos direcciones generales se devuelven una denuncia, ¿quién decide? | Que cada una pueda devolverla una sola vez, con motivo, y que después decida la Oficina de la Secretaría, sin nueva devolución y sin que intervengan los directivos de las dos direcciones generales (DEC-270, DEC-271). *Pregunta nueva de esta versión* |
 | **MA-17** | ¿El plazo se reinicia cuando la denuncia pasa a la otra dirección general? | Que no: el total corre desde la recepción original y aparte se mide el tiempo de cada área. Por confirmar con la Dirección Jurídica (DEC-270). *Pregunta nueva de esta versión* |
 | **MA-18** | ¿Todo cierre se avisa a quien denunció —remisión, acumulación, conclusión sin materia, recomendación—, y no sólo la resolución? | Que sí. La Dirección Jurídica debe confirmar el alcance del artículo 332 de la Ley Ambiental en estos cierres (DEC-270). *Pregunta nueva de esta versión* |
+| **MA-19** | ¿A quién se avisa en cada paso, y qué sale por correo? | La tabla de avisos del apartado 4: en pantalla, todo; por correo al momento, solo lo que pasa de un área a otra, y lo demás en un resumen diario (DEC-274). *Pregunta nueva de esta versión* |
+| **MA-20** | ¿Son esas las unidades de cada dirección general, y qué perfil lleva cada puesto? | Usar la estructura del SIGO, que cada dirección general la confirme y que el perfil lo asigne su coordinación (DEC-274). *Pregunta nueva de esta versión* |
+| **MA-21** | ¿Cuánto dura la invitación para activar la cuenta? | 72 horas, cifra de prueba; la fija el SIA (DEC-274). *Pregunta nueva de esta versión* |
 
 ---
 

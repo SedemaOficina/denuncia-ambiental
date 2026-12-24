@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+"""Maqueta del módulo de administración: lo que se tomó del SIGO para dar
+   seguimiento a una denuncia (DEC-274).
+
+   1. La página abre en la coordinación de la DGIVA, con las acciones del
+      expediente arriba, antes de sus secciones.
+   2. En la barra, «Pendientes» y «Seguimiento» traen las listas de Inicio, y
+      cada número es el de su lista en Inicio y en su pantalla.
+   3. «Pendientes» va por urgencia y su semáforo dice lo que resulta de
+      contar los días aquí, aparte de la maqueta.
+   4. Cada paso avisa a quien dice la tabla, nunca a quien lo hizo; abrir el
+      expediente deja leído el aviso. El que se retira o se devuelve también
+      avisa, y la Oficina de la Secretaría se entera cuando le toca decidir.
+   5. Las etapas y la ruta corresponden al turno.
+   6. En teléfono, nada se desplaza a lo ancho; sin errores en consola."""
+import datetime, json, os, pathlib, re, sys
+AQUI = pathlib.Path(os.path.abspath(__file__)).parent
+RAIZ = AQUI.parent.parent
+MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
+DATOS = RAIZ / 'prototipo' / 'administracion' / 'denuncias-ficticias.json'
+CHROMIUM = os.environ.get('CHROMIUM')  # sin la variable, Playwright usa el Chromium que él mismo instala
+from playwright.sync_api import sync_playwright
+fallos, notas = [], []
+def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + m)
+# Lo único que la maqueta pide a internet son las tipografías; si no cargan, no
+# es un error de la maqueta. Chrome no pone la dirección en el texto del aviso:
+# se lee de su ubicación.
+TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
+CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
+datos = json.loads(DATOS.read_text(encoding='utf-8'))
+
+
+def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
+def habiles(desde, hasta):
+    d, n = dia(desde), 0
+    while d < dia(hasta):
+        d += datetime.timedelta(days=1); n += d.weekday() < 5
+    return n
+ESTUDIO = ('turnada', 'en_analisis', 'returnada')
+def restan(x, hoy):
+    t, d = x['tramite'], x['datos']; e = t['estado']
+    total = 3 if e in ('recibida', 'por_ubicar') else (5 if d.get('remite_a') and not t['por_resolver'] else 10) if e in ESTUDIO \
+        else {'DGIVA': 93, 'DGCORENADR': 90}[t['area_actual']] if e in ('admitida', 'visita_programada', 'visita_practicada', 'en_procedimiento') else None
+    return None if total is None else total - habiles(d.get('fecha_recepcion_original') or d['fecha_acuse'], hoy)
+def dice(n):
+    if n is None: return ('Sin plazo fijado', 'Sin plazo: el trámite se cerró')
+    dd = '%d día%s hábil%s' % (abs(n), '' if abs(n) == 1 else 's', '' if abs(n) == 1 else 'es')
+    return ('Vencida hace ' + dd,) if n < 0 else ('Vence hoy',) if n == 0 else ('Vence en ' + dd,)
+
+with sync_playwright() as pw:
+    nav = pw.chromium.launch(executable_path=CHROMIUM)
+    pg = nav.new_context(viewport={'width':1440,'height':900}).new_page()
+    err = []
+    pg.on('console', lambda x: err.append(x.text) if x.type == 'error' and not (x.location or {}).get('url', '').startswith(TIPOGRAFIAS) else None)
+    pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
+    pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(500)
+    # La dirección va antes que el perfil: si no, el nuevo perfil abriría primero
+    # el expediente anterior y dejaría leído su aviso.
+    def ve(perfil, h):
+        pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; location.hash = h; cambiaPerfil(p); }", [perfil, h]); pg.wait_for_timeout(60)
+    cat = pg.evaluate("() => ({hoy: HOY, perfiles: PERFILES.filter(p => p.pantallas.includes('pendientes')).map(p => p.id)})")
+
+    # ---- 1. Abre en quien turna, con los botones arriba ----
+    r = pg.evaluate("() => [perfil.id, document.getElementById('perfil').value]")
+    afirma(r == ['coordinacion_dgiva'] * 2, 'la página abre en la coordinación de la DGIVA: %s' % r)
+    ve('coordinacion_dgiva', '#/expediente/2026-000103-5')
+    r = pg.evaluate("() => [document.querySelector('#accion-turnar summary').getBoundingClientRect().bottom, document.querySelector('.exp-cuerpo').getBoundingClientRect().top, innerHeight]")
+    afirma(r[0] < r[2] and r[0] < r[1], '«Turnar» se ve sin desplazarse y antes de las secciones: %s' % r)
+
+    # ---- 2. Barra, Inicio y pantallas, con el mismo número ----
+    malos, listas = [], 0
+    for p in cat['perfiles']:
+        ve(p, '#/inicio')
+        inicio = pg.evaluate("() => [...document.querySelectorAll('.lista-inicio')].map(s => [s.querySelector('h3').textContent.replace(/^\\d+\\s*/, ''), +s.querySelector('.cuenta-inicio').textContent])")
+        barra = pg.evaluate("""() => Object.fromEntries(['pendientes', 'seguimiento'].map(k => [k, [...document.querySelectorAll('#sb-sub-' + k + ' .sb-sub')].map(a =>
+          [a.querySelector('.sb-texto').textContent, a.getAttribute('href'), parseInt((a.querySelector('.sb-insignia') || {textContent: '0'}).textContent)])]))""")
+        for k, subs in barra.items():
+            if subs[0][0] != 'Todas, por urgencia': malos.append((p, k, subs[0]))
+            for nom, ruta, n in subs:
+                ve(p, ruta); listas += 1
+                v = pg.evaluate("() => [document.querySelectorAll('#pantalla tbody tr').length, document.querySelector('.titulo-resultados').textContent, document.querySelector('.sb-sub[aria-current=page]').getAttribute('href')]")
+                if v != [v[0], nom, ruta] or (k == 'pendientes' and v[0] != n) or (inicio and nom != 'Todas, por urgencia' and [nom, v[0]] not in inicio): malos.append((p, nom, n, v))
+        if inicio and [i[0] for i in inicio] != [s[0] for k in ('pendientes', 'seguimiento') for s in barra[k][1:]]: malos.append((p, 'listas', inicio))
+    afirma(not malos and listas > 40, 'las %d listas de la barra son las de Inicio, con el mismo número en los tres lugares: %s' % (listas, malos[:2]))
+
+    # ---- 3. Urgencia y semáforo ----
+    por_folio = {x['datos']['folio']: x for x in datos}
+    malos, vistos = [], set()
+    for p in cat['perfiles']:
+        for h in ('#/pendientes', '#/seguimiento'):
+            ve(p, h)
+            filas = pg.evaluate("() => [...document.querySelectorAll('#pantalla tbody tr')].map(tr => [tr.querySelector('.folio').textContent, tr.querySelector('.sem').textContent])")
+            ns = [restan(por_folio[f], cat['hoy']) for f, _ in filas]
+            malos += [(p, f, s, n) for (f, s), n in zip(filas, ns) if s not in dice(n)]
+            orden = [9999 if n is None else n for n in ns]
+            if orden != sorted(orden): malos.append((p, h, orden))
+            vistos |= {s.split()[0] + ' ' + s.split()[1] for _, s in filas}
+    afirma(not malos and {'Vencida hace', 'Vence en', 'Vence hoy'} <= vistos, 'va de lo más vencido a lo que no tiene plazo, y el semáforo lo dice con palabras: %s' % malos[:2])
+
+    # ---- 4. Avisos ----
+    def nuevos(perfil):
+        ve(perfil, '#/avisos')
+        return pg.evaluate("() => [...document.querySelectorAll('.aviso-nuevo')].map(li => [li.querySelector('strong').textContent, (li.innerText.match(/\\d{6}-\\d/) || [''])[0]])")
+    def hace(perfil, corto, accion, **campos):
+        ve(perfil, '#/expediente/2026-' + corto)
+        if not campos: pg.locator('.accion-directa', has_text=accion).click()
+        else:
+            caja = pg.locator('#accion-' + accion); caja.locator('summary').click()
+            for k, v in campos.items():
+                c = caja.locator('#ac-%s-%s' % (accion, k))
+                if c.evaluate("e => e.tagName") == 'SELECT': c.select_option(v)
+                else: c.fill(v)
+            caja.locator('button').click()
+        pg.wait_for_timeout(60)
+        return pg.inner_text('#aviso-enterados')
+    caso, A, B = '000103-5', 'coordinacion_dgiva', 'coordinacion_dgcorenadr'
+    r = hace(A, caso, 'turnar', area='DGCORENADR', motivo='Motivo de prueba')
+    afirma('Coordinación de prueba (DGCORENADR)' in r and '(DGIVA)' not in r and ['Turnada', caso] in nuevos(B) and ['Turnada', caso] not in nuevos(A),
+           'al turnar se avisa a la coordinación que recibe y no a quien turnó: %s' % r)
+    n = pg.evaluate("(b) => { cambiaPerfil(b); return +document.querySelector('.sb-item[href=\"#/avisos\"] .sb-insignia').firstChild.textContent; }", B)
+    ve(B, '#/expediente/2026-' + caso)
+    m = pg.evaluate("() => sinLeer()")
+    afirma(m == n - 1 and ['Turnada', caso] not in nuevos(B), 'abrir el expediente deja leído su aviso y baja el número de la barra: de %d a %d' % (n, m))
+    r = hace(A, caso, 'retirar', motivo='Motivo de prueba')
+    afirma('(DGCORENADR)' in r and any(x[1] == caso for x in nuevos(B)) and 'ya no la ve' in pg.inner_text('#pantalla'), 'si se retira el envío, la otra área se entera y su aviso ya no abre el expediente')
+    hace(A, caso, 'turnar', area='DGIVA', motivo='')
+    afirma('No hay a quién más avisar' in pg.inner_text('#aviso-enterados'), 'turnarla a la propia área no avisa a nadie')
+    r = hace(A, caso, 'asignar', persona='Persona de atención A (DGIVA)')
+    afirma('Persona de atención A (DGIVA)' in r and any(x[1] == caso for x in nuevos('atencion_dgiva')), 'al asignar se avisa a la persona: %s' % r)
+    hace(A, caso, 'returnar', motivo='Motivo de prueba')
+    r = pg.inner_text('#aviso-enterados')
+    afirma('(DGCORENADR)' in r and 'Persona de atención A (DGIVA)' in r, 'al returnar se enteran la otra coordinación y la persona que la tenía: %s' % r)
+    hace(B, caso, 'devolver', motivo='Motivo de prueba'); hace(A, caso, 'Confirmar de recibido')
+    r = hace(A, caso, 'devolver', motivo='Motivo de prueba')
+    afirma('Directivo de prueba' in r and any(x[1] == caso for x in nuevos('directivos')), 'cuando las dos la devuelven se entera la Oficina de la Secretaría: %s' % r)
+    ve('directivos', '#/expediente/2026-' + caso)
+    pasos = pg.evaluate("() => [...document.querySelectorAll('.pasos li')].map(l => l.className)")
+    afirma('Te toca: decidir' in pg.inner_text('.exp-sigue h3') and pasos[2] == 'paso-atorado', 'y su expediente le dice que le toca decidir, con la etapa atorada: %s' % pasos)
+    r = hace('directivos', caso, 'decidir', area='DGCORENADR', motivo='Motivo de prueba')
+    afirma('(DGIVA)' in r and '(DGCORENADR)' in r, 'la decisión llega a las dos coordinaciones: %s' % r)
+    remitida = next(x['datos']['folio'][-8:] for x in datos if x['tramite']['estado'] == 'en_analisis' and x['tramite']['area_actual'] == 'DGIVA' and x['tramite']['asignado'])
+    r = hace(A, remitida, 'cerrar', motivo='Motivo de prueba')
+    afirma('Persona de atención' in r and 'Por notificar' in r, 'un cierre avisa a la persona asignada y recuerda que falta notificar a quien denunció: %s' % r)
+    sin = pg.evaluate("() => ACCIONES.filter(a => !a.describe && !a.avisa).map(a => a.id).concat(ACCIONES.flatMap(a => a.avisa || []).filter(k => !porId(DESTINOS, k)))")
+    afirma(not sin, 'todo paso que se ejecuta dice a quién avisa: %s' % sin)
+
+    # ---- 5. Etapas y ruta ----
+    malos = []
+    for x in datos:
+        t = x['tramite']; area = t['area_actual'] or 'DGIVA'
+        ident = x['datos']['folio'].replace('SEDEMA/DEN/', '').replace('/', '-')
+        if ident.endswith(caso) or ident.endswith(remitida): continue
+        ve('coordinacion_' + area.lower(), '#/expediente/' + ident)
+        v = pg.evaluate("() => ({hechos: [...document.querySelectorAll('.pasos li')].map(l => l.className === 'paso-hecho'), fin: document.querySelector('.ruta-fin').textContent})")
+        n = v['hechos'].index(False) if False in v['hechos'] else 7
+        fin = t['asignado'] or ('Oficina de la Secretaría' if t['por_resolver'] else t['turnos'] and t['area_actual'])
+        if any(v['hechos'][n:]) or (t['estado'] == 'concluida') and n != 7 or (t['estado'] in ('recibida', 'por_ubicar')) != (n == 1) or (fin and v['fin'] != fin): malos.append((ident, t['estado'], v))
+    afirma(not malos, 'las etapas van en orden, sin huecos, y la ruta termina en quien la tiene: %s' % malos[:2])
+    afirma(err == [], 'sin errores en consola: %s' % err[:2])
+
+    # ---- 6. Teléfono ----
+    tel = nav.new_context(viewport={'width':360,'height':760}).new_page()
+    tel.goto(MAQUETA.as_uri()); tel.wait_for_timeout(400)
+    anchos = {}
+    for h in ('#/pendientes', '#/seguimiento/en_analisis', '#/avisos', '#/expediente/2026-000103-5'):
+        tel.evaluate("(h) => { location.hash = h; }", h); tel.wait_for_timeout(150)
+        anchos[h] = tel.evaluate("() => document.documentElement.scrollWidth - innerWidth")
+    afirma(max(anchos.values()) <= 0, 'a 360 px nada se desplaza a lo ancho: %s' % anchos)
+    nav.close()
+
+print('\n'.join(notas)); print()
+if fallos:
+    print('\n'.join(fallos)); sys.exit(1)
+print('TODAS LAS PRUEBAS PASAN (%d)' % len(notas))
