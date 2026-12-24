@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.26 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-271
+**Versión:** 0.27 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-272
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -10,7 +10,9 @@
 
 ## Qué cambió en esta versión
 
-**De la 0.25 a la 0.26** (revisión independiente de la maqueta, DEC-271): el apartado 4 suma «Retirar el envío», el orden de las fechas y a qué expediente se acumula; los apartados 2 y 10 reservan a la Oficina de la Secretaría la decisión entre las dos direcciones generales, y el 3.3 dice que el soporte no se abre en sólo consulta.
+**De la 0.26 a la 0.27** (archivos en sólo consulta, DEC-272): el apartado 4 dice que el área que sólo consulta no abre fotos ni documentos hasta que opine la Unidad de Transparencia.
+
+**De la 0.25 a la 0.26** (revisión independiente de la maqueta, DEC-271): el apartado 4 suma «Retirar el envío», el orden de las fechas y a qué expediente se acumula; los apartados 2 y 10 reservan a la Oficina de la Secretaría la decisión entre las dos direcciones generales, y las reglas del turnado dicen que el soporte no se abre en sólo consulta.
 
 **De la 0.24 a la 0.25** (turnado entre áreas y pasos permitidos, DEC-270): el apartado 4 suma la tabla de pasos permitidos y las reglas del turnado; los apartados 2, 3.1 a 3.3, 6 y 7 se ajustan a ella, y el 10 suma MA-16 a MA-18. Es propuesta para la sesión con las áreas.
 
@@ -253,7 +255,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 **El turnado entre las dos direcciones generales.** Se tomó como referencia la forma de turnar del SIGO, sin unir los sistemas ni compartir base.
 
 - Lo que se envía a la otra área queda **por recibir** hasta que su coordinación confirma o lo devuelve con un motivo.
-- El área que envió la conserva en **sólo consulta**: ve en qué va, sin los datos de quien denuncia y sin acciones, salvo retirar el envío. Tampoco abre el soporte de la captura: el escrito original puede traer esos datos.
+- El área que envió la conserva en **sólo consulta**: ve en qué va, sin los datos de quien denuncia y sin acciones, salvo retirar el envío. Tampoco abre archivos —el soporte de la captura, las fotos ni los documentos—, porque pueden traer esos datos: ve cuántos hay. Así se propone hasta que opine la Unidad de Transparencia (DEC-272).
 - Quien la envió por error puede **retirar el envío** mientras la otra área no confirme de recibido; la denuncia vuelve a como estaba y nadie gasta su devolución.
 - Cada área puede devolver una denuncia **una sola vez**. Si las dos la devuelven, decide la **Oficina de la Secretaría**, y el área elegida ya no puede devolverla.
 - **Dar vista** comparte la denuncia para conocimiento, sin cambiar quién la atiende.

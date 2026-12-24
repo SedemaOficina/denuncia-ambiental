@@ -24,7 +24,8 @@
   11. Lo que halló la revisión independiente (DEC-271): el soporte no se abre
       en solo consulta, regresar quita el aviso, las fechas van en orden, solo
       la Oficina de la Secretaría decide y se le avisa al entrar, se acumula a
-      un expediente abierto de la misma área y un envío se puede retirar."""
+      un expediente abierto de la misma área y un envío se puede retirar.
+      Tampoco se abren ahí las fotos ni los documentos (DEC-272)."""
 import csv, io, json, os, pathlib, re, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
@@ -295,11 +296,12 @@ with sync_playwright() as pw:
     # ---- 11. La revisión independiente (DEC-271) ----
     empieza()
     abre('coordinacion_dgiva', '000117-5')
-    v = texto(); pg.evaluate("() => abreSoporte('2026-000117-5')")
-    afirma(pg.locator('.archivo-soporte').count() == 0 and not pg.evaluate("() => document.getElementById('visor').open") and 'Solo lo abre el área que atiende' in v,
-           'en solo consulta el soporte de la captura no se abre y se dice por qué')
+    v = texto(); pg.evaluate("() => { abreSoporte('2026-000117-5'); abreArchivo('2026-000117-5', 0); }")
+    afirma(pg.locator('.archivo-soporte, .archivo-ev').count() == 0 and not pg.evaluate("() => document.getElementById('visor').open") and 'un soporte de la captura y 3 archivos de quien denuncia. Solo los abre' in v
+           and not any(a['name'] in v for a in next(d for d in datos if d['datos']['folio'].endswith('000117-5'))['archivos']),
+           'en solo consulta no se abre ningún archivo, ni desde el visor, y se dice cuántos hay y por qué')
     abre('coordinacion_dgcorenadr', '000117-5')
-    afirma(pg.locator('.archivo-soporte').count() == 1, 'y el área que la atiende sí lo abre')
+    afirma(pg.locator('.archivo-soporte').count() == 1 and pg.locator('.archivo-ev').count() == 3, 'y el área que la atiende sí los abre')
     abre('coordinacion_dgiva', '000130-8'); hace('Regresar al estado anterior', motivo='Motivo de prueba')
     hace('Registrar la resolución', fecha='2026-10-21', sentido='Otro sentido')
     afirma(tramite('000130-8')['notificacion'] is None and 'Cerrar sin poder notificar' not in ofrece() and '000130-8' in listas('coordinacion_dgiva')['Por notificar'],

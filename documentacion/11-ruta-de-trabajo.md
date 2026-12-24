@@ -1684,3 +1684,12 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Batería 58: un apartado más, con los ocho casos | Pruebas | DEC-271 |
 
 **Verificación de cierre.** Batería completa en verde. El formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · archivos en sólo consulta (DEC-272)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Evidencia, en sólo consulta, dice cuántos archivos hay y no los abre; `abreArchivo` lo revisa también | Pantalla de la maqueta | Pueden traer los datos de quien denuncia; segunda revisión independiente |
+| Batería 58: el caso del soporte cubre todos los archivos | Pruebas | DEC-272 |
+
+**Verificación de cierre.** Batería completa en verde. El formulario sigue en «Versión 39».

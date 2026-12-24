@@ -2537,13 +2537,22 @@ function seccionEvidencia(d){
   }
   var otras = bloqueAcuse(d, 'pruebas').filas.filter(function(f){ return f[0] !== 'Archivos adjuntos'; });
   return abreSeccion(3)+
-    (!d.datos.soporte ? '' : !veDatos(d) ? '<h4>Soporte de la captura</h4><p>Solo lo abre el área que atiende la denuncia: el escrito original puede traer los datos de quien denuncia.</p>' : '<h4>Soporte de la captura</h4><ul class="galeria galeria-docs"><li><button type="button" class="archivo-soporte" aria-haspopup="dialog" onclick="abreSoporte(\''+id+'\')">'+
+    (!d.datos.soporte || !veDatos(d) ? '' : '<h4>Soporte de la captura</h4><ul class="galeria galeria-docs"><li><button type="button" class="archivo-soporte" aria-haspopup="dialog" onclick="abreSoporte(\''+id+'\')">'+
       dibujoDe({name:d.datos.soporte}, 'miniatura')+'<span class="archivo-txt"><span class="archivo-tit">Soporte</span><span class="dato-sec">'+esc(d.datos.soporte)+'</span></span></button></li></ul>')+
-    (!n ? '<p>Sin archivos adjuntos.</p>' :
+    (!veDatos(d) ? '<p>'+archivosQueNoAbre(d)+'</p>' : !n ? '<p>Sin archivos adjuntos.</p>' :
       '<p class="nota-listado">'+n+(n === 1 ? ' archivo' : ' archivos')+'. Da clic en uno para verlo en grande.</p>'+
       grupo('Fotos y videos', media, '')+grupo('Documentos', docs, 'galeria-docs'))+
     (otras.length ? '<h4>Otras pruebas que ofrece</h4><dl class="ficha">'+otras.map(function(f){ return par(f[0], esc(f[1])); }).join('')+'</dl>' : '')+
-    '<p class="nota-listado">En la maqueta los archivos no viajan: cada dibujo está en su lugar.</p></section>';
+    (veDatos(d) ? '<p class="nota-listado">En la maqueta los archivos no viajan: cada dibujo está en su lugar.</p>' : '')+'</section>';
+}
+/* En solo consulta se dice cuántos archivos hay, no cómo se llaman ni qué
+   muestran: una foto, un documento o el escrito original pueden traer los
+   datos de quien denuncia (DEC-272). */
+function archivosQueNoAbre(d){
+  var n = d.archivos.length, partes = [];
+  if(d.datos.soporte) partes.push('un soporte de la captura');
+  if(n) partes.push(n+(n === 1 ? ' archivo' : ' archivos')+' de quien denuncia');
+  return partes.length ? 'Hay '+partes.join(' y ')+'. Solo los abre el área que atiende la denuncia: pueden traer los datos de quien denuncia.' : 'Sin archivos adjuntos.';
 }
 /* Clases de evidencia que se revisan viéndolas. */
 var ES_MEDIO = {Foto:true, Video:true};
@@ -2568,6 +2577,7 @@ function abreSoporte(id){
 function abreArchivo(id, i){
   var d = DENUNCIAS.filter(function(x){ return idDe(x) === id; })[0], a = d.archivos[i], n = d.archivos.length;
   var v = document.getElementById('visor'), foto = claseDe(a).nom === 'Foto';
+  if(!veDatos(d)) return;
   var paso = function(k, texto){ return '<button type="button" class="boton" onclick="abreArchivo(\''+id+'\','+k+')">'+texto+'</button>'; };
   v.innerHTML = '<h4 id="visor-tit" tabindex="-1">'+esc(nombreDe(d, i))+'</h4><p class="dato-sec">Archivo '+(i + 1)+' de '+n+'</p>'+
     dibujoDe(a, 'vista-grande')+
