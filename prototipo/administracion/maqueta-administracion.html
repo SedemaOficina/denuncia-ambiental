@@ -389,7 +389,7 @@ main{padding:24px 0 48px}
 .mensaje-propio{background:var(--aviso-bg)}
 
 /* Papeleta de turno: así se ve y así se imprime (DEC-275). */
-.papeleta{max-width:560px;padding:22px 26px;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-ctrl);color:var(--texto);font-size:var(--t-md)}
+.papeleta{max-width:560px;margin-top:16px;padding:22px 26px;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-ctrl);color:var(--texto);font-size:var(--t-md)}
 .pap-institucion{padding-bottom:8px;border-bottom:2px solid var(--texto);font-size:var(--t-sm)}
 .pap-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px}
 .pap-titulo{font-family:'Cabin',Arial,sans-serif;font-weight:700}
@@ -397,10 +397,11 @@ main{padding:24px 0 48px}
 .pap-tipo{display:inline-block;margin-top:12px;padding:4px 10px;border:2px solid var(--texto);font-weight:700}
 .pap-para{margin-top:12px;font-size:var(--t-base);font-weight:700}
 .pap-asunto{margin:14px 0;padding:10px 14px;border:1px solid var(--texto);border-left-width:6px;font-size:var(--t-base);font-weight:700}
-.pap-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px}
-.pap-datos dt{font-size:var(--t-xs)}
-.pap-datos dd{font-weight:500;overflow-wrap:anywhere}
-.pap-firmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.pap-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 20px}
+.pap-motivo{margin-top:8px}
+.pap-datos dt,.pap-motivo dt{font-size:var(--t-xs)}
+.pap-datos dd,.pap-motivo dd{font-weight:500;overflow-wrap:anywhere}
+.pap-firmas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
 .pap-firmas p{min-height:90px;padding:6px 8px;border:1px dashed var(--texto)}
 .pap-pie{margin-top:14px;font-size:var(--t-xs)}
 .lista-avisos li{padding:12px 14px;border-top:1px solid var(--linea);font-size:var(--t-md)}
@@ -553,6 +554,8 @@ main{padding:24px 0 48px}
 @media print{
   @page{size:5.5in 8.5in;margin:10mm}
   .sb,.sb-tip,.franja-maqueta,.no-imprime{display:none}
+  /* La hoja ya trae su margen. */
+  .contenido,.contenedor,.papeleta{margin:0;padding:0;border:0}
 }
 </style>
 </head>
@@ -772,8 +775,9 @@ function cuentaDe(p){ return activas(p.area || '', p.rol)[0]; }
    persona; el nombre puede repetirse. */
 function asignadaA(d){ return PERSONAL.filter(function(x){ return x.correo === d.tramite.asignado; })[0]; }
 function nomAsignado(d){ var x = asignadaA(d); return x ? x.nombre : ''; }
-/* Se le asignó a alguien que ya no entra: la coordinación debe reasignarla. */
-function asignadaDeBaja(d){ var x = asignadaA(d); return !!x && x.cuenta !== 'activa'; }
+/* Se le asignó a alguien que ya no entra, o que cambió de dirección general o
+   de perfil: la coordinación debe reasignarla. */
+function asignadaDeBaja(d){ var x = asignadaA(d); return !!x && !(x.cuenta === 'activa' && x.perfil === 'atencion' && x.dg === d.tramite.area_actual); }
 /* El perfil de capturista ve solo lo que capturó esa persona (DEC-256). */
 function capturistaDe(p){ return (cuentaDe(p) || {nombre:''}).nombre; }
 
@@ -1751,8 +1755,8 @@ var DESTINOS = [
   {id:'dgcorenadr',   nom:'La coordinación de la DGCORENADR', quien:function(){ return coordinaciones('DGCORENADR'); }},
   {id:'oficina',      nom:'La Oficina de la Secretaría, si las dos ya la devolvieron', quien:function(d){ return d.tramite.por_resolver ? coordinaciones(OFICINA) : []; }},
   {id:'coordinacion', nom:'La coordinación del área', quien:function(d){ return coordinaciones(d.tramite.area_actual); }},
-  {id:'persona',      nom:'La persona asignada', quien:function(d){ return porCorreo(d.tramite.asignado); }},
-  {id:'anterior',     nom:'La persona que la tenía', quien:function(d, antes){ return antes.asignado === d.tramite.asignado ? [] : porCorreo(antes.asignado); }}
+  {id:'persona',      nom:'La persona asignada', quien:function(d){ return asignadaDeBaja(d) ? [] : porCorreo(d.tramite.asignado); }},
+  {id:'anterior',     nom:'La persona que la tenía', quien:function(d, antes){ return antes.asignado === d.tramite.asignado ? [] : porCorreo(antes.asignado).filter(function(x){ return x.dg === antes.area; }); }}
 ];
 var AVISO_DENUNCIANTE = 'Quien denunció no recibe nada en automático: la denuncia pasa a «Por notificar» y se le avisa el resultado.';
 /* Los nombres de los destinos de una acción, para decirlo antes de hacerla. */
@@ -2398,16 +2402,14 @@ function avisaPersonal(texto){
 function errorPersonal(texto, campo){ document.getElementById('error-personal').textContent = texto; campo.focus(); }
 /* Una coordinación solo toca a la gente de su dirección general. */
 function esSuya(x){ return perfil.rol === 'coordinacion' && !!x && x.dg === perfil.area; }
-function correoEnUso(correo){
-  return PERSONAL.some(function(x){ return x.correo.toLowerCase() === correo.toLowerCase(); });
-}
 
 /* El alta manda una invitación: la cuenta se activa cuando la persona entra
    con su código. Todo dato es obligatorio, dos personas no comparten correo y
-   un puesto no tiene dos titulares. */
+   un puesto no tiene dos titulares. Quien estaba de baja y cambia de unidad o
+   de dirección general conserva su cuenta: el correo es el mismo. */
 function altaPersonal(){
   if(perfil.rol !== 'coordinacion' || !formaPersonal) return;
-  var u = porId(ESTRUCTURA, formaPersonal.area), v = {}, falta = null, x;
+  var u = porId(ESTRUCTURA, formaPersonal.area), v = {}, falta = null, previa, x;
   CAMPOS_ALTA.filter(function(k){ return !u || !k.apoyo; }).forEach(function(k){
     var el = document.getElementById('a-'+k.id), mal;
     v[k.id] = el.value.trim();
@@ -2416,14 +2418,16 @@ function altaPersonal(){
     if(mal && !falta) falta = {el:el, k:k};
   });
   if(falta) return errorPersonal(v[falta.k.id] ? 'El '+falta.k.nom.toLowerCase()+' no es válido.' : 'Falta «'+falta.k.nom+'».', falta.el);
-  if(correoEnUso(v.correo)) return errorPersonal('Ya hay una persona con ese correo institucional: la cuenta es de una sola persona. Si está de baja, vuelve a invitarla.', document.getElementById('a-correo'));
+  previa = PERSONAL.filter(function(y){ return y.correo.toLowerCase() === v.correo.toLowerCase(); })[0];
+  if(previa && previa.cuenta !== 'baja') return errorPersonal('Ya hay una persona con ese correo institucional: la cuenta es de una sola persona. Si cambia de unidad, primero la da de baja la coordinación donde está.', document.getElementById('a-correo'));
   if(u && titularDe(u.id)) return errorPersonal('Ese puesto ya tiene titular: primero da de baja a '+titularDe(u.id).nombre+'.', document.getElementById('a-nombre'));
-  x = {nombre:v.nombre, dg:perfil.area, area:u ? u.id : v.area, estructura:!!u, cargo:u ? 'Titular' : v.cargo, correo:v.correo, perfil:v.perfil, cuenta:'invitada'};
-  PERSONAL.push(x);
-  registra('Da de alta a '+x.nombre+' ('+porId(ROLES, x.perfil).nom+', '+x.dg+')');
+  x = {nombre:v.nombre, dg:perfil.area, area:u ? u.id : v.area, estructura:!!u, cargo:u ? 'Titular' : v.cargo, correo:previa ? previa.correo : v.correo, perfil:v.perfil, cuenta:'invitada'};
+  if(previa) Object.keys(x).forEach(function(k){ previa[k] = x[k]; });
+  else PERSONAL.push(x);
+  registra((previa ? 'Da de alta otra vez, con la cuenta que ya tenía, a ' : 'Da de alta a ')+x.nombre+' ('+porId(ROLES, x.perfil).nom+', '+x.dg+')');
   formaPersonal = null;
   pintaPersonal();
-  avisaPersonal('Se envió la invitación a '+x.nombre+'. Tiene '+VIGENCIA_INVITACION+' horas para entrar con su código; mientras no entre, no recibe asignaciones.');
+  avisaPersonal((previa ? 'Ya había tenido cuenta: se conserva, con lo que hizo antes. ' : '')+'Se envió la invitación a '+x.nombre+'. Tiene '+VIGENCIA_INVITACION+' horas para entrar con su código; mientras no entre, no recibe asignaciones.');
 }
 function reenviaInvitacion(i){
   var x = PERSONAL[i];
@@ -2926,7 +2930,8 @@ function campoAccion(a, c){
 /* Una acción que no pide datos se hace con un clic; la que pide algo abre su
    formulario. Antes de registrar se dice qué queda y a quién se avisa. */
 function claseBoton(a, d){
-  return 'boton boton-icono'+(!avanza(a, d) || !queSigue(d).mio ? '' : a.tono ? ' '+a.tono : ' boton-principal');
+  var avance = avanza(a, d);
+  return 'boton boton-icono'+(avance && !queSigue(d).mio ? '' : a.tono ? ' '+a.tono : avance ? ' boton-principal' : '');
 }
 /* Lo que avanza el trámite: su grupo lo dice. En lo que debe salir a otra
    autoridad, remitir es el camino normal (DEC-226). */
@@ -2953,7 +2958,7 @@ function cajaSigue(d){
     return !suyas.length ? '' : '<div class="grupo-acciones">'+(titulo ? '<h4>'+titulo+'</h4>' : '')+'<div class="acciones-fila">'+suyas.map(function(a){ return panelAccion(a, d); }).join('')+'</div></div>';
   }
   return '<section class="exp-sigue" aria-label="Lo que sigue"><h3>'+(!q.que ? 'El trámite terminó' : q.mio ? 'Te toca: '+esc(q.que.charAt(0).toLowerCase()+q.que.slice(1)) : 'Sigue: '+esc(q.que.charAt(0).toLowerCase()+q.que.slice(1)))+'</h3>'+
-    (q.que && !q.mio ? '<p>Le toca a '+esc(q.quien)+'.</p>' : '')+'<p>'+semaforo(d)+limiteTexto(d)+'</p>'+(asignadaDeBaja(d) && !cerrada(d) ? '<p>La tenía '+esc(nomAsignado(d))+', que ya no tiene cuenta activa.</p>' : '')+mensajesDe(d)+avisoTurnado(d)+
+    (q.que && !q.mio ? '<p>Le toca a '+esc(q.quien)+'.</p>' : '')+'<p>'+semaforo(d)+limiteTexto(d)+'</p>'+(asignadaDeBaja(d) && !cerrada(d) ? '<p>La tenía '+esc(nomAsignado(d))+', que ya no atiende denuncias en esta dirección general.</p>' : '')+mensajesDe(d)+avisoTurnado(d)+
     botonera('', function(a){ return avanza(a, d); })+
     botonera('Si no procede', function(a){ return !avanza(a, d) && a.grupo === 'salida'; })+
     botonera('También puedes', function(a){ return !avanza(a, d) && a.grupo === 'apoyo'; })+
@@ -3376,7 +3381,7 @@ function pintaPapeleta(param){
       '<dl class="pap-datos">'+par('Alcaldía', esc(x.alcaldia || x.alcaldia_dir || 'Sin alcaldía'))+par('Cómo llegó', esc(porId(CANALES, d.canal).nom))+
         par('Recepción', esc(fechaCorta(recepcion(d))))+par('Turnó', esc(t.turnado_por)+', '+esc(fechaCorta(t.turnado_en)))+
         par('Fecha límite', t.tipo === 'atencion' && f ? esc(fechaCorta(f))+', para '+esc(plazoDe(d).para) : 'Sin plazo')+par('Archivos', d.archivos.length+', en el expediente electrónico')+
-        (t.motivo ? par('Motivo', esc(t.motivo)) : '')+'</dl>'+
+        '</dl>'+(t.motivo ? '<dl class="pap-motivo">'+par('Motivo', esc(t.motivo))+'</dl>' : '')+
       '<div class="pap-firmas"><p>Entrega<span class="dato-sec">Nombre, fecha y hora</span></p><p>Recibe en la '+esc(t.area)+'<span class="dato-sec">Sello, nombre, fecha y hora</span></p></div>'+
       '<p class="pap-pie">Los datos de quien denuncia no van en esta hoja: se consultan en el expediente electrónico.</p>'+
     '</article>';
@@ -3486,7 +3491,8 @@ function muestra(mueveFoco){
   ajustaBarra();
   apartaEncabezado();
   var h = document.querySelector('#pantalla [data-foco]') || document.querySelector('#pantalla h2');
-  if(h && mueveFoco) h.focus();
+  /* El título fijo ya está a la vista: el foco solo no regresa la página arriba. */
+  if(h && mueveFoco){ window.scrollTo(0, 0); h.focus(); }
 }
 
 /* Otro perfil ve otras denuncias: los filtros del anterior, en la bandeja, el

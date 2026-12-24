@@ -1718,3 +1718,17 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Batería 59 nueva; 53 rehecha; 44, 46, 55 y 58 al día con los botones y la barra | Pruebas | DEC-274 |
 
 **Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · calendario, papeleta y mensajes en la maqueta (DEC-275)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Calendario de días inhábiles de 2026, con su fuente; se cambia en Administración y recalcula los plazos; fecha límite en Pendientes y en el expediente | Maqueta y generador | Instrucción de Liber Saltijeral; MA-11 |
+| Papeleta de turno en media carta, sin datos de quien denuncia | Maqueta | Ídem |
+| Mensajes entre las dos coordinaciones y lista «Mensajes por contestar» | Maqueta | Ídem |
+| Quien cambia de unidad o de dirección general conserva su cuenta; «Devolver» recupera el rojo | Maqueta | Segunda revisión independiente |
+| Al abrir una denuncia desde una lista larga, el expediente empieza por arriba | Maqueta | Se vio en una captura |
+| Documento 22, versión 0.29; MA-11 al día y MA-23 | Documentos | DEC-275 |
+| Batería 60 nueva; `inhabiles.py`, con los días copiados de la fuente, para que las pruebas cuenten aparte de la maqueta | Pruebas | DEC-275 |
+
+**Verificación de cierre.** Batería completa en verde y capturas revisadas. El formulario sigue en «Versión 39».
