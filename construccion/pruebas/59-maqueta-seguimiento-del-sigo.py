@@ -205,6 +205,39 @@ with sync_playwright() as pw:
       return {n, pasos: Object.keys(hechos).length, mal}; }""", '(' + COTEJO + ')')
     afirma(not r['mal'] and r['n'] > 100 and r['pasos'] > 12, 'y sigue siendo cierto después de %d pasos al azar, de %d tipos: %s' % (r['n'], r['pasos'], r['mal'][:1]))
 
+    # Todas las que se pueden retirar, se retiran.
+    pg.goto(MAQUETA.as_uri()); pg.reload(); pg.wait_for_timeout(400)
+    r = pg.evaluate("""() => { const mal = []; let n = 0;
+      ['coordinacion_dgiva', 'coordinacion_dgcorenadr'].forEach(id => { cambiaPerfil(id); visibles().filter(d => accionesDe(d).some(a => a.id === 'retirar')).forEach(d => {
+        location.hash = '#/expediente/' + idDe(d); muestra(true); const c = document.getElementById('accion-retirar'); c.querySelector('textarea').value = 'Motivo de prueba'; c.querySelector('button').click(); n++;
+        if(typeof d.tramite.asignado !== 'string' || !document.getElementById('aviso-accion') || !document.getElementById('aviso-accion').textContent.includes('Quedó registrado')) mal.push([idDe(d), d.tramite.asignado]); }); });
+      return {n, mal}; }""")
+    afirma(r['n'] > 0 and not r['mal'] and err == [], 'los %d envíos por recibir de los datos de prueba se pueden retirar: %s %s' % (r['n'], r['mal'], err[:1]))
+    # El personal entra, sale, cambia de unidad y regresa, mezclado con el trámite.
+    r = pg.evaluate("""(cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let semilla = 11;
+      const azar = k => { semilla = (semilla * 16807) % 2147483647; return semilla % k; }, uno = l => l[azar(l.length)];
+      const cuenta = k => { hechos[k] = (hechos[k] || 0) + 1; };
+      for(let i = 0; i < 500 && !mal.length; i++){
+        cambiaPerfil(uno(['coordinacion_dgiva', 'coordinacion_dgcorenadr'])); location.hash = '#/personal'; muestra(true);
+        const suyos = PERSONAL.filter(x => x.dg === perfil.area && x.perfil === 'atencion'), de = c => suyos.filter(x => x.cuenta === c), que = azar(6);
+        if(que === 0 && de('activa').length){ abreForma({baja: PERSONAL.indexOf(uno(de('activa')))}); document.getElementById('b-motivo').selectedIndex = 1; bajaPersonal(); cuenta('baja'); }
+        else if(que === 1){ const x = uno(PERSONAL.filter(p => p.perfil === 'atencion')), n = PERSONAL.length; abreForma({area: ''});
+          Object.entries({nombre: x.nombre, correo: x.correo, cargo: 'Función de prueba', area: uno(unidadesDe(perfil.area)).id, perfil: 'atencion'}).forEach(([k, v]) => { document.getElementById('a-' + k).value = v; });
+          altaPersonal(); if(PERSONAL.length > n) cuenta('alta'); else cierraForma(); }
+        else if(que === 2 && de('baja').length){ const x = uno(de('baja')); reactivaCuenta(PERSONAL.indexOf(x)); if(x.cuenta === 'invitada') cuenta('regreso'); }
+        else if(que === 3 && de('invitada').length){ activaCuenta(PERSONAL.indexOf(uno(de('invitada')))); cuenta('entrada'); }
+        else { const ds = propias().filter(d => accionesDe(d).some(a => ['asignar', 'reasignar'].includes(a.id))); if(!ds.length) continue; const d = uno(ds), id = accionesDe(d).find(a => ['asignar', 'reasignar'].includes(a.id)).id;
+          location.hash = '#/expediente/' + idDe(d); muestra(true); const c = document.getElementById('accion-' + id), s = c.querySelector('select'); if(s.options.length < 2) continue;
+          s.selectedIndex = 1 + azar(s.options.length - 1); const para = s.value; c.querySelector('button').click(); cuenta('asignación');
+          if(!document.getElementById('aviso-enterados').textContent.includes('Se avisó a') || asignadaDeBaja(d) || d.tramite.asignado !== para) mal.push(['asignación', idDe(d), para]); }
+        PERSONAL.forEach(x => { if(registrosDe(x.correo).filter(y => y.cuenta !== 'baja').length > 1) mal.push(['dos cuentas', x.correo]); });
+        DENUNCIAS.filter(d => d.tramite.asignado && !cerrada(d)).forEach(d => { const viva = PERSONAL.some(x => x.correo === d.tramite.asignado && x.cuenta === 'activa' && x.dg === d.tramite.area_actual);
+          if(viva === asignadaDeBaja(d)) mal.push(['baja mal vista', idDe(d)]); });
+        const r = f(); if(r.mal.length || r.sin.length) mal.push(r);
+      }
+      return {hechos, mal}; }""", '(' + COTEJO + ')')
+    afirma(not r['mal'] and len(r['hechos']) == 5 and min(r['hechos'].values()) > 5 and err == [], 'con %s al azar, nadie tiene dos cuentas, lo asignado a quien regresa no se pide reasignar y Pendientes sigue cuadrando: %s %s' % (r['hechos'], r['mal'][:1], err[:1]))
+
     # ---- 7. Bajas y homónimos ----
     pg.goto(MAQUETA.as_uri()); pg.reload(); pg.wait_for_timeout(400)
     suyas = pg.evaluate("""() => { const x = PERSONAL.find(p => p.correo === 'atencion.a.dgiva@ejemplo.local'); x.cuenta = 'baja'; x.motivo = 'Cambio de área';
@@ -217,15 +250,27 @@ with sync_playwright() as pw:
     afirma('boton-principal' in (pg.get_attribute('#accion-reasignar summary', 'class') or '') and 'Te toca: reasignar' in pg.inner_text('.exp-sigue h3'), 'y su expediente lo pide, con «Reasignar» como botón principal')
     # Cambia de dirección general: la da de alta la otra coordinación, con su misma cuenta.
     n = pg.evaluate("() => PERSONAL.length")
-    ve('coordinacion_dgcorenadr', '#/personal'); pg.click('button:has-text("Agregar persona")')
-    for k, v in (('nombre', 'Persona de atención A'), ('cargo', 'Función de prueba'), ('correo', 'Atencion.A.dgiva@ejemplo.local')): pg.fill('#a-' + k, v)
-    pg.select_option('#a-area', 'DGCORENADR-26'); pg.select_option('#a-perfil', 'atencion'); pg.click('button:has-text("Enviar invitación")')
-    dicho = pg.inner_text('#aviso-personal')
-    x = pg.evaluate("() => { const x = PERSONAL.find(p => p.correo === 'atencion.a.dgiva@ejemplo.local'); x.cuenta = 'activa'; return x; }")
+    ve('coordinacion_dgcorenadr', '#/personal')
+    def alta(nombre, correo, perfil):
+        if not pg.locator('#forma-personal').count(): pg.click('button:has-text("Agregar persona")')
+        for k, v in (('nombre', nombre), ('cargo', 'Función de prueba'), ('correo', correo)): pg.fill('#a-' + k, v)
+        pg.select_option('#a-area', 'DGCORENADR-26'); pg.select_option('#a-perfil', perfil); pg.click('button:has-text("Enviar invitación")')
+        return pg.evaluate("() => document.getElementById('error-personal') ? document.getElementById('error-personal').textContent : document.getElementById('aviso-personal').textContent")
+    r = alta('Otra Persona de Prueba', 'atencion.a.dgiva@ejemplo.local', 'atencion')
+    afirma('es de la cuenta de Persona de atención A (DGIVA)' in r and pg.evaluate("() => PERSONAL.length") == n, 'el correo de una baja no se da a otra persona: %s' % r)
+    dicho = alta('persona de atencion A (DGIVA)', 'Atencion.A.dgiva@ejemplo.local', 'atencion')
+    x = pg.evaluate("() => { const l = registrosDe('atencion.a.dgiva@ejemplo.local'); l[1].cuenta = 'activa'; return l; }")
     r = pg.evaluate(COTEJO)
-    afirma('Ya había tenido cuenta' in dicho and x['dg'] == 'DGCORENADR' and pg.evaluate("() => PERSONAL.length") == n and r == {'mal': [], 'sin': []}
-           and pg.evaluate("(l) => l.every(i => asignadaDeBaja(DENUNCIAS.find(d => idDe(d) === i)))", suyas),
-           'quien cambia de dirección general conserva su cuenta y no se lleva las denuncias de la anterior: %s' % r)
+    afirma('Ya había tenido cuenta' in dicho and [(y['dg'], y['cuenta'], y['nombre']) for y in x] == [('DGIVA', 'baja', 'Persona de atención A (DGIVA)'), ('DGCORENADR', 'activa', 'Persona de atención A (DGIVA)')]
+           and r == {'mal': [], 'sin': []} and pg.evaluate("(l) => l.every(i => asignadaDeBaja(DENUNCIAS.find(d => idDe(d) === i)))", suyas),
+           'quien cambia de dirección general conserva su cuenta y su nombre, no se lleva las denuncias de la anterior y ésta conserva la baja: %s' % r)
+    # Quien captura, igual: en la nueva no ve lo que capturó en la anterior.
+    pg.evaluate("() => PERSONAL.forEach(p => { if(p.correo.startsWith('capturista.a.')) { p.cuenta = 'baja'; p.motivo = 'Cambio de área'; } })")
+    ve('coordinacion_dgcorenadr', '#/personal'); alta('Capturista A (DGIVA)', 'capturista.a.dgiva@ejemplo.local', 'capturista')
+    pg.evaluate("() => { registrosDe('capturista.a.dgiva@ejemplo.local')[1].cuenta = 'activa'; }")
+    ve('capturista_dgcorenadr', '#/expediente/2026-000103-5')
+    r = pg.evaluate("() => [cuentaDe(perfil).correo, visibles().filter(d => d.captura.dg !== 'DGCORENADR').length]"), pg.inner_text('#pantalla')
+    afirma(r[0] == ['capturista.a.dgiva@ejemplo.local', 0] and 'no ve la denuncia' in r[1], 'quien captura y cambia de dirección general deja de ver lo que capturó en la anterior: %s' % r[0])
     pg.evaluate("""() => PERSONAL.push({nombre:'Persona de atención A (DGCORENADR)', dg:'DGIVA', area:'DGIVA-05', estructura:false, cargo:'Homónimo de prueba', correo:'homonimo@ejemplo.local', perfil:'atencion', cuenta:'activa'})""")
     def avisos_de(correo): return pg.evaluate("(c) => avisos.filter(a => a.para === c).length", correo)
     otro = 'atencion.a.dgcorenadr@ejemplo.local'

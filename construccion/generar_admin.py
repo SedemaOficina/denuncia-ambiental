@@ -548,7 +548,7 @@ for s in hecho['salida']:
         # da la cuenta del módulo (AD-03).
         quienes = CAPTURISTAS[CAPTURA_DE_OTRA.get(r['i'], s['datos']['dg'])]
         quien = quienes[r['i'] % len(quienes)]
-        d['captura'] = {'capturo': quien, 'cuenta': CORREO[quien]}
+        d['captura'] = {'capturo': quien, 'cuenta': CORREO[quien], 'dg': next(x['dg'] for x in personal if x['nombre'] == quien)}
     d['acuse'] = s['acuse']
     d['tramite'] = tramite(r, s['datos'], estados_ids)
     denuncias.append(d)
