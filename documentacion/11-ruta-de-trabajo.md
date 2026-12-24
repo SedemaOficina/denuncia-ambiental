@@ -1693,3 +1693,11 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Batería 58: el caso del soporte cubre todos los archivos | Pruebas | DEC-272 |
 
 **Verificación de cierre.** Batería completa en verde. El formulario sigue en «Versión 39».
+
+### 24 de diciembre de 2026 · publicar sin preguntar (DEC-273)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| `CLAUDE.md`, «Cómo se trabaja», punto 7: lo probado y revisado se une y se publica sin pedir visto bueno | Documentos | Instrucción permanente de Liber Saltijeral |
+
+**Verificación de cierre.** Batería 36 en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».

@@ -58,7 +58,7 @@ Este proyecto se construyó antes de las skills de Liber; desde la auditoría de
 4. **Registra cada decisión** como renglón nuevo `DEC-n` en la tabla del documento 05, con sus cinco celdas (Clave, Decisión, Fecha, Razón, Estado). Si la nueva decisión modifica otra, escribe «Modifica DEC-x» en la razón y cambia el estado de DEC-x a «Modificada por DEC-n». La batería 36 revisa que la numeración no tenga huecos y que toda decisión citada exista.
 5. **Anota en la bitácora** del documento 11 qué cambió y por qué.
 6. **Versión en pantalla.** El formulario muestra siempre su versión («Versión N · Validación DGIVA», en `VERSION_FORMULARIO`). Sube N cuando cambia algo visible.
-7. **Commit y push.** Haz el commit y el push tú mismo. Dale a Liber el nombre del commit. Termina el mensaje con la línea de coautoría de Claude.
+7. **Commit y push.** Haz el commit y el push tú mismo. Lo que ya pasó las pruebas y la revisión se une a `main` y se publica sin preguntarle a Liber (DEC-273); no abarca enviar oficios ni mensajes a otras áreas. Dale a Liber el nombre del commit. Termina el mensaje con la línea de coautoría de Claude.
 8. **Un solo hilo construye a la vez** (DEC-268): el formulario, la maqueta y los documentos 05 y 11 tienen un solo hilo dueño; los demás le pasan sus decisiones. Quien construye no se revisa solo: otro hilo comprueba antes de publicar, firmar o enviar.
 9. **Trabajo por bloques cerrados** (documento 11, §7.4): un propósito por bloque. Lo que llegue «de paso» se anota para el bloque siguiente.
 
