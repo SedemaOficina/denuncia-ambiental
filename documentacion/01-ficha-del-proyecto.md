@@ -61,7 +61,7 @@ El proyecto tiene una carpeta local vinculada a esta sesión de trabajo:
 | Carpeta | Contenido |
 |---|---|
 | `prototipo/` | Prototipo navegable del formulario, en un archivo HTML autocontenido |
-| `documentacion/` | Los veinte documentos de este proyecto, el informe de la auditoría del 20 de octubre de 2026 y la cédula de respuesta a la DGIVA |
+| `documentacion/` | Los veintiún documentos de este proyecto, los informes de las auditorías del 20 de octubre y del 20 de diciembre de 2026 y la cédula de respuesta a la DGIVA |
 | `capas/` | Capas del Sistema de Información Ambiental empleadas por el formulario |
 | `construccion/` | Cadena que genera la versión en línea, la de GitHub Pages y los documentos 09 y 10, y las baterías de prueba |
 | `insumos/` | Formato público vigente, propuesta de la Dirección General y Ley Ambiental |

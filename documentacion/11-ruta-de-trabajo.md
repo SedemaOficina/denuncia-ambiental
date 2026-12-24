@@ -1638,3 +1638,12 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Batería 57: ocultas de inicio, interruptor, enlaces, claves documentadas entradas con pieza y resueltas tachadas | Pruebas | DEC-267 |
 
 **Verificación de cierre.** Capturas de Inicio y del expediente con las claves encendidas a 1440 px, sin error en consola; el tablero abre y resalta `#p-MA-13` y `#p-CP-3`. Batería completa en verde.
+
+### 24 de diciembre de 2026 · orden del proyecto (DEC-268)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| `CLAUDE.md` y `README.md`: la fuente es `main`, el tablero vigente es «Control del proyecto», un solo hilo construye y otro revisa | Documentos | Los documentos del proyecto en claude.ai estaban atrasados y había dos tableros |
+| Entra el documento 23, borrador del aviso de privacidad, con su estado | Documentos | Sólo existía fuera del repositorio |
+
+**Verificación de cierre.** Batería completa en verde. Sin cambio en pantalla: el formulario sigue en «Versión 39».
