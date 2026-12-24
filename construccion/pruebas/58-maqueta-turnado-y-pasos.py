@@ -27,6 +27,7 @@
       un expediente abierto de la misma área y un envío se puede retirar.
       Tampoco se abren ahí las fotos ni los documentos (DEC-272)."""
 import csv, io, json, os, pathlib, re, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -41,7 +42,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 doc = DOC22.read_text(encoding='utf-8')
 tabla = doc[doc.index('| Paso | Desde | A | Quién | Qué se registra |'):]
 PASOS = [[c.strip() for c in r.strip('|').split('|')] for r in tabla[:tabla.index('\n\n')].split('\n')[2:]]
@@ -59,9 +60,10 @@ SI = {'Confirmar de recibido': lambda x, a: vigente(x) and vigente(x)['estado'] 
       'Returnar a la otra dirección general': lambda x, a: tiene(x) and not ajena(x), 'Devolver a la otra dirección general': lambda x, a: ajena(x),
       'Decidir qué dirección general la atiende': lambda x, a: x['tramite']['por_resolver'],
       'Dar vista a la otra dirección general': lambda x, a: tiene(x) and not any(t['tipo'] == 'conocimiento' for t in x['tramite']['turnos']),
+      'Enviar mensaje a la otra dirección general': lambda x, a: x['tramite']['estado'] not in ('remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion') and any(t['area'] != x['tramite']['turnos'][0]['origen'] for t in x['tramite']['turnos']),
       'Emitir recomendación': lambda x, a: x['datos'].get('tipo_denunciado') == 'gobierno', 'Corregir el punto del mapa': lambda x, a: tiene(x),
       'Registrar la notificación': lambda x, a: falta_avisar(x), 'Cerrar sin poder notificar': lambda x, a: falta_avisar(x) and x['tramite']['notificacion']}
-CONSULTA = {'Confirmar que se conoce', 'Retirar el envío', 'Descargar la ficha en PDF'}
+CONSULTA = {'Confirmar que se conoce', 'Retirar el envío', 'Enviar mensaje a la otra dirección general', 'Descargar la ficha en PDF'}
 ROLES = {'atencion': 'Atención', 'coordinacion': 'Coordinación', 'directivos': 'Directivos'}
 PERSONALES = ('nombre', 'apellido_paterno', 'correo', 'telefono', 'dom_calle')
 
@@ -138,8 +140,8 @@ with sync_playwright() as pw:
     x = next(d for d in datos if d['datos']['folio'].endswith(caso))
     personales = [x['datos'][k] for k in PERSONALES if x['datos'].get(k)]
     v = texto()
-    afirma('Solo consulta: la atiende la DGCORENADR' in v and not any(p in v for p in personales) and ofrece() == ['Retirar el envío', 'Descargar la ficha en PDF'],
-           'quien la envió la conserva en solo consulta, sin datos de quien denuncia, y solo puede retirar el envío: %s' % ofrece())
+    afirma('Solo consulta: la atiende la DGCORENADR' in v and not any(p in v for p in personales) and ofrece() == ['Retirar el envío', 'Enviar mensaje a la otra dirección general', 'Descargar la ficha en PDF'],
+           'quien la envió la conserva en solo consulta, sin datos de quien denuncia, y solo puede retirar el envío o escribirle a la otra área: %s' % ofrece())
     a, b = listas('coordinacion_dgiva'), listas('coordinacion_dgcorenadr')
     afirma(folio in a['Con la otra dirección general'] and folio not in a['Nuevas'] and folio in b['Por recibir'] and folio not in b['Por asignar'],
            'en Inicio, sale de lo pendiente de una y entra a «Por recibir» de la otra')
@@ -154,16 +156,16 @@ with sync_playwright() as pw:
     abre('coordinacion_dgiva', caso)
     afirma('Motivo de prueba dos' in texto() and 'Asignar' not in ofrece(), 'la DGIVA lee por qué se la devolvieron')
     hace('Confirmar de recibido')
-    hace('Asignar', persona='Persona de atención A (DGIVA)')
+    hace('Asignar', persona='atencion.a.dgiva@ejemplo.local')
     hace('Dar vista a la otra dirección general', motivo='Motivo de prueba tres')
     t = tramite(caso)
-    afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and t['asignado'].startswith('Persona de atención A') and t['turnos'][-1]['tipo'] == 'conocimiento',
+    afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and t['asignado'] == 'atencion.a.dgiva@ejemplo.local' and t['turnos'][-1]['tipo'] == 'conocimiento',
            'la recibe, la asigna y la comparte, sin dejar de atenderla')
     afirma(folio in listas('coordinacion_dgcorenadr')['Por recibir'], 'la compartida llega a «Por recibir» de la otra área')
     abre('coordinacion_dgcorenadr', caso)
     v = texto()
-    afirma('Motivo de prueba tres' in v and not any(p in v for p in personales) and ofrece() == ['Confirmar que se conoce', 'Descargar la ficha en PDF'],
-           'la otra área la consulta sin los datos de quien denuncia y solo confirma que la conoce: %s' % ofrece())
+    afirma('Motivo de prueba tres' in v and not any(p in v for p in personales) and ofrece() == ['Confirmar que se conoce', 'Enviar mensaje a la otra dirección general', 'Descargar la ficha en PDF'],
+           'la otra área la consulta sin los datos de quien denuncia y solo confirma que la conoce o escribe: %s' % ofrece())
     hace('Confirmar que se conoce')
     afirma(tramite(caso)['turnos'][-1]['estado'] == 'recibido' and tramite(caso)['area_actual'] == 'DGIVA' and folio not in listas('coordinacion_dgcorenadr')['Por recibir'],
            'al confirmarla sale de «Por recibir» y la sigue atendiendo la DGIVA')
@@ -171,7 +173,7 @@ with sync_playwright() as pw:
     # Y desde la DGCORENADR.
     abre('coordinacion_dgcorenadr', '000118-3')
     hace('Returnar a la otra dirección general', motivo='Motivo de prueba cuatro')
-    abre('coordinacion_dgiva', '000118-3'); hace('Confirmar de recibido'); hace('Asignar', persona='Persona de atención B (DGIVA)')
+    abre('coordinacion_dgiva', '000118-3'); hace('Confirmar de recibido'); hace('Asignar', persona='atencion.b.dgiva@ejemplo.local')
     t = tramite('000118-3')
     afirma(t['estado'] == 'en_analisis' and t['area_actual'] == 'DGIVA' and 'Returnada a la DGIVA' in [h.get('hecho') for h in t['historial']],
            'una de la DGCORENADR se returna y la DGIVA la recibe y la asigna')
@@ -240,7 +242,7 @@ with sync_playwright() as pw:
     # ---- Remisión y acumulación ----
     abre('coordinacion_dgcorenadr', '000138-1')
     afirma('Para remitir a la PROFEPA: 5 días hábiles' in texto(), 'lo que va a la PROFEPA corre contra cinco días')
-    hace('Asignar', persona='Persona de atención A (DGCORENADR)')
+    hace('Asignar', persona='atencion.a.dgcorenadr@ejemplo.local')
     valor = pg.evaluate("() => document.getElementById('ac-remitir-autoridad').value")
     hace('Remitir a otra autoridad', oficio='OFICIO-PRUEBA-900', motivo='Motivo de prueba doce')
     afirma(valor == 'PROFEPA' and tramite('000138-1')['estado'] == 'remitida' and 'OFICIO-PRUEBA-900, a PROFEPA' in texto(), 'se remite con su oficio, y la autoridad ya viene puesta')

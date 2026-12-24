@@ -18,6 +18,7 @@
       tiene dos titulares.
    6. En teléfono no hay desplazamiento horizontal; sin errores en consola."""
 import json, os, pathlib, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -31,7 +32,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 
 
 def lee(pg, tarjeta):
@@ -152,11 +153,11 @@ with sync_playwright() as pw:
     # ---- 1. Administración ve todo, sin cambiar nada ----
     pg.evaluate("() => { cambiaPerfil('administracion'); location.hash = '#/administracion'; }"); pg.wait_for_timeout(150)
     adm = pg.evaluate("""() => { const t = document.querySelector('[aria-label="Personal registrado"]');
-      return {filas: [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(c => c.innerText.trim())), botones: document.querySelectorAll('#pantalla button').length,
+      return {filas: [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(c => c.innerText.trim())), botones: document.querySelectorAll('#pantalla table button').length,
         unidades: ['DGIVA', 'DGCORENADR'].map(d => document.querySelectorAll('[aria-label="Unidades de la ' + d + '"] tbody tr').length)}; }""")
     afirma(len(adm['filas']) == cuantas(pg) and adm['botones'] == 0 and adm['unidades'] == [12, 28]
            and ['Fulana de Prueba Alta', 'DGIVA', 'JUD de Seguimiento a Denuncias', 'Función nueva de prueba', 'fulana.alta@ejemplo.local', 'Atención', 'Activa'] in adm['filas'],
-           'administración ve al personal y las dos estructuras, sin botones: %s' % adm['unidades'])
+           'administración ve al personal y las dos estructuras, sin botones para cambiarlas: %s' % adm['unidades'])
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
 
     # ---- 6. Teléfono ----

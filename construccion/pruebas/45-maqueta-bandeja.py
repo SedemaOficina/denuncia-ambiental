@@ -25,6 +25,7 @@
       horizontal."""
 import datetime, json, math, os, pathlib, re, sys, unicodedata
 from inhabiles import es_habil
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -39,7 +40,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 doc = DOC22.read_text(encoding='utf-8')
 tabla = doc[doc.index('| Vista | Qué reúne | Origen |'):]
 VISTAS_DOC = re.findall(r'(?m)^\| ([^|]+?) \| [^|]+ \| [^|]+ \|$', tabla[:tabla.index('\n\n')])[1:]

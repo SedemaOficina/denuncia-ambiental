@@ -15,6 +15,7 @@
    6. En teléfono, nada se desplaza a lo ancho; sin errores en consola."""
 import datetime, json, os, pathlib, re, sys
 from inhabiles import es_habil
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -28,7 +29,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 
 
 def dia(iso): return datetime.date(int(iso[:4]), int(iso[5:7]), int(iso[8:10]))
@@ -126,7 +127,7 @@ with sync_playwright() as pw:
     afirma('(DGCORENADR)' in r and any(x[1] == caso for x in nuevos(B)) and 'ya no la ve' in pg.inner_text('#pantalla'), 'si se retira el envío, la otra área se entera y su aviso ya no abre el expediente')
     hace(A, caso, 'turnar', area='DGIVA', motivo='')
     afirma('No hay a quién más avisar' in pg.inner_text('#aviso-enterados'), 'turnarla a la propia área no avisa a nadie')
-    r = hace(A, caso, 'asignar', persona='Persona de atención A (DGIVA)')
+    r = hace(A, caso, 'asignar', persona='atencion.a.dgiva@ejemplo.local')
     afirma('Persona de atención A (DGIVA)' in r and any(x[1] == caso for x in nuevos('atencion_dgiva')), 'al asignar se avisa a la persona: %s' % r)
     hace(A, caso, 'returnar', motivo='Motivo de prueba')
     r = pg.inner_text('#aviso-enterados')
@@ -159,13 +160,75 @@ with sync_playwright() as pw:
     afirma(not malos, 'las etapas van en orden, sin huecos, y la ruta termina en quien la tiene: %s' % malos[:2])
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
 
-    # ---- 6. Teléfono ----
+    # ---- 6. Lo que toca es lo que está en Pendientes ----
+    # Se recorre el trámite por todos sus pasos, desde cada denuncia, y tras cada
+    # uno se compara con cada perfil. «sin» son las que no le tocan a nadie.
+    COTEJO = """() => { const antes = perfil, mal = [], toca = new Set();
+      PERFILES.filter(p => p.pantallas.includes('pendientes')).forEach(p => { perfil = p;
+        const lista = deLaParte('Pendientes');
+        visibles().forEach(d => { const q = queSigue(d); if(q.que) toca.add(d);
+          if(q.mio && !lista.includes(d)) mal.push([p.id, idDe(d), d.tramite.estado, q.que, 'falta']);
+          if(p.rol !== 'atencion' && d.tramite.por_resolver && !q.mio && !porContestar(d) && lista.includes(d)) mal.push([p.id, idDe(d), 'sobra']); }); });
+      const sin = DENUNCIAS.filter(d => { const x = asignadaA(d); let mio = false;
+        PERFILES.filter(p => p.pantallas.includes('pendientes')).forEach(p => { perfil = p; if(visibles().includes(d) && queSigue(d).mio) mio = true; });
+        return toca.has(d) && !mio && !(x && x.cuenta === 'activa'); }).map(idDe);
+      perfil = antes; return {mal, sin}; }"""
+    pg.reload(); pg.wait_for_timeout(400)
+    r = pg.evaluate(COTEJO)
+    afirma(r == {'mal': [], 'sin': []}, 'al abrir, todo lo que dice «Te toca» está en Pendientes y nada queda sin quien siga: %s' % r)
+    r = pg.evaluate("""(cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let n = 0, semilla = 7;
+      const azar = k => { semilla = (semilla * 16807) % 2147483647; return semilla % k; };
+      const ps = PERFILES.filter(p => p.pantallas.includes('pendientes'));
+      for(let i = 0; i < 400 && !mal.length; i++){
+        perfil = ps[azar(ps.length)];
+        const ds = visibles().filter(d => accionesDe(d).some(a => a.grupo !== 'consulta')); if(!ds.length) continue;
+        const d = ds[azar(ds.length)], as = accionesDe(d), a = as[azar(as.length)];
+        location.hash = '#/expediente/' + idDe(d); muestra(true);
+        const ids = [...document.querySelectorAll('#pantalla [id]')].map(e => e.id); if(new Set(ids).size < ids.length) mal.push(['identificadores repetidos', idDe(d)]);
+        const caja = document.getElementById('accion-' + a.id), boton = caja ? caja.querySelector('button') : [...document.querySelectorAll('.accion-directa')].find(b => b.textContent === a.nom);
+        if(!boton || a.describe) continue;
+        if(caja) caja.querySelectorAll('input,select,textarea').forEach(e => {
+          if(e.tagName === 'SELECT') e.selectedIndex = e.options.length > 1 ? 1 + azar(e.options.length - 1) : 0;
+          else e.value = e.type === 'date' ? HOY.slice(0, 10) : 'Dato de prueba'; });
+        const antes = d.tramite.historial.length; boton.click();
+        if(d.tramite.historial.length === antes) continue;
+        n++; hechos[a.id] = 1; const r = f(); if(r.mal.length || r.sin.length) mal.push([a.id, perfil.id, r]);
+      }
+      return {n, pasos: Object.keys(hechos).length, mal}; }""", '(' + COTEJO + ')')
+    afirma(not r['mal'] and r['n'] > 100 and r['pasos'] > 12, 'y sigue siendo cierto después de %d pasos al azar, de %d tipos: %s' % (r['n'], r['pasos'], r['mal'][:1]))
+
+    # ---- 7. Bajas y homónimos ----
+    pg.goto(MAQUETA.as_uri()); pg.reload(); pg.wait_for_timeout(400)
+    suyas = pg.evaluate("""() => { const x = PERSONAL.find(p => p.correo === 'atencion.a.dgiva@ejemplo.local'); x.cuenta = 'baja'; x.motivo = 'Cambio de área';
+      return DENUNCIAS.filter(d => d.tramite.asignado === x.correo && !cerrada(d) && !d.tramite.por_resolver && !porRecibir(d) && d.tramite.area_actual === 'DGIVA').map(idDe); }""")
+    ve('coordinacion_dgiva', '#/pendientes/por_asignar')
+    en_lista = pg.evaluate("() => [...document.querySelectorAll('#pantalla tbody tr')].filter(tr => tr.innerText.includes('Reasignar a otra persona') && tr.innerText.includes('Te toca')).length")
+    r = pg.evaluate(COTEJO)
+    afirma(len(suyas) > 0 and en_lista == len(suyas) and r == {'mal': [], 'sin': []}, 'si se da de baja a quien las tenía, sus %d denuncias abiertas pasan a la coordinación para reasignarlas: %s' % (len(suyas), r))
+    ve('coordinacion_dgiva', '#/expediente/' + suyas[0])
+    afirma('boton-principal' in (pg.get_attribute('#accion-reasignar summary', 'class') or '') and 'Te toca: reasignar' in pg.inner_text('.exp-sigue h3'), 'y su expediente lo pide, con «Reasignar» como botón principal')
+    pg.evaluate("""() => PERSONAL.push({nombre:'Persona de atención A (DGCORENADR)', dg:'DGIVA', area:'DGIVA-05', estructura:false, cargo:'Homónimo de prueba', correo:'homonimo@ejemplo.local', perfil:'atencion', cuenta:'activa'})""")
+    def avisos_de(correo): return pg.evaluate("(c) => avisos.filter(a => a.para === c).length", correo)
+    otro = 'atencion.a.dgcorenadr@ejemplo.local'
+    antes = avisos_de(otro), avisos_de('homonimo@ejemplo.local')
+    hace('coordinacion_dgiva', suyas[0][5:], 'reasignar', persona='homonimo@ejemplo.local')
+    r = avisos_de(otro) - antes[0], avisos_de('homonimo@ejemplo.local') - antes[1]
+    afirma(r == (0, 1) and pg.evaluate("(i) => DENUNCIAS.find(d => idDe(d) === i).tramite.asignado", suyas[0]) == 'homonimo@ejemplo.local', 'con dos personas del mismo nombre, la asignación y el aviso son de la que se eligió: %s' % (r,))
+    pg.evaluate("() => PERSONAL.forEach(x => { if(x.dg === 'DGIVA' && x.perfil === 'atencion') x.cuenta = 'baja'; })")
+    ve('atencion_dgiva', '#/pendientes')
+    r = pg.evaluate("() => [deLaParte('Pendientes').length, visibles().reduce((n, d) => n + accionesDe(d).length, 0)]")
+    afirma(r == [0, 0], 'sin nadie con cuenta activa, ese perfil no tiene pendientes ni acciones: %s' % r)
+    afirma(err == [], 'sin errores en consola en todo el recorrido: %s' % err[:2])
+
+    # ---- 8. Teléfono ----
     tel = nav.new_context(viewport={'width':360,'height':760}).new_page()
     tel.goto(MAQUETA.as_uri()); tel.wait_for_timeout(400)
     anchos = {}
     for h in ('#/pendientes', '#/seguimiento/en_analisis', '#/avisos', '#/expediente/2026-000103-5'):
         tel.evaluate("(h) => { location.hash = h; }", h); tel.wait_for_timeout(150)
         anchos[h] = tel.evaluate("() => document.documentElement.scrollWidth - innerWidth")
+    r = tel.evaluate("""() => { const c = document.getElementById('perfil').getBoundingClientRect(), m = document.querySelector('.ver-como').parentElement.getBoundingClientRect(); return c.right <= m.right + 1 && c.left >= m.left - 1; }""")
+    afirma(r, 'el selector «Ver como» cabe en su recuadro')
     afirma(max(anchos.values()) <= 0, 'a 360 px nada se desplaza a lo ancho: %s' % anchos)
     nav.close()
 
