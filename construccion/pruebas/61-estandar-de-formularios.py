@@ -85,7 +85,8 @@ with sync_playwright() as pw:
       estado = {}; irA(0); const aviso = document.getElementById('franjaBorrador').innerText, alAbrir = localStorage.getItem(CLAVE_BORRADOR);
       document.querySelector('#franjaBorrador [data-clic=retomaBorrador]').click(); guardaBorrador();
       return {aviso, alAbrir, paso, nombre: val('nombre'), hechos: val('hechos'), crudo: localStorage.getItem(CLAVE_BORRADOR)}; }""")
-    afirma('Escribirás de nuevo tus datos personales' in v['aviso'], 'la portada avisa que los datos personales se escriben de nuevo')
+    afirma('Escribirás de nuevo tu nombre, contacto y domicilio' in v['aviso'], 'la portada dice qué se escribe de nuevo')
+    afirma(not re.search(r'(sin|salvo) (tus )?datos personales', propio), 'y ningún texto promete que el avance va sin datos personales: el lugar y los hechos sí se guardan (DEC-278)')
     afirma('fulana' not in v['alAbrir'].lower() and 'privacidad' not in v['alAbrir'] and 'Tiran basura' in v['alAbrir'],
            'y un avance de una versión anterior pierde los datos personales al abrir la página, aunque no se retome')
     afirma(v['paso'] == 5 and not v['nombre'] and v['hechos'] == 'Tiran basura' and 'fulana' not in v['crudo'].lower(),

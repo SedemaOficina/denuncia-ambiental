@@ -2657,7 +2657,7 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-277', fecha:'24 de diciembre de 2026', nombre:'Versión 40 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-278', fecha:'24 de diciembre de 2026', nombre:'Versión 41 · Validación DGIVA'};
 
 /* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
@@ -3562,7 +3562,7 @@ function pInicio(){
         '<details class="plegable"><summary class="plegable-titulo">¿Necesito saber qué norma se incumple?</summary><div class="plegable-cuerpo"><p>No. Basta con describir lo que ocurre.</p></div></details>'+
         '<details class="plegable"><summary class="plegable-titulo">¿Qué hago si no sé la dirección exacta?</summary><div class="plegable-cuerpo"><p>Marca el punto en el mapa o pega la ubicación de Google Maps. Si el lugar no tiene calle ni número, te pedimos cómo llegar.</p></div></details>'+
         '<details class="plegable"><summary class="plegable-titulo">¿Qué pasa si mi caso no lo atiende la Secretaría?</summary><div class="plegable-cuerpo"><p>Al elegir qué quieres denunciar, en «Mi caso no está en la lista» encuentras los casos que atiende otra autoridad, como la basura en la calle o el ruido de vecinos, y a dónde acudir.</p></div></details>'+
-        '<details class="plegable"><summary class="plegable-titulo">¿Puedo dejarla a medias y terminarla después?</summary><div class="plegable-cuerpo"><p>Sí. El avance se guarda automáticamente en este navegador, sin tus datos personales: por seguridad, se piden de nuevo. Para retomarla, entra desde el mismo dispositivo y navegador. Si borras el historial o los datos de navegación, el avance se pierde.</p></div></details>'+
+        '<details class="plegable"><summary class="plegable-titulo">¿Puedo dejarla a medias y terminarla después?</summary><div class="plegable-cuerpo"><p>Sí. El avance se guarda automáticamente en este navegador, sin tu nombre, contacto ni domicilio: por seguridad, se piden de nuevo. El lugar y los hechos sí quedan guardados; si el equipo es compartido y no vas a continuar, elige «Descartar» al volver a esta página. Para retomarla, entra desde el mismo dispositivo y navegador. Si borras el historial o los datos de navegación, el avance se pierde.</p></div></details>'+
         '<details class="plegable"><summary class="plegable-titulo">¿Cómo doy seguimiento a mi denuncia?</summary><div class="plegable-cuerpo"><p>Con el número de registro y la clave de consulta que recibes al enviarla. Al terminar, descarga tu acuse en PDF y guárdalo. <span class="pendiente">Consulta del estado: por desarrollar</span></p></div></details>'+
       '</div>'+
       '<button type="button" class="btn btn-secundario faq-ver" aria-expanded="false" aria-controls="faqLista" '+
@@ -6224,7 +6224,7 @@ function pLimite(){
   return '<div class="tarjeta">'+
     '<h2 class="titulo-paso">Por ahora no podemos recibir más envíos desde aquí</h2>'+
     '<p class="bajada">Se alcanzó el número de denuncias que esta conexión puede enviar en un lapso corto. Es una medida contra el envío masivo automatizado, no contra ti.</p>'+
-    aviso('ok', '<strong class="aviso-titulo">Tu denuncia no se perdió.</strong> Queda guardada en este navegador, salvo tus datos personales: vuelve más tarde y podrás enviarla sin volver a capturar lo demás.')+
+    aviso('ok', '<strong class="aviso-titulo">Tu denuncia no se perdió.</strong> Queda guardada en este navegador, salvo tu nombre, contacto y domicilio: vuelve más tarde y podrás enviarla sin volver a capturar lo demás.')+
     '<h3 class="titulo-bloque">¿Qué puedes hacer?</h3>'+
     '<ul class="necesitas">'+
       '<li><b>Esperar e intentar de nuevo.</b> El límite se libera solo al cabo de un rato y tu denuncia sigue aquí.</li>'+
@@ -6845,7 +6845,10 @@ function copiaDato(b, k){
    pierda lo capturado si cierra la pestaña. Es un borrador local:
    no llega a la Secretaría ni constituye denuncia presentada. Los datos de
    identidad y contacto no se guardan —el equipo puede ser compartido— y se
-   piden de nuevo, igual que el consentimiento que los acompaña (FRM-43). */
+   piden de nuevo, igual que el consentimiento que los acompaña (FRM-43). El
+   lugar y los hechos si se guardan, y tambien pueden decir algo de quien
+   denuncia: por eso la pantalla nombra lo que falta y no promete que el
+   avance vaya libre de ellos (DEC-278). */
 var CLAVE_BORRADOR = 'sedema.denuncia.borrador';
 
 function sinDatosPersonales(e){
@@ -6859,7 +6862,7 @@ function guardaBorrador(){
     localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({estado:sinDatosPersonales(estado), paso:paso, t:Date.now()}));
     var a = $('guardado');
     if(a){
-      a.textContent = 'Avance guardado en este navegador, sin datos personales';
+      a.textContent = 'Avance guardado en este navegador, '+voz('sin tu nombre, contacto ni domicilio', 'sin los datos de quien denuncia');
       a.setAttribute('data-visible','');
       clearTimeout(window.__tGuardado);
       window.__tGuardado = setTimeout(function(){ a.removeAttribute('data-visible'); }, 2600);
@@ -6882,7 +6885,7 @@ function leeBorrador(){
     borraBorrador(); borradorDanado = true; return null;
   }
   if(Date.now() - (b.t||0) > 1000*60*60*24*14){ borraBorrador(); return null; }
-  /* Un avance de una version anterior traia los datos personales: se quitan
+  /* Un avance de una version anterior traia los datos de identidad: se quitan
      del navegador al abrir la pagina, sin esperar a que se retome (DEC-276). */
   b.estado = sinDatosPersonales(b.estado);
   try{ localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(b)); }catch(e){ /* sin espacio: se sigue con lo leido, ya limpio */ }
@@ -6936,7 +6939,7 @@ function avisoBorrador(){
   }
   c.innerHTML = !b ? '' :
     '<div class="franja franja-borde"><div class="franja-int">'+
-      '<p class="franja-texto"><strong>'+voz('Tienes una denuncia sin terminar.', 'Hay una captura sin terminar.')+'</strong> Aún no se ha presentado ante la Secretaría. '+voz('Escribirás de nuevo tus datos personales.', 'Los datos de la persona se escriben de nuevo.')+'</p>'+
+      '<p class="franja-texto"><strong>'+voz('Tienes una denuncia sin terminar.', 'Hay una captura sin terminar.')+'</strong> Aún no se ha presentado ante la Secretaría. '+voz('Escribirás de nuevo tu nombre, contacto y domicilio.', 'Los datos de la persona se escriben de nuevo.')+'</p>'+
       '<button type="button" class="btn btn-secundario" data-clic="retomaBorrador">'+voz('Continuar donde me quedé', 'Continuar la captura')+'</button>'+
       '<button type="button" class="btn-enlace" data-clic="pideBorrar">Descartar</button>'+
     '</div></div>';

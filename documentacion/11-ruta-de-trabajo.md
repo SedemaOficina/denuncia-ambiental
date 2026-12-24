@@ -1754,3 +1754,12 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 La ley de datos personales de la Ciudad que citaban los documentos quedó abrogada el 13 de julio de 2026 por otra del mismo nombre. Se corrigieron los documentos 03 (apartado 7), 05 (P-02), 08 (renglón 09) y 23 (hueco 2). Lo que decían antes está en DEC-277. Las entradas anteriores de esta bitácora no se reescriben: la del 20 de octubre que da por derogado el artículo 15 y remite al 64 se lee con esta corrección.
 
 El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el artículo 15 para las transferencias; lo confirma la Unidad de Transparencia, con P-02.
+
+### 24 de diciembre de 2026 · qué no se guarda en el avance, dicho con exactitud (DEC-278)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Aviso de avance guardado, franja de la portada, pantalla de límite de envíos y pregunta frecuente: «sin tu nombre, contacto ni domicilio» en lugar de «sin datos personales» | Pantalla del formulario | El lugar y los hechos sí se guardan y pueden ser datos personales |
+| Batería 61: ningún texto promete que el avance va sin datos personales | Pruebas | DEC-278 |
+
+**Verificación de cierre.** Batería completa en verde. El formulario pasa a «Versión 41».
