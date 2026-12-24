@@ -1710,7 +1710,11 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Pantallas «Avisos», «Pendientes» y «Seguimiento» | Maqueta | Ídem |
 | Expediente: acciones arriba, en «Te toca»; siete etapas y ruta del turno | Maqueta | Las acciones quedaban al lado y no se veían |
 | «Personal»: estructura fija del SIGO, alta con invitación, baja con motivo | Maqueta | Ídem |
-| Documento 22, versión 0.28: tabla de avisos por paso y MA-19 a MA-21 | Documentos | DEC-274 |
+| «Te toca» y «Pendientes» coinciden en todos los perfiles; lista nueva «Por remitir, resolver o concluir» | Maqueta | Revisión independiente: seis denuncias decían «Te toca» y no estaban en ninguna lista |
+| Tras una baja, la denuncia le toca a la coordinación, para reasignarla | Maqueta | Ídem: quedaban sin nadie que las siguiera |
+| La asignación y los avisos van por correo institucional, no por nombre | Maqueta y generador | Ídem: el aviso llegaba a dos personas del mismo nombre |
+| Los botones de un clic dicen debajo a quién avisan; al retirar un envío, la otra área ya no lee el motivo | Maqueta | Ídem |
+| Documento 22, versión 0.28: tabla de avisos por paso y MA-19 a MA-22 | Documentos | DEC-274 |
 | Batería 59 nueva; 53 rehecha; 44, 46, 55 y 58 al día con los botones y la barra | Pruebas | DEC-274 |
 
 **Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario sigue en «Versión 39».

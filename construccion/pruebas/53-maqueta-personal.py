@@ -18,6 +18,7 @@
       tiene dos titulares.
    6. En teléfono no hay desplazamiento horizontal; sin errores en consola."""
 import json, os, pathlib, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -31,7 +32,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 CIERRAN = {'remitida', 'concluida', 'acumulada', 'sin_materia', 'recomendacion'}
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 
 
 def lee(pg, tarjeta):

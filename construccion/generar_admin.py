@@ -447,7 +447,7 @@ def tramite(r, datos, estados_ids):
         notif = {'medio': medio, 'fecha': cuando, 'resultado': 'rebotado' if i == REBOTADA else 'entregado'}
         historial.append({'estado': final, 'fecha': cuando, 'persona': atiende, 'hecho': 'Intento de notificación' if i == REBOTADA else 'Resultado notificado',
                           'nota': 'El correo rebotó.' if i == REBOTADA else 'Entregado %s.' % ('en el correo' if medio == 'correo' else 'en el domicilio')})
-    return {'estado': final, 'area_actual': area, 'asignado': atiende if 'en_analisis' in pasos and final != 'returnada' else '',
+    return {'estado': final, 'area_actual': area, 'asignado': CORREO[atiende] if 'en_analisis' in pasos and final != 'returnada' else '',
             'historial': historial, 'turnos': turnos, 'por_resolver': i == POR_RESOLVER,
             'materia_confirmada': confirmada, 'visita_programada': fecha.get('visita_programada', '')[:10],
             'visita_practicada': fecha.get('visita_practicada', '')[:10], 'expediente': expediente,
@@ -483,6 +483,7 @@ with sync_playwright() as pw:
     CIERRAN = pg.evaluate("() => ESTADOS.filter(e => e.cierra).map(e => e.id)")
     marcas_ids = pg.evaluate("() => MARCAS.map(m => m.id)")
     personal = pg.evaluate("() => PERSONAL")
+    CORREO = {x['nombre']: x['correo'] for x in personal}
     PERSONAL = {dg: [x['nombre'] for x in personal if x['dg'] == dg and x['perfil'] == 'atencion'] for dg in ('DGIVA', 'DGCORENADR')}
     COORDINACION = {dg: next(x['nombre'] for x in personal if x['dg'] == dg and x['perfil'] == 'coordinacion') for dg in ('DGIVA', 'DGCORENADR')}
     CAPTURISTAS = {dg: [x['nombre'] for x in personal if x['dg'] == dg and x['perfil'] == 'capturista'] for dg in ('DGIVA', 'DGCORENADR')}
@@ -532,7 +533,8 @@ for s in hecho['salida']:
         # vienen en los datos, como los guarda el formulario; quién capturó lo
         # da la cuenta del módulo (AD-03).
         quienes = CAPTURISTAS[CAPTURA_DE_OTRA.get(r['i'], s['datos']['dg'])]
-        d['captura'] = {'capturo': quienes[r['i'] % len(quienes)]}
+        quien = quienes[r['i'] % len(quienes)]
+        d['captura'] = {'capturo': quien, 'cuenta': CORREO[quien]}
     d['acuse'] = s['acuse']
     d['tramite'] = tramite(r, s['datos'], estados_ids)
     denuncias.append(d)

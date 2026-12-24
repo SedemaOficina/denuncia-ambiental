@@ -23,6 +23,7 @@
       no se queda fijo y no hay desplazamiento horizontal.
   10. Los archivos solo traen campos que el formulario define para las fotos."""
 import datetime, json, math, os, pathlib, re, sys
+from personal_maqueta import con_nombres
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
@@ -38,7 +39,7 @@ def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + 
 # se lee de su ubicación.
 TIPOGRAFIAS = ('https://fonts.googleapis.com/', 'https://fonts.gstatic.com/')
 
-datos = json.loads(DATOS.read_text(encoding='utf-8'))
+datos = con_nombres(json.loads(DATOS.read_text(encoding='utf-8')), MAQUETA)
 doc = DOC22.read_text(encoding='utf-8')
 exp = doc[doc.index('### 3.3 Expediente'):doc.index('### 3.4')]
 SECCIONES = ['%s. %s' % m for m in re.findall(r'(?m)^(\d)\. \*\*([^*]+?)\.\*\*', exp)]

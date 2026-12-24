@@ -10,7 +10,7 @@
 
 ## Qué cambió en esta versión
 
-**De la 0.27 a la 0.28** (pantallas y reglas tomadas del SIGO, DEC-274): el apartado 3 suma «Avisos», «Pendientes» y «Seguimiento» y la barra lateral v1.6; el 3.3 dice dónde van las acciones, las etapas y la ruta; el 3.9, que los puestos de estructura son fijos y que el alta manda una invitación; el 4 suma a quién se avisa en cada paso, y el 10, MA-19 a MA-21. Es propuesta para la sesión con las áreas.
+**De la 0.27 a la 0.28** (pantallas y reglas tomadas del SIGO, DEC-274): el apartado 3 suma «Avisos», «Pendientes» y «Seguimiento» y la barra lateral v1.6; el 3.3 dice dónde van las acciones, las etapas y la ruta; el 3.9, que los puestos de estructura son fijos y que el alta manda una invitación; el 4 suma a quién se avisa en cada paso, y el 10, MA-19 a MA-22. Es propuesta para la sesión con las áreas.
 
 **De la 0.26 a la 0.27** (archivos en sólo consulta, DEC-272): el apartado 4 dice que el área que sólo consulta no abre fotos ni documentos hasta que opine la Unidad de Transparencia.
 
@@ -120,7 +120,7 @@ Lo que cada persona debe atender hoy, según su perfil: denuncias nuevas de su �
 
 **Lo que cambió, por acordar (DEC-270).** Inicio se divide en dos partes. **Pendientes** es lo que toca hacer hoy; coordinación tiene además «Por recibir» —lo que envió la otra dirección general— y «Por asignar» incluye lo returnado que ya se recibió. **Seguimiento** tiene una lista por etapa: nuevas —para atención, que no turna; para coordinación son un pendiente (DEC-271)—, por resolver, en análisis, admitidas y en visita, en procedimiento, resueltas, cerradas y las que están con la otra dirección general. Cada denuncia que ve el área está en «Nuevas» o en una sola de esas listas; antes, la mitad de las abiertas de la DGIVA no aparecía en ninguna. «Por notificar» incluye todo cierre sin aviso, no sólo lo resuelto.
 
-**Pendientes y Seguimiento (DEC-274).** Las listas de Inicio se abren en una tabla que dice, por denuncia, **qué falta** y a quién le toca, y cuánto queda del plazo. Pendientes va de lo más vencido a lo que no tiene plazo. El semáforo siempre lleva texto: vencida, en rojo; por vencer, en ámbar; en tiempo, en verde.
+**Pendientes y Seguimiento (DEC-274).** Las listas de Inicio se abren en una tabla que dice, por denuncia, **qué falta** y a quién le toca, y cuánto queda del plazo. Pendientes va de lo más vencido a lo que no tiene plazo. El semáforo siempre lleva texto: vencida, en rojo; por vencer, en ámbar; en tiempo, en verde. Todo lo que dice «Te toca» está en Pendientes: coordinación tiene por eso, además, «Por remitir, resolver o concluir». Si quien la tenía ya no tiene cuenta activa, la denuncia pasa a «Por asignar» para que la coordinación la reasigne. Lo que espera la decisión de la Oficina de la Secretaría no es pendiente de las direcciones generales, aunque su plazo esté vencido: lo siguen en «Por resolver».
 
 **Avisos (DEC-274).** Una pantalla con lo que otras personas hicieron y a quien entró le interesa, con su número en el menú. Abrir el expediente deja leídos sus avisos. Las reglas están en el apartado 4.
 
@@ -207,7 +207,7 @@ Alta y baja del personal de cada dirección general, a cargo de su coordinación
 
 **La cuenta (DEC-274).** El alta manda una invitación al correo institucional, que vence en 72 horas y se puede reenviar o cancelar. Hasta que la persona entra, no recibe asignaciones. La baja pide motivo, y la persona puede volver a invitarse.
 
-**Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas activas no comparten correo, porque la cuenta es nominal. La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
+**Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas no comparten correo, porque la cuenta es nominal. La asignación y los avisos identifican a la persona por su correo, no por su nombre, que puede repetirse; el correo de quien está de baja no se reutiliza: se le vuelve a invitar (DEC-274). La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
 
 ---
 
@@ -436,6 +436,7 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-19** | ¿A quién se avisa en cada paso, y qué sale por correo? | La tabla de avisos del apartado 4: en pantalla, todo; por correo al momento, solo lo que pasa de un área a otra, y lo demás en un resumen diario (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-20** | ¿Son esas las unidades de cada dirección general, y qué perfil lleva cada puesto? | Usar la estructura del SIGO, que cada dirección general la confirme y que el perfil lo asigne su coordinación (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-21** | ¿Cuánto dura la invitación para activar la cuenta? | 72 horas, cifra de prueba; la fija el SIA (DEC-274). *Pregunta nueva de esta versión* |
+| **MA-22** | ¿Una persona de atención puede dar un paso en una denuncia asignada a otra de su misma dirección general? | Que sí, para cubrir ausencias, y que quede quién lo hizo; el botón principal se destaca solo a quien la tiene asignada (DEC-274). *Pregunta nueva de esta versión* |
 
 ---
 
