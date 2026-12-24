@@ -1748,3 +1748,9 @@ Liber señaló que la ficha de la sección «Denuncia» del expediente seguía s
 | Documento 20, versión 1.3: SIA-19 avanza y SIA-34 nueva | Documentos | Lo que solo puede poner el servidor |
 
 **Verificación de cierre.** Batería completa en verde. axe-core en todas las pantallas, a 320 y 1280 px, sin hallazgos; sin desplazamiento horizontal a 320, 390, 768 y 1280 px; capturas revisadas en teléfono y escritorio. Todo por emulación en Chromium: falta probar en iPhone y Android físicos, Safari, Firefox y con lector de pantalla. El formulario pasa a «Versión 40».
+
+### 24 de diciembre de 2026 · citas de la ley de datos personales (DEC-277)
+
+La ley de datos personales de la Ciudad que citaban los documentos quedó abrogada el 13 de julio de 2026 por otra del mismo nombre. Se corrigieron los documentos 03 (apartado 7), 05 (P-02), 08 (renglón 09) y 23 (hueco 2). Lo que decían antes está en DEC-277. Las entradas anteriores de esta bitácora no se reescriben: la del 20 de octubre que da por derogado el artículo 15 y remite al 64 se lee con esta corrección.
+
+El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el artículo 15 para las transferencias; lo confirma la Unidad de Transparencia, con P-02.

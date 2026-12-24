@@ -22,7 +22,7 @@ Veintidós archivos. La columna «estado» dice si el texto se puede buscar: un 
 | 06 | `06_LEY_ORG_PODER_EJECUTIVO_CDMX_20260713.pdf` | Ley Orgánica del Poder Ejecutivo y de la Administración Pública · pub. 13 dic 2018 · últ. ref. 13 jul 2026 | 444 | Texto |
 | 07 | `07_REG_INTERIOR_PODER_EJECUTIVO_CDMX_20260327.pdf` | Reglamento Interior · pub. 2 ene 2019 · últ. ref. 27 mar 2026 | 520 | Texto |
 | 08 | `08_LEY_ORG_ALCALDIAS_CDMX_20260713.pdf` | Ley Orgánica de Alcaldías · pub. 4 may 2018 · últ. ref. 13 jul 2026 | 80 | Texto |
-| 09 | `09_LEY_PROT_DATOS_PERSONALES_CDMX.pdf` | Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la CDMX · pub. 10 abr 2018 | 48 | Texto · *fecha de última reforma por confirmar* |
+| 09 | `09_LEY_PROT_DATOS_PERSONALES_CDMX.pdf` | Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la CDMX · pub. 10 abr 2018 · **abrogada**: la sustituyó la ley del mismo nombre publicada el 13 jul 2026 (DEC-277) | 48 | Texto · *no citar; falta agregar a la carpeta la ley vigente* |
 | 10 | `10_CODIGO_PENAL_CDMX_20260723.pdf` | Código Penal para el Distrito Federal · pub. 16 jul 2002 · últ. ref. 23 jul 2026 | 240 | Texto |
 | 11 | `11_CODIGO_CIVIL_CDMX_20251224.pdf` | Código Civil para el Distrito Federal · pub. 1928 · últ. ref. 24 dic 2025 | 402 | Texto |
 | 12 | `12_LEY_RESIDUOS_SOLIDOS_CDMX_20250827.pdf` | Ley de Residuos Sólidos del Distrito Federal · pub. 22 abr 2003 · últ. ref. 27 ago 2025 | 47 | Texto |

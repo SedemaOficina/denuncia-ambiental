@@ -210,7 +210,7 @@ Verificado contra el **Reglamento Interior del Poder Ejecutivo y de la Administr
 
 - **Ley Ambiental de la Ciudad de México**, última reforma publicada el 23 de julio de 2026: los artículos 329, 331 y 332 (apartado 2), y los que la versión 1.0 citaba distinto de `MATERIAS` y los que los sustituyeron —23, 25, 50, 53, 92, 98, 104, 105, 106, 108, 109, 112, 113, 116, 123, 126, 138, 223, 226, 227 y 230— (apartado 3).
 - **Reglamento Interior del Poder Ejecutivo y de la Administración Pública de la Ciudad de México**, última reforma publicada el 27 de marzo de 2026: artículos 188, fracción XXXVIII, y 191, fracción XXX (apartados 2 y 6 bis).
-- **Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México**, última reforma publicada el 11 de febrero de 2021: artículos 14, 15 y 64 (DEC-234 y P-02).
+- **Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México**, publicada en la Gaceta Oficial el 13 de julio de 2026, que abrogó la de 2018 (transitorio Cuarto): artículos 14, 15 y 70 (DEC-234, DEC-277 y P-02). Se cotejó el 24 de diciembre de 2026; el cotejo del 20 de octubre se había hecho contra la ley abrogada, última reforma del 11 de febrero de 2021.
 
 **Cotejos anteriores que siguen valiendo.** El resto de las citas del apartado 3 lo cotejó DEC-104 el 21 de septiembre de 2026. La numeración de los artículos 98, 215 y 276 a 299 de la Ley Ambiental se confirmó contra la misma reforma, y la Ley Orgánica de la Procuraduría contra su texto con reforma del 24 de diciembre de 2025.
 

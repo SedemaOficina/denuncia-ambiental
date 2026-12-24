@@ -42,7 +42,7 @@ Puede consultar el aviso de privacidad integral en [dirección electrónica].
 ## Huecos y puntos por confirmar con la Unidad de Transparencia
 
 1. **Nombre del Sistema de Datos Personales** en que se inscriben las denuncias.
-2. **Fundamento de la remisión** a la PROFEPA y demás autoridades competentes: confirmar si cabe en el supuesto del artículo 15 que el machote invoca o requiere otro.
+2. **Fundamento de la remisión** a la PROFEPA y demás autoridades competentes: confirmar si cabe en el supuesto del artículo 15 que el machote invoca o requiere otro. En la ley vigente, publicada el 13 de julio de 2026, las transferencias sin consentimiento están en el artículo 70; el 15 enumera las excepciones al consentimiento, y su fracción II se refiere a transferencias entre sujetos obligados previstas en una ley (DEC-277).
 3. **Dirección electrónica del aviso integral.**
 4. **Consentimiento expreso para el género.** La casilla general podría no bastar para un dato sensible; se recomienda una leyenda de consentimiento junto a la propia pregunta.
 5. **Dirección IP.** Confirmar con el SIA si se conserva o sólo se usa de forma transitoria para el límite por origen (SIA-16); si es transitoria, ajustar la redacción.
