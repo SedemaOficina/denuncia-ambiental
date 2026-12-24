@@ -41,7 +41,7 @@ def escribe(pg, texto):
 
 def opciones(pg):
     return pg.evaluate("""() => [...document.querySelectorAll('#lista_colonia li[role=option]')]
-      .map(li => ({nom: li.querySelector('.op-nom').textContent, alc: (li.querySelector('.op-alc') || {}).textContent || ''}))""")
+      .map(li => ({nom: li.querySelector('.combo-nombre').textContent, alc: (li.querySelector('.combo-detalle') || {}).textContent || ''}))""")
 
 with sync_playwright() as pw:
     nav = pw.chromium.launch(executable_path=CHROMIUM)
@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     fuera = pg.evaluate("""(noms) => noms.filter(n => !CATALOGO_COLONIAS.filas.some(r => r[0] === n && CATALOGO_COLONIAS.alcaldias[r[1]] === 'Coyoacán'))""",
                         [o['nom'] for o in ops])
     afirma(ops and fuera == [], 'sólo se sugieren colonias de la alcaldía elegida (%d, ninguna de otra)' % len(ops))
-    afirma(pg.evaluate("() => document.querySelectorAll('#lista_colonia .op-alc').length") == 0,
+    afirma(pg.evaluate("() => document.querySelectorAll('#lista_colonia .combo-detalle').length") == 0,
            'y sin repetir la alcaldía en cada renglón, porque todas son de la misma')
     afirma(pg.get_attribute('#f_colonia', 'aria-expanded') == 'true', 'al sugerir, el campo anuncia la lista abierta')
     total = pg.evaluate("""() => { guarda('alcaldia_dir',''); const n = sugiereColonias('chimal', 50).length; guarda('alcaldia_dir','Coyoacán'); return n; }""")
@@ -114,7 +114,7 @@ with sync_playwright() as pw:
     # teclado
     escribe(pg, 'chimal')
     pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(80)
-    act = pg.evaluate("() => { const i=document.getElementById('f_colonia'); const id=i.getAttribute('aria-activedescendant'); const li=id&&document.getElementById(id); return {id, sel: li && li.getAttribute('aria-selected'), nom: li && li.querySelector('.op-nom').textContent}; }")
+    act = pg.evaluate("() => { const i=document.getElementById('f_colonia'); const id=i.getAttribute('aria-activedescendant'); const li=id&&document.getElementById(id); return {id, sel: li && li.getAttribute('aria-selected'), nom: li && li.querySelector('.combo-nombre').textContent}; }")
     afirma(act['id'] and act['sel'] == 'true', 'la flecha marca la primera sugerencia sin sacar el foco del campo')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(120)
     el = pg.evaluate("() => ({col: val('colonia'), cve: val('colonia_cve'), alc: val('colonia_alcaldia'), cerr: document.getElementById('lista_colonia').hidden, inp: document.getElementById('f_colonia').value})")
@@ -168,7 +168,7 @@ with sync_playwright() as pw:
     afirma(av['m'] == 'si', 'el expediente lleva la marca de la diferencia')
     afirma('límite' in av['t'], 'el aviso admite que cerca del límite puede no haber error')
     pg.evaluate("() => valida(2)"); pg.wait_for_timeout(100)
-    afirma(pg.evaluate("() => !document.querySelector('#c_alcaldia_dir.invalido')"),
+    afirma(pg.evaluate("() => !document.querySelector('#c_alcaldia_dir [aria-invalid=true]')"),
            'el aviso no bloquea: al continuar, la alcaldía no se marca como error')
     pg.evaluate("([a,b]) => ponMarcador(a,b)", [19.2600, -99.1900]); pg.wait_for_timeout(300)
     da, pa = pg.evaluate("() => [val('alcaldia_dir'), val('alcaldia')]")
@@ -219,9 +219,9 @@ with sync_playwright() as pw:
     lc = pg.evaluate("""() => { estado = {}; cfg.validar = false; guarda('materia','rsu'); guarda('tiene_direccion','si'); guarda('alcaldia_dir','Coyoacán'); irA(2);
       const i = document.getElementById('f_colonia'); i.focus();
       const ul = document.getElementById('lista_colonia'), n0 = ul.hidden ? 0 : ul.querySelectorAll('li[role=option]').length;
-      const primeras = [...ul.querySelectorAll('.op-nom')].slice(0,3).map(x => x.textContent);
+      const primeras = [...ul.querySelectorAll('.combo-nombre')].slice(0,3).map(x => x.textContent);
       i.value = 'c'; escribeColonia('c'); const n1 = ul.querySelectorAll('li[role=option]').length;
-      i.value = 'chimal'; escribeColonia('chimal'); const n2 = [...ul.querySelectorAll('.op-nom')].map(x => x.textContent);
+      i.value = 'chimal'; escribeColonia('chimal'); const n2 = [...ul.querySelectorAll('.combo-nombre')].map(x => x.textContent);
       const ac = k => (document.getElementById('f_'+k) || {}).getAttribute ? document.getElementById('f_'+k).getAttribute('autocomplete') : null;
       const r = {n0, primeras, n1, n2, calle: ac('calle'), cp: ac('cp'), alc: ac('alcaldia_dir'), col: ac('colonia')};
       guarda('identificacion','nombre'); irA(5);

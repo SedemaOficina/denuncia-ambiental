@@ -51,10 +51,10 @@ with sync_playwright() as pw:
     # ---- el mapeo ----
     m = pg.evaluate("""() => { abreMapeo(); const t = document.getElementById('tablaMapeo');
       const d = mapeoDatos();
-      const filas = id => { const h = document.getElementById(id); let n = h.nextElementSibling; while(n && n.tagName !== 'TABLE') n = n.nextElementSibling;
+      const filas = id => { const h = document.getElementById(id); let n = h.nextElementSibling; while(n && !n.matches('.tabla-marco')) n = n.nextElementSibling;
         return n ? [...n.querySelectorAll('tbody tr')].filter(r => r.children.length === 4).length : -1; };
-      return {abierto: document.getElementById('modalMapeo').classList.contains('abierto'),
-              titulos: [...t.querySelectorAll('h4')].map(h => h.textContent),
+      return {abierto: document.getElementById('modalMapeo').open,
+              titulos: [...t.querySelectorAll('h3')].map(h => h.textContent),
               version: (t.querySelector('.mapeo-version')||{}).textContent || '',
               nLlena: d.llena.length, nOcu: d.ocultos.length, nVis: d.visibles.length,
               fLlena: filas('mapeoLlena'), fOcu: filas('mapeoOcultos'), fVis: filas('mapeoVisibles'),
@@ -78,9 +78,9 @@ with sync_playwright() as pw:
     afirma('¿El predio se identifica por manzana y lote?' in m['texto'], 'y sí los más recientes (manzana y lote)')
 
     # ---- de verdad no se ven ----
-    pg.evaluate("() => { document.getElementById('modalMapeo').classList.remove('abierto'); estado={}; guarda('materia','rsu'); guarda('tiene_direccion','si'); guarda('alcaldia_dir','Coyoacán'); guarda('colonia','Del Carmen'); guarda('colonia_cve','03-021'); irA(2); ponMarcador(19.35,-99.162); }")
+    pg.evaluate("() => { document.getElementById('modalMapeo').close(); estado={}; guarda('materia','rsu'); guarda('tiene_direccion','si'); guarda('alcaldia_dir','Coyoacán'); guarda('colonia','Del Carmen'); guarda('colonia_cve','03-021'); irA(2); ponMarcador(19.35,-99.162); }")
     pg.wait_for_timeout(300)
-    vis = pg.evaluate("() => { irA(6); alternaDetalleRevision(); const t = document.body.innerText; return {cve: t.indexOf('03-021') >= 0}; }")
+    vis = pg.evaluate("() => { irA(6); const t = document.body.innerText; return {cve: t.indexOf('03-021') >= 0}; }")
     afirma(not vis['cve'], 'lo que el mapeo dice que no se ve, no se ve en la revisión')
 
     afirma(err == [], 'sin errores propios en consola: %s' % err[:2])

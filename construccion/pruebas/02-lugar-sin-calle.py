@@ -44,7 +44,7 @@ with sync_playwright() as pw:
       guarda('referencias','Se entra por la puerta 3, a 200 m del estacionamiento.');
       guarda('punto_confirmado','si');
       const pasa = valida(2);
-      const faltan = [...document.querySelectorAll('.campo.invalido label, .campo.invalido .etq')].map(e=>e.textContent.trim());
+      const faltan = [...document.querySelectorAll('[id^="c_"]:has([aria-invalid="true"]) > .etiqueta, #c_privacidad:has([aria-invalid="true"]) .casilla-texto')].map(e=>e.textContent.trim());
       return {pasa, faltan};
     }""")
     afirma(res['pasa'] is True, 'UNA DENUNCIA EN EL BOSQUE DE TLALPAN YA PUEDE PRESENTARSE (faltan: %s)' % res['faltan'])

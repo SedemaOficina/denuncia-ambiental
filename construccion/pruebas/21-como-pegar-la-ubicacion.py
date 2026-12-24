@@ -97,10 +97,10 @@ with sync_playwright() as pw:
 
     # ---- guía visual (DEC-125) ----
     gv = pg.evaluate("""() => { const d = document.querySelector('.como-ubicar'); d.open = true;
-      const tabs = [...d.querySelectorAll('.guia-tabs .btn-sn')].map(b => b.textContent);
+      const tabs = [...d.querySelectorAll('.guia-tab')].map(b => b.textContent);
       const vis = () => [...d.querySelectorAll('.guia-panel')].filter(p => !p.hidden).map(p => p.dataset.guia);
       const antes = vis(); const mapa = document.getElementById('mapa'); if(mapa) mapa.dataset.testigo = 'mismo';
-      d.querySelectorAll('.guia-tabs .btn-sn')[2].click(); const despues = vis();
+      d.querySelectorAll('.guia-tab')[2].click(); const despues = vis();
       const svgs = [...d.querySelectorAll('.guia-panel svg')];
       return {tabs, antes, despues, mismoMapa: !mapa || document.getElementById('mapa').dataset.testigo === 'mismo',
               nsvg: svgs.length, sinAria: svgs.filter(s => !s.getAttribute('aria-label')).length,

@@ -58,7 +58,7 @@ try:
            'los pasos se llaman «Qué se denuncia» y «Quien denuncia», y el 5 «Datos de quien denuncia»')
 
     # ---- 2. Aviso de privacidad ----
-    priv = pg.evaluate("() => ({aviso: !!document.querySelector('#app .priv-plegable'), casilla: document.querySelector('label[for=chkPriv]').innerText})")
+    priv = pg.evaluate("() => ({aviso: !!document.querySelector('#app #privPaso'), casilla: document.querySelector('label[for=chkPriv]').innerText})")
     afirma(not priv['aviso'] and priv['casilla'].startswith('Se informó a la persona del aviso de privacidad y aceptó')
            and 'bajo protesta de decir verdad' in priv['casilla'], 'sin el texto del aviso: quien captura marca que se le informó y aceptó, y la protesta: %s' % priv['casilla'][:70])
 
@@ -92,7 +92,7 @@ try:
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     pasos = pg.evaluate(LEE_PASOS, ['urbano', False])
     afirma('Tus datos' in pasos['5'] and 'Revisar mi denuncia' in pasos['5'] and 'He leído el aviso de privacidad' in pasos['5']
-           and pg.evaluate("() => !!document.querySelector('#app .priv-plegable') || (irA(5), !!document.querySelector('#app .priv-plegable'))")
+           and pg.evaluate("() => !!document.querySelector('#app #privPaso') || (irA(5), !!document.querySelector('#app #privPaso'))")
            and '¿Qué quieres denunciar?' in pasos['1'] and pg.evaluate("() => etapas()[4]") == 'Tus datos',
            'en línea el formulario le sigue hablando a quien denuncia, con su aviso de privacidad')
     afirma(err == [], 'sin errores propios en consola: %s' % err[:2])

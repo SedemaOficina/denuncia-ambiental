@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         {lat: '19.355000', lon: '-99.070000', display_name: 'Ermita Iztapalapa 1200, Constitución de 1917'},
         {lat: '19.357000', lon: '-99.060000', display_name: 'Ermita Iztapalapa 1200, Santa Martha'}];
       ubicaPorDireccion(false); return new Promise(ok => setTimeout(() => {
-        const b = [...document.querySelectorAll('#resBusqueda button[role=option]')]; const n = b.length;
+        const b = [...document.querySelectorAll('#resBusqueda .res-opcion')]; const n = b.length;
         if (b[1]) b[1].click(); ok({n, lat: val('lat')}); }, 400)); }""" % DIR)
     afirma(varios['n'] == 2 and varios['lat'].startswith('19.357'), 'con varios, da a elegir y el elegido coloca el punto: %s' % varios)
     nada = pg.evaluate("""() => { %s window.RESPUESTA_DIRECCIONES = [];
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     afirma('No se encontró esa dirección' in nada['txt'] and not nada['lat'], 'sin resultados lo dice y no inventa un punto: %r' % nada['txt'][:60])
 
     # ---- 5. Es la versión de prueba ----
-    p = pg.evaluate("""() => ({franja: (document.querySelector('.franja-prueba') || {}).innerText || '',
+    p = pg.evaluate("""() => ({franja: (document.querySelector('.entorno-pruebas') || {}).innerText || '',
       robots: (document.querySelector('meta[name=robots]') || {}).content || ''})""")
     afirma('Versión de prueba' in p['franja'] and 'noindex' in p['robots'], 'lleva la franja de versión de prueba y no se indexa')
 

@@ -2,7 +2,7 @@
 """Prepara la version de prueba que se publica en GitHub Pages (DEC-127).
 
 GitHub Pages sirve la carpeta docs/ de la rama main. Este guion copia ahi el
-prototipo con tres cambios, y se detiene si algo no cuadra:
+prototipo con cuatro cambios, y se detiene si algo no cuadra:
 
 1. Quita la carga de configuracion-local.js. Ese archivo no viaja al
    repositorio (lleva la clave del mapa base); en Pages daria un error en
@@ -13,6 +13,8 @@ prototipo con tres cambios, y se detiene si algo no cuadra:
    oficial.
 3. Anuncia arriba de todo que es una version de prueba y que no envia
    denuncias: quien llegue por el enlace no puede confundirla con el tramite.
+4. Cierra la politica de seguridad: solo corren los guiones que trae la pagina,
+   reconocidos por su huella (sello_csp.py).
 
 Ademas publica la maqueta del modulo de administracion en docs/administracion/
 (DEC-250), con su liga al modo captura apuntando al formulario publicado.
@@ -23,6 +25,8 @@ https://sedemaoficina.github.io/denuncia-ambiental/ y
 https://sedemaoficina.github.io/denuncia-ambiental/administracion/
 """
 import os, re, sys, pathlib
+
+from sello_csp import endurece
 
 RAIZ   = pathlib.Path(os.path.abspath(__file__)).parent.parent
 ORIGEN = RAIZ / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html'
@@ -41,15 +45,10 @@ s = s.replace('<meta charset="UTF-8">',
               '<meta charset="UTF-8">\n<meta name="robots" content="noindex, nofollow">', 1)
 
 # 3. Aviso de version de prueba
-# Franja gris con rayas diagonales, texto blanco y una sola linea: se lee
-# como marca de entorno de prueba, no como un aviso mas del formulario
-# (DEC-137). Sus colores viven aqui y no en la paleta del prototipo, porque
-# solo existe en la version publicada.
-AVISO = ('<style>.franja-prueba{background:repeating-linear-gradient(135deg,#4A4F55 0 14px,#565B61 14px 28px);'
-         'color:#FFFFFF;font-size:15px;line-height:1.4;padding:11px 20px}'
-         '.franja-prueba p{max-width:980px;margin:0 auto}</style>'
-         '<div class="franja-prueba" role="note"><p>Versión de prueba con datos ficticios. '
-         'No envía denuncias ni guarda datos en la Secretaría.</p></div>\n')
+# Usa la franja de entorno de pruebas del estándar, a todo lo ancho: se lee como
+# marca de entorno y no como un aviso más del formulario (DEC-137).
+AVISO = ('<p class="entorno-pruebas" role="note">Versión de prueba con datos ficticios. '
+         'No envía denuncias ni guarda datos en la Secretaría.</p>\n')
 if s.count('<body>\n') != 1:
     sys.exit('ERROR: no se encontro <body> para poner el aviso de version de prueba.')
 s = s.replace('<body>\n', '<body>\n' + AVISO, 1)
@@ -61,12 +60,15 @@ for prohibido in ('api_key', 'apikey', 'CFG_LOCAL = {', 'configuracion-local.js"
     if prohibido in s:
         sys.exit('ERROR: la version publica contiene «%s»; no se escribe nada.' % prohibido)
 
+# 4. La política de seguridad admite solo los guiones de esta página
+s = endurece(s)
+
 DOCS.mkdir(exist_ok=True)
 (DOCS / 'index.html').write_text(s, encoding='utf-8', newline='\n')
 (DOCS / '.nojekyll').write_text('', encoding='utf-8')
 print('docs/index.html: %.1f KB (prototipo %+d bytes)' % (len(s.encode('utf-8'))/1024, len(s) - n0))
 
-# 4. La maqueta del modulo de administracion, en /administracion/ (DEC-250).
+# 5. La maqueta del modulo de administracion, en /administracion/ (DEC-250).
 # Ya trae su franja de maqueta con datos ficticios y pide no indexarse; lo
 # unico que cambia es su liga al modo captura, que en Pages lleva al
 # formulario publicado y no al prototipo, que no se publica.

@@ -106,7 +106,7 @@ with sync_playwright() as pw:
       Object.values(OBLIG).forEach(d => { if (d.cond) lee(d.cond.toString(), new Set()).forEach(k => { if (!calculado(k)) gobiernan.add(k); }); });
       const cubiertos = new Set(BIFURCACIONES.flatMap(b => b.campos || []));
       abreVariantes(); const tabla = document.getElementById('tablaVariantes').innerText;
-      document.getElementById('modalVariantes').classList.remove('abierto');
+      document.getElementById('modalVariantes').close();
       return {faltan: [...gobiernan].filter(k => !cubiertos.has(k)), gobiernan: gobiernan.size,
               ajenos: [...cubiertos].filter(k => !(k in OBLIG)), sinCampos: BIFURCACIONES.filter(b => !Array.isArray(b.campos)).map(b => b.pregunta),
               tabla, materias: MATERIAS.length, deriva: DERIVA.length, giros: TIPOS_ESTAB.length - 1}; }""")

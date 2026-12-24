@@ -65,15 +65,15 @@ with sync_playwright() as pw:
         if(!c) return 'ausente';
         const t = c.innerText;
         if(t.toLowerCase().includes('opcional')) return 'DICE OPCIONAL';
-        return c.querySelector('.req') ? 'obligatorio' : 'opcional';
+        return c.querySelector('.marca-oblig') ? 'obligatorio' : 'opcional';
       });
       cfg.validar = prev; render();
       return r;
     }""")
-    # Desde DEC-191 lo opcional también se dice: los accesorios llevan «(opcional)».
+    # Desde DEC-275 solo lo obligatorio lleva marca (modifica DEC-191).
     # Desde DEC-202 «¿Cómo se reconoce el sitio?» es obligatorio también con dirección.
-    afirma(marcas == ['obligatorio','DICE OPCIONAL','obligatorio'],
-           'la calle y cómo se reconoce el sitio llevan asterisco; entre calles dice «(opcional)»: %s' % marcas)
+    afirma(marcas == ['obligatorio','opcional','obligatorio'],
+           'la calle y cómo se reconoce el sitio llevan asterisco; entre calles, sin marca (DEC-275): %s' % marcas)
 
     # --- 3. Lo capturado se conserva al volver al paso ---
     pg.fill('#f_referencias', 'Frente a la escuela primaria')
@@ -91,7 +91,7 @@ with sync_playwright() as pw:
     # La deteccion de ubicacion del dispositivo se retiro por completo: el
     # formulario no debe pedir ese permiso ni tocar esa API. En su lugar, la
     # persona pega lo que ya tiene, y el enlace se LEE aqui, sin salir a la red.
-    afirma(pg.locator('button.enlace', has_text='donde estoy ahora').count() == 0,
+    afirma(pg.locator('button.btn-enlace', has_text='donde estoy ahora').count() == 0,
            'no queda el boton que pedia la ubicacion del dispositivo')
     afirma(pg.evaluate("() => typeof estoyEnElLugar") == 'undefined',
            'la funcion de geolocalizacion se elimino')
@@ -136,8 +136,8 @@ with sync_playwright() as pw:
       guarda('tiene_direccion','si');
       ponMarcador(19.2938, -99.1930);
       irA(6);
-      const dts = [...document.querySelectorAll('.resumen dt')].map(e => e.textContent.replace('Editar','').trim());
-      const dds = [...document.querySelectorAll('.resumen dd')].map(e => e.textContent.trim());
+      const dts = [...document.querySelectorAll('#app .rev-bloque dt')].map(e => e.textContent.replace('Editar','').trim());
+      const dds = [...document.querySelectorAll('#app .rev-bloque dd')].map(e => e.textContent.trim());
       const o = {}; dts.forEach((k,i) => o[k] = dds[i]);
       irA(2);
       return {lugar: o['Lugar de los hechos'], alc: val('alcaldia'), atiende: o[Object.keys(o).find(k => k.indexOf('Alcaldía que atiende') === 0)] || '',
@@ -232,9 +232,9 @@ with sync_playwright() as pw:
       guarda('materia','tala'); guarda('tiene_direccion','si'); irA(2);
       const conBlur = ['calle','num_ext','colonia','cp'].filter(k => {
         const e = document.getElementById('f_' + k);
-        return e && (e.getAttribute('onblur') || '').indexOf('buscaDireccionSola') >= 0;
+        return e && (e.getAttribute('data-salida') || '').indexOf('buscaDireccionSola') >= 0;
       });
-      const cpTambien = (document.getElementById('f_cp').getAttribute('onblur') || '');
+      const cpTambien = (document.getElementById('f_cp').getAttribute('data-salida') || '');
       const boton = [...document.querySelectorAll('#app button')]
         .some(b => /Buscar la direcci/i.test(b.textContent));
       return {conBlur, boton,

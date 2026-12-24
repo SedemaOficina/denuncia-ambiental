@@ -42,7 +42,7 @@ with sync_playwright() as pw:
             afirma(r['ext'], '%s · %d px: las ligas externas abren en otra pestaña' % (did, ancho))
             afirma(r['ancho'], '%s · %d px: nada desborda a lo ancho' % (did, ancho))
         sinpend = pg.evaluate("""() => DERIVA.filter(d => d.inst.some(i => i.ref)).every(d => { estado = {}; guarda('deriva', d.id); irA(1);
-              const red = document.querySelector('.redir'); return [...red.querySelectorAll('.inst')].every(x => !/PROFEPA|PAOT|INVEA/.test(x.querySelector('.nom').textContent) || !x.querySelector('.pendiente')); })""")
+              const red = document.querySelector('.redir'); return [...red.querySelectorAll('.inst')].every(x => !/PROFEPA|PAOT|INVEA/.test(x.querySelector('.inst-nombre').textContent) || !x.querySelector('.pendiente')); })""")
         afirma(sinpend, '%d px: PROFEPA, PAOT e INVEA ya no llevan «Teléfono y liga por confirmar»' % ancho)
         afirma(not err, '%d px: sin errores en consola %s' % (ancho, err[:2]))
         pg.close()

@@ -41,11 +41,11 @@ with sync_playwright() as pw:
     afirma(ac['boton'], 'la pantalla final ofrece «Descargar acuse (PDF)»')
     afirma('no te llegarán por correo' in ac['texto'], 'y dice que el número de registro y el acuse no llegan por correo')
     afirma('Consulta del estado: por desarrollar' in ac['texto'], 'la consulta del estado se marca como pendiente: todavía no existe (DEC-164)')
-    fx = pg.evaluate("""() => { const f = document.querySelector('.datos-acuse'), d = document.querySelector('.acuse-pdf .btn');
+    fx = pg.evaluate("""() => { const f = document.querySelector('.acuse-datos'), d = document.querySelector('.acuse-acciones .btn');
       const cf = getComputedStyle(f), cd = getComputedStyle(d);
-      return {etq: [...f.querySelectorAll('.dato-etq')].map(e => e.innerText.trim().toLowerCase()),
+      return {etq: [...f.querySelectorAll('.acuse-etq')].map(e => e.innerText.trim().toLowerCase()),
               fondoFicha: cf.backgroundColor, fondoBoton: cd.backgroundColor,
-              copiar: [...f.querySelectorAll('.btn-copiar')].map(b => getComputedStyle(b).backgroundColor)}; }""")
+              copiar: [...f.querySelectorAll('.btn-enlace')].map(b => getComputedStyle(b).backgroundColor)}; }""")
     afirma(fx['etq'] == ['número de registro', 'clave de consulta'], 'número de registro y clave van rotulados en una ficha (DEC-191): %s' % fx['etq'])
     afirma(fx['fondoFicha'] != fx['fondoBoton'] and all(c == 'rgba(0, 0, 0, 0)' for c in fx['copiar']),
            'la ficha no se parece al botón de descarga y «Copiar» es un enlace (DEC-162)')

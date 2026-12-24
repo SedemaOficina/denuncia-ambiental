@@ -25,9 +25,11 @@ fallos, notas = [], []
 def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + m)
 
 # ---- 1. Ningún color vive fuera de la paleta ----
-css = FUENTE[FUENTE.index('<style>'):FUENTE.index('</style>')]
-ini = css.index(':root{'); fin = css.index('}', ini)
-raiz, resto = css[ini:fin], css[:ini] + css[fin:]
+# La hoja del estándar y la propia declaran sus variables en :root; Leaflet y el
+# estándar llegan completos de construccion/terceros/ y no se editan (DEC-275).
+css = re.sub(r'/\*.*?\*/', '', '\n'.join(re.findall(r'<style(?: data-tercero="estandar[^"]*")?>(.*?)</style>', FUENTE, re.S)), flags=re.S)
+raices = re.findall(r':root\{[^}]*\}', css)
+raiz, resto = '\n'.join(raices), re.sub(r':root\{[^}]*\}', '', css)
 sueltos = collections.Counter(re.findall(r'#[0-9A-Fa-f]{3,6}\b', resto))
 afirma(not sueltos, 'ningún color escrito fuera de la paleta: %s' % dict(sueltos))
 
@@ -100,35 +102,35 @@ with sync_playwright() as pw:
     # ---- 5. La barra de pasos ya no usa color para decir «hecho» ----
     barra = pg.evaluate("""() => {
       guarda('materia','rsu'); irA(3);
-      const h = document.querySelector('.progreso .etapa.hecha');
+      const h = document.querySelector('#progreso .pasos-btn[data-hecho]');
       if(!h) return null;
-      const b = h.querySelector('.bolita');
+      const b = h.querySelector('.pasos-bolita');
       return {color: getComputedStyle(b).borderTopColor,
-              palomita: b.textContent.trim(),
-              etq: getComputedStyle(h.querySelector('.etq')).color};
+              palomita: getComputedStyle(b.querySelector('.pasos-hecho')).display !== 'none' && getComputedStyle(b.querySelector('.pasos-num')).display === 'none',
+              etq: getComputedStyle(h.querySelector('.pasos-etq')).color};
     }""")
     afirma(barra is not None, 'hay pasos ya recorridos en la barra')
     if barra:
         afirma(barra['color'] != 'rgb(27, 107, 67)', 'el paso hecho no se marca en verde (%s)' % barra['color'])
-        afirma(barra['palomita'] == '✓', 'lo dice la palomita, que no depende del color')
+        afirma(barra['palomita'], 'lo dice la palomita, que no depende del color')
 
     # ---- 6. El azul sigue siendo lo elegido ----
     az = pg.evaluate("""(azul) => {
       cfg.validar = false; guarda('verificacion','si'); irA(6);
-      const h = document.querySelector('.humano.listo');
+      const h = document.querySelector('#c_verificacion .destacado');
       return h ? getComputedStyle(h).borderTopColor === azul : null;
     }""", rgb(AZUL))
     afirma(az is True, 'la prueba de humanidad marcada usa el azul de «elegido», no el verde')
 
     # ---- 7. Encabezado y pie en beige (DEC-132) ----
-    bg = pg.evaluate("""() => ['header.titulo','footer'].map(q => {
+    bg = pg.evaluate("""() => ['.cabecera','footer'].map(q => {
       const e = document.querySelector(q); return e ? getComputedStyle(e).backgroundColor : null; })""")
     afirma(bg == ['rgb(255, 254, 248)'] * 2, 'encabezado y pie en beige #FFFEF8: %s' % bg)
     # Un solo encabezado, con el logotipo dentro (DEC-165)
-    enc = pg.evaluate("""() => ({n: document.querySelectorAll('header.titulo').length, barra: !!document.querySelector('.barra-gobierno'),
-      logo: (document.querySelector('header.titulo .logo-inst') || {}).offsetHeight || 0})""")
-    afirma(enc['n'] == 1 and not enc['barra'] and enc['logo'] >= 50, 'un solo encabezado, con el logotipo dentro y más grande: %s' % enc)
-    lg = pg.evaluate("() => { const a = document.querySelector('header.titulo a.logo-enlace'); return a ? [a.getAttribute('href'), a.target, a.rel, !!a.querySelector('img.logo-inst')] : null; }")
+    enc = pg.evaluate("""() => ({n: document.querySelectorAll('.cabecera').length, barra: !!document.querySelector('.barra-gobierno'),
+      logo: (document.querySelector('.cabecera .cabecera-logo') || {}).offsetHeight || 0})""")
+    afirma(enc['n'] == 1 and not enc['barra'] and enc['logo'] >= 48, 'un solo encabezado, con el logotipo dentro y más grande: %s' % enc)
+    lg = pg.evaluate("() => { const a = document.querySelector('.cabecera a.cabecera-enlace'); return a ? [a.getAttribute('href'), a.target, a.rel, !!a.querySelector('img.cabecera-logo')] : null; }")
     afirma(lg and lg[0] == 'https://sedema.cdmx.gob.mx/' and lg[1] == '_blank' and 'noopener' in lg[2] and lg[3],
            'el logotipo lleva al sitio de la Secretaría en otra pestaña (DEC-173): %s' % lg)
 

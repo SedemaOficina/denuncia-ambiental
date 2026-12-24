@@ -148,10 +148,10 @@ with sync_playwright() as pw:
     }"""); pg.wait_for_timeout(400)
     perdidos = pg.evaluate("""() => {
       irA(6);
-      const bots = [...document.querySelectorAll('#app button.editar')];
+      const bots = [...document.querySelectorAll('#app .rev-titulo button')];
       const malos = [];
       bots.forEach((b, i) => {
-        const m = /vaACampo\\((\\d+),'([a-z_0-9]+)'\\)/.exec(b.getAttribute('onclick') || '');
+        const m = /vaACampo\\|(\\d+)\\|([a-z_0-9]+)/.exec(b.getAttribute('data-clic') || '');
         if(!m) return;
         const destino = +m[1], clave = m[2];
         irA(destino);
@@ -161,7 +161,7 @@ with sync_playwright() as pw:
       });
       return {n: bots.length, malos};
     }"""); pg.wait_for_timeout(400)
-    afirma(perdidos['malos'] == [],
+    afirma(perdidos['n'] >= 5 and perdidos['malos'] == [],
            'los %d botones «Editar» llevan a un campo que existe: %s' % (perdidos['n'], perdidos['malos']))
 
     # ---- 6. Cada clave del catálogo se rinde en alguna pantalla ----
@@ -320,12 +320,12 @@ with sync_playwright() as pw:
     dev = dict(pw.devices['iPhone 13']); dev.pop('default_browser_type', None)
     cm = nav.new_context(**dev); pm = cm.new_page(); pm.goto(TMP.as_uri()); pm.wait_for_timeout(600)
     mv = pm.evaluate("""() => { estado = {}; cfg.validar = false; guarda('materia','vehiculo'); irA(3);
-      const pos = () => [...document.querySelectorAll('#c_es_estab .btn-sn')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; });
+      const pos = () => [...document.querySelectorAll('#c_es_estab input[type=radio]')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; });
       const antes = pos(); if(!antes.length) return null;
       guarda('es_estab','no'); render();
       const despues = pos();
       guarda('es_estab',''); render();
-      return {antes, despues, otra: pos(), coarse: matchMedia('(pointer: coarse)').matches, sinBotonesDeTres: !document.querySelector('#c_veh_servicio .btn-sn') && !!document.querySelector('#c_veh_servicio select')}; }""")
+      return {antes, despues, otra: pos(), coarse: matchMedia('(pointer: coarse)').matches, sinBotonesDeTres: !document.querySelector('#c_veh_servicio input[type=radio]') && !!document.querySelector('#c_veh_servicio select')}; }""")
     afirma(mv and mv['coarse'] and mv['antes'] == mv['despues'] == mv['otra'] and mv['sinBotonesDeTres'],
            'en pantalla táctil, elegir sí o no no mueve los botones; las de más respuestas son listas: %s' % mv)
     fe = pm.evaluate("""() => { guarda('temporalidad','recurrente'); guarda('conoce_fecha','si'); render(); const i = document.querySelector('#app input[type=date]');

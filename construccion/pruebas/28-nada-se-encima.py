@@ -75,13 +75,13 @@ RECORRIDO = """async () => {
       if (el.closest('#panel') || el.closest('#revision')) continue;
       out.push([e, p, 'tapado', nombre(c) + ' por ' + nombre(el)]);
     }
-    for (const c of document.querySelectorAll('#app .btn, #app .opcion, #app .pendiente, #app .medio-etq, #app h2, #app h3')) {
+    for (const c of document.querySelectorAll('#app .btn, #app .opcion-fila, #app .pendiente, #app .medio-etq, #app h2, #app h3')) {
       if (c.offsetParent && !plegado(c) && c.scrollWidth > c.clientWidth + 2) out.push([e, p, 'texto cortado', nombre(c) + ' «' + c.innerText.slice(0, 30) + '»']);
     }
     if (p === 2 && e === 'urbano') {
       const f = document.getElementById('f_colonia');
       f.scrollIntoView({block: 'center'}); f.focus(); f.click(); await espera(250);
-      const ops = [...document.querySelectorAll('.combo-lista li')].filter(x => x.offsetParent);
+      const ops = [...document.querySelectorAll('.combo-opcion')].filter(x => x.offsetParent);
       let tap = 0; for (const o of ops.slice(0, 8)) { const r = o.getBoundingClientRect(); if (r.bottom > innerHeight) continue;
         const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(el === o || o.contains(el))) tap++; }
       if (!ops.length) out.push([e, p, 'lista de colonias', 'no se abrió']);
@@ -120,8 +120,8 @@ with sync_playwright() as pw:
 fuente = (RAIZ.parent / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html')
 if fuente.exists():
     t = fuente.read_text(encoding='utf-8')
-    i = t.find('.mapa-lienzo{height:330px')
-    afirma(i > 0 and 'isolation:isolate' in t[i:i+400] and 'z-index:0' in t[i:i+400],
+    i = t.find('.mapa{\n')
+    afirma(i > 0 and 'isolation:isolate' in t[i:i+400] and 'z-index:var(--z-base)' in t[i:i+400],
            'la versión con mapa de calles declara el mapa en su propia capa')
 
 print('\n'.join(notas)); print()

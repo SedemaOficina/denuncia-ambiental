@@ -1,17 +1,12 @@
 # -*- coding: utf-8 -*-
-"""La revisión final, plegada por bloques (M-10).
+"""La revisión final, abierta y por bloques (DEC-275; antes plegada, M-10).
 
-   Eran tres pantallas repitiendo todo lo capturado. Desde que el recorrido se
-   acortó un 17 %, era la pantalla más larga del formulario, justo donde la
-   persona ya quiere terminar. Ahora cada bloque muestra una línea con lo que
-   importa y guarda el detalle a un clic.
-
-   Lo que esta batería exige, y que es donde plegar puede salir mal:
-   1. Que la línea visible diga algo: un bloque cuyo resumen esté vacío obliga
-      a abrirlo, y entonces plegar no ahorró nada.
-   2. Que ningún renglón se vuelva mudo al esconderse (DEC-85 sigue vigente).
-   3. Que exista la salida para leerlo todo.
-   4. Que la pantalla haya bajado de alto de verdad, medido en teléfono."""
+   Hasta la Versión 39 cada bloque mostraba una línea y guardaba el detalle a un
+   clic. El estándar de formularios (FRM-05) pide lo contrario: que la persona
+   lea, antes de enviar, todo lo que va a declarar. Lo que esta batería exige:
+   1. Que nada quede escondido detrás de un clic.
+   2. Que cada bloque se nombre y un bloque sin datos no se pinte.
+   3. Que en teléfono siga siendo legible: sin desbordes y con alto acotado."""
 import os, pathlib, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent
@@ -54,82 +49,30 @@ with sync_playwright() as pw:
     pg.evaluate(PREPARA); pg.wait_for_timeout(500)
 
     b = pg.evaluate("""() => {
-      const ds = [...document.querySelectorAll('details.rev-bloque')];
+      const bs = [...document.querySelectorAll('#app .rev-bloque')];
       return {
-        n: ds.length,
-        abiertos: ds.filter(d => d.open).length,
-        titulos: ds.map(d => (d.querySelector('.rb-tit')||{}).textContent),
-        resumenes: ds.map(d => ((d.querySelector('.rb-res')||{}).textContent||'').trim()),
-        conDl: ds.filter(d => d.querySelector('dl')).length,
-        haySumario: ds.every(d => !!d.querySelector('summary'))
+        n: bs.length, plegables: document.querySelectorAll('#app details').length,
+        titulos: bs.map(x => x.querySelector('h3').textContent.trim()),
+        rotulados: bs.every(x => (document.getElementById(x.getAttribute('aria-labelledby')) || {}).textContent === x.querySelector('h3').textContent),
+        ocultos: [...document.querySelectorAll('#app .rev-bloque dt, #app .rev-bloque dd')].filter(e => !e.offsetHeight).map(e => e.textContent),
+        renglones: document.querySelectorAll('#app .rev-bloque dt').length, valores: document.querySelectorAll('#app .rev-bloque dd').length,
+        texto: document.getElementById('app').innerText,
+        desborde: document.documentElement.scrollWidth - innerWidth,
+        alto: Math.round(document.querySelector('.tarjeta').getBoundingClientRect().height)
       };
     }""")
     afirma(b['n'] == 5, 'la revisión se reparte en %d bloques' % b['n'])
-    afirma(b['abiertos'] == 0, 'y llegan todos plegados (%d abiertos)' % b['abiertos'])
-    afirma(b['haySumario'], 'cada bloque es un <details> con su <summary>: teclado y lectores de pantalla sin JS propio')
-    afirma(all(t and t.strip() for t in b['titulos']), 'cada bloque se nombra: %s' % b['titulos'])
-    vacios = [b['titulos'][i] for i,x in enumerate(b['resumenes']) if not x or x == 'Sin dato']
-    afirma(vacios == [], 'ningún bloque obliga a abrirlo para saber qué trae: %s' % vacios)
-    afirma(b['conDl'] == 5, 'los cinco conservan su detalle dentro')
+    afirma(b['plegables'] == 0 and b['ocultos'] == [], 'todo está a la vista: nada plegado ni oculto (%s)' % b['ocultos'][:3])
+    afirma(all(b['titulos']) and b['rotulados'], 'cada bloque se nombra, también para lector de pantalla: %s' % b['titulos'])
+    afirma(b['renglones'] >= 19 and b['renglones'] == b['valores'], 'con sus %d renglones, cada uno con su valor' % b['renglones'])
+    afirma(all(x in b['texto'] for x in ('Churubusco', 'banqueta', 'Ana', 'Chimalistac', 'Miguel Angel')),
+           'se leen sin tocar nada la dirección, el relato completo, quién denuncia y dónde se le notifica')
+    afirma(b['desborde'] <= 0, 'en 390 px nada se sale a lo ancho (%d)' % b['desborde'])
+    afirma(b['alto'] <= 3800, 'y cabe en %.1f pantallas de 760 px (%d px)' % (b['alto']/760.0, b['alto']))
+    afirma('usa el botón «Editar» de su bloque' in b['texto'], 'la entrada dice cómo corregir')
 
-    # El resumen visible lleva el dato que importa, no una etiqueta generica.
-    res = ' | '.join(b['resumenes'])
-    afirma('Churubusco' in res, 'el bloque del lugar enseña la dirección sin abrirlo')
-    afirma('escombro' in res, 'el bloque de hechos enseña el relato sin abrirlo')
-    afirma('Ana' in res, 'el bloque de identificación enseña quién denuncia sin abrirlo')
-
-    # DEC-85 sigue en pie: plegar no vuelve mudo a ningun renglon.
-    r = pg.evaluate("""() => {
-      const dts = [...document.querySelectorAll('.resumen dt')];
-      return {total: dts.length,
-              mudos: dts.filter(d => !d.querySelector('button.editar') && !d.querySelector('.derivado')).map(d => d.textContent.trim()),
-              conBoton: dts.filter(d => d.querySelector('button.editar')).length};
-    }""")
-    # 19 renglones y 16 botones desde DEC-191: sale el renglón de permisos.
-    afirma(r['total'] >= 19, 'el detalle sigue resumiendo %d renglones: no se perdió nada' % r['total'])
-    afirma(r['mudos'] == [], 'y ninguno se quedó sin decir cómo se corrige: %s' % r['mudos'])
-    # 17 desde DEC-188: sale el renglón de la razón social, que ya no se pide.
-    afirma(r['conBoton'] >= 16, 'con %d botones de corregir dentro de los bloques' % r['conBoton'])
-
-    # La salida para leerlo todo.
-    t0 = pg.evaluate("() => (document.getElementById('btnRevTodo')||{}).textContent")
-    afirma(t0 and 'Ver todo' in t0, 'hay una salida para leerlo entero: «%s»' % t0)
-    pg.evaluate("() => alternaDetalleRevision()"); pg.wait_for_timeout(250)
-    ab = pg.evaluate("() => [...document.querySelectorAll('details.rev-bloque')].filter(d=>d.open).length")
-    t1 = pg.evaluate("() => (document.getElementById('btnRevTodo')||{}).textContent")
-    afirma(ab == 5, 'que abre los cinco de una vez (%d abiertos)' % ab)
-    afirma(t1 and 'Ocultar' in t1, 'y el botón dice entonces lo contrario: «%s»' % t1)
-    pg.evaluate("() => alternaDetalleRevision()"); pg.wait_for_timeout(250)
-    ce = pg.evaluate("() => [...document.querySelectorAll('details.rev-bloque')].filter(d=>d.open).length")
-    afirma(ce == 0, 'y vuelve a cerrarlos')
-
-    # Corregir desde un bloque cerrado sigue aterrizando en el campo.
-    pg.evaluate(PREPARA); pg.wait_for_timeout(350)
-    ok = pg.evaluate("""() => {
-      const dt = [...document.querySelectorAll('.resumen dt')].find(x => x.textContent.indexOf('Hechos denunciados') === 0);
-      if(!dt) return false;
-      const b = dt.querySelector('button.editar');
-      if(!b) return false;
-      b.click(); return true;
-    }""")
-    afirma(ok is True, 'desde un bloque cerrado se puede corregir un renglón')
-    pg.wait_for_timeout(450)
-    foco = pg.evaluate("""() => {
-      const e = document.getElementById('f_hechos');
-      return {paso: paso, existe: !!e, enfocado: !!e && document.activeElement === e};
-    }""")
-    afirma(foco['paso'] == 3 and foco['existe'] and foco['enfocado'],
-           'y el cursor queda en el campo, no al principio de la pantalla')
-
-    # Cuanto bajo la pantalla, en telefono.
-    pg.evaluate(PREPARA); pg.wait_for_timeout(400)
-    alto = pg.evaluate("() => Math.round(document.querySelector('.tarjeta').getBoundingClientRect().height)")
-    pg.evaluate("() => alternaDetalleRevision()"); pg.wait_for_timeout(300)
-    altoAbierto = pg.evaluate("() => Math.round(document.querySelector('.tarjeta').getBoundingClientRect().height)")
-    afirma(alto < altoAbierto * 0.55,
-           'plegada mide %d px contra %d px desplegada: %.0f %% menos, de %.1f a %.1f pantallas de teléfono'
-           % (alto, altoAbierto, (1-alto/altoAbierto)*100, altoAbierto/760.0, alto/760.0))
-    afirma(alto <= 1600, 'y cabe en %.1f pantallas de 760 px (%d px)' % (alto/760.0, alto))
+    # Un bloque sin datos no se pinta: «Cómo llegó» solo existe en la captura.
+    afirma(not any('llegó' in t for t in b['titulos']), 'un bloque que no aplica en esta ruta no se pinta')
 
     afirma(err == [], 'sin errores propios en consola: %s' % err[:2])
     pg.close(); nav.close()

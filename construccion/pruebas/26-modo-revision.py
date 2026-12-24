@@ -78,7 +78,7 @@ with sync_playwright() as pw:
       REVISION.obs = []; REVISION.nombre = ''; REVISION.endpoint = ''; pintaRevision(); }""")
     afirma(pg.is_visible('#revision .rev-toggle'), 'con ?revision= aparece el botón «Observar»')
     afirma(pg.evaluate("() => REVISION.palabra") == 'k7pmq4xz2abc', 'la palabra de la liga se toma tal cual')
-    caja = pg.evaluate("() => { const b = document.querySelector('#revision .rev-toggle').getBoundingClientRect(); const p = document.querySelector('#panel .toggle').getBoundingClientRect(); return {b: [b.left, b.right], p: [p.left, p.right]}; }")
+    caja = pg.evaluate("() => { const b = document.querySelector('#revision .rev-toggle').getBoundingClientRect(); const p = document.querySelector('#panel .panel-boton').getBoundingClientRect(); return {b: [b.left, b.right], p: [p.left, p.right]}; }")
     afirma(caja['b'][1] < caja['p'][0], 'no se encima con el botón del panel de validación')
     pg.click('#revision .rev-toggle'); pg.wait_for_timeout(150)
     afirma(pg.is_visible('#revNombre') and not pg.is_visible('#revObs'), 'antes de observar pide el nombre')
@@ -219,14 +219,14 @@ with sync_playwright() as pw:
     afirma(ph.evaluate("() => REVISION.tipo") == 'Duda' and ph.evaluate("() => document.querySelector('.rev-tipos [aria-pressed=true]').textContent") == 'Duda',
            'elegir el tipo no rehace el panel')
     ph.tap('#revCuerpo .rev-min'); ph.wait_for_timeout(200)
-    afirma(not ph.is_visible('#revCuerpo') and ph.is_visible('#revision .rev-toggle') and ph.is_visible('#panel .toggle'),
+    afirma(not ph.is_visible('#revCuerpo') and ph.is_visible('#revision .rev-toggle') and ph.is_visible('#panel .panel-boton'),
            '«Minimizar» cierra la hoja y vuelven las dos píldoras')
     ph.tap('#revision .rev-toggle'); ph.wait_for_timeout(200)
     ph.tap('text=Señalar en pantalla'); ph.wait_for_timeout(200)
     a = ph.evaluate("() => { const r = document.getElementById('revAviso').getBoundingClientRect(); return {t: document.getElementById('revAviso').innerText, b: r.bottom, ih: innerHeight, l: r.left}; }")
     afirma(a['t'].startswith('Toca la parte') and a['b'] <= a['ih'] and a['b'] > a['ih'] - 120 and a['l'] >= 12,
            'al señalar, la indicación «Toca…» va abajo, a la mano: %s' % a)
-    afirma(not ph.is_visible('#revision .rev-toggle') and not ph.is_visible('#panel .toggle'), 'y las píldoras no estorban')
+    afirma(not ph.is_visible('#revision .rev-toggle') and not ph.is_visible('#panel .panel-boton'), 'y las píldoras no estorban')
     ph.tap('#revAviso button'); ph.wait_for_timeout(200)
     afirma(ph.is_visible('#revCuerpo') and not ph.is_visible('#revAviso'), '«Cancelar» vuelve a la hoja')
     cm.close()

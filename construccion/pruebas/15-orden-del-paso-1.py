@@ -129,11 +129,11 @@ with sync_playwright() as pw:
     oculto = pg.evaluate("() => !!document.getElementsByName('manzana')[0]")
     afirma(not oculto and pg.locator('#c_tiene_mz_lote').count() == 1,
            'sin responder la pregunta, manzana y lote no aparecen; la pregunta sí')
-    pg.evaluate("() => { document.querySelector('#c_tiene_mz_lote .btn-sn').click(); }"); pg.wait_for_timeout(300)
+    pg.evaluate("() => { document.querySelector('#c_tiene_mz_lote input[type=radio]').click(); }"); pg.wait_for_timeout(300)
     m = pg.evaluate("""() => {
       const ids = [...document.querySelectorAll('#c_lat, .campo')].map(c => (c.querySelector('input,select,textarea')||{}).name).filter(Boolean);
       const mz = document.getElementsByName('manzana')[0], lt = document.getElementsByName('lote')[0];
-      const req = c => !!(c && c.closest('.campo') && c.closest('.campo').querySelector('.req'));
+      const req = c => !!(c && c.closest('.campo') && c.closest('.campo').querySelector('.marca-oblig'));
       return {orden: ids, hayMz: !!mz, hayLt: !!lt, mzReq: req(mz), ltReq: req(lt)};
     }""")
     afirma(m['hayMz'] and m['hayLt'], 'con «Sí», aparecen manzana y lote')
@@ -149,7 +149,7 @@ with sync_playwright() as pw:
     afirma(g == ['118', '1'], 'lo capturado en manzana y lote se conserva: %s' % g)
 
     # Con «No», se retiran y lo escrito se suelta.
-    pg.evaluate("() => { document.querySelectorAll('#c_tiene_mz_lote .btn-sn')[1].click(); }"); pg.wait_for_timeout(300)
+    pg.evaluate("() => { document.querySelectorAll('#c_tiene_mz_lote input[type=radio]')[1].click(); }"); pg.wait_for_timeout(300)
     nn = pg.evaluate("() => ({hay: !!document.getElementsByName('manzana')[0], mz: val('manzana'), lt: val('lote'), mapa: !!document.getElementById('mapa')})")
     afirma(not nn['hay'] and nn['mz'] == '' and nn['lt'] == '', 'con «No», manzana y lote se retiran y no viajan al expediente')
     pg.evaluate("guarda('tiene_mz_lote','si'); guarda('manzana','118'); guarda('lote','1')")

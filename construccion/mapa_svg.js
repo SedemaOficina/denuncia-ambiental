@@ -76,9 +76,9 @@ function iniciaMapa(){
       '<g id="punto" class="svg-punto"></g>'+
     '</svg>'+
     '<div class="mapa-ctrl">'+
-      '<button type="button" onclick="zoom(0.7)" aria-label="Acercar">+</button>'+
-      '<button type="button" onclick="zoom(1.45)" aria-label="Alejar">&minus;</button>'+
-      '<button type="button" onclick="resetVista()" aria-label="Ver toda la Ciudad">Toda la Ciudad</button>'+
+      '<button type="button" data-clic="zoom|0.7" aria-label="Acercar">+</button>'+
+      '<button type="button" data-clic="zoom|1.45" aria-label="Alejar">&minus;</button>'+
+      '<button type="button" data-clic="resetVista" aria-label="Ver toda la Ciudad">Toda la Ciudad</button>'+
     '</div>';
 
   svgMapa = $('svgmapa');
@@ -163,6 +163,9 @@ function resetVista(){
   aplicaVista();
 }
 
+ACCIONES.zoom = directa(zoom);
+ACCIONES.resetVista = directa(resetVista);
+
 function dibujaPunto(){
   var g = svgMapa && svgMapa.querySelector('#punto'); if(!g) return;
   if(!val('lat')){ g.innerHTML = ''; return; }
@@ -196,7 +199,7 @@ function ponMarcador(lat,lon){
      de claves ya incompleta. */
   lat = (+lat).toFixed(6); lon = (+lon).toFixed(6);
   guarda('lat',lat); guarda('lon',lon);
-  if($('coords')) $('coords').innerHTML = svgIcono('pin',15)+' '+lat+', '+lon;
+  if($('coords')) $('coords').innerHTML = textoCoordenadas();
   dibujaPunto();
   analizaCapas(lat,lon);
 }
@@ -207,7 +210,7 @@ function ponMarcador(lat,lon){
 function ubicaPorDireccion(sola){
   if(sola) return;
   var c = $('resBusqueda');
-  if(c) c.innerHTML = '<div class="res-lista"><div class="vacio">Esta versión en línea no tiene el servicio que ubica la dirección. Da un clic sobre el mapa para colocar el punto.</div></div>';
+  if(c) c.innerHTML = '<div class="res-lista"><p class="res-vacio">Esta versión en línea no tiene el servicio que ubica la dirección. Da un clic sobre el mapa para colocar el punto.</p></div>';
 }
 
 /* El encuadre del mapa vectorial se centra en el punto, con el ancho de una colonia. */

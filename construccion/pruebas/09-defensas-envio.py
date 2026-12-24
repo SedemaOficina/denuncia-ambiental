@@ -33,13 +33,13 @@ with sync_playwright() as pw:
     r = pg.evaluate("""() => {
       cfg.validar = false; cfg.limite = false;
       guarda('verificacion',''); irA(6);
-      const h = document.querySelector('.humano');
+      const h = document.querySelector('#c_verificacion .destacado');
       const b = [...document.querySelectorAll('#app button')].find(x => x.textContent.indexOf('Enviar') >= 0);
       // Se mide antes de recorrer los pasos: irA() rehace la pantalla y los
       // elementos capturados dejan de estar en el documento.
       const antes = !!h && !!b && h.getBoundingClientRect().top < b.getBoundingClientRect().top;
       const pasos = [];
-      for(let n = 1; n <= 5; n++){ irA(n); if(document.querySelector('.humano')) pasos.push(n); }
+      for(let n = 1; n <= 5; n++){ irA(n); if(document.querySelector('#chkHumano')) pasos.push(n); }
       irA(6);
       return {existe: !!h, antesDelBoton: antes,
               enOtrosPasos: pasos,
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
       guarda('verificacion',''); guarda('folio',''); irA(6);
       const salida = enviar();
       return {envio: salida, paso: paso, folio: val('folio'),
-              marcado: !!document.querySelector('#c_verificacion.invalido'),
+              marcado: !!document.querySelector('#c_verificacion [aria-invalid="true"]'),
               mensaje: (document.querySelector('#c_verificacion .err')||{}).textContent || ''};
     }""")
     afirma(r['envio'] is False and r['paso'] == 6,
@@ -84,7 +84,7 @@ with sync_playwright() as pw:
       enviar();
       const t = document.getElementById('app').innerText;
       return {paso: paso, folio: val('folio'), texto: t.replace(/\\s+/g,' '),
-              salidas: document.querySelectorAll('.derechos li').length,
+              salidas: document.querySelectorAll('.necesitas li').length,
               volver: [...document.querySelectorAll('#app button')].some(b => b.textContent.indexOf('Volver a mi denuncia') >= 0)};
     }""")
     afirma(r['paso'] == 8, 'al alcanzar el límite se muestra su propia pantalla')

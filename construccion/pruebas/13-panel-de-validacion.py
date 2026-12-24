@@ -35,14 +35,14 @@ with sync_playwright() as pw:
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(700)
 
     # ---- 1. Qué quedó en el panel ----
-    pg.locator('#panel .toggle').click(); pg.wait_for_timeout(250)
+    pg.locator('#panel .panel-boton').click(); pg.wait_for_timeout(250)
     d = pg.evaluate("""() => {
-      const c = document.querySelector('#panel .cuerpo');
+      const c = document.getElementById('panelCuerpo');
       return {
         texto: c.innerText,
         controles: [...c.querySelectorAll('input')].map(x => x.id || x.name),
         botones: [...c.querySelectorAll('button')].map(x => x.textContent.trim()),
-        cabeza: (c.querySelector('.nota-cabeza') || {}).innerText || '',
+        cabeza: (c.querySelector('.panel-nota') || {}).innerText || '',
         primero: c.firstElementChild.className,
         claves: Object.keys(cfg)
       };
@@ -68,7 +68,7 @@ with sync_playwright() as pw:
            'ni de las dos variantes retiradas')
 
     # ---- 2. La nota explicativa, al principio y a nombre de la Secretaría ----
-    afirma(d['primero'] == 'nota-cabeza', 'la nota abre el panel, no lo cierra: %r' % d['primero'])
+    afirma(d['primero'] == 'panel-nota', 'la nota abre el panel, no lo cierra: %r' % d['primero'])
     afirma('Secretaría' in d['cabeza'], 'la nota es de la Secretaría: %r' % d['cabeza'][:60])
     afirma('no forma parte del formulario' in d['cabeza'] and 'no se publica' in d['cabeza'],
            'y dice lo que importa: que no es parte del formulario ni se publica')
@@ -109,7 +109,7 @@ with sync_playwright() as pw:
       const cols = c.querySelector('tbody tr:not([style]) td') ? 0 : 0;
       const filas = [...c.querySelectorAll('tbody tr')].map(r => r.children.length);
       const txt = c.innerText;
-      c.classList.remove('abierto');
+      c.close();
       return {th, filas: [...new Set(filas)], hay2016: /2016|vigente/i.test(txt)}; }""")
     afirma(not m2016['hay2016'],
            'el mapeo no menciona el formato de 2016 en ninguna parte')
@@ -146,8 +146,9 @@ with sync_playwright() as pw:
             if(OBLIG[k].p !== n || !esObligatorio(k)) return;
             const c = document.getElementById('c_' + k);
             if(!c) return;                       /* no se rinde en esta ruta */
-            const req = c.querySelector('.req');
-            const lec = c.querySelector('.solo-lector');
+            const m = k === 'materia' ? document.querySelector('.titulo-paso') : c;  /* la materia no tiene etiqueta: la lleva el título */
+            const req = m.querySelector('.marca-oblig');
+            const lec = m.querySelector('.solo-lector');
             if(!req || !lec || lec.textContent.indexOf('obligatorio') < 0) out.marca.push(k);
             if(!c.querySelector('.err')) out.err.push(k);
           });
@@ -164,7 +165,7 @@ with sync_playwright() as pw:
       return Object.keys(OBLIG).filter(k => {
         if(OBLIG[k].p !== 3 || esObligatorio(k)) return false;
         const c = document.getElementById('c_' + k);
-        return c && c.querySelector('.req');
+        return c && c.querySelector('.marca-oblig');
       });
     }"""); pg.wait_for_timeout(120)
     afirma(demas == [], 'y ningún campo opcional la lleva: %s' % demas)
@@ -192,7 +193,7 @@ with sync_playwright() as pw:
 
     # ---- 7. Los escenarios siguen cargando ----
     esc = pg.evaluate("""() => {
-      document.getElementById('modalMapeo').classList.remove('abierto');
+      document.getElementById('modalMapeo').close();
       return ESCENARIOS.map(e => e.id); }""")
     afirma('vigente_vacio' not in esc and 'dgiva_vacio' not in esc,
            'se fueron los dos escenarios que sólo servían para comparar esquemas: %s' % esc)

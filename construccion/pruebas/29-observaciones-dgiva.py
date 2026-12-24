@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     afirma('qué oficina' not in p and 'La ubicación determina' not in p, 'sin «oficina» y sin la viñeta de la ubicación, retirada al simplificar (OBS-0007, OBS-0018, DEC-220)')
     afirma('San Juan de Aragón' in p and '9689 5009' in p, 'domicilio y teléfono de la DGIVA (OBS-0008)')
     afirma(' tala ' not in p, 'la entrada ya no dice «tala» (OBS-0002)')
-    fq = pg.evaluate("() => [...document.querySelectorAll('#app .faq details')].map(d => d.textContent).join(' ')")
+    fq = pg.evaluate("() => [...document.querySelectorAll('#app #faqLista details')].map(d => d.textContent).join(' ')")
     afirma('Tus datos son confidenciales' in fq and 'Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México' in fq
            and 'Ley General' not in fq, 'la confidencialidad se conserva y cita la ley local, no la General (OBS-0012)')
     afirma('ni vivir en el lugar' in fq and 'En ruido, la medición se hace desde donde se percibe' in fq,
@@ -59,11 +59,11 @@ with sync_playwright() as pw:
     afirma('Razón social' not in t3, 'ni por la razón social (OBS-0026)')
     afirma('derribo, poda, tiro de residuos' in pg.evaluate("() => document.getElementById('f_hechos').placeholder"), 'los ejemplos de hechos son los de la DGIVA (OBS-0015)')
     op = pg.evaluate("""() => { guarda('conoce_fecha','si'); render(); return ['fecha_hecho','reporto_antes','temporalidad'].map(k => {
-      const c = document.getElementById('c_'+k); return c ? c.innerText.includes('(opcional)') : null; }); }""")
+      const c = document.getElementById('c_'+k); return c ? !c.querySelector('.marca-oblig') : null; }); }""")
     # Desde DEC-202 la temporalidad y «¿Ya reportaste…?» son obligatorias; desde DEC-206, también la fecha cuando se dice conocerla.
     afirma(op == [False, False, False], 'con «Sí conozco la fecha», la fecha, la temporalidad y «¿Ya reportaste…?» son obligatorias (DEC-202, DEC-206): %s' % op)
-    apag = pg.evaluate("() => { cfg.validar = false; render(); const r = document.getElementById('app').innerText.includes('(opcional)'); cfg.validar = true; render(); return r; }")
-    afirma(not apag, 'con la obligatoriedad apagada no se marca nada como opcional')
+    apag = pg.evaluate("() => { cfg.validar = false; render(); const r = !!document.querySelector('#app .marca-oblig'); cfg.validar = true; render(); return r; }")
+    afirma(not apag, 'con la obligatoriedad apagada ningún campo lleva asterisco')
 
     # ---- Responsable en un solo campo (OBS-0025, OBS-0029) ----
     rs = pg.evaluate("""() => ['particular','empresa','gobierno'].map(v => { guarda('tipo_denunciado', v); guarda('autoridad_nivel', v === 'gobierno' ? 'cdmx' : ''); render();

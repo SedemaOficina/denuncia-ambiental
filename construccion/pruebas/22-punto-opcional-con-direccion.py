@@ -40,11 +40,11 @@ with sync_playwright() as pw:
     # ---- con dirección y sin punto ----
     pg.evaluate(DIR); pg.wait_for_timeout(300)
     b = pg.evaluate("""() => { const c = document.getElementById('c_lat'); const h = c.querySelector('h3').innerText, a = c.querySelector('.ayuda').innerText;
-      return {h, a, ast: !!c.querySelector('h3 .req'), oblig: esObligatorio('lat'), caja: document.getElementById('panelCapas').innerText, pasa: valida(2)}; }""")
+      return {h, a, ast: !!c.querySelector('h3 .marca-oblig'), oblig: esObligatorio('lat'), caja: document.getElementById('panelCapas').innerText, pasa: valida(2)}; }""")
     afirma(b['oblig'] is False and not b['ast'], 'con dirección, el punto no es obligatorio ni lleva asterisco')
-    # Desde DEC-191, con dirección el título añade «(opcional)»; las palabras no cambian (DEC-171).
-    afirma(b['h'].replace('(opcional)','').strip() == 'Marca el lugar en el mapa' and '(opcional)' in b['h'],
-           'el título es el mismo con o sin dirección y aquí dice «(opcional)» (DEC-171, DEC-191): «%s»' % b['h'])
+    # Con o sin dirección, el título es el mismo (DEC-171); sin asterisco se entiende opcional (DEC-275).
+    afirma(b['h'].strip() == 'Marca el lugar en el mapa',
+           'el título es el mismo con o sin dirección y aquí va sin asterisco (DEC-171, DEC-275): «%s»' % b['h'])
     afirma('basta la dirección' in b['a'], 'y la ayuda dice que basta la dirección')
     afirma('alcald' not in b['a'].lower(), 'sin volver a mencionar la alcaldía, que ya se escribió arriba')
     afirma('Ubicar en el mapa' not in b['caja'] and 'Puedes continuar' in b['caja'],
@@ -60,11 +60,11 @@ with sync_playwright() as pw:
                'en esta versión de prueba no se promete que la dirección coloque el punto')
 
     # ---- revisión, envío y folio ----
-    pg.evaluate("() => { guarda('hechos','Tiran basura revuelta en la banqueta todas las noches desde hace un mes.'); guarda('temporalidad','recurrente'); guarda('es_estab','no'); guarda('tipo_denunciado','nose'); guarda('reporto_antes','no'); guarda('conoce_fecha','no'); guarda('identificacion','anonima'); guarda('correo','a@b.mx'); guarda('privacidad','si'); irA(6); alternaDetalleRevision(); }")
+    pg.evaluate("() => { guarda('hechos','Tiran basura revuelta en la banqueta todas las noches desde hace un mes.'); guarda('temporalidad','recurrente'); guarda('es_estab','no'); guarda('tipo_denunciado','nose'); guarda('reporto_antes','no'); guarda('conoce_fecha','no'); guarda('identificacion','anonima'); guarda('correo','a@b.mx'); guarda('privacidad','si'); irA(6); }")
     pg.wait_for_timeout(300)
-    rv = pg.evaluate("""() => { const v = t => { const dt=[...document.querySelectorAll('.resumen dt')].find(x=>x.textContent.indexOf(t)===0); return dt ? dt.nextElementSibling.textContent : null; };
+    rv = pg.evaluate("""() => { const v = t => { const dt=[...document.querySelectorAll('#app .rev-bloque dt')].find(x=>x.textContent.indexOf(t)===0); return dt ? dt.nextElementSibling.textContent : null; };
       return {coord: v('Coordenadas'), alc: v('Alcaldía que atiende'), suelo: v('Tipo de suelo'),
-              envio: (document.querySelector('.aviso-envio')||{}).innerText || ''}; }""")
+              envio: ([...document.querySelectorAll('#app .aviso')].find(a => /Al (enviar|guardar)/.test(a.innerText))||{}).innerText || ''}; }""")
     afirma(rv['coord'] and 'ubicará el lugar con la dirección' in rv['coord'], 'la revisión dice que el punto se ubicará con la dirección')
     afirma(rv['alc'] and 'Se determinará' in rv['alc'] and 'Se determinará' in (rv['suelo'] or ''), 'y que la alcaldía que atiende y el tipo de suelo se determinarán')
     afirma('ubicará el lugar' in rv['envio'] and 'Dirección General' not in rv['envio'] and ' a el ' not in rv['envio'],
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
     # ---- sin dirección: el punto sigue siendo obligatorio ----
     s = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','tala'); guarda('tiene_direccion','no'); irA(2);
       const c = document.getElementById('c_lat');
-      return {oblig: esObligatorio('lat'), ast: !!c.querySelector('h3 .req'), h: c.querySelector('h3').innerText, pasa: (guarda('referencias','Entrando por el camino de terracería, pasando el puente.'), valida(2))}; }""")
+      return {oblig: esObligatorio('lat'), ast: !!c.querySelector('h3 .marca-oblig'), h: c.querySelector('h3').innerText, pasa: (guarda('referencias','Entrando por el camino de terracería, pasando el puente.'), valida(2))}; }""")
     afirma(s['oblig'] and s['ast'], 'sin dirección, el punto es obligatorio y lo marca')
     afirma('si puedes' not in s['h'], 'y el título no lo presenta como opcional: «%s»' % s['h'])
     afirma(s['pasa'] is False, 'sin punto, el paso no continúa')

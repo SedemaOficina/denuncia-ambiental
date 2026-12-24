@@ -26,9 +26,9 @@ with sync_playwright() as pw:
 
     # 1. Dos opciones, y ninguna elegida de entrada
     o = pg.evaluate("""() => {
-      const b=[...document.querySelectorAll('.opcion')];
-      return {n:b.length, nombres:b.map(x=>x.querySelector('.nombre').textContent.trim()),
-              elegida:b.filter(x=>x.getAttribute('aria-pressed')==='true').length,
+      const b=[...document.querySelectorAll('#c_identificacion input[type=radio]')];
+      return {n:b.length, nombres:b.map(x=>x.closest('label').querySelector('.opcion-nombre').textContent.trim()),
+              elegida:b.filter(x=>x.checked).length,
               campos:document.querySelectorAll('#app .campo input[type=text], #app .campo input[type=email]').length};
     }""")
     afirma(o['n']==2 and o['nombres']==['Escribo mis datos','Denuncia anónima'], 'se ofrecen dos rutas: datos o anónima (%s)' % o['nombres'])
@@ -73,8 +73,8 @@ with sync_playwright() as pw:
     #    comprobación cuida que no vuelva por la puerta de atrás.
     c = pg.evaluate("""() => {
       guarda('identificacion',''); render();
-      const b=[...document.querySelectorAll('.opcion')];
-      return {n:b.length, nombres:b.map(x=>x.querySelector('.nombre').textContent.trim()),
+      const b=[...document.querySelectorAll('#c_identificacion input[type=radio]')];
+      return {n:b.length, nombres:b.map(x=>x.closest('label').querySelector('.opcion-nombre').textContent.trim()),
               cfg: Object.keys(cfg)};
     }"""); pg.wait_for_timeout(300)
     afirma(c['n']==2 and any('anónima' in x.lower() for x in c['nombres']),

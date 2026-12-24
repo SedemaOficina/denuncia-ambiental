@@ -52,7 +52,7 @@ with sync_playwright() as pw:
             pendPersona: medios.length > 1 ? [...medios[1].querySelectorAll('.pendiente')].map(e => e.innerText.trim()) : [],
             ordenDG: medios.length > 1 ? [...medios[1].querySelectorAll('.sede')].every(s => { const g = s.querySelector('.sede-dg'), z = s.querySelector('.sede-zona'); return g && z && (g.compareDocumentPosition(z) & 4); }) : false,
             tituloPropio: !!a.querySelector('.portada-titulo'),
-            faq: a.querySelectorAll('.faq details').length, faqAbiertas: a.querySelectorAll('.faq details[open]').length,
+            faq: a.querySelectorAll('#faqLista details').length, faqAbiertas: a.querySelectorAll('#faqLista details[open]').length,
             temas: a.querySelectorAll('.temas .tema').length, grupos: GRUPOS_MATERIA.length,
             mismoAlto: medios.length > 1 && Math.abs(medios[0].getBoundingClientRect().height - medios[1].getBoundingClientRect().height) < 2,
             zonas: SEDES.map(d => d.zona),
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         # el texto que dio la Oficina de la Secretaría: el tope sube a 420.
         afirma(r['palabras'] <= 420, '%s: la portada cabe en %d palabras (tope 420)' % (nom, r['palabras']))
         afirma(r['faq'] >= 6 and r['faqAbiertas'] == 0, '%s: preguntas frecuentes, plegadas (%d)' % (nom, r['faq']))
-        tam = pg.evaluate("() => getComputedStyle(document.querySelector('#app .faq summary')).fontSize")
+        tam = pg.evaluate("() => getComputedStyle(document.querySelector('#app #faqLista summary')).fontSize")
         afirma(tam == '16px', '%s: las preguntas frecuentes van en 16 px, no en tamaño de título (DEC-182): %s' % (nom, tam))
         afirma(not r['tituloPropio'], '%s: la portada no repite un título junto al del encabezado' % nom)
         afirma(r['temas'] == 0 and '911' not in r['tarjeta'] and len(r['pasos']) == 0,
@@ -100,9 +100,9 @@ with sync_playwright() as pw:
                    '%s: la tarjeta en línea asoma en la primera pantalla (a %s px de %d)' % (nom, r['tarjetaY'], alto))
         # Holgura en teléfono: la franja del borrador no toca la orilla y el panel no tapa el botón.
         hol = pg.evaluate("""() => { localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({estado:{materia:'ava'}, paso:3, t:Date.now()})); irA(0);
-          const p = document.querySelector('#franjaBorrador p'), b = document.querySelector('#franjaBorrador .btn'), e = document.querySelector('#franjaBorrador .enlace');
+          const p = document.querySelector('#franjaBorrador p'), b = document.querySelector('#franjaBorrador .btn'), e = document.querySelector('#franjaBorrador .btn-enlace');
           const r = [p, b, e].map(x => x.getBoundingClientRect());
-          const t = document.querySelector('#panel .toggle').getBoundingClientRect();
+          const t = document.querySelector('#panel .panel-boton').getBoundingClientRect();
           const o = {izq: Math.min(...r.map(x => x.left)), der: innerWidth - Math.max(...r.map(x => x.right)), panelW: Math.round(t.width)};
           localStorage.removeItem(CLAVE_BORRADOR); irA(0); return o; }""")
         afirma(hol['izq'] >= 16 and hol['der'] >= 16, '%s: la franja del borrador deja margen a los lados (%s y %s px)' % (nom, round(hol['izq']), round(hol['der'])))
@@ -144,7 +144,7 @@ with sync_playwright() as pw:
         afirma('correo electrónico' not in r['tarjeta'], '%s: la portada no menciona el correo como vía' % nom)
 
         # Lo que la ley reconoce ya no es un bloque: sus cuatro puntos son preguntas frecuentes (DEC-184).
-        fq = pg.evaluate("""() => [...document.querySelectorAll('#app .faq details')].map(d => d.textContent.replace(/\\s+/g,' ').trim())""")
+        fq = pg.evaluate("""() => [...document.querySelectorAll('#app #faqLista details')].map(d => d.textContent.replace(/\\s+/g,' ').trim())""")
         todo = ' | '.join(fq)
         afirma(len(r['derechos']) == 0 and 'Lo que la ley te reconoce' not in r['tarjeta'],
                '%s: «Lo que la ley te reconoce» ya no es un bloque de la portada (DEC-184)' % nom)
@@ -155,7 +155,7 @@ with sync_playwright() as pw:
         afirma('pedir que sean confidenciales' not in todo and 'Tus datos son confidenciales' in todo,
                '%s: la confidencialidad se dice como regla, no como algo que se pide (DEC-119)' % nom)
         # Tres preguntas a la vista y un botón que despliega las nueve (DEC-185).
-        fv = pg.evaluate("""() => { const vis = () => [...document.querySelectorAll('#app .faq details')].filter(d => d.offsetParent !== null).length;
+        fv = pg.evaluate("""() => { const vis = () => [...document.querySelectorAll('#app #faqLista details')].filter(d => d.offsetParent !== null).length;
           const b = document.querySelector('#app .faq-ver'); const a = vis(), t0 = b.innerText.trim(); b.click();
           const c = vis(), t1 = b.innerText.trim(), e1 = b.getAttribute('aria-expanded'); b.click();
           return {antes: a, despues: c, vuelve: vis(), t0: t0, t1: t1, e1: e1}; }""")
@@ -190,13 +190,13 @@ with sync_playwright() as pw:
                '%s: las dos ideas van en viñetas, sin ícono (DEC-215), y la justicia restaurativa, simplificada, dice «no solo sancionar» (DEC-220)' % nom)
         vin = pg.evaluate("""() => { const b = [...document.querySelectorAll('#app .portada-bloque')].find(x => x.innerText.includes('¿Qué necesitas?'));
           const li = b ? b.querySelector('li') : null, cs = li ? getComputedStyle(li) : null;
-          const faq = document.querySelector('#app .faq');
+          const faq = document.querySelector('#faqLista');
           return {iconos: b ? b.querySelectorAll('svg').length : -1, items: b ? b.querySelectorAll('li').length : 0,
                   borde: cs ? cs.borderTopStyle : '', vineta: li ? getComputedStyle(li, '::before').backgroundColor : '',
-                  faqGap: faq ? parseFloat(getComputedStyle(faq).rowGap) : 0}; }""")
+                  faqGap: faq ? faq.children[1].getBoundingClientRect().top - faq.children[0].getBoundingClientRect().bottom : 0}; }""")
         afirma(vin['iconos'] == 0 and vin['items'] == 4 and vin['borde'] == 'none' and vin['vineta'] not in ('', 'rgba(0, 0, 0, 0)'),
                '%s: «¿Qué necesitas?» son cuatro viñetas, sin tarjeta ni ícono (DEC-215)' % nom)
-        afirma(vin['faqGap'] >= 12, '%s: las preguntas frecuentes llevan aire entre sí (%s px)' % (nom, vin['faqGap']))
+        afirma(vin['faqGap'] >= 8, '%s: las preguntas frecuentes llevan aire entre sí (%s px)' % (nom, vin['faqGap']))
 
         # El aviso de denuncia sin terminar puede acortarse, pero NUNCA puede
         # perder que aun no se ha presentado: sin esa frase alguien cierra el

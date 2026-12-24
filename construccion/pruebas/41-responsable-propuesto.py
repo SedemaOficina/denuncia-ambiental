@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         pg.evaluate("() => { estado = {}; responsableHeredado = false; guarda('materia','emisiones'); guarda('tiene_direccion','si'); irA(3); }")
         pg.wait_for_timeout(100)
     def estab(r):
-        pg.locator('#c_es_estab button', has_text=r).first.click(); pg.wait_for_timeout(100)
+        pg.locator('#c_es_estab label', has_text=r).first.click(); pg.wait_for_timeout(100)
     def elige(v):
         pg.select_option('#f_tipo_denunciado', v); pg.wait_for_timeout(100)
     lista = lambda: pg.evaluate("() => ({dato: val('tipo_denunciado'), lista: document.getElementById('f_tipo_denunciado').value})")

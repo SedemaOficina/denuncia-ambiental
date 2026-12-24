@@ -26,12 +26,12 @@ with sync_playwright() as pw:
             r = pg.evaluate("""([k, pre, paso, esc]) => {
               cargaEscenario(esc); cfg.validar = true; irA(paso);
               const c = document.getElementById('c_' + k);
-              const marca = c ? c.querySelector('.req') !== null && !c.innerText.includes('(opcional)') : null;
+              const marca = c ? c.querySelector('.marca-oblig') !== null && !c.innerText.includes('(opcional)') : null;
               guarda(k, ''); render();
               const sinResp = valida(paso);
-              const conError = (document.getElementById('c_' + k) || {}).className || '';
+              const conError = !!document.querySelector('#c_' + k + ' [aria-invalid="true"]') && document.getElementById('e_' + k).getAttribute('data-nivel');
               guarda(k, 'si'); guarda(pre + 'manzana', ''); guarda(pre + 'lote', ''); render();
-              const mzMarca = ['manzana', 'lote'].map(x => { const e = document.getElementById('c_' + pre + x); return !!e && !!e.querySelector('.req'); });
+              const mzMarca = ['manzana', 'lote'].map(x => { const e = document.getElementById('c_' + pre + x); return !!e && !!e.querySelector('.marca-oblig'); });
               const siVacio = valida(paso);
               guarda(pre + 'manzana', '118'); render();
               const siLleno = valida(paso);   /* sin lote: opcional desde DEC-199 */
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
             }""", [k, pre, paso, esc])
             lugar = 'lugar' if not pre else 'domicilio'
             afirma(r['marca'], '%d px · %s: la pregunta lleva asterisco y no dice «(opcional)»' % (ancho, lugar))
-            afirma(r['sinResp'] is False and 'invalido' in r['conError'], '%d px · %s: sin respuesta no se avanza y el campo marca el error (%s)' % (ancho, lugar, r['conError']))
+            afirma(r['sinResp'] is False and r['conError'] == 'error', '%d px · %s: sin respuesta no se avanza y el campo marca el error (%s)' % (ancho, lugar, r['conError']))
             afirma(r['mzMarca'] == [True, False], '%d px · %s: con «Sí», la manzana lleva asterisco y el lote no (DEC-199)' % (ancho, lugar))
             afirma(r['siVacio'] is False and r['siLleno'] is True, '%d px · %s: con «Sí» se exige la manzana; el lote no' % (ancho, lugar))
             afirma(r['no'] is True and r['sueltos'] == ['', ''], '%d px · %s: con «No» se avanza y manzana y lote se sueltan' % (ancho, lugar))

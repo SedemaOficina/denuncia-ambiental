@@ -35,9 +35,10 @@ s = cabeza.group(0) + "<script>document.documentElement.lang = 'es-MX';</script>
 cambia('</head>\n<body>\n', '', 'esqueleto')
 s = re.sub(r'\n</body>\s*</html>\s*$', '\n', s)
 
-# 2. Quitar Leaflet (script y hoja de estilos) — bloqueados o innecesarios
-s = re.sub(r'<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/ajax/libs/leaflet[^>]*>\n?', '', s)
-s = re.sub(r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/leaflet[^>]*></script>\n?', '', s)
+# 2. Quitar Leaflet (código y hoja de estilos): el mapa vectorial no lo usa.
+s, n = re.subn(r'<(style|script) data-tercero="leaflet-1\.9\.4">.*?</\1>\n?', '', s, flags=re.S)
+if n != 2:
+    sys.exit('ERROR: no se encontraron la hoja y el código de Leaflet en el prototipo.')
 # La configuracion local no existe en el artefacto: el mapa vectorial no usa mosaicos.
 s = re.sub(r'<!-- Configuraci\u00f3n local.*?-->\n?', '', s, flags=re.S)
 s = re.sub(r'<script src="configuracion-local\.js"></script>\n?', '', s)
@@ -49,25 +50,21 @@ cambia('<title>Denuncia Ambiental en línea — Prototipo SEDEMA</title>',
 # 4. Estilos del mapa vectorial
 estilos = """
 /* ---- Mapa vectorial (artefacto) ----
-   Por clase, no por identificador (Regla 3, DEC-227). */
-.svgmapa{width:100%;height:100%;display:block;cursor:crosshair}
+   Por clase, no por identificador (Regla 3, DEC-227). No se desplaza con el
+   dedo: el lienzo recibe el arrastre. */
+.svgmapa{touch-action:none;width:100%;height:100%;display:block;cursor:crosshair}
 .svg-contorno{fill:var(--blanco);stroke:var(--guinda)}
 .svg-alcaldias .alc{fill:transparent;stroke:var(--linea)}
-.svg-etiquetas text{fill:var(--gris-cl);font-family:'Roboto',Arial,sans-serif;pointer-events:none;letter-spacing:.0002px}
+.svg-etiquetas text{fill:var(--gris-cl);font-family:var(--fuente-cuerpo);pointer-events:none}
 .svg-zona path{pointer-events:none}
 .svg-punto .pin{cursor:grab}
 .traza{stroke-linejoin:round}
-.mapa-ctrl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.mapa-ctrl button{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;padding:5px 9px;font-size:14px;font-family:'Cabin',sans-serif;font-weight:600;color:var(--guinda);cursor:pointer;line-height:1.2}
+.mapa-ctrl{position:absolute;top:var(--e-3);right:var(--e-3);display:flex;flex-direction:column;align-items:flex-end;gap:var(--e-2)}
+.mapa-ctrl button{min-width:var(--objetivo-min);min-height:var(--objetivo-min);padding:var(--e-1) var(--e-2);background:var(--blanco);border:var(--b-1) solid var(--borde);border-radius:var(--r-ctrl);font-size:var(--t-sm);font-weight:var(--peso-semi);color:var(--guinda)}
 .mapa-ctrl button:hover{background:var(--guinda-cl)}
-.mapa-ctrl button:last-child{font-size:11px;padding:5px 8px}
 """
-cambia('.mapa-sin{display:none;', estilos + '.mapa-sin{display:none;', 'estilos del mapa')
-# El lienzo del mapa vectorial es más alto y no se desplaza con el dedo: se
-# reescribe la regla del prototipo en lugar de declarar el selector dos veces
-# (DEC-227).
-cambia('.mapa-lienzo{height:330px;border:1px solid var(--linea);border-radius:var(--r-caja);margin-bottom:10px;background:var(--mapa-bg);\n  position:relative;z-index:0;isolation:isolate}',
-       '.mapa-lienzo{height:440px;border:1px solid var(--linea);border-radius:var(--r-caja);margin-bottom:10px;background:var(--mapa-bg);\n  position:relative;z-index:0;isolation:isolate;overflow:hidden;touch-action:none}', 'lienzo del mapa')
+MARCA_ESTILOS = '/* El lienzo del mapa: el alto lo pone el estándar. */\n'
+cambia(MARCA_ESTILOS, MARCA_ESTILOS + estilos, 'estilos del mapa')
 
 # 4 bis y 4 ter se retiraron en DEC-146: el logotipo ya va incrustado y
 #        «color-scheme: light» ya esta en el origen; no sustituian nada.
@@ -76,7 +73,7 @@ cambia('.mapa-lienzo{height:330px;border:1px solid var(--linea);border-radius:va
 #    conserva: «Los hechos ocurren donde estoy ahora» sigue escribiendo ahí.
 cambia(
  """  '<div id="resBusqueda"></div>'+""",
- """  '<p class="nota-gris separa-abajo"><span class="pendiente">Versión en línea: dibuja la Ciudad con las capas del Sistema de Información Ambiental, sin mapa de calles de fondo y sin el servicio que ubica la dirección a partir del texto</span></p>'+
+ """  '<p class="texto-gris separa-abajo"><span class="pendiente">Versión en línea: dibuja la Ciudad con las capas del Sistema de Información Ambiental, sin mapa de calles de fondo y sin el servicio que ubica la dirección a partir del texto</span></p>'+
   '<div id="resBusqueda"></div>'+""", 'nota de alcance')
 
 # 5 bis. En el artefacto no hay servicio de geocodificación: se retira el botón

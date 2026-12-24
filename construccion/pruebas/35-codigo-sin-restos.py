@@ -16,6 +16,11 @@ fallos, notas = [], []
 def afirma(c, m): (notas if c else fallos).append(('OK  ' if c else 'FALLA ') + m)
 PROTO = RAIZ.parent / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html'
 MAQUETA = RAIZ.parent / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
+# El Estándar de formularios y Leaflet viajan completos dentro de la página
+# (DEC-275). Vienen de construccion/terceros/, tienen sus propias pruebas en su
+# repositorio y no se editan aquí; se audita lo que escribe este proyecto.
+def propio(t):
+    return re.sub(r'<(style|script) data-tercero="[^"]+">.*?</\1>', ' ', t, flags=re.S)
 # Variables globales que la pagina no usa porque las lee un generador: INTERNOS
 # lo lee generar_doc09.py. La maqueta ya usa todo lo suyo desde la bandeja.
 LEIDAS_FUERA = {'prototipo': {'INTERNOS'}, 'artefacto': {'INTERNOS'}, 'maqueta': set()}
@@ -23,7 +28,7 @@ LEIDAS_FUERA = {'prototipo': {'INTERNOS'}, 'artefacto': {'INTERNOS'}, 'maqueta':
 # las del mapa de calles (construir.py), así que el código se audita en el
 # prototipo, que es la fuente; los estilos, en los dos.
 for etiqueta, origen in (('prototipo', PROTO), ('artefacto', RUTA), ('maqueta', MAQUETA)):
-  s = origen.read_text(encoding='utf-8')
+  s = propio(origen.read_text(encoding='utf-8'))
   estilos = '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', s, re.S))
   scripts = '\n'.join(re.findall(r'<script[^>]*>(.*?)</script>', s, re.S))
   cuerpo = re.sub(r'<style[^>]*>.*?</style>', ' ', s, flags=re.S)
@@ -124,7 +129,7 @@ for etiqueta, origen in (('prototipo', PROTO), ('artefacto', RUTA), ('maqueta', 
 
 # ---- Ampliación del bloque 6 de la auditoría (DEC-239) ----
 def sin_comentarios(ruta):
-    s_ = ruta.read_text(encoding='utf-8')
+    s_ = propio(ruta.read_text(encoding='utf-8'))
     sc = '\n'.join(re.findall(r'<script[^>]*>(.*?)</script>', s_, re.S))
     return s_, sc, re.sub(r'(?m)^\s*//.*$', ' ', re.sub(r'/\*.*?\*/', ' ', sc, flags=re.S))
 s, scripts, sin_coment = sin_comentarios(PROTO)

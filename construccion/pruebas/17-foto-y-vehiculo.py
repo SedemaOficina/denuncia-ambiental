@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     v = pg.evaluate("""() => {
       const c = document.getElementById('c_veh_servicio');
       return {existe: !!c, ops: c ? [...c.querySelectorAll('select option')].filter(o => o.value).map(o => o.textContent) : [],  /* lista desde DEC-208 */
-              marca: c ? !!c.querySelector('.req') : false,
+              marca: c ? !!c.querySelector('.marca-oblig') : false,
               ayuda: c ? (c.querySelector('.ayuda')||{}).textContent : ''};
     }""")
     afirma(v['existe'], 'con «Vehículo contaminante» el paso 3 pregunta si es transporte público o de carga')
@@ -75,8 +75,8 @@ with sync_playwright() as pw:
 
     pg.evaluate("() => { guarda('veh_servicio','pasajeros'); irA(6); }"); pg.wait_for_timeout(400)
     rv = pg.evaluate("""() => {
-      const dt = [...document.querySelectorAll('.resumen dt')].find(x => x.textContent.indexOf('Tipo de servicio') === 0);
-      return {existe: !!dt, boton: !!(dt && dt.querySelector('button.editar')),
+      const dt = [...document.querySelectorAll('#app .rev-bloque dt')].find(x => x.textContent.indexOf('Tipo de servicio') === 0);
+      return {existe: !!dt, boton: !!(dt && dt.closest('.rev-bloque').querySelector('.rev-titulo button')),
               valor: dt ? dt.nextElementSibling.textContent : ''};
     }""")
     afirma(rv['existe'] and 'pasajeros' in rv['valor'], 'la revisión lo resume: «%s»' % rv['valor'])
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
     otra = pg.evaluate("() => !!document.getElementById('c_veh_servicio')")
     afirma(not otra, 'con cualquier otra materia la pregunta no aparece')
     pg.evaluate("() => irA(6)"); pg.wait_for_timeout(350)
-    otraRev = pg.evaluate("() => [...document.querySelectorAll('.resumen dt')].some(x => x.textContent.indexOf('Tipo de servicio') === 0)")
+    otraRev = pg.evaluate("() => [...document.querySelectorAll('#app .rev-bloque dt')].some(x => x.textContent.indexOf('Tipo de servicio') === 0)")
     afirma(not otraRev, 'ni en la revisión')
     oblig = pg.evaluate("() => esObligatorio('veh_servicio')")
     afirma(oblig is False, 'y fuera de su materia no se exige')

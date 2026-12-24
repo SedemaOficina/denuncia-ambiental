@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""La pantalla de revisión: ningún renglón se queda callado (DEC-85).
+"""La pantalla de revisión: todo se puede corregir (DEC-85, DEC-275).
 
    Tenía veinticuatro renglones y sólo siete con botón de corregir, sin regla
-   visible: lo que parecía es que el resto no se podía cambiar. Ahora cada
-   renglón o lleva su botón —que aterriza en el campo, no al principio del
-   paso— o dice por qué no se corrige ahí."""
+   visible: lo que parecía es que el resto no se podía cambiar. Desde DEC-275
+   el botón es uno por bloque —FRM-05 del estándar— y aterriza en el primer
+   dato de ese bloque, no al principio del paso; lo que calcula el punto del
+   mapa sigue diciendo por qué no se corrige ahí."""
 import os, pathlib, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent
@@ -43,45 +44,34 @@ with sync_playwright() as pw:
     pg.evaluate(PREPARA); pg.wait_for_timeout(500)
 
     r = pg.evaluate("""() => {
-      const dts = [...document.querySelectorAll('.resumen dt')];
-      const mudos = dts.filter(d => !d.querySelector('button.editar') && !d.querySelector('.derivado'))
-                       .map(d => d.textContent.trim());
-      return {total: dts.length, mudos: mudos,
-              conBoton: dts.filter(d => d.querySelector('button.editar')).length,
+      const bs = [...document.querySelectorAll('#app .rev-bloque')], dts = [...document.querySelectorAll('#app .rev-bloque dt')];
+      return {total: dts.length, bloques: bs.length,
+              sinBoton: bs.filter(b => b.querySelectorAll('.rev-titulo button').length !== 1).map(b => b.id),
+              nombres: bs.map(b => b.querySelector('.rev-titulo button').textContent.replace(/\\s+/g,' ').trim()),
+              porRenglon: document.querySelectorAll('#app .rev-bloque dt button').length,
               derivados: dts.filter(d => d.querySelector('.derivado')).map(d => d.textContent.replace(/\\s+/g,' ').trim())};
     }""")
-    # 19 renglones y 16 botones desde DEC-191: sale el renglón de permisos.
+    # 19 renglones desde DEC-191: sale el renglón de permisos.
     afirma(r['total'] >= 19, 'la revisión resume %d renglones' % r['total'])
-    afirma(r['mudos'] == [], 'ningún renglón se queda sin decir cómo se corrige: %s' % r['mudos'])
-    # 17 desde DEC-188: sale el renglón de la razón social, que ya no se pide.
-    afirma(r['conBoton'] >= 16, 'y la mayoría se corrige desde ahí (%d con botón)' % r['conBoton'])
+    afirma(r['bloques'] == 5 and r['sinBoton'] == [], 'cada uno de los %d bloques lleva su «Editar»: %s' % (r['bloques'], r['sinBoton']))
+    afirma(len(set(r['nombres'])) == 5 and all(n.startswith('Editar ') for n in r['nombres']),
+           'y cada botón dice qué bloque corrige, para lector de pantalla: %s' % r['nombres'])
+    afirma(r['porRenglon'] == 0, 'sin botones sueltos por renglón (%d)' % r['porRenglon'])
     # Tres desde DEC-118: la alcaldía que atiende se dice aparte de la de la
     # dirección, como dato del punto, junto al tipo de suelo y el área.
     afirma(len(r['derivados']) == 3 and any(d.startswith('Alcaldía que atiende') for d in r['derivados']),
            'sólo los tres datos que calcula el punto se explican en vez de editarse: %s' % r['derivados'])
 
-    # Corregir aterriza en el campo, no al principio del paso.
-    for etiqueta, paso, campo in [('Hechos denunciados', 3, 'f_hechos'),
-                                  ('Contacto', 5, 'f_telefono'),
-                                  ('Datos estadísticos', 5, 'f_sexo_genero')]:
+    # Corregir aterriza en el dato, no al principio del paso.
+    for bloque, paso, campo in [('lugar', 2, 'f_tiene_direccion_si'), ('hechos', 3, 'f_hechos'), ('quien', 5, 'f_identificacion_nombre')]:
         pg.evaluate(PREPARA); pg.wait_for_timeout(350)
-        d = pg.evaluate("""(etq) => {
-          const dt = [...document.querySelectorAll('.resumen dt')].find(x => x.textContent.indexOf(etq) === 0);
-          if(!dt) return null;
-          const b = dt.querySelector('button.editar');
-          if(!b) return null;
-          b.click();
-          return true;
-        }""", etiqueta)
-        afirma(d is True, '«%s» tiene botón de corregir' % etiqueta)
-        pg.wait_for_timeout(450)
-        estado = pg.evaluate("""(id) => {
-          const e = document.getElementById(id);
-          return {paso: paso, existe: !!e, enfocado: !!e && document.activeElement === e};
-        }""", campo)
-        afirma(estado['paso'] == paso, '«%s» lleva al paso %d' % (etiqueta, paso))
-        afirma(estado['existe'] and estado['enfocado'],
-               'y deja el cursor en el campo, no al principio de la pantalla')
+        pg.locator('#rb_%s .rev-titulo button' % bloque).click(); pg.wait_for_timeout(450)
+        estado = pg.evaluate("() => ({paso: paso, foco: document.activeElement.id})")
+        afirma(estado['paso'] == paso and estado['foco'] == campo,
+               '«Editar» del bloque «%s» lleva al paso %d y deja el cursor en su primer dato: %s' % (bloque, paso, estado))
+    pg.evaluate(PREPARA); pg.wait_for_timeout(350)
+    pg.locator('#rb_materia .rev-titulo button').click(); pg.wait_for_timeout(300)
+    afirma(pg.evaluate("() => paso") == 1, '«Editar» de la materia lleva al paso 1')
 
     afirma(err == [], 'sin errores propios en consola: %s' % err[:2])
     pg.close(); nav.close()

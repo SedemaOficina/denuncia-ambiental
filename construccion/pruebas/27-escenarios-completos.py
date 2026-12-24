@@ -48,7 +48,7 @@ with sync_playwright() as pw:
             vacios += [x for x in v if x not in VACIOS_PERMITIDOS]
         afirma(not vacios, '%s: ningún campo visible queda vacío, tampoco los opcionales (vacíos: %s)' % (e, vacios))
         fin = pg.evaluate("""(e) => { cargaEscenario(e); guarda('verificacion','si'); irA(6); enviar();
-          return {folio: val('folio'), acuse: !!document.querySelector('.datos-acuse'), arch: archivos.length}; }""", e)
+          return {folio: val('folio'), acuse: !!document.querySelector('.acuse-datos'), arch: archivos.length}; }""", e)
         afirma(fin['folio'] and fin['acuse'], '%s: llega al acuse sin capturar nada (%s)' % (e, fin['folio']))
         afirma(fin['arch'] == 2, '%s: trae dos pruebas simuladas' % e)
 
@@ -71,7 +71,7 @@ with sync_playwright() as pw:
            '«Punto fuera de la Ciudad»: el paso 2 lo detiene la competencia; los demás pasos vienen llenos')
 
     # Desde el panel, con un clic
-    pg.evaluate("() => { estado = {}; irA(0); document.getElementById('panel').classList.add('abierto'); }")
+    pg.evaluate("() => { estado = {}; irA(0); document.getElementById('panelCuerpo').hidden = false; }")
     pg.click('#listaEscenarios button:has-text("Afectación en Área de Valor Ambiental")')
     pg.wait_for_timeout(300)
     vis = pg.evaluate("() => [...document.querySelectorAll('#app input, #app textarea')].filter(x => x.offsetParent && x.id === 'f_calle').map(x => x.value)")

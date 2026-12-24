@@ -88,7 +88,7 @@ with sync_playwright() as pw:
     afirma(len(r['texto']) < 160, 'en una línea, no en un párrafo (%d caracteres)' % len(r['texto']))
     afirma(r['abre'] and r['destino'].startswith('https://maps.app.goo.gl/'), 'ofrece abrir el propio enlace que se pegó')
     afirma('noopener' in r['rel'], 'la pestaña nueva se abre sin dar control sobre la nuestra')
-    afirma(0 <= r['cerca'] < 40, 'aparece justo debajo del campo (%.0f px)' % r['cerca'])
+    afirma(0 <= r['cerca'] < 48, 'aparece justo debajo del campo, tras el renglón de su error (%.0f px)' % r['cerca'])
     afirma(r['botones'] == 0 and r['pend'] == 0, 'sin botones de demostración ni marcas internas')
     afirma(r['res'] == '', 'y no se repite debajo de la guía')
 

@@ -64,7 +64,7 @@ with sync_playwright() as pw:
     # ---- 2. El aviso de privacidad está en la pantalla, plegado (DEC-218) ----
     av = pg.evaluate("""() => {
       irA(5);
-      const pl = document.querySelector('.priv-plegable'), p = document.querySelector('.priv');
+      const pl = document.querySelector('#privPaso'), p = document.querySelector('#privPaso .plegable-cuerpo');
       if(!pl || !p) return null;
       const plegado = !pl.open && (p.checkVisibility ? !p.checkVisibility() : p.offsetParent === null);
       pl.open = true;
@@ -139,7 +139,7 @@ with sync_playwright() as pw:
     afirma(x['lupa'] and x['sangria'] >= 40, 'el buscador lleva lupa y el texto no la pisa')
     afirma(x['otrasFondo'] and x['otrasBorde'], '«Mi caso no está en la lista» se ve aparte, con otro fondo y borde')
     t = pg.evaluate("""() => { irA(3); const a = document.getElementById('f_hechos'); const cs = getComputedStyle(a);
-      const antes = a.offsetHeight; a.value = ('Humo negro todas las tardes. ').repeat(40); a.dispatchEvent(new Event('input'));
+      const antes = a.offsetHeight; a.value = ('Humo negro todas las tardes. ').repeat(40); a.dispatchEvent(new Event('input', {bubbles: true}));
       return {resize: cs.resize, overflow: cs.overflowY, antes, despues: a.offsetHeight, cabe: a.scrollHeight <= a.clientHeight + 1}; }""")
     afirma(t['resize'] == 'none' and t['overflow'] == 'hidden', 'los textos largos no muestran barra ni tirador')
     afirma(t['despues'] > t['antes'] and t['cabe'], 'y crecen solos con lo que se escribe (%s → %s px)' % (t['antes'], t['despues']))

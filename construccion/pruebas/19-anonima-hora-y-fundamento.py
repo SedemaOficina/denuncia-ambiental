@@ -36,8 +36,8 @@ with sync_playwright() as pw:
     afirma(not h['campo'] and not h['texto'], 'el paso 3 ya no pregunta la hora')
     afirma(not h['oblig'], 'ni el catálogo de campos la declara')
     afirma(h['fecha'], 'la fecha se conserva')
-    rv = pg.evaluate("""() => { irA(6); alternaDetalleRevision();
-      const dt=[...document.querySelectorAll('.resumen dt')].find(x=>x.textContent.indexOf('Temporalidad')===0);
+    rv = pg.evaluate("""() => { irA(6);
+      const dt=[...document.querySelectorAll('#app .rev-bloque dt')].find(x=>x.textContent.indexOf('Temporalidad')===0);
       return dt ? dt.nextElementSibling.textContent : ''; }""")
     afirma('horas' not in rv, 'y la revisión no la menciona (%r)' % rv)
 
@@ -65,15 +65,15 @@ with sync_playwright() as pw:
 
     # ---- 3. Sin pregunta de confidencialidad ----
     c = pg.evaluate("""() => { estado={}; guarda('identificacion','nombre'); irA(5);
-      const pl = document.querySelector('.priv-plegable'); if(pl) pl.open = true; const t = document.getElementById('app').innerText, p = document.querySelector('.priv');
+      const pl = document.querySelector('#privPaso'); if(pl) pl.open = true; const t = document.getElementById('app').innerText, p = document.querySelector('#privPaso .plegable-cuerpo');
       return {pregunta: !!document.getElementById('c_reserva') || /mantengan confidenciales/.test(t),
               aviso: p ? /no se dar\\u00e1n a conocer a la persona, empresa o autoridad denunciada/.test(p.innerText) : false,
               condicional: p ? /Si solicitaste/.test(p.innerText) : true}; }""")
     afirma(not c['pregunta'], 'el paso 5 ya no pregunta por la confidencialidad')
     # DEC-138: el aviso queda en dos apartados; la regla la dice la portada.
     afirma(not c['condicional'], 'el aviso de privacidad no la condiciona a «si solicitaste»')
-    rv = pg.evaluate("""() => { irA(6); alternaDetalleRevision();
-      return [...document.querySelectorAll('.resumen dt')].some(x=>x.textContent.indexOf('Confidencialidad')===0); }""")
+    rv = pg.evaluate("""() => { irA(6);
+      return [...document.querySelectorAll('#app .rev-bloque dt')].some(x=>x.textContent.indexOf('Confidencialidad')===0); }""")
     afirma(not rv, 'ni aparece en la revisión')
     # Desde DEC-184 lo dice en una pregunta frecuente, plegada: se lee el texto completo.
     port = pg.evaluate("() => { irA(0); return document.getElementById('app').textContent; }")
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
               nombre: !!document.getElementById('f_nombre'), dom: !!document.getElementById('f_dom_calle'),
               notif: !!document.getElementById('c_notif_correo'),
               astC: lab('correo').indexOf('*')>=0, astT: lab('telefono').indexOf('*')>=0,
-              pasa: valida(5), marcado: !!document.querySelector('#c_correo.invalido')}; }""")
+              pasa: valida(5), marcado: !!document.querySelector('#c_correo [aria-invalid="true"]')}; }""")
     afirma(a['correo'] and a['tel'], 'la anónima pide correo y ofrece teléfono')
     afirma(not a['nombre'] and not a['dom'] and not a['notif'], 'sin nombre, sin domicilio y sin pregunta de notificación')
     afirma(a['astC'] and not a['astT'], 'el correo lleva marca de obligatorio; el teléfono no')
@@ -97,10 +97,10 @@ with sync_playwright() as pw:
     afirma(t is False, 'un teléfono incompleto sí detiene el paso')
     ok = pg.evaluate("""() => { guarda('telefono',''); render(); return valida(5); }""")
     afirma(ok is True, 'con correo válido y sin teléfono, pasa')
-    rv = pg.evaluate("""() => { irA(6); alternaDetalleRevision();
-      const q = document.querySelector('#rb_quien .rb-res'); const dt=[...document.querySelectorAll('.resumen dt')].find(x=>x.textContent.indexOf('Contacto')===0);
+    rv = pg.evaluate("""() => { irA(6);
+      const q = document.querySelector('#rb_quien dl'); const dt=[...document.querySelectorAll('#app .rev-bloque dt')].find(x=>x.textContent.indexOf('Contacto')===0);
       return {res: q?q.textContent:'', contacto: dt?dt.nextElementSibling.textContent:''}; }""")
-    afirma('anónima' in rv['res'] and 'correo' in rv['res'], 'la revisión dice «anónima · con correo para notificaciones»: %r' % rv['res'])
+    afirma('anónima' in rv['res'] and 'correo' in rv['res'], 'la revisión dice que es anónima y que lleva correo: %r' % rv['res'])
     afirma('ana@correo.mx' in rv['contacto'], 'y muestra el correo')
     ac = pg.evaluate("""() => { guarda('folio','SEDEMA-PRUEBA'); irA(7); return document.getElementById('app').innerText; }""")
     # Hasta la Versión 31 la anónima no se notificaba y el acuse decía que la
@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     afirma('notifica el resultado en el correo que dejaste' in ac and 'Enviamos' not in ac,
            'el acuse dice que el resultado se notifica en el correo, sin prometer otros envíos (DEC-233)')
     an = pg.evaluate("""() => { estado = {}; irA(0);
-      const faq = [...document.querySelectorAll('#app .faq details')].map(d => d.textContent).join(' ');
+      const faq = [...document.querySelectorAll('#app #faqLista details')].map(d => d.textContent).join(' ');
       guarda('identificacion','anonima'); irA(5);
       return {faq, p5: document.getElementById('app').textContent, aviso: AVISO_PRIVACIDAD.parrafos.join(' ')}; }""")
     afirma('notificarte el resultado' in an['faq'] and 'no se te notifica' not in an['faq'],
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
     afirma(not dm['mz'], 'manzana y lote no aparecen hasta que se dice que sí')
     d2 = pg.evaluate("""() => { guarda('dom_tiene_mz_lote','si'); actualizaMzLote('dom_');
       const mz = !!document.getElementById('f_dom_manzana') && !!document.getElementById('f_dom_lote');
-      const sel = document.getElementById('f_dom_alcaldia'); sel.value = 'Coyoacán'; sel.dispatchEvent(new Event('change'));
+      const sel = document.getElementById('f_dom_alcaldia'); sel.value = 'Coyoacán'; sel.dispatchEvent(new Event('change', {bubbles: true}));
       const col = document.getElementById('f_dom_colonia'); const hab = !col.disabled;
       col.value = 'del carmen'; escribeColonia(col.value, 'dom_colonia');
       const ops = [...document.querySelectorAll('#lista_dom_colonia li[role=option]')];
@@ -153,7 +153,7 @@ with sync_playwright() as pw:
       if(ops[0]) ops[0].click();
       const elegida = val('dom_colonia');
       const lugarIntacto = val('colonia') === '' && val('colonia_cve') === '';
-      sel.value = 'Tlalpan'; sel.dispatchEvent(new Event('change'));
+      sel.value = 'Tlalpan'; sel.dispatchEvent(new Event('change', {bubbles: true}));
       return {mz, hab, nombres, elegida, lugarIntacto, trasCambio: val('dom_colonia'),
               cpFuera: FORMATO.dom_cp.re.test('54000'), cpDentro: FORMATO.dom_cp.re.test('04100')}; }""")
     afirma(d2['mz'], 'con «Sí» aparecen manzana y lote del domicilio')
@@ -166,7 +166,7 @@ with sync_playwright() as pw:
     # ---- 4 quinquies. Vivo fuera de la Ciudad (DEC-136) ----
     fu = pg.evaluate("""() => { guarda('dom_cp','54000'); render();
       const chk = document.getElementById('f_dom_fuera_cdmx'); const msg = msgFormato('dom_cp');
-      chk.checked = true; chk.dispatchEvent(new Event('change'));
+      chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true}));
       const ent = document.getElementById('f_dom_entidad');
       const r = {suelta: val('dom_alcaldia') === '' && val('dom_colonia') === '' && val('dom_cp') === '',
         msg, conserva: val('dom_tiene_mz_lote') === 'si',
@@ -191,7 +191,7 @@ with sync_playwright() as pw:
     afirma(fu['pasa'] is True, 'con el domicilio fuera de la Ciudad completo, el paso avanza')
     afirma('Nezahualcóyotl, Estado de México' in fu['rev'], 'la revisión cierra con municipio y entidad: %r' % fu['rev'][fu['rev'].find('Domicilio'):][:160])
     ds = pg.evaluate("""() => { irA(5); const chk = document.getElementById('f_dom_fuera_cdmx');
-      chk.checked = false; chk.dispatchEvent(new Event('change'));
+      chk.checked = false; chk.dispatchEvent(new Event('change', {bubbles: true}));
       return {ent: val('dom_entidad'), mun: val('dom_municipio'), alc: !!document.getElementById('f_dom_alcaldia')}; }""")
     afirma(ds['ent'] == '' and ds['mun'] == '' and ds['alc'], 'al desmarcarla vuelve la alcaldía y no quedan entidad ni municipio')
 
@@ -221,9 +221,9 @@ with sync_playwright() as pw:
       guarda('calle','Calle 5'); guarda('alcaldia_dir','Iztacalco'); guarda('colonia','Pantitlán I'); guarda('cp','08100');
       guarda('lat','19.410000'); guarda('lon','-99.070000'); guarda('alcaldia','Iztacalco');
       valida(2);
-      const sinNum = !!document.querySelector('#c_num_ext.invalido');
+      const sinNum = !!document.querySelector('#c_num_ext [aria-invalid="true"]');
       guarda('num_ext','S/N'); render(); valida(2);
-      const conSN = !document.querySelector('#c_num_ext.invalido');
+      const conSN = !document.querySelector('#c_num_ext [aria-invalid="true"]');
       return {ast: l ? l.innerText.indexOf('*')>=0 : false, oblig: esObligatorio('num_ext'), sinNum, conSN}; }""")
     afirma(n['oblig'] and n['ast'], 'con dirección, el número exterior es obligatorio y lleva su marca')
     afirma(n['sinNum'], 'vacío, detiene el paso')
@@ -246,7 +246,7 @@ with sync_playwright() as pw:
     e2 = pg.evaluate("""() => { guarda('tipo_estab','Otro'); render(); const r=id=>document.getElementById(id).getBoundingClientRect();
       return r('f_tipo_estab').bottom < r('f_tipo_estab_otro').top && r('f_tipo_estab_otro').bottom < r('f_nombre_estab').top; }""")
     afirma(e2, 'en teléfono quedan en ese orden: tipo, especifica, nombre')
-    e3 = pg.evaluate("""() => { const s=document.getElementById('f_tipo_estab'); s.value=TIPOS_ESTAB[0].v||TIPOS_ESTAB[0]; s.dispatchEvent(new Event('change'));
+    e3 = pg.evaluate("""() => { const s=document.getElementById('f_tipo_estab'); s.value=TIPOS_ESTAB[0].v||TIPOS_ESTAB[0]; s.dispatchEvent(new Event('change', {bubbles: true}));
       return !document.getElementById('f_tipo_estab_otro') && !!document.getElementById('f_nombre_estab'); }""")
     afirma(e3, 'con otro tipo, «Especifica» se retira y el nombre se queda')
 

@@ -46,9 +46,9 @@ with sync_playwright() as pw:
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     cp = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','rsu'); guarda('tiene_direccion','si'); irA(2);
       const l = document.querySelector('label[for="f_cp"]');
-      const r = {oblig: esObligatorio('cp'), domOblig: esObligatorio('dom_cp'), opc: l ? l.innerText.includes('(opcional)') : null};
+      const r = {oblig: esObligatorio('cp'), domOblig: esObligatorio('dom_cp'), opc: l ? !l.querySelector('.marca-oblig') : null};
       guarda('cp','99999'); r.malo = formatoMal('cp'); guarda('cp',''); r.vacio = formatoMal('cp'); return r; }""")
-    afirma(cp['oblig'] is False and cp['domOblig'] is False and cp['opc'], 'el código postal es opcional en el lugar y en el domicilio, y lo dice: %s' % cp)
+    afirma(cp['oblig'] is False and cp['domOblig'] is False and cp['opc'], 'el código postal es opcional en el lugar y en el domicilio, y va sin asterisco: %s' % cp)
     afirma(cp['malo'] and not cp['vacio'], 'si se escribe, se sigue revisando; vacío, no estorba')
     obra = pg.evaluate("""() => { estado = {}; guarda('materia','rsu'); guarda('tipo_denunciado','gobierno'); irA(3);
       return {campo: !!document.getElementById('f_resp_obra'), oblig: 'resp_obra' in OBLIG, texto: document.getElementById('app').innerText.includes('Número de obra')}; }""")
@@ -69,13 +69,13 @@ with sync_playwright() as pw:
     afirma(ns['tiene'] and not ns['cual'] and not ns['oblig'], 'el ámbito ofrece «No lo sé» y con él no se pregunta «¿Cuál?»: %s' % ns)
     tp = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','rsu'); irA(3);
       const c = document.getElementById('c_tipo_denunciado'); const sel = document.getElementById('f_tipo_denunciado');
-      const r = {select: !!sel && sel.tagName === 'SELECT', botones: c ? c.querySelectorAll('.btn-sn').length : -1, opciones: sel ? sel.options.length : 0, err: !!document.getElementById('e_tipo_denunciado')};
-      if (sel) { sel.value = 'nose'; sel.dispatchEvent(new Event('change')); }
+      const r = {select: !!sel && sel.tagName === 'SELECT', botones: c ? c.querySelectorAll('.opcion-fila').length : -1, opciones: sel ? sel.options.length : 0, err: !!document.getElementById('e_tipo_denunciado')};
+      if (sel) { sel.value = 'nose'; sel.dispatchEvent(new Event('change', {bubbles: true})); }
       r.abre = !!document.getElementById('f_resp_senas'); return r; }""")
     afirma(tp['select'] and tp['botones'] == 0 and tp['opciones'] == 5 and tp['err'] and tp['abre'],
            '«¿Quién es responsable?» es lista desplegable con sus cuatro respuestas y al elegir abre lo suyo (DEC-203): %s' % tp)
     t3 = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','rsu'); irA(3); valida(3);
-      return !!document.querySelector('#c_temporalidad.invalido') && !!document.getElementById('e_temporalidad'); }""")
+      return !!document.querySelector('#c_temporalidad [aria-invalid="true"]') && !!document.getElementById('e_temporalidad'); }""")
     afirma(t3, 'sin contestar, la temporalidad marca su error en su propio renglón')
     # ---- DEC-204: nada aparece arriba de la pregunta del domicilio al contestarla ----
     pp = pg.evaluate("""() => ['si','no'].map(v => { estado = {}; guarda('materia','rsu'); guarda('tiene_direccion', v); irA(2);
@@ -85,14 +85,14 @@ with sync_playwright() as pw:
     # ---- DEC-209: autoridad — «¿Cuál?» opcional; con «No lo sé», ni «¿Cuál?» ni área ----
     au = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','rsu'); guarda('tipo_denunciado','gobierno'); guarda('autoridad_nivel','cdmx'); irA(3);
       const r = {cualOpc: !esObligatorio('autoridad_denunciada') && !!document.getElementById('c_autoridad_denunciada'), area: !!document.getElementById('f_resp_area')};
-      guarda('resp_area','Dirección de obras'); const s = document.getElementById('f_autoridad_nivel'); s.value = 'nose'; s.dispatchEvent(new Event('change'));
+      guarda('resp_area','Dirección de obras'); const s = document.getElementById('f_autoridad_nivel'); s.value = 'nose'; s.dispatchEvent(new Event('change', {bubbles: true}));
       r.nose = {cual: !!document.getElementById('c_autoridad_denunciada'), area: !!document.getElementById('f_resp_area'), suelta: !val('resp_area')};
       return r; }""")
     afirma(au['cualOpc'] and au['area'], 'con ámbito conocido, «¿Cuál?» aparece y es opcional, y se ofrece el área: %s' % au)
     afirma(not au['nose']['cual'] and not au['nose']['area'] and au['nose']['suelta'], 'con «No lo sé», no se pregunta cuál ni el área, y se suelta lo escrito: %s' % au['nose'])
     # ---- DEC-210: aviso de privacidad con su texto ----
     av = pg.evaluate("""() => { estado = {}; guarda('materia','rsu'); guarda('identificacion','nombre'); irA(5);
-      const pl = document.querySelector('.priv-plegable'); if(pl) pl.open = true; const p = document.querySelector('.priv'); return p ? {t: p.innerText, huecos: [...p.querySelectorAll('.pendiente')].map(x => x.textContent)} : null; }""")
+      const pl = document.querySelector('#privPaso'); if(pl) pl.open = true; const p = document.querySelector('#privPaso .plegable-cuerpo'); return p ? {t: p.innerText, huecos: [...p.querySelectorAll('.pendiente')].map(x => x.textContent)} : null; }""")
     afirma(av and 'Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México' in av['t'] and 'ARCOP' in av['t'] and 'Por desarrollar' not in av['t'],
            'el aviso del paso 5 tiene su texto y ya no dice «Por desarrollar»')
     afirma(av and av['huecos'] == ['[nombre del sistema registrado]', '[fundamento de esta transferencia por confirmar]', '[dirección electrónica]'],

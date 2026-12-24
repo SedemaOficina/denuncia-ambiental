@@ -8,46 +8,26 @@ vectorial de mapa_svg.js. Las baterias corrian solo sobre el artefacto, y las
 funciones que mapa_svg.js sustituye ya se habian desfasado una vez. Esta copia
 deja correr las del paso 2 tambien sobre la publicada, sin depender de la red:
 
-1. Leaflet sale de construccion/terceros/leaflet-1.9.4/, la misma version que
-   pide la pagina; se comprueba su huella antes de usarlo. Si la pagina pide
-   otra version, se detiene: la copia fijada ya no seria la que se publica.
-2. Los mosaicos del mapa base se sustituyen por una imagen vacia, y la busqueda
+1. Los mosaicos del mapa base se sustituyen por una imagen vacia, y la busqueda
    de direcciones devuelve lo que la prueba ponga en RESPUESTA_DIRECCIONES
    (vacio si no pone nada).
-3. Las tipografias de Google no se piden.
+2. La politica de seguridad se vuelve a sellar con la huella de ese guion.
+
+Leaflet, las tipografias y los iconos ya viajan dentro de la pagina (estandar de
+formularios, DEC-275): no hay nada mas que sustituir.
 
 No toca docs/index.html: la copia vive en construccion/publicada-pruebas.html
 y git la ignora, como al artefacto. pruebas.py la arma antes de correr.
 """
-import hashlib, os, pathlib, sys
+import os, pathlib, sys
+
+from sello_csp import endurece
 
 RAIZ    = pathlib.Path(os.path.abspath(__file__)).parent.parent
 ORIGEN  = RAIZ / 'docs' / 'index.html'
 DESTINO = RAIZ / 'construccion' / 'publicada-pruebas.html'
-LEAFLET = RAIZ / 'construccion' / 'terceros' / 'leaflet-1.9.4'
-CDN     = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/'
-# Huellas SHA-256 de la copia fijada. Al descargarla se comprobó que su SHA-512
-# es el que cdnjs publica para la 1.9.4 (terceros/leaflet-1.9.4/LEEME.md).
-HUELLAS = {'leaflet.min.js':  '5c9aecfc30e4564519dbdcddcc53a418227dcc7568e619e9762ddcec7609ed47',
-           'leaflet.min.css': 'b570abbda963c60b4de4b4ff4b26f9326f53fb2ccf1461fdf0955ca094fb2539'}
 
 s = ORIGEN.read_text(encoding='utf-8')
-copia = {}
-for nombre, huella in HUELLAS.items():
-    datos = (LEAFLET / nombre).read_bytes()
-    if hashlib.sha256(datos).hexdigest() != huella:
-        sys.exit('ERROR: %s no es la copia fijada de Leaflet 1.9.4 (la huella no coincide).' % nombre)
-    copia[nombre] = datos.decode('utf-8')
-
-def cambia(antes, despues, que):
-    global s
-    if s.count(antes) != 1:
-        sys.exit('ERROR: la regla «%s» no encontró su texto en docs/index.html.' % que)
-    s = s.replace(antes, despues)
-
-# 1. Leaflet de la copia fijada, en linea
-cambia('<link rel="stylesheet" href="%sleaflet.min.css">' % CDN,
-       '<style>\n%s\n</style>' % copia['leaflet.min.css'], 'hoja de estilos de Leaflet')
 SIN_RED = """<script>
 /* Solo en la copia de pruebas (publicada_de_prueba.py): sin red. Los mosaicos
    son una imagen vacia y la busqueda de direcciones contesta lo que ponga la
@@ -63,17 +43,11 @@ window.RESPUESTA_DIRECCIONES = [];
   };
 })(window.fetch);
 </script>"""
-# Marcado como ajeno: las baterias que revisan el codigo del formulario lo
-# dejan fuera (Leaflet trae, por ejemplo, su propia funcion de ubicacion).
-cambia('<script src="%sleaflet.min.js"></script>' % CDN,
-       '<script data-tercero="leaflet-1.9.4">\n%s\n</script>\n%s' % (copia['leaflet.min.js'], SIN_RED), 'código de Leaflet')
-# 2. Sin tipografias de Google
-inicio = s.find('<link href="https://fonts.googleapis.com/')
-if inicio < 0 or s.count('<link href="https://fonts.googleapis.com/') != 1:
-    sys.exit('ERROR: no se encontró, una sola vez, la carga de las tipografías.')
-s = s[:inicio] + s[s.index('>', inicio) + 1:]
-if 'cdnjs.cloudflare.com' in s:
-    sys.exit('ERROR: la copia de pruebas todavía pide algo a cdnjs.')
+LEAFLET = '<script data-tercero="leaflet-1.9.4">'
+if s.count(LEAFLET) != 1:
+    sys.exit('ERROR: docs/index.html no trae Leaflet dentro.')
+fin = s.index('</script>', s.index(LEAFLET)) + len('</script>')
+s = endurece(s[:fin] + '\n' + SIN_RED + s[fin:])
 
 DESTINO.write_text(s, encoding='utf-8', newline='\n')
-print('publicada-pruebas.html: %.1f KB, con Leaflet 1.9.4 local y sin red' % (len(s.encode('utf-8')) / 1024))
+print('publicada-pruebas.html: %.1f KB, sin red' % (len(s.encode('utf-8')) / 1024))

@@ -46,7 +46,7 @@ try:
 
     # ---- 2. Primer paso ----
     pg.click('text=Iniciar la captura'); pg.wait_for_timeout(200)
-    faltan = pg.evaluate("() => [...document.querySelectorAll('.campo.invalido')].map(e => e.id.replace(/^c_/, ''))")
+    faltan = pg.evaluate("() => [...document.querySelectorAll('[id^=c_]:has([aria-invalid=true])')].map(e => e.id.replace(/^c_/, ''))")
     afirma(pg.evaluate("() => paso") == 0 and {'canal', 'recepcion_fecha', 'recepcion_hora', 'recibio'} <= set(faltan) and 'folio_origen' not in faltan,
            'sin canal, fecha, hora y quién recibió no se inicia; el folio de origen es opcional: %s' % sorted(set(faltan)))
     pg.select_option('#f_canal', 'telefono')
@@ -59,7 +59,7 @@ try:
     sop = pg.evaluate("""() => CANALES_CAPTURA.map(c => { guarda('canal', c.id); irA(4);
         return [c.id, document.getElementById('a_soporte').textContent.indexOf(c.soporte) === 0, esObligatorio('soporte')]; })""")
     afirma(len(sop) == 4 and all(s[1] and s[2] for s in sop), 'el paso 4 exige el soporte y lo nombra según cada uno de los cuatro canales')
-    afirma(not pg.evaluate("() => valida(4)") and pg.evaluate("() => document.getElementById('c_soporte').classList.contains('invalido')"),
+    afirma(not pg.evaluate("() => valida(4)") and pg.evaluate("() => document.querySelector('#c_soporte .zona-carga').getAttribute('aria-invalid') === 'true'"),
            'sin soporte no se pasa del paso 4')
 
     # ---- 4. Correo y domicilio pueden no venir ----
@@ -69,7 +69,7 @@ try:
     afirma(pg.evaluate("() => [0,1,2,3,4,5].every(n => valida(n))"), 'el escenario «Captura por personal» pasa los seis pasos, del 0 al 5')
     pg.evaluate("() => { ['correo','dom_calle','dom_num_ext','dom_colonia','dom_alcaldia','dom_cp','dom_entre_calles','dom_num_int'].forEach(k => guarda(k, '')); irA(5); }")
     marcas = pg.evaluate("() => ['correo','dom_calle'].map(k => (document.querySelector('label[for=f_' + k + ']') || {}).textContent || '')")
-    afirma(pg.evaluate("() => valida(5)") and all('(opcional)' in m for m in marcas), 'sin correo ni domicilio el paso 5 pasa, y los dos se ven como opcionales: %s' % marcas)
+    afirma(pg.evaluate("() => valida(5)") and all('*' not in m and m for m in marcas), 'sin correo ni domicilio el paso 5 pasa, y los dos van sin asterisco: %s' % marcas)
     pg.evaluate("() => irA(6)"); pg.wait_for_timeout(150)
     rev = pg.evaluate("() => datosDelAcuse()")
     filas = {f[0]: f[1] for b in rev for f in b['filas']}
@@ -97,7 +97,7 @@ try:
     afirma('No dejó domicilio' in a and 'domicilio que registró' not in a, 'sin domicilio, el acuse no promete notificar en él')
 
     # ---- 7. Al apagarlo ----
-    pg.evaluate("() => { document.getElementById('panel').classList.add('abierto'); }")
+    pg.evaluate("() => { document.getElementById('panelCuerpo').hidden = false; }")
     pg.uncheck('#cfgCaptura'); pg.wait_for_timeout(300)
     afirma(pg.evaluate("() => cfg.captura === false && paso === 0") and 'Denunciar el daño ambiental' in pg.inner_text('body'), 'apagarlo regresa a la portada de la ciudadanía')
     pg.evaluate("() => cargaEscenario('conservacion')"); pg.wait_for_timeout(300)

@@ -42,12 +42,12 @@ with sync_playwright() as pw:
     pg.evaluate("cfg.validar=true; guarda('materia','rsu'); guarda('tiene_direccion','si'); irA(3)")
     pg.wait_for_timeout(450)
     paso    = pg.evaluate(MEDIR, '.tarjeta h2')
-    seccion = pg.evaluate(MEDIR, '.sub-seccion')
-    pregunta= pg.evaluate(MEDIR, '.campo label')
+    seccion = pg.evaluate(MEDIR, '.titulo-bloque')
+    pregunta= pg.evaluate(MEDIR, '.campo .etiqueta')
     respuesta=pg.evaluate(MEDIR, '#f_hechos')
     ayuda   = pg.evaluate(MEDIR, '.campo .ayuda')
     pg.evaluate("guarda('folio','X'); irA(7)"); pg.wait_for_timeout(400)
-    subseccion = pg.evaluate(MEDIR, '.sub-seccion-sm')
+    subseccion = pg.evaluate(MEDIR, '.rotulo')
 
     for nom, x in [('paso',paso),('sección',seccion),('subsección',subseccion),
                    ('pregunta',pregunta),('respuesta',respuesta),('ayuda',ayuda)]:
@@ -79,7 +79,7 @@ with sync_playwright() as pw:
                 relleno: NEUTRO.indexOf(c.backgroundColor) < 0, fondo: c.backgroundColor}; };
       return {atras: g(document.querySelector('.btn-atras')),
               continuar: g([...document.querySelectorAll('.btn-primario')].pop()),
-              sino: g(document.querySelector('.btn-sn'))};
+              sino: g(document.querySelector('.opcion-fila'))};
     }""")
     afirma(acc['atras'] is not None, 'el control de retroceso existe')
     afirma(acc['atras'] and not acc['atras']['borde'] and not acc['atras']['relleno'],

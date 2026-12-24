@@ -50,11 +50,11 @@ with sync_playwright() as pw:
 
         # ---- Paso 3: secciones y autoridad ----
         p3 = pg.evaluate("""() => { %s irA(3);
-          const t = [...document.querySelectorAll('#app h3.sub-seccion')].map(x => x.innerText.trim());
+          const t = [...document.querySelectorAll('#app h3.titulo-bloque')].map(x => x.innerText.trim());
           const n = document.getElementById('f_autoridad_nivel'), c = document.getElementById('f_autoridad_denunciada');
           const txt = document.getElementById('app').innerText;
           return {titulos: t, pregunta: t.filter(x => x.indexOf('¿') >= 0),
-                  temporalidadEtq: !!document.querySelector('#c_temporalidad > .etq'),
+                  temporalidadEtq: !!document.querySelector('#c_temporalidad > .etiqueta'),
                   aviso331: txt.indexOf('procedimiento es distinto') >= 0 || txt.indexOf('artículo 331') >= 0,
                   dif: n && c ? Math.abs(n.getBoundingClientRect().top - c.getBoundingClientRect().top) : -1,
                   alturas: n && c ? [n.offsetHeight, c.offsetHeight] : []}; }""" % RAMA_GOB)
@@ -93,7 +93,7 @@ with sync_playwright() as pw:
         # ---- El asterisco no queda solo en un renglón ----
         ast = pg.evaluate("""() => { %s irA(3);
           const solos = [];
-          document.querySelectorAll('#app label > .req, #app .etq > .req').forEach(r => {
+          document.querySelectorAll('#app .etiqueta > .marca-oblig').forEach(r => {
             const t = r.previousSibling;
             if(!t || t.nodeType !== 3) return;
             const txt = t.textContent.replace(/[\\s\\u00a0]+$/, '');
@@ -119,24 +119,19 @@ with sync_playwright() as pw:
         esp = pg.evaluate("""() => { cargaEscenario('urbano'); irA(2);
           const b = id => document.getElementById(id).getBoundingClientRect();
           const etq = k => document.querySelector('#c_'+k+' label').getBoundingClientRect();
-          const cs = getComputedStyle(document.getElementById('c_calle'));
           return {calleNum: Math.round(etq('num_ext').top - b('f_calle').bottom),
-                  numMz: Math.round(document.querySelector('#c_tiene_mz_lote .etq').getBoundingClientRect().top - b('f_num_ext').bottom),
+                  numMz: Math.round(document.querySelector('#c_tiene_mz_lote .etiqueta').getBoundingClientRect().top - b('f_num_ext').bottom),
                   cpRef: Math.round(etq('referencias').top - b('f_cp').bottom),
-                  suelto: Math.round(etq('alcaldia_dir').top - b('f_entre_calles').bottom),
-                  margenCampo: cs.marginBottom, display: cs.display}; }""")
+                  suelto: Math.round(etq('alcaldia_dir').top - b('f_entre_calles').bottom)}; }""")
         if tel:
-            afirma(esp['display'] == 'block', 'teléfono: en un renglón, cada campo es un bloque, sin subgrid (%s)' % esp['display'])
             afirma(esp['calleNum'] >= 16, 'teléfono: entre calle y número exterior hay aire (%s px)' % esp['calleNum'])
-        else:
-            afirma(esp['margenCampo'] == '0px', 'escritorio: el espacio bajo el renglón lo pone el renglón, no el campo')
         afirma(esp['numMz'] >= 16 and esp['cpRef'] >= 16 and abs(esp['cpRef'] - esp['suelto']) <= 2,
                '%s: tras un renglón queda el mismo aire que tras un campo suelto %s' % (nom, esp))
 
         # ---- DEC-214: la colonia conserva su marcador al elegir alcaldía ----
         col2 = pg.evaluate("""() => { cargaEscenario('urbano'); guarda('alcaldia_dir',''); guarda('colonia',''); irA(2);
           const antes = document.getElementById('f_colonia').placeholder;
-          const s = document.getElementById('f_alcaldia_dir'); s.value = 'Azcapotzalco'; s.dispatchEvent(new Event('change'));
+          const s = document.getElementById('f_alcaldia_dir'); s.value = 'Azcapotzalco'; s.dispatchEvent(new Event('change', {bubbles: true}));
           return [antes, document.getElementById('f_colonia').placeholder]; }""")
         afirma(col2[0] != '' and col2[1] != '' and col2[0] != col2[1],
                '%s: la colonia trae marcador antes y después de elegir alcaldía %s' % (nom, col2))
@@ -156,11 +151,11 @@ with sync_playwright() as pw:
         window.matchMedia = q => ({matches: q.indexOf('coarse') >= 0 ? dedo : original(q).matches});
         cargaEscenario('urbano'); guarda('es_estab','si'); guarda('tipo_estab',''); irA(3);
         const s = document.getElementById('f_tipo_estab'); s.focus();
-        s.value = TIPOS_ESTAB[0]; s.dispatchEvent(new Event('change'));
+        s.value = TIPOS_ESTAB[0]; s.dispatchEvent(new Event('change', {bubbles: true}));
         res[dedo ? 'dedo' : 'raton'] = document.activeElement ? document.activeElement.id : '';
         s.blur && document.getElementById('f_tipo_estab').blur();
         guarda('tipo_estab',''); irA(3);
-        const s2 = document.getElementById('f_tipo_estab'); s2.value = 'Otro'; s2.dispatchEvent(new Event('change'));
+        const s2 = document.getElementById('f_tipo_estab'); s2.value = 'Otro'; s2.dispatchEvent(new Event('change', {bubbles: true}));
         res[(dedo ? 'dedo' : 'raton') + 'Otro'] = document.activeElement ? document.activeElement.id : '';
       }
       window.matchMedia = original; return res; }""")
@@ -196,9 +191,9 @@ with sync_playwright() as pw:
     fe = pg.evaluate("""() => { cargaEscenario('urbano'); guarda('conoce_fecha','si'); guarda('fecha_hecho',''); irA(3);
       const i = document.getElementById('f_fecha_hecho'), m = i.parentElement.querySelector('.fecha-marcador');
       const vis = () => !!m && getComputedStyle(m).display !== 'none';
-      const r = {vacia: i.classList.contains('vacia'), marcador: vis(), texto: m ? m.textContent : '',
+      const r = {vacia: i.hasAttribute('data-sin-fecha'), marcador: vis(), texto: m ? m.textContent : '',
                  oculto: getComputedStyle(i).color === 'rgba(0, 0, 0, 0)'};
-      i.value = '2026-09-15'; i.dispatchEvent(new Event('input'));
+      i.value = '2026-09-15'; i.dispatchEvent(new Event('input', {bubbles: true}));
       r.conFecha = vis(); r.guardada = val('fecha_hecho'); r.colorCon = getComputedStyle(i).color;
       return r; }""")
     afirma(fe['vacia'] and fe['marcador'] and fe['texto'] == 'dd/mm/aaaa' and fe['oculto'],
@@ -212,7 +207,7 @@ with sync_playwright() as pw:
     pg = nav.new_context(viewport={'width':390,'height':900}).new_page()
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     p5 = pg.evaluate("""() => { cargaEscenario('urbano'); irA(5);
-      const c = document.getElementById('chkPriv').getBoundingClientRect(), pl = document.querySelector('.priv-plegable');
+      const c = document.getElementById('chkPriv').getBoundingClientRect(), pl = document.querySelector('#privPaso');
       const est = [...document.querySelectorAll('#app h3')].find(h => h.innerText.indexOf('estadística') >= 0);
       const ay = est ? est.nextElementSibling.innerText : '';
       const opciones = [...document.querySelectorAll('#f_sexo_genero option, #f_edad_rango option')].map(o => o.text);

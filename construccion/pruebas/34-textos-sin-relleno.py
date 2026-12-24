@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     # Obligatorio: «¿Cómo se reconoce el sitio?» con relleno no deja avanzar.
     v = pg.evaluate("""(t) => { cargaEscenario('urbano'); cfg.validar = true; guarda('referencias', t); irA(2);
       const ok = valida(2), e = document.getElementById('e_referencias');
-      return {ok, msg: e ? e.textContent : '', marcado: document.getElementById('c_referencias').classList.contains('invalido')}; }""", BASURA[0])
+      return {ok, msg: e ? e.textContent : '', marcado: document.getElementById('f_referencias').getAttribute('aria-invalid') === 'true'}; }""", BASURA[0])
     afirma(v['ok'] is False and v['marcado'], 'con letras al azar en «¿Cómo se reconoce el sitio?», el paso 2 no avanza')
     afirma('No se entiende' in v['msg'], 'y el mensaje dice cuál es el problema: %r' % v['msg'])
     v2 = pg.evaluate("""() => { cargaEscenario('urbano'); cfg.validar = true; guarda('referencias', 'Portón negro'); irA(2); return valida(2); }""")
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     # Al salir del campo se avisa, sin esperar a «Continuar».
     pg.evaluate("() => { cargaEscenario('urbano'); cfg.validar = true; guarda('referencias',''); irA(2); }")
     pg.fill('#f_referencias', 'qwerty qwerty'); pg.locator('#f_calle').focus(); pg.wait_for_timeout(150)
-    b = pg.evaluate("() => ({marcado: document.getElementById('c_referencias').classList.contains('invalido'), msg: document.getElementById('e_referencias').textContent})")
+    b = pg.evaluate("() => ({marcado: document.getElementById('f_referencias').getAttribute('aria-invalid') === 'true', msg: document.getElementById('e_referencias').textContent})")
     afirma(b['marcado'] and 'No se entiende' in b['msg'], 'al salir del campo ya avisa que no se entiende')
 
     # «Cuenta qué pasó»: además de parecer relato, sin relleno.
