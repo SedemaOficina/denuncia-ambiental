@@ -779,11 +779,13 @@ function cuentaDe(p){ return activas(p.area || '', p.rol)[0]; }
    unidad o de dirección general tiene un registro por adscripción, con el
    mismo correo, y solo uno sin baja. */
 function registrosDe(correo){ return PERSONAL.filter(function(x){ return x.correo.toLowerCase() === correo.toLowerCase(); }); }
-/* La denuncia guarda el correo de la persona asignada: se toma su registro más
-   reciente en el área que atiende. */
+/* La denuncia guarda el correo de la persona asignada: de sus registros en el
+   área que atiende se toma el que no está de baja o, si todos lo están, el
+   último. */
 function asignadaA(d){
   var todos = registrosDe(d.tramite.asignado), suyos = todos.filter(function(x){ return x.dg === d.tramite.area_actual; });
-  return (suyos.length ? suyos : todos).slice(-1)[0];
+  var vivos = suyos.filter(function(x){ return x.cuenta !== 'baja'; });
+  return (vivos.length ? vivos : suyos.length ? suyos : todos).slice(-1)[0];
 }
 function nomAsignado(d){ var x = asignadaA(d); return x ? x.nombre : ''; }
 /* Se le asignó a alguien que ya no entra, o que ya no atiende en esa dirección
@@ -2876,7 +2878,8 @@ function retira(d){
   turnos.splice(turnos.indexOf(turnoVigente(d)), 1);
   if(previo) previo.estado = 'recibido';
   d.tramite.area_actual = previo ? previo.area : d.datos.dg || '';
-  d.tramite.asignado = previo ? previo.asignado : '';
+  /* Los turnos que ya traía el registro no dicen a quién se había asignado. */
+  d.tramite.asignado = previo && previo.asignado || '';
   deshaceUltimoPaso(d);
 }
 /* Cada área devuelve una sola vez: a la segunda devolución decide la Oficina
