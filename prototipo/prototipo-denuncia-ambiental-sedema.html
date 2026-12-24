@@ -6882,13 +6882,17 @@ function leeBorrador(){
     borraBorrador(); borradorDanado = true; return null;
   }
   if(Date.now() - (b.t||0) > 1000*60*60*24*14){ borraBorrador(); return null; }
+  /* Un avance de una version anterior traia los datos personales: se quitan
+     del navegador al abrir la pagina, sin esperar a que se retome (DEC-276). */
+  b.estado = sinDatosPersonales(b.estado);
+  try{ localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(b)); }catch(e){ /* sin espacio: se sigue con lo leido, ya limpio */ }
   return b;
 }
 function retomaBorrador(){
   var b = leeBorrador(); if(!b){ render(); return; }
   /* Los datos personales no se guardaron: quien iba en la revisión vuelve al
-     paso 5 a escribirlos. Un avance de una versión anterior los traía. */
-  estado = sinDatosPersonales(b.estado); paso = Math.min(b.paso, 5); responsableHeredado = false;
+     paso 5 a escribirlos. */
+  estado = b.estado; paso = Math.min(b.paso, 5); responsableHeredado = false;
   /* Un borrador anterior a DEC-235 trae «FEDERAL» como area: la recibe la
      DGCORENADR y se remite a la PROFEPA. */
   if(estado.dg === 'FEDERAL'){ estado.dg = 'DGCORENADR'; estado.remite_a = 'PROFEPA'; }

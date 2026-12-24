@@ -82,10 +82,12 @@ with sync_playwright() as pw:
     afirma(g['quedan'] == [] and all(g[k] and g[k] not in g['crudo'] for k in ('nombre', 'correo', 'tel')), 'el avance guardado no lleva ninguno, ni el consentimiento: %s' % g['quedan'])
     afirma(g['conserva'], 'y conserva lo demás: materia, lugar y hechos')
     v = pg.evaluate("""() => { localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({estado:{materia:'rsu', hechos:'Tiran basura', nombre:'Fulana', correo:'fulana@ejemplo.local', privacidad:'si'}, paso:6, t:Date.now()}));
-      estado = {}; irA(0); const aviso = document.getElementById('franjaBorrador').innerText;
+      estado = {}; irA(0); const aviso = document.getElementById('franjaBorrador').innerText, alAbrir = localStorage.getItem(CLAVE_BORRADOR);
       document.querySelector('#franjaBorrador [data-clic=retomaBorrador]').click(); guardaBorrador();
-      return {aviso, paso, nombre: val('nombre'), hechos: val('hechos'), crudo: localStorage.getItem(CLAVE_BORRADOR)}; }""")
+      return {aviso, alAbrir, paso, nombre: val('nombre'), hechos: val('hechos'), crudo: localStorage.getItem(CLAVE_BORRADOR)}; }""")
     afirma('Escribirás de nuevo tus datos personales' in v['aviso'], 'la portada avisa que los datos personales se escriben de nuevo')
+    afirma('fulana' not in v['alAbrir'].lower() and 'privacidad' not in v['alAbrir'] and 'Tiran basura' in v['alAbrir'],
+           'y un avance de una versión anterior pierde los datos personales al abrir la página, aunque no se retome')
     afirma(v['paso'] == 5 and not v['nombre'] and v['hechos'] == 'Tiran basura' and 'fulana' not in v['crudo'].lower(),
            'un avance de una versión anterior se retoma sin sus datos personales y en el paso 5: %s' % v['paso'])
 
