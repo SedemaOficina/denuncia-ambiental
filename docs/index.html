@@ -14,7 +14,7 @@
      búsqueda de direcciones y, en modo revisión, la hoja de observaciones.
      La versión publicada la endurece con la huella de cada guion
      (construccion/sello_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-mIo8VyRIqLwhjXiWAwA1zngj2hiMCUH4WHlzOd+Q0CQ='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-+kL3izush/trbGJXIUebblZHQ1HMunE+1J649pxj8os=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-wBzDFC06/BFs0fIAQOdOnV8U8Vcw4xwsQVZN/iXn1xA='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-013Z/kX3euQTqL+lTUOnVJdIE3OSXO5GafmZn5YyQkA=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denuncia Ambiental · versión de prueba — SEDEMA</title>
 <!-- Estándar de formularios del SIA y Leaflet: los escribe
@@ -22,9 +22,9 @@
 <style data-tercero="leaflet-1.9.4">
 .leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<style data-tercero="estandar-formularios-1.9.5">
+<style data-tercero="estandar-formularios-1.9.7">
 /* =========================================================
-   tokens.css · Estándar de formularios del SIA (SEDEMA) · v1.9.5
+   tokens.css · Estándar de formularios del SIA (SEDEMA) · v1.9.7
 
    El ÚNICO lugar donde viven color, tipografía, tamaño, radio, espaciado,
    capa, duración y punto de quiebre. Ninguna otra hoja del paquete escribe
@@ -71,7 +71,7 @@
        azul   → lo que se toca y lo que quedó elegido
        rojo   → error: lo que impide continuar; acción destructiva
        ámbar  → atención sin bloqueo: advertencia a la persona y pendiente del proyecto
-       verde  → el sistema confirma que recibió o guardó
+       verde  → hecho: el sistema confirma que recibió o guardó, o un paso ya se completó
        neutro → aviso: lo que hay que leer sin alarmarse */
 
   /* Identidad */
@@ -155,7 +155,7 @@
   --icono-sm:16px;           /* icono dentro de un mensaje de error o ayuda */
   --icono-trabajando:48px;   /* figura del aviso «trabajando» */
   --ancho-hoja-trabajando:38px; /* hoja que sube en el aviso «trabajando» */
-  --bolita:28px;             /* círculo de la barra de pasos */
+  --bolita:34px;             /* círculo de la barra de pasos */
   --alto-logo:48px;
   --marca-acuse:64px;
   --ancho-pagina:980px;
@@ -191,7 +191,7 @@
   --z-base:0;
   --z-lista:30;      /* listas desplegables y tooltips */
   --z-barra:40;      /* barra de pasos fija */
-  --z-dialogo:50;    /* hoja inferior y diálogo con polyfill */
+  --z-dialogo:50;    /* diálogo con polyfill y aviso fijo arriba */
 
   /* ---------- Movimiento ---------- */
   --dur-rapida:.15s;
@@ -689,6 +689,9 @@ a{color:var(--azul)}
 .aviso-bloqueo{background:var(--error-bg);border-left-color:var(--error);color:var(--error-txt)}
 .aviso-ok{background:var(--ok-bg);border-left-color:var(--ok);color:var(--ok-txt)}
 .aviso-texto{flex:1;min-width:0}
+/* El que llega solo mientras se escribe: fijo arriba, encima de lo que haya, con su ✕ (P252). */
+.aviso-llega{position:sticky;top:var(--e-2);z-index:var(--z-dialogo);box-shadow:var(--sombra-hoja)}
+.aviso-quitar{flex:none;margin:calc(-1 * var(--e-2)) calc(-1 * var(--e-2)) 0 0;color:inherit}
 .aviso-titulo{display:block;margin-bottom:var(--e-1);font-family:var(--fuente-titulo);font-size:var(--t-base);font-weight:var(--peso-fuerte)}
 
 /* Marcador de pendiente visible: lo que el proyecto aún no resuelve se dice
@@ -1088,10 +1091,12 @@ a{color:var(--azul)}
 /* =========================================================
    pasos.css · Módulo «pasos» · nivel RECOMENDADO
 
-   Barra de pasos fija y navegable. Que un paso esté hecho lo dicen la
-   palomita y el número; que tenga error, el icono de alerta: nunca solo el
-   color. En teléfono las etiquetas se ocultan y aparece «Paso X de N ·
-   Título». La barra queda fija arriba y el desplazamiento automático la
+   Barra de pasos fija y navegable, con el estilo de la ficha del SIGO:
+   círculo verde con palomita en lo hecho, anillo verde en el paso actual y
+   la línea verde hasta donde se avanzó. El estado lo dicen también la
+   palomita, el icono de alerta y la palabra bajo el título (Hecho, En curso,
+   Pendiente, Con errores): nunca solo el color. En teléfono las etiquetas se
+   ocultan y aparece «Paso X de N · Título». La barra queda fija arriba y el desplazamiento automático la
    respeta (scroll-padding-top en base.css, con el alto real que mide el
    módulo); con menos de 500 px de alto deja de ser fija.
    También define la barra de acciones fija en teléfono (opcional, clase
@@ -1114,14 +1119,13 @@ a{color:var(--azul)}
 }
 .pasos{display:flex;align-items:flex-start}
 .pasos-item{position:relative;flex:1;display:flex}
-/* La línea de enlace va detrás del círculo, dentro del contexto de apilamiento de la barra. */
+/* La línea de enlace va de círculo a círculo y deja aire en las dos puntas. */
 .pasos-item::before{
   content:'';
   position:absolute;
-  top:calc(var(--bolita) / 2 + var(--e-1));
-  left:-50%;
-  z-index:-1;
-  width:100%;
+  top:calc(var(--bolita) / 2 + var(--e-1) - var(--b-2) / 2);
+  left:calc(-50% + var(--bolita) / 2 + var(--e-1));
+  right:calc(50% + var(--bolita) / 2 + var(--e-1));
   height:var(--b-2);
   background:var(--linea);
 }
@@ -1156,7 +1160,8 @@ a{color:var(--azul)}
   color:var(--gris);
 }
 .pasos-icono{display:none}
-.pasos-etq{display:none;font-size:var(--t-xs);line-height:var(--interlineado-compacto);text-align:center}
+.pasos-etq{display:none;color:var(--texto);font-size:var(--t-sm);font-weight:var(--peso-fuerte);line-height:var(--interlineado-compacto);text-align:center}
+.pasos-estado{display:block;color:var(--gris);font-size:var(--t-xs);font-weight:var(--peso-normal)}
 /* «Paso 2 de 5 · Título»: en teléfono sustituye a las etiquetas. */
 .pasos-actual{display:block;margin-top:var(--e-2);font-size:var(--t-sm);font-weight:var(--peso-fuerte);text-align:center}
 
@@ -1179,20 +1184,25 @@ a{color:var(--azul)}
 
 /* @bloque estados */
 
-.pasos-btn[data-hecho]{color:var(--gris)}
-.pasos-btn[data-hecho] .pasos-bolita{border-color:var(--gris-cl)}
+.pasos-btn[data-hecho] .pasos-bolita{background:var(--ok);border-color:var(--ok);color:var(--blanco)}
 .pasos-btn[data-hecho] .pasos-num{display:none}
 .pasos-btn[data-hecho] .pasos-hecho{display:block}
-.pasos-btn[data-error]{color:var(--error-txt)}
+.pasos-btn[data-error] .pasos-estado{color:var(--error-txt)}
 .pasos-btn[data-error] .pasos-bolita{border-color:var(--error);color:var(--error)}
 .pasos-btn[data-error] .pasos-num{display:none}
 .pasos-btn[data-error] .pasos-error{display:block}
-.pasos-btn[aria-current="step"]{color:var(--texto);font-weight:var(--peso-fuerte);cursor:default}
-.pasos-btn[aria-current="step"] .pasos-bolita{background:var(--texto);border-color:var(--texto);color:var(--blanco)}
-.pasos-btn:hover .pasos-bolita{border-color:var(--azul)}
-.pasos-btn[aria-current="step"]:hover .pasos-bolita{border-color:var(--texto)}
-/* Lo hecho pinta su línea de enlace. */
-.pasos-item:has([data-hecho])::before,.pasos-item:has([aria-current="step"])::before{background:var(--gris-cl)}
+.pasos-btn[aria-current="step"]{cursor:default}
+/* El anillo es el borde: el centro blanco tapa el relleno y deja ver la vuelta. */
+.pasos-btn[aria-current="step"] .pasos-bolita{
+  background:
+    linear-gradient(var(--blanco),var(--blanco)) padding-box,
+    conic-gradient(var(--ok) 0 40%,var(--linea) 40% 100%) border-box;
+  border:var(--b-3) solid transparent;
+  color:var(--texto);
+}
+.pasos-btn:not([aria-current="step"]):hover .pasos-bolita{border-color:var(--azul)}
+/* Un paso hecho pinta la línea que sale de él hacia el siguiente. */
+.pasos-item:has([data-hecho]) + .pasos-item::before{background:var(--ok)}
 
 /* @bloque adaptaciones */
 
@@ -1383,10 +1393,9 @@ a{color:var(--azul)}
 @keyframes giro{to{transform:rotate(1turn)}}
 /* =========================================================
    modal.css · Módulo «modal» · nivel RECOMENDADO
-   <dialog> nativo. En teléfono es una hoja inferior a todo lo ancho, con
-   esquinas superiores redondeadas y respeto a la franja segura; desde
-   tableta, una caja centrada. Usa dvh: el alto del teléfono cambia con la
-   barra del navegador y vh dejaría el pie fuera de pantalla.
+   <dialog> nativo. Una caja al centro de la pantalla, también en teléfono: pegada
+   al borde de abajo podía pasar inadvertida (P252). Usa dvh: el alto del teléfono
+   cambia con la barra del navegador y vh dejaría el pie fuera de pantalla.
    Depende de: nucleo.css. Bloques: componentes → adaptaciones.
    ========================================================= */
 
@@ -1394,16 +1403,16 @@ a{color:var(--azul)}
 
 .dialogo{
   position:fixed;
-  inset:auto 0 0 0;
-  width:100%;
-  max-width:100%;
-  max-height:calc(90dvh - var(--safe-inf));
-  margin:0;
-  padding:var(--e-6) var(--e-pagina) calc(var(--e-6) + var(--safe-inf));
+  inset:0;
+  width:calc(100% - var(--e-6));
+  max-width:var(--ancho-dialogo);
+  max-height:90dvh;
+  margin:auto;
+  padding:var(--e-6) var(--e-pagina);
   overflow:auto;
   background:var(--blanco);
   border:0;
-  border-radius:var(--r-caja) var(--r-caja) 0 0;
+  border-radius:var(--r-caja);
   box-shadow:var(--sombra-hoja);
   color:var(--texto);
 }
@@ -1413,11 +1422,11 @@ a{color:var(--azul)}
 /* La ✕ de arriba a la derecha, en todos los diálogos (P231). */
 .dialogo-x{position:absolute;top:var(--e-3);right:var(--e-3);color:var(--gris)}
 /* La salida de abajo queda a la vista aunque el contenido sea largo. */
-.dialogo-acciones{margin-top:var(--e-5);position:sticky;bottom:calc(-1 * (var(--e-6) + var(--safe-inf)));padding:var(--e-3) 0 calc(var(--e-6) + var(--safe-inf));margin-bottom:calc(-1 * (var(--e-6) + var(--safe-inf)));background:var(--blanco)}
+.dialogo-acciones{margin-top:var(--e-5);position:sticky;bottom:calc(-1 * var(--e-6));padding:var(--e-3) 0 var(--e-6);margin-bottom:calc(-1 * var(--e-6));background:var(--blanco)}
 /* Espacio que el navegador deja libre al seguir lo que se escribe (P248, WCAG 2.4.11): dos botones
    apilados en teléfono; desde tableta, un renglón. Al enfocar un campo, modal.js pone el alto real del pie. */
-.dialogo:has(.dialogo-acciones){scroll-padding-bottom:calc(var(--objetivo-min) * 3 + var(--e-6) + var(--safe-inf))}
-.dialogo:has(.dialogo-cierre){scroll-padding-bottom:calc(var(--objetivo-min) * 2 + var(--e-6) + var(--safe-inf))}
+.dialogo:has(.dialogo-acciones){scroll-padding-bottom:calc(var(--objetivo-min) * 3 + var(--e-6))}
+.dialogo:has(.dialogo-cierre){scroll-padding-bottom:calc(var(--objetivo-min) * 2 + var(--e-6))}
 /* Confirmación: qué pasará, en lista, y si no se puede deshacer, con icono y palabras. */
 .dialogo-consecuencias-titulo{margin-top:var(--e-4);font-weight:var(--peso-semi)}
 .dialogo-consecuencias{margin:var(--e-2) 0 0 var(--e-5);font-size:var(--t-md);list-style:disc}
@@ -1425,7 +1434,7 @@ a{color:var(--azul)}
 .dialogo-irreversible{display:flex;align-items:center;gap:var(--e-2);margin-top:var(--e-4);font-weight:var(--peso-semi);color:var(--error-txt)}
 /* Confirmación escrita (P240): el campo, separado de las consecuencias. */
 .dialogo-palabra{margin:var(--e-4) 0 0}
-.dialogo-cierre{display:flex;justify-content:flex-end;margin-top:var(--e-5);position:sticky;bottom:calc(-1 * (var(--e-6) + var(--safe-inf)));padding:var(--e-3) 0 calc(var(--e-6) + var(--safe-inf));margin-bottom:calc(-1 * (var(--e-6) + var(--safe-inf)));background:var(--blanco)}
+.dialogo-cierre{display:flex;justify-content:flex-end;margin-top:var(--e-5);position:sticky;bottom:calc(-1 * var(--e-6));padding:var(--e-3) 0 var(--e-6);margin-bottom:calc(-1 * var(--e-6));background:var(--blanco)}
 
 /* Aviso en línea antes del diálogo de privacidad. */
 .priv{margin:var(--e-1) 0 var(--e-4);padding:var(--e-4);background:var(--blanco);border:var(--b-1) solid var(--linea);border-radius:var(--r-caja)}
@@ -1435,19 +1444,8 @@ a{color:var(--azul)}
 /* @bloque adaptaciones */
 
 @media (min-width:560px){
-  .dialogo{
-    inset:0;
-    width:calc(100% - var(--e-6));
-    max-width:var(--ancho-dialogo);
-    max-height:90dvh;
-    margin:auto;
-    padding:var(--e-6);
-    border-radius:var(--r-caja);
-    box-shadow:none;
-  }
+  .dialogo{padding:var(--e-6);box-shadow:none}
   .dialogo:has(.dialogo-acciones){scroll-padding-bottom:calc(var(--objetivo-min) * 2 + var(--e-6))}
-  .dialogo-acciones,
-  .dialogo-cierre{bottom:calc(-1 * var(--e-6));padding-bottom:var(--e-6);margin-bottom:calc(-1 * var(--e-6))}
 }
 /* =========================================================
    copiar.css · Módulo «copiar» · nivel RECOMENDADO
@@ -1946,7 +1944,7 @@ a{color:var(--azul)}
 </head>
 <body>
 <aside class="entorno-pruebas" aria-label="Versión de prueba">Versión de prueba con datos ficticios. No envía denuncias ni guarda datos en la Secretaría.</aside>
-<div data-tercero="iconos-1.9.5" hidden>
+<div data-tercero="iconos-1.9.7" hidden>
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <!-- Catálogo cerrado de iconos del estándar. Trazos propios, sin relleno,
        heredan currentColor. Cada símbolo se usa con <use href="#i-nombre">.
@@ -2181,6 +2179,9 @@ function canalCaptura(){ return CANALES_CAPTURA.filter(function(c){ return c.id 
 var estado = {};
 var archivos = [];
 var paso = 0;
+/* El paso más lejano al que se llegó: quien regresa sigue viendo como hechos los
+   que ya completó (DEC-280). La portada lo pone en cero. */
+var pasoAlcanzado = 0;
 var pasoConFoco = -1;   /* ultimo paso al que se le dio el foco */
 var pasoEnHistorial = null;   /* ultimo paso anotado en el historial del navegador */
 var mapa = null, marcador = null;
@@ -2656,7 +2657,7 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-278', fecha:'24 de diciembre de 2026', nombre:'Versión 41 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-280', fecha:'25 de diciembre de 2026', nombre:'Versión 42 · Validación DGIVA'};
 
 /* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
@@ -2991,7 +2992,7 @@ var ESCENARIOS = [
 function cargaEscenario(id){
   var esc = ESCENARIOS.filter(function(x){return x.id===id;})[0];
   if(!esc) return;
-  estado = {}; archivos = []; responsableHeredado = false; cfg.captura = false;
+  estado = {}; archivos = []; responsableHeredado = false; cfg.captura = false; pasoAlcanzado = 0;
   Object.keys(esc.e).forEach(function(k){ if(esc.e[k] !== '') estado[k] = esc.e[k]; });
   Object.keys(esc.cfg||{}).forEach(function(k){ cfg[k] = esc.cfg[k]; });
   heredaEstablecimiento();
@@ -3413,6 +3414,7 @@ function chipMateria(){
 }
 
 function barra(){
+  pasoAlcanzado = paso === 0 ? 0 : Math.max(pasoAlcanzado, paso);
   var vis = (paso>=1 && paso<=6);
   $('barraFija').hidden = !vis;
   if(!vis){ $('chipFijo').innerHTML = ''; return; }
@@ -3426,15 +3428,17 @@ function barra(){
      intermedios pasen su validación, que en modo de prueba no pide nada. */
   $('chipFijo').innerHTML = chipMateria();
   $('etapas').innerHTML = etapas().map(function(e,i){
-    var n=i+1, hecho = n < paso;
+    var n=i+1, hecho = n !== paso && n < pasoAlcanzado && !fueraDeCompetencia(n) && !faltantesDelPaso(n).faltan.length;
+    var est = n===paso ? 'En curso' : (hecho ? 'Hecho' : 'Pendiente');
     var titulo = n===paso ? 'Estás en este paso'
                : (n<paso ? 'Volver al paso '+n+': '+e
                          : 'Ir al paso '+n+': '+e+'. Requiere completar los pasos anteriores.');
-    /* El estado no se confía al color: lo dicen la palomita y el número. */
+    /* El estado no se confía al color: lo dicen la palomita y la palabra, también
+       en el nombre del botón, porque en teléfono el título no se ve. */
     return '<li class="pasos-item"><button type="button" class="pasos-btn" id="etapa'+n+'" data-clic="vaAlPaso|'+n+'"'+
-      (hecho ? ' data-hecho' : '')+(n===paso ? ' aria-current="step"' : '')+' title="'+esc(titulo)+'">'+
+      (hecho ? ' data-hecho' : '')+(n===paso ? ' aria-current="step"' : '')+' aria-label="'+esc('Paso '+n+' de 6: '+e+', '+est)+'" title="'+esc(titulo)+'">'+
       '<span class="pasos-bolita" aria-hidden="true"><span class="pasos-num">'+n+'</span>'+icono('palomita', 'icono-sm pasos-icono pasos-hecho')+'</span>'+
-      '<span class="pasos-etq">'+esc(e)+'</span></button></li>';
+      '<span class="pasos-etq">'+esc(e)+' <span class="pasos-estado">'+est+'</span></span></button></li>';
   }).join('');
   mideBarra();
 }
@@ -5418,19 +5422,12 @@ function avisaFormato(k){
   else { delete MOTIVO[k]; limpiaError(k); }
 }
 
-function valida(n){
-  limpiaResumenErrores();
-  MOTIVO = {};
-
-  // Regla de competencia: se aplica siempre, incluso en modo de prueba.
-  if(n===2 && val('fuera')==='si'){
-    var c=$('panelCapas'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'});
-    return false;
-  }
-  if(!cfg.validar) return true;   // obligatoriedad desactivada para las pruebas
-
+/* Lo que le falta a un paso para estar completo, sin tocar la pantalla: lo usan
+   «Continuar», que lo marca, y la barra, que dice si el paso está hecho. */
+function faltantesDelPaso(n){
+  var faltan = [], motivos = {};
+  if(!cfg.validar) return {faltan:faltan, motivos:motivos};   // obligatoriedad desactivada para las pruebas
   var anon = esAnonima();
-  var faltan = [];
 
   camposDelPaso(n).forEach(function(k){
     if(!esObligatorio(k)) return;
@@ -5442,25 +5439,40 @@ function valida(n){
      al salir del campo, para que no puedan separarse (DEC-91). */
   camposDelPaso(n).forEach(function(k){
     if(anon && SOLO_IDENTIFICADO.indexOf(k) >= 0 && CONTACTO_ANONIMO.indexOf(k) < 0) return;
-    if(formatoMal(k)){ MOTIVO[k] = msgFormato(k); empuja(faltan,k); }
+    if(formatoMal(k)){ motivos[k] = msgFormato(k); empuja(faltan,k); }
   });
   /* Una foto a medio optimizar no ha terminado de agregarse (DEC-121). */
   if(n===4 && archivos.some(function(a){ return a.estado==='optimizando'; })){
-    MOTIVO.archivos = 'Espera a que terminen de optimizarse las fotos.';
+    motivos.archivos = 'Espera a que terminen de optimizarse las fotos.';
     empuja(faltan,'archivos');
   }
   if(n===3 && val('hechos').trim().length>0 && val('hechos').trim().length<LIMITES.hechos.min){
     /* Sin motivo, el resumen decia «falta este dato» mientras el contador,
        debajo, decia cuantos caracteres faltaban: dos diagnosticos del mismo
        campo al mismo tiempo (DEC-100). */
-    MOTIVO.hechos = 'La descripción es demasiado corta: faltan '+(LIMITES.hechos.min-val('hechos').trim().length)+' caracteres.';
+    motivos.hechos = 'La descripción es demasiado corta: faltan '+(LIMITES.hechos.min-val('hechos').trim().length)+' caracteres.';
     empuja(faltan,'hechos');
   }
   if(n===3 && val('hechos').trim().length>=LIMITES.hechos.min && (!pareceTexto(val('hechos')) || pareceRelleno(val('hechos')))){
-    MOTIVO.hechos = voz('El texto no se entiende. Describe con tus palabras qué está ocurriendo.', 'El texto no se entiende. Escribe lo que relató la persona sobre lo que está ocurriendo.');
+    motivos.hechos = voz('El texto no se entiende. Describe con tus palabras qué está ocurriendo.', 'El texto no se entiende. Escribe lo que relató la persona sobre lo que está ocurriendo.');
     empuja(faltan,'hechos');
   }
+  return {faltan:faltan, motivos:motivos};
+}
 
+function fueraDeCompetencia(n){ return n===2 && val('fuera')==='si'; }
+
+function valida(n){
+  limpiaResumenErrores();
+  MOTIVO = {};
+
+  // Regla de competencia: se aplica siempre, incluso en modo de prueba.
+  if(fueraDeCompetencia(n)){
+    var c=$('panelCapas'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'});
+    return false;
+  }
+  var r = faltantesDelPaso(n), faltan = r.faltan;
+  MOTIVO = r.motivos;
   if(!faltan.length) return true;
 
   faltan.forEach(function(k){ marca(k); });

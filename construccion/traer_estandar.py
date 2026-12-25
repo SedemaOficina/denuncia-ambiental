@@ -14,7 +14,7 @@ import base64, hashlib, os, pathlib, re, sys
 
 RAIZ     = pathlib.Path(os.path.abspath(__file__)).parent.parent
 PROTO    = RAIZ / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html'
-VERSION  = '1.9.5'
+VERSION  = '1.9.7'
 ESTANDAR = RAIZ / 'construccion' / 'terceros' / ('estandar-formularios-' + VERSION)
 LEAFLET  = RAIZ / 'construccion' / 'terceros' / 'leaflet-1.9.4'
 MODULOS  = ['opciones', 'combo', 'pasos', 'revision', 'acuse', 'archivos', 'modal', 'copiar', 'mapa', 'acordeon']

@@ -8,6 +8,10 @@
    verde estaba en la barra de pasos, en los avisos de confirmación y en el
    acuse; y una familia entera —el morado— existía para una sola pantalla.
 
+   Desde DEC-280 el verde vuelve a la barra, y solo a ella, por decisión de
+   Liber: dice «paso hecho», junto con la palomita y la palabra. En lo demás
+   de los pasos sigue sin aparecer.
+
    Estas comprobaciones fijan el reparto, no el gusto: cada familia hace un
    solo trabajo y ninguna vive fuera de la paleta."""
 import os, pathlib, sys, re, collections
@@ -99,7 +103,7 @@ with sync_playwright() as pw:
     }""", rgb(PEND))
     afirma(am == [], 'el ámbar sólo lo usa la marca de pendiente: %s' % am[:4])
 
-    # ---- 5. La barra de pasos ya no usa color para decir «hecho» ----
+    # ---- 5. La barra dice «hecho» en verde, con palomita y con palabra (DEC-280) ----
     barra = pg.evaluate("""() => {
       guarda('materia','rsu'); irA(3);
       const h = document.querySelector('#progreso .pasos-btn[data-hecho]');
@@ -107,12 +111,12 @@ with sync_playwright() as pw:
       const b = h.querySelector('.pasos-bolita');
       return {color: getComputedStyle(b).borderTopColor,
               palomita: getComputedStyle(b.querySelector('.pasos-hecho')).display !== 'none' && getComputedStyle(b.querySelector('.pasos-num')).display === 'none',
-              etq: getComputedStyle(h.querySelector('.pasos-etq')).color};
+              palabra: h.querySelector('.pasos-estado').textContent};
     }""")
     afirma(barra is not None, 'hay pasos ya recorridos en la barra')
     if barra:
-        afirma(barra['color'] != 'rgb(27, 107, 67)', 'el paso hecho no se marca en verde (%s)' % barra['color'])
-        afirma(barra['palomita'], 'lo dice la palomita, que no depende del color')
+        afirma(barra['color'] == 'rgb(27, 107, 67)', 'el paso hecho va en verde (%s)' % barra['color'])
+        afirma(barra['palomita'] and barra['palabra'] == 'Hecho', 'y lo dicen también la palomita y la palabra, que no dependen del color')
 
     # ---- 6. El azul sigue siendo lo elegido ----
     az = pg.evaluate("""(azul) => {
