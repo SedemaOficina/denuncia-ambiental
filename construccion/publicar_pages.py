@@ -69,14 +69,14 @@ DOCS.mkdir(exist_ok=True)
 print('docs/index.html: %.1f KB (prototipo %+d bytes)' % (len(s.encode('utf-8'))/1024, len(s) - n0))
 
 # 5. La maqueta del modulo de administracion, en /administracion/ (DEC-250).
-# Ya trae su franja de maqueta con datos ficticios y pide no indexarse; lo
+# Ya trae su aviso de datos ficticios y pide no indexarse; lo
 # unico que cambia es su liga al modo captura, que en Pages lleva al
 # formulario publicado y no al prototipo, que no se publica.
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
 m = MAQUETA.read_text(encoding='utf-8')
 LIGA = "var FORMULARIO_CAPTURA = '../prototipo-denuncia-ambiental-sedema.html?modo=captura';"
-if m.count(LIGA) != 1 or 'name="robots" content="noindex, nofollow"' not in m or 'franja-maqueta' not in m:
-    sys.exit('ERROR: la maqueta no trae su liga al modo captura, su franja o su «noindex»; no se publica.')
+if m.count(LIGA) != 1 or 'name="robots" content="noindex, nofollow"' not in m or 'class="entorno-pruebas"' not in m:
+    sys.exit('ERROR: la maqueta no trae su liga al modo captura, su aviso de datos ficticios o su «noindex»; no se publica.')
 m = m.replace(LIGA, "var FORMULARIO_CAPTURA = '../index.html?modo=captura';")
 for prohibido in ('api_key', 'apikey', 'CFG_LOCAL = {', 'configuracion-local.js'):
     if prohibido in m:

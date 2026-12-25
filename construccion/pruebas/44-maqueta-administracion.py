@@ -3,7 +3,7 @@
 prueba (DEC-242).
 
    1. Abre sola, con doble clic: sin errores y sin pedir nada a internet salvo
-      las tipografías; la franja dice que es una maqueta con datos ficticios.
+      las tipografías; el aviso dice que es una maqueta con datos ficticios.
    2. Lo que toma del formulario es idéntico a lo del formulario: variables de
       :root, nombres de las materias y denuncias de prueba (las mismas del
       archivo de datos). El logotipo de la barra es el de activos-sedema
@@ -70,10 +70,10 @@ with sync_playwright() as pw:
     pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(600)
 
     # ---- 1. Abre sola ----
-    c = pg.evaluate("""() => ({franja: (document.querySelector('.franja-maqueta') || {}).innerText || '', lang: document.documentElement.lang,
+    c = pg.evaluate("""() => ({franja: (document.querySelector('.entorno-pruebas') || {}).innerText || '', lang: document.documentElement.lang,
       logo: !!document.querySelector('.sb-cabecera .sb-logo[src^="data:image/png;base64,"]'), titulo: document.title})""")
     afirma('Maqueta con datos ficticios' in c['franja'] and c['lang'] == 'es-MX' and c['logo'] and 'maqueta' in c['titulo'],
-           'abre con la franja de maqueta, el idioma es-MX y el logotipo institucional')
+           'abre con el aviso de maqueta, el idioma es-MX y el logotipo institucional')
     afirma(pg.evaluate("() => JSON.stringify(DENUNCIAS)") == json.dumps(datos, ensure_ascii=False, separators=(',', ':')),
            'las denuncias de la maqueta son las del archivo de datos')
     afirma(len(del_formulario) == 19 and pg.evaluate("() => MATERIAS") == del_formulario,

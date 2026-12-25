@@ -2,8 +2,9 @@
 """Maqueta del módulo de administración: claves de pendientes de la fase de
    pruebas (DEC-267).
 
-   1. Las claves nacen ocultas; «Mostrar pendientes», en la franja, las
-      enciende y se recuerda al volver a abrir la maqueta.
+   1. Las claves nacen ocultas; «Mostrar las claves de los
+      pendientes», en el menú de pruebas (DEC-279), las enciende, y siguen así
+      al recargar.
    2. Cada clave abre ese pendiente en el tablero «Control del proyecto»
       (#p-CLAVE), en otra pestaña.
    3. Cada clave existe en la documentación del proyecto, y cada entrada de la
@@ -43,10 +44,11 @@ with sync_playwright() as pw:
     # ---- 1. Ocultas de inicio; el interruptor las enciende y se recuerda ----
     afirma(pg.evaluate(VISIBLES, '#pantalla') == [] and pg.evaluate("() => document.querySelectorAll('.claves-pend a').length") > 0,
            'las claves existen en el expediente pero nacen ocultas')
-    pg.check('#mostrar-pend'); pg.wait_for_timeout(80)
-    afirma(len(pg.evaluate(VISIBLES, '#pantalla')) > 0, '«Mostrar pendientes» las enciende')
+    pg.locator('[data-accion=menu]').click(); pg.locator('dialog summary').click(); pg.locator('[data-opcion=pendientes]').check()
+    pg.locator('dialog [data-accion=cerrar]').click(); pg.wait_for_timeout(80)
+    afirma(len(pg.evaluate(VISIBLES, '#pantalla')) > 0, 'la opción del menú de pruebas las enciende')
     pg.reload(); pg.wait_for_timeout(400)
-    afirma(pg.is_checked('#mostrar-pend') and len(pg.evaluate(VISIBLES, '#pantalla')) > 0, 'al volver a abrir la maqueta siguen encendidas')
+    afirma(pg.evaluate("() => MenuPruebas.estado().opciones.pendientes === true") and len(pg.evaluate(VISIBLES, '#pantalla')) > 0, 'al recargar la maqueta siguen encendidas')
 
     # ---- 2. Enlace al pendiente en el tablero ----
     ligas = pg.evaluate("() => [...document.querySelectorAll('.claves-pend a')].map(a => [a.firstChild.nodeValue, a.getAttribute('href'), a.target, a.rel])")
@@ -75,7 +77,7 @@ with sync_playwright() as pw:
         if idp == 'expediente': continue
         vista = None
         for p in perfiles:
-            pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); location.hash = '#/x'; }", p)
+            pg.evaluate("(id) => { cambiaPerfil(id); location.hash = '#/x'; }", p)
             pg.evaluate("(r) => { location.hash = '#/' + r; }", idp); pg.wait_for_timeout(120)
             if pg.evaluate("() => location.hash") == '#/' + idp and pg.evaluate("(r) => document.querySelector('#pantalla h2').textContent === porId(PANTALLAS, r).nom", idp):
                 vista = pg.evaluate(VISIBLES, '.encabezado-pagina'); break
@@ -83,7 +85,7 @@ with sync_playwright() as pw:
     for nom, lista in tabla['lista'].items():
         vista = None
         for p in perfiles:
-            pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); location.hash = '#/inicio'; }", p); pg.wait_for_timeout(120)
+            pg.evaluate("(id) => { cambiaPerfil(id); location.hash = '#/inicio'; }", p); pg.wait_for_timeout(120)
             r = pg.evaluate("""(nom) => { const s = [...document.querySelectorAll('.lista-inicio')].find(x => x.querySelector('h3').textContent.endsWith(' ' + nom));
               return s ? [...s.querySelectorAll('.claves-pend a')].map(a => a.firstChild.nodeValue) : null; }""", nom)
             if r is not None: vista = r; break
@@ -93,7 +95,7 @@ with sync_playwright() as pw:
     # ---- 5. Resueltas, tachadas ----
     resueltas = pg.evaluate("() => RESUELTAS")
     afirma(all(c in todas for c in resueltas), 'cada clave resuelta es una clave de la tabla: %s' % [c for c in resueltas if c not in todas])
-    pg.evaluate("() => { RESUELTAS = ['MA-13']; document.getElementById('perfil').value = PERFILES[0].id; cambiaPerfil(PERFILES[0].id); location.hash = '#/expediente/2026-000101-9'; }"); pg.wait_for_timeout(200)
+    pg.evaluate("() => { RESUELTAS = ['MA-13']; cambiaPerfil(PERFILES[0].id); location.hash = '#/expediente/2026-000101-9'; }"); pg.wait_for_timeout(200)
     r = pg.evaluate("""() => [...document.querySelectorAll('#exp-sec-2 .claves-pend a')].map(a => [a.firstChild.nodeValue, a.className, a.textContent,
       getComputedStyle(a).textDecorationLine, a.getAttribute('href')])""")
     hecha = [x for x in r if x[0] == 'MA-13']; otras = [x for x in r if x[0] != 'MA-13']

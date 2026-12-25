@@ -1763,3 +1763,16 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 | Batería 61: ningún texto promete que el avance va sin datos personales | Pruebas | DEC-278 |
 
 **Verificación de cierre.** Batería completa en verde. El formulario pasa a «Versión 41».
+
+### 25 de diciembre de 2026 · el menú de pruebas del estándar en la maqueta (DEC-279)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| `menu-de-pruebas` 1.3 del estándar, fijado en `construccion/terceros/`, en lugar de la barra «Ver como» y «Mostrar pendientes» | Maqueta | Instrucción de Liber Saltijeral |
+| 37 pantallas, 17 casos y dos recorridos, en el bloque «SOLO PRUEBAS» del final de la maqueta | Maqueta | El estándar pide que toda pantalla y toda etapa se puedan abrir sin preguntar cómo |
+| La barra lateral y el encabezado del expediente dejan libre lo que mide la barra (`--sb-arriba`, como en la barra lateral v1.6) | Maqueta | Que nada quede tapado |
+| `generar_admin.py` incrusta el menú y revisa su huella; `publicar_pages.py` exige el aviso `entorno-pruebas` | Construcción | La copia no se edita |
+| Batería 62 nueva; 44, 45, 51, 52, 55 y 57 a 60, al día con el menú | Pruebas | DEC-279 |
+| Documento 22, versión 0.30 | Documentos | DEC-279 |
+
+**Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario no cambia.

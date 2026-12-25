@@ -22,6 +22,7 @@
    atención se leen de la maqueta, que es donde viven; los canales de la
    captura, del formulario, y lo capturado por personal pasa por su modo
    captura (AD-03).
+4. El menú de pruebas del estándar del SIA, de construccion/terceros/ (DEC-279).
 
 Todo es determinista: sin azar ni reloj, de modo que correrlo dos veces da el
 mismo resultado. Necesita el artefacto (construir.py) y Playwright.
@@ -38,6 +39,8 @@ MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
 DATOS   = RAIZ / 'prototipo' / 'administracion' / 'denuncias-ficticias.json'
 TMP     = RAIZ / 'construccion' / '_generar_admin.html'
 CHROMIUM = os.environ.get('CHROMIUM')
+MENU = 'menu-de-pruebas-1.3'
+HUELLA_MENU = '0377ebcf72f3a429db886c898075a2dcd976d7f3b729606b05a6b61cb61b0540'
 INICIO, FIN = 'DESDE EL FORMULARIO', 'FIN DE LO QUE VIENE DEL FORMULARIO'
 
 # El «hoy» de la maqueta es fijo: con el reloj real, los plazos y los
@@ -583,5 +586,10 @@ m = entre_marcas(m, '/* ==== %s: catálogos y denuncias ficticias (construccion/
                  'var CANALES_CAPTURA = ' + json.dumps(canales, ensure_ascii=False) + ';\n'
                  'var CAPAS = ' + json.dumps(capas, ensure_ascii=False, separators=(',', ':')) + ';\n'
                  'var DENUNCIAS = ' + json.dumps(denuncias, ensure_ascii=False) + ';\n')
+# El menú de pruebas del estándar, de su copia fijada (DEC-279).
+menu = (RAIZ / 'construccion' / 'terceros' / MENU / 'menu-de-pruebas.js').read_bytes()
+if hashlib.sha256(menu).hexdigest() != HUELLA_MENU:
+    sys.exit('ERROR: menu-de-pruebas.js no es la copia fijada de %s (la huella no coincide).' % MENU)
+m = entre_marcas(m, '<script data-tercero="%s">' % MENU, '</script>', '\n' + menu.decode('utf-8').strip() + '\n')
 MAQUETA.write_text(m, encoding='utf-8', newline='\n')
 print('maqueta de administración: %d denuncias ficticias; %.1f KB' % (len(denuncias), len(m.encode('utf-8')) / 1024))

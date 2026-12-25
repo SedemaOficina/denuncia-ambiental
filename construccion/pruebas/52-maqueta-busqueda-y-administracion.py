@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
     pg.goto(MAQUETA.as_uri() + '#/bandeja'); pg.wait_for_timeout(500)
     def ve(perfil, hash_):
-        pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; cambiaPerfil(p); location.hash = h; }", [perfil, hash_]); pg.wait_for_timeout(150)
+        pg.evaluate("([p, h]) => { cambiaPerfil(p); location.hash = h; }", [perfil, hash_]); pg.wait_for_timeout(150)
     def baja(texto):
         with pg.expect_download() as d: pg.click('text=' + texto)
         return list(csv.reader(io.StringIO(pathlib.Path(d.value.path()).read_bytes().decode('utf-8-sig'))))

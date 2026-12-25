@@ -59,11 +59,11 @@ with sync_playwright() as pw:
     # La dirección va antes que el perfil: si no, el nuevo perfil abriría primero
     # el expediente anterior y dejaría leído su aviso.
     def ve(perfil, h):
-        pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; location.hash = h; cambiaPerfil(p); }", [perfil, h]); pg.wait_for_timeout(60)
+        pg.evaluate("([p, h]) => { location.hash = h; cambiaPerfil(p); }", [perfil, h]); pg.wait_for_timeout(60)
     cat = pg.evaluate("() => ({hoy: HOY, perfiles: PERFILES.filter(p => p.pantallas.includes('pendientes')).map(p => p.id)})")
 
     # ---- 1. Abre en quien turna, con los botones arriba ----
-    r = pg.evaluate("() => [perfil.id, document.getElementById('perfil').value]")
+    r = pg.evaluate("() => [perfil.id, MenuPruebas.estado().persona]")
     afirma(r == ['coordinacion_dgiva'] * 2, 'la página abre en la coordinación de la DGIVA: %s' % r)
     ve('coordinacion_dgiva', '#/expediente/2026-000103-5')
     r = pg.evaluate("() => [document.querySelector('#accion-turnar summary').getBoundingClientRect().bottom, document.querySelector('.exp-cuerpo').getBoundingClientRect().top, innerHeight]")
@@ -291,8 +291,6 @@ with sync_playwright() as pw:
     for h in ('#/pendientes', '#/seguimiento/en_analisis', '#/avisos', '#/expediente/2026-000103-5'):
         tel.evaluate("(h) => { location.hash = h; }", h); tel.wait_for_timeout(150)
         anchos[h] = tel.evaluate("() => document.documentElement.scrollWidth - innerWidth")
-    r = tel.evaluate("""() => { const c = document.getElementById('perfil').getBoundingClientRect(), m = document.querySelector('.ver-como').parentElement.getBoundingClientRect(); return c.right <= m.right + 1 && c.left >= m.left - 1; }""")
-    afirma(r, 'el selector «Ver como» cabe en su recuadro')
     afirma(max(anchos.values()) <= 0, 'a 360 px nada se desplaza a lo ancho: %s' % anchos)
     nav.close()
 

@@ -28,6 +28,7 @@ El entorno donde se publica el artefacto **bloquea todo recurso externo**. El pr
 | `publicada_de_prueba.py` | Arma `construccion/publicada-pruebas.html`: la versión publicada con mosaicos vacíos y búsqueda de direcciones con respuestas fijas, para probarla sin salir a internet. La vuelve a sellar, porque le agrega un guion. `pruebas.py` lo corre solo |
 | `terceros/leaflet-1.9.4/` | Copia fijada de Leaflet, con sus huellas y su licencia. No se edita |
 | `terceros/estandar-formularios-1.9.5/` | Copia fijada del Estándar de formularios del SIA: hojas, módulos, tipografías e iconos. No se edita |
+| `terceros/menu-de-pruebas-1.3/` | Copia fijada del menú de pruebas del SIA, que `generar_admin.py` incrusta en la maqueta (DEC-279). No se edita |
 | `pruebas/` | Una batería por cierre de trabajo. **No se borran cuando su asunto se cierra**: una prueba vieja en verde es lo que avisa cuando un cambio nuevo rompe algo viejo |
 
 ## Cómo se usa

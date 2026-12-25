@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     pg.on('console', lambda x: err.append(x.text) if x.type == 'error' and not (x.location or {}).get('url', '').startswith(TIPOGRAFIAS) else None)
     pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
     pg.goto(MAQUETA.as_uri() + '#/bandeja'); pg.wait_for_timeout(500)
-    pg.evaluate("() => { document.getElementById('perfil').value = 'capturista_dgiva'; cambiaPerfil('capturista_dgiva'); location.hash = '#/captura'; }"); pg.wait_for_timeout(200)
+    pg.evaluate("() => { cambiaPerfil('capturista_dgiva'); location.hash = '#/captura'; }"); pg.wait_for_timeout(200)
 
     # ---- 1. La liga al modo captura ----
     href = pg.get_attribute('.acciones-captura .boton', 'href')

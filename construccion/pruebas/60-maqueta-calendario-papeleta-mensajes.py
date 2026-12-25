@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
     pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(500)
     def ve(perfil, h):
-        pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; location.hash = h; cambiaPerfil(p); }", [perfil, h]); pg.wait_for_timeout(80)
+        pg.evaluate("([p, h]) => { location.hash = h; cambiaPerfil(p); }", [perfil, h]); pg.wait_for_timeout(80)
     A, B = 'coordinacion_dgiva', 'coordinacion_dgcorenadr'
 
     # ---- 1. El calendario publicado ----

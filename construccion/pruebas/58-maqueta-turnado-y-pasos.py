@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     cat = pg.evaluate("""() => ({hoy: HOY, estados: Object.fromEntries(ESTADOS.map(e => [e.id, e.nom])),
       acciones: ACCIONES.map(a => ({nom: a.nom, de: a.de || null, a: a.a || null, regresa: !!a.regresa, roles: a.roles}))})""")
     def ve(perfil, h):
-        pg.evaluate("([p, h]) => { document.getElementById('perfil').value = p; cambiaPerfil(p); location.hash = h; muestra(false); }", [perfil, h]); pg.wait_for_timeout(60)
+        pg.evaluate("([p, h]) => { cambiaPerfil(p); location.hash = h; muestra(false); }", [perfil, h]); pg.wait_for_timeout(60)
     def abre(perfil, corto): ve(perfil, '#/expediente/2026-' + corto)
     # Los botones van por renglones (DEC-274): se comparan en el orden de la tabla.
     def ofrece(): return pg.evaluate("() => { const v = [...document.querySelectorAll('.accion summary, .accion-directa')].map(s => s.textContent); return ACCIONES.map(a => a.nom).filter(n => v.includes(n)).concat(v.filter(n => !ACCIONES.some(a => a.nom === n))); }")
