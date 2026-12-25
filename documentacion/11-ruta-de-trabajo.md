@@ -1776,3 +1776,16 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 | Documento 22, versión 0.30 | Documentos | DEC-279 |
 
 **Verificación de cierre.** Batería completa en verde y capturas revisadas en escritorio y teléfono. El formulario no cambia.
+
+### 25 de diciembre de 2026 · la barra de pasos con el estilo del SIGO (DEC-280)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Estándar de formularios 1.9.7 en `construccion/terceros/`, en lugar de la 1.9.5 | Pantalla y construcción | Instrucción de Liber Saltijeral; el estilo entró primero al estándar |
+| `barra()`: estado escrito bajo cada título y en el nombre del botón; los pasos completos siguen «Hecho» al regresar (`pasoAlcanzado`) | Pantalla del formulario | Ídem |
+| `faltantesDelPaso()` sale de `valida()`: «Continuar» y la barra usan la misma regla | Código | Una sola fuente para decir si un paso está completo |
+| Ventanas al centro en teléfono | Pantalla del formulario y de la maqueta | Viene en la 1.9.6 del estándar |
+| Aviso de privacidad: las palabras largas se parten y la ventana no se desplaza de lado desde 320 px | Pantalla del formulario | Hallazgo de la revisión independiente |
+| Batería 63 nueva; la 12, rehecha: el verde en la barra dice «hecho», con palomita y palabra | Pruebas | DEC-280 modifica DEC-95 |
+
+**Verificación de cierre.** Batería completa en verde. axe-core sin hallazgos en el paso 3 a 320, 390, 768 y 1280 px, y sin desplazamiento horizontal. Todo por emulación en Chromium: falta probar en iPhone y Android físicos, Safari, Firefox y con lector de pantalla. El formulario pasa a «Versión 42».

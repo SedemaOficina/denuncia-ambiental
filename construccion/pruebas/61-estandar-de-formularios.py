@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""El formulario sobre el Estándar de formularios del SIA 1.9.5 (DEC-276).
+"""El formulario sobre el Estándar de formularios del SIA 1.9.7 (DEC-276, DEC-280).
 
    1. El estándar que lleva la página es, al carácter, el de
       construccion/terceros/: nadie lo editó dentro del prototipo.
@@ -19,7 +19,7 @@ AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent
 PROTO = RAIZ.parent / 'prototipo' / 'prototipo-denuncia-ambiental-sedema.html'
 PUBLICADA = RAIZ / 'publicada-pruebas.html'
-ESTANDAR = RAIZ / 'terceros' / 'estandar-formularios-1.9.5'
+ESTANDAR = RAIZ / 'terceros' / 'estandar-formularios-1.9.7'
 CHROMIUM = os.environ.get('CHROMIUM')  # sin la variable, Playwright usa el Chromium que él mismo instala
 from playwright.sync_api import sync_playwright
 fallos, notas = [], []
@@ -29,7 +29,7 @@ s = PROTO.read_text(encoding='utf-8')
 
 # ---- 1. El estándar, completo y sin tocar ----
 def sin_blancos(t): return re.sub(r'\s+', '', t)
-bloque = sin_blancos(re.search(r'<style data-tercero="estandar-formularios-1\.9\.5">(.*?)</style>', s, re.S).group(1))
+bloque = sin_blancos(re.search(r'<style data-tercero="estandar-formularios-1\.9\.7">(.*?)</style>', s, re.S).group(1))
 hojas = sorted((ESTANDAR / 'css').glob('*.css')) + sorted((ESTANDAR / 'modulos').glob('*.css'))
 def cotejable(t): return sin_blancos(re.sub(r'@font-face\s*\{.*?\}', '', t, flags=re.S))   # las fuentes van incrustadas
 distintas = [h.name for h in hojas if cotejable(h.read_text(encoding='utf-8')) not in cotejable(bloque)]
