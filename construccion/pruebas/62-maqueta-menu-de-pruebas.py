@@ -9,6 +9,9 @@
       computadora y en teléfono: cada una abre con su persona y su pantalla,
       con contenido, sin salirse a lo ancho y sin errores en consola.
    3. Cada caso muestra lo que promete: el paso que dice, disponible.
+      También si en cada parada se hace el paso antes de «Siguiente», aunque
+      dos casos compartan denuncia; y lo hecho se conserva mientras el paso
+      del caso todavía se pueda hacer.
    4. El foco se queda en «Siguiente»; al moverse con el menú del sistema, la
       barra sigue a la persona, y también si cierra sesión.
    5. La barra no tapa nada: la barra lateral y el encabezado del expediente
@@ -98,6 +101,29 @@ with sync_playwright() as pw:
     e = pg.evaluate("""() => { const f = id => DENUNCIAS.find(d => idDe(d) === id); perfil = porId(PERFILES, 'coordinacion_dgiva');
       return [plazoDe(f('2026-000119-1')).vencido, f('2026-000130-8').tramite.notificacion.resultado, f('2026-000130-8').datos.identificacion, soloConsulta(f('2026-000116-7')), porContestar(f('2026-000117-5')), !f('2026-000104-3').datos.lat]; }""")
     afirma(e == [True, 'rebotado', 'anonima', True, True, True], 'y las denuncias son como dice el nombre del caso: %s' % e)
+
+    # Haciendo cada paso antes de seguir, dos vueltas: ninguna parada se queda sin lo suyo.
+    HACE = """(paso) => { const d = DENUNCIAS.find(d => location.hash.endsWith(idDe(d))), a = d && accionesDe(d).find(a => a.id === paso), n = d && d.tramite.historial.length;
+      if(!a) return 'no está «' + paso + '»';
+      (a.campos ? a.campos(d) : []).forEach(c => { const x = document.getElementById('ac-' + a.id + '-' + c.id);
+        x.value = x.tagName === 'SELECT' ? [...x.options].map(o => o.value).filter(Boolean).pop() : c.tipo === 'date' ? HOY.slice(0, 10) : c.tipo === 'punto' ? '19.4314, -99.1308' : 'Texto de prueba'; });
+      ejecuta(a.id, idDe(d)); return d.tramite.historial.length > n ? '' : '«' + paso + '» no se pudo hacer'; }"""
+    malos = []
+    for r in recorridos[1:]:
+        menu(pg, re.compile('^Elegir qué recorrer'), re.compile('^' + r['nombre']))
+        for vuelta in (0, 1):
+            for c in r['paradas']:
+                # En la segunda vuelta se hace el otro paso que ofrece el caso, si lo hay.
+                pasos = [x for x in PASO[c['caso']] or [] if x != 'ficha']
+                if c['caso'] == 'papeleta' and not pg.locator('.papeleta').count(): malos.append((r['clave'], vuelta, 'papeleta'))
+                if pasos:
+                    mal = pg.evaluate(HACE, pasos[-1 if vuelta else 0])
+                    if mal: malos.append((r['clave'], vuelta, c['caso'], mal))
+                pulsa(pg, 'siguiente')
+    afirma(not malos and not pg.err, 'haciendo el paso de cada parada, las siguientes siguen listas: %s %s' % (malos[:4], pg.err[:2]))
+    menu(pg, re.compile('^Ir a un caso'), re.compile('^Nueva, sin turnar'))
+    antes = pg.evaluate(HACE, 'nota'); pulsa(pg, 'siguiente'); pulsa(pg, 'anterior')
+    afirma(not antes and 'Texto de prueba' in pg.inner_text('#pantalla'), 'lo que se anotó en una denuncia se conserva si el paso del caso todavía se puede hacer: %s' % antes)
 
     # ---- 4. Foco y seguimiento ----
     pg = pagina(nav); pulsa(pg, 'siguiente')

@@ -4203,37 +4203,39 @@ globalThis.MenuPruebas = (() => {
   pantallas.push({clave:'sin_sesion:inicio', nombre:'Sesión cerrada', persona:'sin_sesion', prueba:'Usar «Iniciar sesión», al pie del menú.'},
     {clave:'sin_sesion:ayuda', nombre:'Ayuda sin sesión', persona:'sin_sesion', prueba:'Es lo único que se puede consultar sin entrar.'});
 
-  /* «ruta» es la dirección que abre el caso; su primera parte es la pantalla. */
+  /* «ruta» es la dirección que abre el caso; su primera parte es la pantalla.
+     «pasos», lo que ofrece hacer: si ya no se puede, porque se hizo aquí o en
+     otro caso con la misma denuncia, la denuncia vuelve a como empezó. */
   var CASOS = [
-    {clave:'nueva', etapa:'Llega la denuncia', nombre:'Nueva, sin turnar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000101-9',
+    {clave:'nueva', etapa:'Llega la denuncia', nombre:'Nueva, sin turnar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000101-9', pasos:['turnar'],
      prueba:'Turnarla a una dirección general.', debe:'Si es la propia, queda recibida y sigue asignarla; si es la otra, queda por recibir.'},
-    {clave:'sin_punto', etapa:'Llega la denuncia', nombre:'Sin punto en el mapa', persona:'coordinacion_dgiva', ruta:'expediente/2026-000104-3',
+    {clave:'sin_punto', etapa:'Llega la denuncia', nombre:'Sin punto en el mapa', persona:'coordinacion_dgiva', ruta:'expediente/2026-000104-3', pasos:['turnar'],
      prueba:'Turnarla.', debe:'Antes pide el punto: sin él no se sabe a qué área corresponde.'},
     {clave:'capturada', etapa:'Llega la denuncia', nombre:'Capturada por personal', persona:'capturista_dgiva', ruta:'expediente/2026-000103-5',
      prueba:'Ver qué puede hacer quien la capturó.', debe:'Solo agregar notas y descargar la ficha: el trámite lo lleva la coordinación.'},
-    {clave:'por_recibir', etapa:'Entre las dos direcciones generales', nombre:'Por recibir', persona:'coordinacion_dgcorenadr', ruta:'expediente/2026-000116-7',
+    {clave:'por_recibir', etapa:'Entre las dos direcciones generales', nombre:'Por recibir', persona:'coordinacion_dgcorenadr', ruta:'expediente/2026-000116-7', pasos:['recibir','devolver'],
      prueba:'Confirmar de recibido o devolverla con su motivo.', debe:'Si se recibe, sigue asignarla; si se devuelve, el aviso llega a la DGIVA.'},
-    {clave:'enviada', etapa:'Entre las dos direcciones generales', nombre:'Enviada, en solo consulta', persona:'coordinacion_dgiva', ruta:'expediente/2026-000116-7',
+    {clave:'enviada', etapa:'Entre las dos direcciones generales', nombre:'Enviada, en solo consulta', persona:'coordinacion_dgiva', ruta:'expediente/2026-000116-7', pasos:['retirar'],
      prueba:'Ver qué queda a la vista y retirar el envío.', debe:'No se ven los datos de quien denuncia. Al retirarla, vuelve a la DGIVA.'},
     {clave:'papeleta', etapa:'Entre las dos direcciones generales', nombre:'Papeleta para entregar en físico', persona:'coordinacion_dgiva', ruta:'papeleta/2026-000116-7-2',
      prueba:'Imprimirla.', debe:'Sale en una hoja, sin menús.'},
-    {clave:'conocimiento', etapa:'Entre las dos direcciones generales', nombre:'Compartida, con un mensaje por contestar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000117-5',
+    {clave:'conocimiento', etapa:'Entre las dos direcciones generales', nombre:'Compartida, con un mensaje por contestar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000117-5', pasos:['enterar','mensaje'],
      prueba:'Confirmar que se conoce y contestar el mensaje.', debe:'La sigue atendiendo la DGCORENADR.'},
-    {clave:'por_decidir', etapa:'Entre las dos direcciones generales', nombre:'Las dos la devolvieron', persona:'directivos', ruta:'expediente/2026-000111-8',
+    {clave:'por_decidir', etapa:'Entre las dos direcciones generales', nombre:'Las dos la devolvieron', persona:'directivos', ruta:'expediente/2026-000111-8', pasos:['decidir'],
      prueba:'Decidir cuál la atiende.', debe:'El área elegida la recibe y ya no puede devolverla.'},
-    {clave:'por_asignar', etapa:'Atención', nombre:'Recibida, sin persona asignada', persona:'coordinacion_dgiva', ruta:'expediente/2026-000106-8',
+    {clave:'por_asignar', etapa:'Atención', nombre:'Recibida, sin persona asignada', persona:'coordinacion_dgiva', ruta:'expediente/2026-000106-8', pasos:['asignar'],
      prueba:'Asignarla.', debe:'A la persona le llega un aviso y la denuncia pasa a «En análisis».'},
-    {clave:'vencida', etapa:'Atención', nombre:'Con el plazo vencido', persona:'atencion_dgiva', ruta:'expediente/2026-000119-1',
+    {clave:'vencida', etapa:'Atención', nombre:'Con el plazo vencido', persona:'atencion_dgiva', ruta:'expediente/2026-000119-1', pasos:['admitir'],
      prueba:'Admitirla confirmando la materia.', debe:'Dice que está vencida y, al admitirla, sigue programar la visita.'},
-    {clave:'admitida', etapa:'Atención', nombre:'Admitida, sin visita', persona:'atencion_dgiva', ruta:'expediente/2026-000113-4',
+    {clave:'admitida', etapa:'Atención', nombre:'Admitida, sin visita', persona:'atencion_dgiva', ruta:'expediente/2026-000113-4', pasos:['programar'],
      prueba:'Programar la visita.', debe:'La fecha es de uso interno y no puede ser anterior a hoy.'},
-    {clave:'visitada', etapa:'Atención', nombre:'Con la visita practicada', persona:'atencion_dgiva', ruta:'expediente/2026-000121-7',
+    {clave:'visitada', etapa:'Atención', nombre:'Con la visita practicada', persona:'atencion_dgiva', ruta:'expediente/2026-000121-7', pasos:['iniciar'],
      prueba:'Iniciar el procedimiento.', debe:'Pide el número del expediente administrativo.'},
-    {clave:'procedimiento', etapa:'Resultado', nombre:'En procedimiento', persona:'coordinacion_dgiva', ruta:'expediente/2026-000125-8',
+    {clave:'procedimiento', etapa:'Resultado', nombre:'En procedimiento', persona:'coordinacion_dgiva', ruta:'expediente/2026-000125-8', pasos:['resolver'],
      prueba:'Registrar la resolución.', debe:'Pasa a «Por notificar»: falta avisar a quien denunció.'},
-    {clave:'rebotada', etapa:'Resultado', nombre:'Anónima, con el correo rebotado', persona:'coordinacion_dgiva', ruta:'expediente/2026-000130-8',
+    {clave:'rebotada', etapa:'Resultado', nombre:'Anónima, con el correo rebotado', persona:'coordinacion_dgiva', ruta:'expediente/2026-000130-8', pasos:['notificar','sin_notificar'],
      prueba:'Notificar otra vez o cerrar sin poder notificar.', debe:'Mientras no se entregue ni se cierre, sigue por notificar.'},
-    {clave:'notificada', etapa:'Resultado', nombre:'Notificada, por concluir', persona:'coordinacion_dgiva', ruta:'expediente/2026-000134-0',
+    {clave:'notificada', etapa:'Resultado', nombre:'Notificada, por concluir', persona:'coordinacion_dgiva', ruta:'expediente/2026-000134-0', pasos:['concluir'],
      prueba:'Concluirla.', debe:'El trámite termina y dejan de correr los plazos.'},
     {clave:'lista_vacia', etapa:'Listas', nombre:'Nada por notificar', persona:'atencion_dgcorenadr', ruta:'pendientes/por_notificar',
      prueba:'La lista vacía.', debe:'Dice «Nada en esta lista».'},
@@ -4243,6 +4245,19 @@ globalThis.MenuPruebas = (() => {
     return Object.assign(c, {pantalla:porId(PERFILES, c.persona).rol+':'+c.ruta.split('/')[0]});
   });
 
+  /* Las denuncias como empiezan, antes de que nadie las toque. */
+  var DE_EJEMPLO = JSON.stringify(DENUNCIAS);
+  /* Deja listo lo que el caso promete. Si su paso todavía se puede hacer no
+     cambia nada, para no perder lo que la persona ya hizo en esa denuncia. */
+  function prepara(caso){
+    var turno = caso.ruta.match(/^papeleta\/(.+)-(\d+)$/), id = turno ? turno[1] : caso.ruta.split('/')[1];
+    var i = DENUNCIAS.findIndex(function(d){ return idDe(d) === id; }), d = DENUNCIAS[i], hay;
+    if(!d) return;
+    hay = accionesDe(d).map(function(a){ return a.id; });
+    if((caso.pasos || []).every(function(p){ return hay.indexOf(p) >= 0; }) && (!turno || papeletas(d).indexOf(d.tramite.turnos[turno[2] - 1]) >= 0)) return;
+    DENUNCIAS[i] = JSON.parse(DE_EJEMPLO)[i];
+  }
+
   /* El único lugar que mueve la maqueta por encargo del menú. La dirección
      cambia sin «hashchange»: ese evento llevaría el foco al título, y aquí se
      queda en «Siguiente» para seguir avanzando. */
@@ -4251,7 +4266,9 @@ globalThis.MenuPruebas = (() => {
     muestraClaves(!!e.opciones.pendientes);
     history.pushState(null, '', '#/'+(caso ? caso.ruta : id+(FOLIO[e.pantalla] ? '/'+FOLIO[e.pantalla] : '')));
     SESION.autenticada = e.persona !== 'sin_sesion';
-    cambiaPerfil(SESION.autenticada ? e.persona : perfil.id);
+    if(SESION.autenticada) perfil = porId(PERFILES, e.persona);
+    if(caso) prepara(caso);
+    cambiaPerfil(perfil.id);
     window.scrollTo(0, 0);
   }
 
