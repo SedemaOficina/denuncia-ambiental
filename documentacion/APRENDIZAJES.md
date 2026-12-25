@@ -57,3 +57,17 @@ Registro de lo que costó una vuelta y podría volverse regla de las skills (`re
 - **Skill destino:** estándar `formularios` → `herramientas/comprobar-formulario.mjs`.
 - **Tipo:** corrige una existente.
 - **Estado:** pendiente. En el proyecto, axe se corrió aparte de esa forma (DEC-276).
+
+## 2026-12-25 · Dos casos de prueba con el mismo registro se estorban al hacer el paso
+- **Qué pasó:** en el menú de pruebas de la maqueta, tres casos usaban la misma denuncia: retirar el envío en uno dejaba a los otros dos sin nada que probar. Las pruebas abrían cada caso, pero no hacían su paso antes de «Siguiente»; lo vio la revisión independiente.
+- **Regla propuesta:** cada caso deja listos sus datos aunque otro los haya cambiado, y el recorrido automático hace el paso de cada parada antes de avanzar.
+- **Skill destino:** estándar `menu-de-pruebas` → `ESTANDAR.md` §4 y `pruebas/recorrer.mjs`.
+- **Tipo:** corrige una existente.
+- **Estado:** pendiente. En el proyecto, corregido (DEC-279).
+
+## 2026-12-25 · En un caso, la nota del menú de pruebas no sigue a «Atrás» ni al cierre de sesión
+- **Qué pasó:** con «Atrás» la pantalla regresa a la denuncia anterior, pero la barra conserva a la persona y el «Qué probar» del caso; al cerrar sesión dentro de un caso dice «Sin sesión» y sigue pidiendo el paso.
+- **Regla propuesta:** si en un caso la pantalla o la persona dejan de ser las suyas, la barra oculta «Qué probar» y «Debe pasar» y ofrece volver al caso.
+- **Skill destino:** estándar `menu-de-pruebas` → `menu-de-pruebas.js`, `estoyEn()`.
+- **Tipo:** corrige una existente.
+- **Estado:** pendiente. La copia del estándar no se edita aquí.

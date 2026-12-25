@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.29 · 24 de diciembre de 2026 · al día con las decisiones hasta DEC-275
+**Versión:** 0.30 · 25 de diciembre de 2026 · al día con las decisiones hasta DEC-279
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.29 a la 0.30** (menú de pruebas, DEC-279): el contenido del bosquejo no cambia. En la maqueta, la barra «Ver como» y «Mostrar pendientes» se sustituye por el menú de pruebas estándar del SIA: arriba, «Anterior», «Siguiente» y la lista de pantallas; en «Menú de pruebas», entrar como otra persona, ir a uno de los 17 casos con sus datos listos o seguir un recorrido. Las claves de los pendientes se encienden ahí, en «Más opciones de prueba».
 
 **De la 0.28 a la 0.29** (calendario, papeleta y mensajes, DEC-275): el 3.1 suma «Mensajes por contestar»; el 3.3, la fecha límite, los mensajes entre las dos direcciones generales y la papeleta de turno; el 3.8, el calendario de días inhábiles, que sí se puede cambiar; el 4, el paso «Enviar mensaje…» y a quién avisa, y el 10 pone al día MA-11 y agrega MA-23. Es propuesta para la sesión con las áreas.
 

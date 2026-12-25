@@ -111,7 +111,7 @@ with sync_playwright() as pw:
     pg.on('console', lambda x: err.append(x.text) if x.type == 'error' and not (x.location or {}).get('url', '').startswith(TIPOGRAFIAS) else None)
     pg.on('pageerror', lambda e: err.append('pageerror: ' + str(e)))
     pg.goto(MAQUETA.as_uri() + '#/bandeja'); pg.wait_for_timeout(600)
-    pg.evaluate("() => { document.getElementById('perfil').value = 'directivos'; cambiaPerfil('directivos'); }")
+    pg.evaluate("() => { cambiaPerfil('directivos'); }")
     cat = pg.evaluate("""() => ({hoy: HOY, umbral: UMBRAL_DUPLICADO, perfiles: PERFILES.map(p => Object.assign({quien: capturistaDe(p)}, p)), vistas: VISTAS.map(v => ({id: v.id, nom: v.nom})),
       cierran: ESTADOS.filter(e => e.cierra).map(e => e.id)})""")
     REGLA, parecidas = reglas(cat['umbral'])

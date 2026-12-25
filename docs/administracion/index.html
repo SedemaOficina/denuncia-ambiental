@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<!-- La versión 0.N dice que es de prueba: con la 1 el menú de pruebas no aparece (DEC-279). Es la del documento 22. -->
+<meta name="sia-version" content="0.30">
 <title>Módulo de administración · maqueta — SEDEMA</title>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -178,18 +180,16 @@ a{color:var(--azul)}
 
 /* ---------- Estructura ---------- */
 .contenedor{max-width:1180px;margin:0 auto;padding:0 20px}
-/* La franja dice lo que es la página antes que nada: una maqueta con datos
-   ficticios, no el sistema. Gris con rayas, como la de la versión publicada
-   del formulario (DEC-137). Va al principio del contenido y no arriba de la
-   barra lateral: así la barra mide el alto de la ventana y su pie, con la
-   cuenta, queda siempre a la vista (DEC-263). */
-/* La franja lleva también «Ver como»: los dos son cosa de la maqueta, no del
-   sistema, y juntos en un renglón dejan la pantalla a la vista (DEC-265). */
-.franja-maqueta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:repeating-linear-gradient(135deg,var(--gris) 0 14px,var(--gris-cl) 14px 28px);color:var(--blanco);font-size:var(--t-sm);line-height:1.4;padding:8px 8px 8px 16px;margin-bottom:28px;border-radius:var(--r-caja)}
-.franja-maqueta p{flex:1 1 380px}
-.ver-como{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
-.ver-como label{font-weight:700}
-.ver-como select{min-width:0;max-width:100%;font:inherit;font-size:var(--t-md);padding:6px 10px;border:1px solid var(--borde);border-radius:var(--r-ctrl);background:var(--blanco);color:var(--texto);min-height:44px}
+/* Lo que el sistema deja libre arriba: cero, salvo que el menú de pruebas
+   esté puesto, que aparta aquí lo que mide su barra. */
+html{--sb-arriba:0px}
+/* El aviso dice lo que es la página antes que nada: una maqueta con datos
+   ficticios, no el sistema. Va al principio del contenido y no arriba de la
+   barra lateral, para no empujar su pie, donde está la cuenta (DEC-263).
+   Es la pieza «entorno-pruebas» del Estándar de formularios. Cambiar de
+   persona, de pantalla o de caso es del menú de pruebas del estándar, que va
+   arriba de todo y trae sus propios estilos (DEC-279). */
+.entorno-pruebas{padding:8px 16px;margin-bottom:20px;background:var(--pend-bg);border:1px dashed var(--pend);border-radius:var(--r-ctrl);font-size:var(--t-sm);color:var(--pend-txt)}
 /* Encabezado de la pantalla, sobre el fondo y fuera de la tarjeta: título
    grande y una bajada corta. El título recibe el foco al cambiar de pantalla
    para los lectores de pantalla; no es un control, así que no lleva anillo. */
@@ -197,7 +197,7 @@ a{color:var(--azul)}
 .encabezado-pagina h2{font-size:var(--t-2xl);line-height:1.2;color:var(--guinda)}
 .encabezado-pagina h2:focus{outline:none}
 /* Claves de pendientes (DEC-267): solo en la fase de pruebas y solo con
-   «Mostrar pendientes» encendido. Cada una abre ese pendiente en el tablero
+   «Mostrar las claves de los pendientes» encendido, en el menú de pruebas. Cada una abre ese pendiente en el tablero
    «Control del proyecto»; el estado del pendiente vive allá. */
 .claves-pend{display:none;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px;font-size:var(--t-xs);color:var(--pend-txt)}
 .app[data-pendientes="si"] .claves-pend{display:flex}
@@ -206,8 +206,6 @@ a{color:var(--azul)}
 /* Resuelta en el tablero: tachada y en gris; la palabra «resuelto» va para
    lectores de pantalla, así el tachado no lleva solo el mensaje. */
 .claves-pend a.resuelta{text-decoration:line-through;border-color:var(--borde);background:var(--blanco);color:var(--gris);font-weight:500}
-.mostrar-pend{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
-.mostrar-pend input{width:20px;height:20px;accent-color:var(--pend)}
 .bajada{max-width:75ch;margin-top:6px;color:var(--gris)}
 
 /* ---------- Barra lateral estándar (estandares-sia/barra-lateral v1.6, DEC-263, DEC-274) ----------
@@ -219,7 +217,7 @@ a{color:var(--azul)}
    en .app y no en :root, que es copia del formulario. */
 .app{--fuente-titulo:'Cabin','Roboto',Arial,sans-serif;--e-3:12px;--icono:20px;--b-2:2px;--objetivo-min:44px;--ancho-barra:264px;--ancho-barra-plegada:72px;--z-barra-lateral:100;--dur-barra:.15s ease;display:grid;grid-template-columns:var(--ancho-barra) minmax(0,1fr);min-height:100vh;transition:grid-template-columns var(--dur-barra)}
 .app[data-sb="colapsada"]{grid-template-columns:var(--ancho-barra-plegada) minmax(0,1fr)}
-.sb{position:sticky;top:0;z-index:var(--z-barra-lateral);display:flex;flex-direction:column;height:100vh;background:var(--blanco);border-right:1px solid var(--linea)}
+.sb{position:sticky;top:var(--sb-arriba);z-index:var(--z-barra-lateral);display:flex;flex-direction:column;height:calc(100vh - var(--sb-arriba));background:var(--blanco);border-right:1px solid var(--linea)}
 .sb-cabecera{display:flex;align-items:center;gap:8px;min-height:72px;padding:12px var(--e-3);border-bottom:3px solid var(--guinda)}
 .sb-cuerpo{flex:1 1 auto;padding:8px var(--e-3);overflow-y:auto;overscroll-behavior:contain}
 .sb-pie{padding:8px var(--e-3) 12px;border-top:1px solid var(--dorado)}
@@ -348,7 +346,7 @@ main{padding:24px 0 48px}
 /* ---------- Expediente (bloque C) ---------- */
 /* El encabezado se queda arriba al bajar por las seis secciones: folio,
    estado y plazo siempre a la vista (documento 22, §3.3). */
-.exp-encabezado{position:sticky;top:0;z-index:1;background:var(--blanco);border:1px solid var(--linea);border-bottom:3px solid var(--dorado);border-radius:var(--r-caja);padding:12px 24px 16px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.exp-encabezado{position:sticky;top:var(--sb-arriba);z-index:1;background:var(--blanco);border:1px solid var(--linea);border-bottom:3px solid var(--dorado);border-radius:var(--r-caja);padding:12px 24px 16px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .exp-encabezado h2{font-size:var(--t-xl);color:var(--guinda)}
 .exp-encabezado h2:focus{outline:none}
 .migas{font-size:var(--t-sm);color:var(--gris);margin-bottom:2px}
@@ -596,7 +594,7 @@ main{padding:24px 0 48px}
    del contenido y no lo mueve (barra lateral v1.6). */
 @media (min-width: 1024px){
   .app[data-sb="encima"]{grid-template-columns:var(--ancho-barra-plegada) minmax(0,1fr)}
-  .app[data-sb="encima"] .sb{position:fixed;top:0;left:0;width:var(--ancho-barra);box-shadow:8px 0 24px rgba(0,0,0,.18)}
+  .app[data-sb="encima"] .sb{position:fixed;top:var(--sb-arriba);left:0;width:var(--ancho-barra);box-shadow:8px 0 24px rgba(0,0,0,.18)}
   .app[data-sb="encima"] .sb-colapsar .icono{transform:rotate(180deg)}
 }
 /* Bajo 1024 px la barra es un renglón con «Menú»; la lista se despliega
@@ -653,10 +651,10 @@ main{padding:24px 0 48px}
   .tarjeta .ficha dt,.seccion-exp .ficha dt{padding:10px 0 2px}
   .tarjeta .ficha dd,.seccion-exp .ficha dd{padding:0 0 10px;border-top:0;margin-bottom:0}
 }
-/* Al imprimir la papeleta sale sola, sin menú ni franja. */
+/* Al imprimir la papeleta sale sola, sin menú ni aviso. */
 @media print{
   @page{size:5.5in 8.5in;margin:10mm}
-  .sb,.sb-tip,.franja-maqueta,.no-imprime{display:none}
+  .sb,.sb-tip,.entorno-pruebas,.no-imprime{display:none}
   /* La hoja ya trae su margen. */
   .contenido,.contenedor{margin:0;padding:0}
   /* Con un motivo de 600 caracteres sigue en una hoja. */
@@ -719,17 +717,10 @@ main{padding:24px 0 48px}
   <div class="sb-tip" role="tooltip" hidden></div>
 
   <main class="contenido" id="contenido" tabindex="-1">
-    <!-- La franja y «Ver como» van en el mismo ancho que la pantalla: el
-         contenedor da el margen lateral y el tope de 1180 px (DEC-263). -->
+    <!-- El aviso va en el mismo ancho que la pantalla: el contenedor da el
+         margen lateral y el tope de 1180 px (DEC-263). -->
     <div class="contenedor">
-      <div class="franja-maqueta">
-        <p role="note"><strong>Maqueta con datos ficticios.</strong> No está conectada a la base ni guarda nada. Los perfiles son simulados: en el sistema, cada persona tiene una cuenta y un perfil, que da la cuenta institucional (SIA-23).</p>
-        <div class="ver-como">
-          <label for="perfil">Ver como</label>
-          <select id="perfil" onchange="cambiaPerfil(this.value)"></select>
-        </div>
-        <label class="mostrar-pend"><input type="checkbox" id="mostrar-pend" onchange="muestraClaves(this.checked)"> Mostrar pendientes</label>
-      </div>
+      <aside class="entorno-pruebas" aria-label="Aviso de entorno">Maqueta con datos ficticios · no está conectada a la base ni guarda nada</aside>
       <h1 class="solo-lectores">Módulo de administración y seguimiento · Denuncia Ambiental Ciudadana</h1>
     </div>
     <div class="contenedor" id="pantalla"></div>
@@ -1555,8 +1546,8 @@ function encabezado(titulo, bajada, idPantalla){
    un pendiente del tablero «Control del proyecto» lleva su clave; la clave
    abre ese pendiente allá (#p-CLAVE). Aquí solo vive qué pieza depende de qué
    pendiente: el texto, la respuesta y si ya se resolvió están en el tablero.
-   Al cerrar las pruebas se quitan esta tabla, claves(), muestraClaves(), el
-   interruptor de la franja y sus estilos. */
+   Al cerrar las pruebas se quitan esta tabla, claves(), muestraClaves(), la
+   opción del menú de pruebas y sus estilos. */
 var TABLERO_PENDIENTES = 'https://claude.ai/artifact/8qU22KC6qoWEV67bBnH4jq#p-';
 var CLAVES = {
   pantalla: {
@@ -1596,15 +1587,7 @@ function claves(lista){
       (hecha ? '<span class="solo-lectores"> (resuelto)</span>' : '')+'</a>';
   }).join('')+'</div>';
 }
-/* Se recuerda en este navegador, como el estado de la barra. */
-var CLAVE_MOSTRAR_PEND = 'maqueta-pendientes';
-function leeMostrarPend(){
-  try { return localStorage.getItem(CLAVE_MOSTRAR_PEND) === 'si'; } catch(e){ return false; /* sin almacenamiento: apagado */ }
-}
-function muestraClaves(si){
-  BARRA.app.dataset.pendientes = si ? 'si' : 'no';
-  try { localStorage.setItem(CLAVE_MOSTRAR_PEND, si ? 'si' : 'no'); } catch(e){ return; /* sin almacenamiento: no se recuerda */ }
-}
+function muestraClaves(si){ BARRA.app.dataset.pendientes = si ? 'si' : 'no'; }
 
 /* Lo que espera una decisión de la Oficina de la Secretaría se dice al entrar:
    ese perfil no tiene Inicio y la vista es una entre muchas (DEC-271). */
@@ -2645,7 +2628,7 @@ var MENU = [
   {grupo:'Sistema',  items:[{id:'personal', icono:'usuario'}, {id:'administracion', icono:'admin'}, {id:'ayuda', icono:'ayuda'}]}
 ];
 /* Lo que en el sistema entrega el servidor. El perfil nunca viaja en la
-   dirección: en la maqueta lo da la lista «Ver como» (SIA-23).
+   dirección: en la maqueta lo da el menú de pruebas (SIA-23).
    La barra arranca abierta desde 1280 px, como en el SIGO; las pantallas con
    tablas anchas la piden contraída hasta que caben las dos. */
 var SESION = {autenticada: true};
@@ -2758,7 +2741,7 @@ function pintaCuenta(){
 }
 /* Cerrar sesión no pide confirmación (D5); en la maqueta no termina nada en
    un servidor: deja la barra sin sesión, con solo Ayuda, y «Iniciar sesión»
-   vuelve a entrar con el perfil de la lista. */
+   vuelve a entrar con el mismo perfil. */
 function cambiaSesion(entra){
   SESION.autenticada = entra;
   registra(entra ? 'Inicia sesión' : 'Cierra sesión');
@@ -3572,7 +3555,7 @@ function pintaExpediente(param, hecho, enterados){
    desde el índice o con el teclado. En el teléfono no se queda fijo. */
 function apartaEncabezado(){
   var e = document.querySelector('.exp-encabezado');
-  document.documentElement.style.scrollPaddingTop = !e ? '' : (getComputedStyle(e).position === 'sticky' ? e.offsetHeight + 16 : 16)+'px';
+  document.documentElement.style.scrollPaddingTop = 'calc(var(--sb-arriba) + '+(!e ? 0 : getComputedStyle(e).position === 'sticky' ? e.offsetHeight + 16 : 16)+'px)';
 }
 /* El índice no usa enlaces con «#»: la dirección la ocupa la pantalla. Lleva
    a la sección y le pasa el foco a su título. */
@@ -3607,7 +3590,7 @@ function pintaPantalla(id, param){
    regresa a lo anterior, como en el formulario (DEC-241). Una pantalla que el
    perfil no tiene lleva a la primera que sí. El foco va al título —o al de la
    vista, si se pidió una— solo cuando la persona cambia de pantalla: al abrir
-   la página, o al cambiar de perfil desde la lista, quitárselo la
+   la página, o al cambiar de persona desde el menú de pruebas, quitárselo la
    desorientaría. */
 function muestra(mueveFoco){
   var r = location.hash.match(/^#\/([a-z_]+)(?:\/([\w-]+))?/) || [], id = r[1], param = r[2];
@@ -3621,7 +3604,11 @@ function muestra(mueveFoco){
   var h = document.querySelector('#pantalla [data-foco]') || document.querySelector('#pantalla h2');
   /* El título fijo ya está a la vista: el foco solo no regresa la página arriba. */
   if(h && mueveFoco){ window.scrollTo(0, 0); h.focus(); }
+  if(window.MenuPruebas) MenuPruebas.estoyEn(paradaDe(id), SESION.autenticada ? perfil.id : 'sin_sesion');
 }
+/* Cómo se llama esta pantalla en el menú de pruebas: el tipo de cuenta y la
+   pantalla, porque cada cuenta ve otra cosa en la misma. */
+function paradaDe(id){ return SESION.autenticada ? perfil.rol+':'+id : 'sin_sesion:'+(id === 'ayuda' ? id : 'inicio'); }
 
 /* Otro perfil ve otras denuncias: los filtros del anterior, en la bandeja, el
    tablero y el mapa, ya no aplican. */
@@ -3633,16 +3620,689 @@ function cambiaPerfil(id){
   muestra(false);
 }
 
-document.getElementById('perfil').innerHTML = PERFILES.map(function(p){
-  return '<option value="'+p.id+'">'+esc(p.nom)+'</option>';
-}).join('');
 window.addEventListener('hashchange', function(){ muestra(true); });
 window.addEventListener('resize', function(){ apartaEncabezado(); ajustaBarra(); });
-document.getElementById('mostrar-pend').checked = leeMostrarPend();
-muestraClaves(leeMostrarPend());
 avisosIniciales();
 pintaCuenta();
 muestra(false);
+</script>
+<!-- SOLO PRUEBAS: de aquí al final va el menú de pruebas del estándar y lo que
+     recorre (DEC-279). No van en la entrega; sin ellos la página funciona. -->
+<script data-tercero="menu-de-pruebas-1.3">
+/* =========================================================
+   menu-de-pruebas.js · Menú de pruebas · v1.3
+
+   Barra y menú para probar un sistema con usuarios y casos ficticios.
+   Un solo archivo, sin dependencias. No se edita en cada proyecto: lo
+   propio del proyecto va en su archivo de configuración (README.md).
+
+   · Solo existe en versiones de prueba (0.N). Con otra versión no aparece.
+   · Vive en un shadow DOM: sus estilos no tocan los del sistema ni al revés.
+     Toma los tokens del Estándar de formularios si la página los trae.
+   · No da permisos: elige con qué datos ficticios se abre cada pantalla.
+
+   También se carga en Node: MenuPruebas.comprobar() revisa la configuración.
+   ========================================================= */
+globalThis.MenuPruebas = (() => {
+  'use strict';
+
+  const ESTILOS = `
+  :host{display:contents;
+    --_guinda:var(--guinda,#9D2148);--_texto:var(--texto,#2B2D2E);--_gris:var(--gris,#55585A);--_blanco:var(--blanco,#fff);
+    --_fondo:var(--fondo,#F4F5F6);--_borde:var(--borde,#878B8E);--_linea:var(--linea,#DCDEE0);--_azul:var(--azul,#1A56A8);--_azul-cl:var(--azul-cl,#EEF3FA);
+    --_foco:var(--foco,#1A73C7);--_pend:var(--pend,#8A5200);--_pend-bg:var(--pend-bg,#FFF3CD);--_pend-txt:var(--pend-txt,#6B4A00);
+    --_error:var(--error,#B3261E);--_error-osc:var(--error-txt,#8C1D18);--_velo:var(--velo,rgba(0,0,0,.55));
+    --_titulo:var(--fuente-titulo,'Cabin','Roboto',Arial,sans-serif);--_cuerpo:var(--fuente-cuerpo,'Roboto',-apple-system,'Segoe UI',Arial,sans-serif);
+    --_toque:44px;--_radio:6px}
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  p,h2,h3,ul{margin:0;padding:0}
+  ul{list-style:none}
+  button,select,input{font:inherit;color:inherit}
+  .barra,.nota,dialog{font:400 14px/1.45 var(--_cuerpo);color:var(--_texto);text-align:start}
+
+  .barra{position:sticky;top:0;z-index:110;display:flex;align-items:center;gap:8px;padding:6px max(12px,env(safe-area-inset-left));background:var(--_pend-bg);border-bottom:2px dashed var(--_pend)}
+  .barra[popover]{position:fixed;inset:0 0 auto;width:100%;max-width:none;height:auto;margin:0;border-width:0 0 2px;overflow:visible}
+  .version{flex:none;font-weight:700;color:var(--_pend-txt)}
+  .donde{position:relative;flex:1 1 0;min-width:0;max-width:460px}
+  .donde select{width:100%;min-height:var(--_toque);padding:4px 8px;border:1px solid var(--_borde);border-radius:var(--_radio);background:var(--_blanco);text-overflow:ellipsis;cursor:pointer}
+  .hueco{flex:1 1 0;display:none}
+
+  .nota{display:flex;flex-wrap:wrap;gap:2px 20px;padding:8px max(12px,env(safe-area-inset-left));background:var(--_pend-bg);border-bottom:1px solid var(--_pend)}
+  .nota b{font-weight:700}
+  .version-movil{display:none;flex-basis:100%;font-weight:700;color:var(--_pend-txt)}
+  .activo{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--_pend-txt);font-weight:700}
+
+  .boton{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:var(--_toque);min-width:var(--_toque);padding:4px 12px;border:1px solid var(--_borde);border-radius:var(--_radio);background:var(--_blanco);font-weight:500;cursor:pointer}
+  .boton:hover{border-color:var(--_azul);background:var(--_azul-cl)}
+  .boton svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .principal{background:var(--_pend-txt);border-color:var(--_pend-txt);color:var(--_blanco)}
+  .principal:hover{background:var(--_pend);border-color:var(--_pend)}
+  .peligro{background:var(--_error);border-color:var(--_error);color:var(--_blanco)}
+  .peligro:hover{background:var(--_error-osc);border-color:var(--_error-osc)}
+  :focus-visible{outline:3px solid var(--_foco);outline-offset:2px}
+
+  dialog{width:min(100% - 24px,600px);max-height:calc(100dvh - 24px);padding:0;border:2px dashed var(--_pend);border-radius:10px;background:var(--_blanco);overflow:auto;overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(0,0,0,.55)}
+  .cabeza{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--_blanco);border-bottom:1px solid var(--_linea)}
+  h2{flex:1;font:700 20px/1.2 var(--_titulo);color:var(--_guinda)}
+  h2:focus{outline:none}
+  h3{font:600 16px/1.2 var(--_titulo)}
+  .cuerpo{display:grid;gap:20px;padding:16px}
+  .cuerpo section,.cuerpo fieldset,.grupo{display:grid;gap:8px;min-width:0}
+  fieldset{margin:0;padding:0;border:0}
+  legend{padding:0 0 8px;font-weight:700}
+  .ahora{padding:12px;border-radius:10px;background:var(--_fondo)}
+  .chico{display:block;font-size:13px;color:var(--_gris);font-weight:400}
+  .fila{display:flex;flex-wrap:wrap;gap:8px}
+  .lista{display:grid;gap:8px}
+  .opcion{display:block;width:100%;min-height:var(--_toque);padding:10px 12px;border:1px solid var(--_borde);border-radius:var(--_radio);background:var(--_blanco);text-align:start;cursor:pointer}
+  .opcion:hover{border-color:var(--_azul);background:var(--_azul-cl)}
+  .opcion[aria-current="true"]{border-color:var(--_azul);background:var(--_azul-cl);box-shadow:inset 4px 0 0 var(--_azul)}
+  .opcion strong{display:block;font-size:16px;font-weight:700}
+  .casilla{display:flex;align-items:flex-start;gap:10px;min-height:var(--_toque);padding:10px 0;cursor:pointer}
+  .casilla input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--_azul)}
+  .buscar{display:grid;gap:4px;font-weight:700}
+  .buscar input{width:100%;min-height:var(--_toque);padding:8px 12px;border:1px solid var(--_borde);border-radius:var(--_radio);background:var(--_blanco);font-size:16px;font-weight:400}
+  summary{display:flex;align-items:center;justify-content:space-between;min-height:var(--_toque);padding:4px 12px;border:1px solid var(--_borde);border-radius:var(--_radio);background:var(--_blanco);font-weight:700;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:9px;height:9px;margin-inline-end:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  details[open]>summary::after{transform:rotate(225deg)}
+  details>div{display:grid;gap:16px;padding-top:16px}
+  .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  @media (max-width:759px){
+    .version,.paso-txt{display:none}
+    .barra{gap:6px;padding-inline:8px}
+    .barra .boton{padding-inline:8px}
+    .donde select{font-size:16px}
+    .menu-largo{display:none}
+    .version-movil{display:block}
+  }
+  @media (min-width:760px){.hueco{display:block}}
+  @media print{.barra,.nota{display:none}}
+  `;
+
+  const TRAZOS = { atras: 'M15 18l-6-6 6-6', sigue: 'M9 18l6-6-6-6', cerrar: 'M6 6l12 12M18 6L6 18' };
+
+  /* ---------- Utilidades ---------- */
+
+  function icono(cual) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const trazo = document.createElementNS(NS, 'path');
+    trazo.setAttribute('d', TRAZOS[cual]);
+    svg.append(trazo);
+    return svg;
+  }
+
+  /* Crea un elemento. Los textos entran siempre como texto, nunca como HTML. */
+  function el(etiqueta, atributos, ...hijos) {
+    const e = document.createElement(etiqueta);
+    for (const [k, v] of Object.entries(atributos || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'al') for (const [evento, f] of Object.entries(v)) e.addEventListener(evento, f);
+      else if (k in e && typeof v !== 'string') e[k] = v;
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    e.append(...hijos.flat().filter((x) => x !== null && x !== undefined && x !== false));
+    return e;
+  }
+
+  const sinAcentos = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const lista = (x) => (Array.isArray(x) ? x : []);
+  const esDePrueba = (version) => /^0\.\d+/.test(String(version || ''));
+
+  function agrupa(elementos, clave) {
+    const grupos = new Map();
+    for (const x of elementos) {
+      const g = clave(x);
+      if (!grupos.has(g)) grupos.set(g, []);
+      grupos.get(g).push(x);
+    }
+    return [...grupos];
+  }
+
+  /* ---------- Recorridos: todo lo que se puede ver, en orden ---------- */
+
+  /* Dos salen solos de la configuración (todas las pantallas y todos los casos); los del proyecto
+     se agregan. Cada parada trae su persona y sus datos: se puede llegar a ella sin haber hecho la anterior. */
+  function armaRecorridos(c) {
+    const pantallas = lista(c.pantallas); const casos = lista(c.casos);
+    const persona = (clave) => lista(c.personas).find((p) => p.clave === clave);
+    const papel = (clave) => (persona(clave) || {}).papel || 'Otras';
+    const completa = (p) => {
+      const caso = casos.find((x) => x.clave === p.caso);
+      const pantalla = p.pantalla || (caso || {}).pantalla;
+      const deLista = pantallas.find((x) => x.clave === pantalla) || {};
+      const quien = p.persona || (caso || deLista).persona;
+      return {
+        nombre: p.nombre || (caso || deLista).nombre, persona: quien, pantalla, caso: p.caso || null,
+        prueba: p.prueba || (caso || deLista).prueba || '', debe: p.debe || (caso || deLista).debe || '',
+        grupo: p.grupo || papel(quien)
+      };
+    };
+    const todos = [];
+    if (pantallas.length) {
+      todos.push({ clave: 'pantallas', nombre: 'Todas las pantallas', nota: 'Una por una, agrupadas por quién las usa.', auto: true,
+        paradas: pantallas.map((p) => completa({ ...p, pantalla: p.clave })) });
+    }
+    if (casos.length) {
+      todos.push({ clave: 'casos', nombre: 'Todos los casos', nota: 'Cada situación, con los datos listos.', auto: true,
+        paradas: casos.map((x) => completa({ caso: x.clave, grupo: x.etapa })) });
+    }
+    return todos.concat(lista(c.recorridos).map((r) => ({ clave: r.clave, nombre: r.nombre, nota: r.nota || '', enOrden: true,
+      paradas: lista(r.paradas).map(completa) })));
+  }
+
+  /* ---------- Comprobación de la configuración ---------- */
+
+  /* Devuelve la lista de problemas; vacía si todo está bien. Se corre en las pruebas de cada proyecto. */
+  function comprobar(c) {
+    const mal = [];
+    const claves = (nombre) => {
+      const vistas = new Set();
+      for (const x of lista(c[nombre])) {
+        if (!x.clave) mal.push(`${nombre}: hay un elemento sin clave.`);
+        else if (vistas.has(x.clave)) mal.push(`${nombre}: la clave «${x.clave}» se repite.`);
+        if (!x.nombre) mal.push(`${nombre}: «${x.clave}» no tiene nombre.`);
+        vistas.add(x.clave);
+      }
+      return vistas;
+    };
+    const personas = claves('personas'); const pantallas = claves('pantallas'); const casos = claves('casos');
+    claves('recorridos'); claves('respuestas'); claves('opciones');
+    if (!personas.size) mal.push('personas: falta al menos una.');
+    if (!pantallas.size) mal.push('pantallas: falta al menos una.');
+    if (typeof c.abrir !== 'function') mal.push('abrir: falta la función que abre cada pantalla.');
+    if (c.guardado && typeof c.reiniciar !== 'function') mal.push('reiniciar: falta la función que vuelve a los datos de ejemplo.');
+    const existe = (donde, x) => {
+      if (x.persona && !personas.has(x.persona)) mal.push(`${donde}: la persona «${x.persona}» no existe.`);
+      if (x.pantalla && !pantallas.has(x.pantalla)) mal.push(`${donde}: la pantalla «${x.pantalla}» no existe.`);
+      if (x.caso && !casos.has(x.caso)) mal.push(`${donde}: el caso «${x.caso}» no existe.`);
+    };
+    for (const p of lista(c.personas)) {
+      if (!p.papel) mal.push(`personas: «${p.clave}» no dice su papel.`);
+      existe(`personas «${p.clave}»`, { pantalla: p.pantalla });
+      if (!p.pantalla && !lista(c.pantallas).some((x) => x.persona === p.clave)) mal.push(`personas: «${p.clave}» no tiene ninguna pantalla.`);
+    }
+    for (const p of lista(c.pantallas)) {
+      if (!p.persona) mal.push(`pantallas: «${p.clave}» no dice quién la usa.`);
+      if (!p.prueba) mal.push(`pantallas: «${p.clave}» no dice qué probar.`);
+      existe(`pantallas «${p.clave}»`, p);
+    }
+    for (const x of lista(c.casos)) {
+      for (const k of ['etapa', 'persona', 'pantalla', 'prueba', 'debe']) if (!x[k]) mal.push(`casos: a «${x.clave}» le falta «${k}».`);
+      existe(`casos «${x.clave}»`, { persona: x.persona, pantalla: x.pantalla });
+    }
+    for (const r of lista(c.recorridos)) {
+      if (['pantallas', 'casos'].includes(r.clave)) mal.push(`recorridos: la clave «${r.clave}» está reservada.`);
+      if (!lista(r.paradas).length) mal.push(`recorridos: «${r.clave}» no tiene paradas.`);
+      lista(r.paradas).forEach((p, i) => {
+        if (!p.pantalla && !p.caso) mal.push(`recorridos «${r.clave}»: la parada ${i + 1} no dice pantalla ni caso.`);
+        existe(`recorridos «${r.clave}», parada ${i + 1}`, p);
+      });
+    }
+    return mal;
+  }
+
+  /* ---------- El menú ---------- */
+
+  let vivo = null;
+
+  function monta(c) {
+    const ALMACEN = `menu-pruebas:${c.sistema || 'sistema'}`;
+    const recorridos = armaRecorridos(c);
+    const respuestas = lista(c.respuestas);
+    const persona = (clave) => lista(c.personas).find((p) => p.clave === clave) || { nombre: 'Sin persona', papel: '' };
+    const recorrido = () => recorridos.find((r) => r.clave === e.recorrido) || recorridos[0];
+    const parada = () => recorrido().paradas[e.lugar] || recorrido().paradas[0];
+
+    /* Lo elegido se recuerda al recargar o cambiar de página, solo en esta pestaña. */
+    let e = { recorrido: recorridos[0].clave, lugar: 0, fuera: false, respuesta: (respuestas[0] || {}).clave || 'normal', opciones: {} };
+    const inicial = parada();
+    Object.assign(e, { persona: inicial.persona, pantalla: inicial.pantalla, caso: inicial.caso });
+    const deInicio = JSON.stringify(e);
+    let foco = null;
+    /* Recuadros modales del sistema que están abiertos, en el orden en que se abrieron. */
+    const recuadros = new Map(); let vez = 0;
+    try {
+      const antes = JSON.parse(sessionStorage.getItem(ALMACEN) || 'null');
+      const sirve = antes && recorridos.some((r) => r.clave === antes.recorrido && r.paradas[antes.lugar])
+        && lista(c.personas).some((p) => p.clave === antes.persona) && lista(c.pantallas).some((p) => p.clave === antes.pantalla);
+      if (sirve) { foco = antes.foco && Date.now() - antes.foco.en < 10000 ? antes.foco.boton : null; delete antes.foco; e = { ...e, ...antes }; }
+    } catch (err) { /* sin almacén o con datos dañados: se empieza en la primera pantalla */ }
+    const guarda = (extra) => { try { sessionStorage.setItem(ALMACEN, JSON.stringify({ ...e, ...extra })); } catch (err) { /* sin almacén: dura hasta recargar */ } };
+
+    const estado = () => ({ persona: e.persona, datosPersona: persona(e.persona), pantalla: e.pantalla, caso: e.caso, respuesta: e.respuesta, opciones: { ...e.opciones } });
+
+    /* --- Piezas --- */
+    /* La barra y el renglón de contexto van aparte: con un recuadro abierto, la barra se muda a él y el renglón se queda. */
+    const host = el('div', { 'data-menu-de-pruebas': '' });
+    const raizS = host.attachShadow({ mode: 'open' });
+    const hostNota = el('div', { 'data-menu-de-pruebas-nota': '' });
+    const anterior = el('button', { type: 'button', class: 'boton', 'data-accion': 'anterior', 'aria-label': 'Anterior', al: { click: () => mueve(-1, 'anterior') } }, icono('atras'), el('span', { class: 'paso-txt' }, 'Anterior'));
+    const siguiente = el('button', { type: 'button', class: 'boton', 'data-accion': 'siguiente', 'aria-label': 'Siguiente', al: { click: () => mueve(1, 'siguiente') } }, el('span', { class: 'paso-txt' }, 'Siguiente'), icono('sigue'));
+    const donde = el('select', { 'aria-label': 'Ir a', al: { change: () => ve({ lugar: Number(donde.value) }) } });
+    const abreMenu = el('button', { type: 'button', class: 'boton principal', 'data-accion': 'menu', 'aria-label': 'Menú de pruebas', 'aria-haspopup': 'dialog', al: { click: () => { pinta('inicio'); dialogo.showModal(); } } }, el('span', {}, 'Menú', el('span', { class: 'menu-largo' }, ' de pruebas')));
+    const barra = el('div', { class: 'barra' }, el('span', { class: 'version' }, `Versión de prueba ${c.version}`), anterior, el('div', { class: 'donde' }, donde), siguiente, el('span', { class: 'hueco' }), abreMenu);
+    const nota = el('div', { class: 'nota' });
+    const aviso = el('p', { class: 'solo-lector', role: 'status' });
+    const titulo = el('h2', { id: 'mp-titulo', tabindex: '-1' });
+    const volver = el('button', { type: 'button', class: 'boton', 'data-accion': 'volver', al: { click: () => pinta('inicio', true) } }, icono('atras'), 'Volver');
+    const cuerpo = el('div', { class: 'cuerpo' });
+    const dialogo = el('dialog', { 'aria-labelledby': 'mp-titulo', al: { click: (ev) => { if (ev.target === dialogo) dialogo.close(); } } },
+      el('div', { class: 'cabeza' }, volver, titulo, el('button', { type: 'button', class: 'boton', 'aria-label': 'Cerrar', 'data-accion': 'cerrar', al: { click: () => dialogo.close() } }, icono('cerrar'))), cuerpo);
+    raizS.append(el('style', {}, ESTILOS), el('section', { 'aria-label': 'Barra de pruebas', style: 'display:contents' }, barra, aviso), dialogo);
+    hostNota.attachShadow({ mode: 'open' }).append(el('style', {}, ESTILOS), el('section', { 'aria-label': 'Qué probar aquí', style: 'display:contents' }, nota));
+
+    /* --- Barra --- */
+    function pintaBarra() {
+      const r = recorrido(); const p = parada(); const quien = persona(e.persona);
+      let grupo = null; let destino = donde;
+      donde.replaceChildren();
+      if (e.fuera) donde.append(el('option', { value: '', selected: true, disabled: true }, 'Otra pantalla'));
+      r.paradas.forEach((x, i) => {
+        if (!r.enOrden && x.grupo !== grupo) { grupo = x.grupo; destino = el('optgroup', { label: grupo }); donde.append(destino); }
+        destino.append(el('option', { value: String(i), selected: !e.fuera && i === e.lugar }, `${i + 1}/${r.paradas.length} · ${x.nombre}`));
+      });
+      const cosas = [el('p', { class: 'version-movil' }, `Versión de prueba ${c.version}`), el('p', {}, 'Estás como ', el('b', {}, quien.nombre), quien.papel && quien.papel !== quien.nombre ? ` · ${quien.papel}` : '')];
+      if (!e.fuera && p.prueba) cosas.push(el('p', {}, el('b', {}, 'Qué probar: '), p.prueba));
+      if (!e.fuera && p.debe) cosas.push(el('p', {}, el('b', {}, 'Debe pasar: '), p.debe));
+      const encendido = [];
+      if (respuestas.length && e.respuesta !== respuestas[0].clave) encendido.push((respuestas.find((x) => x.clave === e.respuesta) || {}).nombre);
+      for (const o of lista(c.opciones)) if (e.opciones[o.clave]) encendido.push(o.nombre);
+      if (encendido.length) {
+        cosas.push(el('p', { class: 'activo' }, `Encendido: ${encendido.join(' · ')}`,
+          el('button', { type: 'button', class: 'boton', 'data-accion': 'apagar', al: { click: () => { apaga(); abreMenu.focus(); } } }, 'Apagar')));
+      }
+      nota.replaceChildren(...cosas);
+    }
+
+    /* --- Moverse --- */
+    function mueve(cuanto, boton) {
+      const n = recorrido().paradas.length;
+      ve({ lugar: (e.lugar + cuanto + n) % n }, boton);
+    }
+
+    /* Único lugar que cambia de pantalla. `boton` dice a cuál regresa el foco, también si la página se recarga. */
+    async function ve(cambio, boton) {
+      const antes = e; const abiertosAntes = new Map(recuadros);
+      e = { ...e, fuera: false, ...cambio };
+      const p = parada();
+      Object.assign(e, { persona: cambio.persona || p.persona, pantalla: p.pantalla, caso: p.caso });
+      guarda({ foco: boton ? { boton, en: Date.now() } : null });
+      if (dialogo.open) dialogo.close();
+      if (!(await aplica())) { e = antes; guarda(); pintaBarra(); return; }
+      cierraRecuadros(abiertosAntes);
+      aviso.textContent = `${p.nombre}. Estás como ${persona(e.persona).nombre}.`;
+      if (boton) ({ anterior, siguiente })[boton].focus({ preventScroll: true });
+    }
+
+    /* Devuelve false si el sistema no quiso moverse: abrir() responde false cuando la persona prefirió quedarse. */
+    async function aplica() {
+      pintaBarra();
+      try { return (await c.abrir(estado())) !== false; } catch (err) {
+        console.error('Menú de pruebas: no se pudo abrir', e.pantalla, err);
+        nota.append(el('p', { class: 'activo' }, 'Esta pantalla no se pudo abrir.'));
+        return true;
+      }
+    }
+
+    /* Si alCambiar() responde false, la persona prefirió quedarse: el ajuste vuelve a como estaba. */
+    async function cambiaAjuste(cambio) {
+      const antes = { respuesta: e.respuesta, opciones: e.opciones };
+      Object.assign(e, cambio); guarda(); pintaBarra();
+      if (typeof c.alCambiar !== 'function' || (await c.alCambiar(estado())) !== false) return;
+      Object.assign(e, antes); guarda(); pintaBarra();
+      for (const i of cuerpo.querySelectorAll('[data-opcion]')) i.checked = Boolean(e.opciones[i.dataset.opcion]);
+      for (const i of cuerpo.querySelectorAll('[name=respuesta]')) i.checked = i.value === e.respuesta;
+    }
+    function apaga() { cambiaAjuste({ respuesta: (respuestas[0] || {}).clave || 'normal', opciones: {} }); }
+
+    function entraComo(p) {
+      const pantallas = recorridos.find((r) => r.clave === 'pantallas').paradas;
+      const lugar = pantallas.findIndex((x) => (p.pantalla ? x.pantalla === p.pantalla : x.persona === p.clave));
+      ve({ recorrido: 'pantallas', lugar: Math.max(lugar, 0), persona: p.clave });
+    }
+
+    /* --- Menú: una vista a la vez --- */
+    function opcion(texto, detalle, alElegir, actual) {
+      return el('li', {}, el('button', { type: 'button', class: 'opcion', 'aria-current': actual ? 'true' : null, al: { click: alElegir } },
+        el('strong', {}, texto), detalle.filter(Boolean).map((d) => el('span', { class: 'chico' }, d))));
+    }
+    const enGrupos = (grupos) => grupos.map(([nombre, items]) => el('section', { class: 'grupo' }, el('h3', {}, nombre), el('ul', { class: 'lista' }, items)));
+
+    const VISTAS = {
+      inicio() {
+        titulo.textContent = 'Menú de pruebas';
+        const quien = persona(e.persona); const caso = lista(c.casos).find((x) => x.clave === e.caso);
+        const aqui = lista(typeof c.acciones === 'function' ? c.acciones(estado()) : []);
+        const propias = lista(c.opciones).filter((o) => lista(o.pantallas).includes(e.pantalla));
+        const generales = lista(c.opciones).filter((o) => !lista(o.pantallas).length);
+        const partes = [el('div', { class: 'ahora' }, el('p', {}, 'Estás como ', el('b', {}, quien.nombre)), el('span', { class: 'chico' }, [quien.papel, caso && caso.nombre].filter(Boolean).join(' · ')),
+          /* También aquí: con un recuadro abierto, el renglón de contexto queda detrás. */
+          !e.fuera && parada().prueba ? el('p', {}, el('b', {}, 'Qué probar: '), parada().prueba) : null, !e.fuera && parada().debe ? el('p', {}, el('b', {}, 'Debe pasar: '), parada().debe) : null)];
+        if (aqui.length || propias.length) {
+          partes.push(el('section', {}, el('h3', {}, 'En esta pantalla'),
+            aqui.length ? el('div', { class: 'fila' }, aqui.map(([texto, hace]) => el('button', { type: 'button', class: 'boton', al: { click: async () => { dialogo.close(); await hace(estado()); aviso.textContent = `${texto}: listo.`; } } }, texto))) : null,
+            propias.map(casilla)));
+        }
+        partes.push(el('section', {}, el('h3', {}, '¿Qué quieres probar?'), el('ul', { class: 'lista' },
+          lista(c.personas).length > 1 ? opcion('Entrar como otra persona', ['Ver lo que ve cada quien.'], () => pinta('personas', true)) : null,
+          lista(c.casos).length ? opcion('Ir a un caso', ['Una situación con los datos listos.'], () => pinta('casos', true)) : null,
+          recorridos.length > 1 ? opcion('Elegir qué recorrer', [`Ahora: ${recorrido().nombre}. «Siguiente» avanza en ese orden.`], () => pinta('recorridos', true)) : null)));
+        const mas = [];
+        if (respuestas.length > 1) {
+          mas.push(el('fieldset', {}, el('legend', {}, 'Cómo responde el sistema'), respuestas.map((r) => el('label', { class: 'casilla' },
+            el('input', { type: 'radio', name: 'respuesta', value: r.clave, checked: r.clave === e.respuesta, al: { change: () => cambiaAjuste({ respuesta: r.clave }) } }),
+            el('span', {}, r.nombre, r.nota ? el('span', { class: 'chico' }, r.nota) : null)))));
+        }
+        if (generales.length) mas.push(el('div', {}, generales.map(casilla)));
+        if (typeof c.reiniciar === 'function') mas.push(el('div', {}, el('button', { type: 'button', class: 'boton', 'data-accion': 'reiniciar', al: { click: () => pinta('reiniciar', true) } }, 'Empezar de cero')));
+        if (mas.length) partes.push(el('details', {}, el('summary', {}, 'Más opciones de prueba'), el('div', {}, mas)));
+        return partes;
+      },
+      personas() {
+        titulo.textContent = 'Entrar como otra persona';
+        return enGrupos(agrupa(lista(c.personas), (p) => p.papel).map(([g, ps]) => [g, ps.map((p) => opcion(p.nombre, [p.nota], () => entraComo(p), p.clave === e.persona))]));
+      },
+      casos() {
+        titulo.textContent = 'Ir a un caso';
+        const casos = lista(c.casos); const caja = el('div', { class: 'cuerpo', style: 'padding:0' }); const cuantos = el('p', { class: 'chico', role: 'status' });
+        const muestra = (texto) => {
+          const quedan = casos.filter((x) => sinAcentos([x.nombre, x.etapa, x.prueba, persona(x.persona).nombre, persona(x.persona).papel].join(' ')).includes(sinAcentos(texto.trim())));
+          caja.replaceChildren(...enGrupos(agrupa(quedan, (x) => x.etapa).map(([g, xs]) => [g, xs.map((x) => opcion(x.nombre, [`Como ${persona(x.persona).nombre} · ${persona(x.persona).papel}`, x.prueba],
+            () => ve({ recorrido: 'casos', lugar: casos.indexOf(x) }), x.clave === e.caso))])));
+          cuantos.textContent = texto.trim() ? (quedan.length ? `${quedan.length} de ${casos.length} casos` : 'Ningún caso coincide. Prueba con otra palabra.') : '';
+        };
+        muestra('');
+        /* El buscador sale cuando la lista ya no se ve de un vistazo. */
+        const buscar = casos.length > 8 ? el('label', { class: 'buscar' }, 'Buscar un caso', el('input', { type: 'search', autocomplete: 'off', al: { input: (ev) => muestra(ev.target.value) } })) : null;
+        return [buscar, buscar ? cuantos : null, caja];
+      },
+      recorridos() {
+        titulo.textContent = 'Elegir qué recorrer';
+        return [el('ul', { class: 'lista' }, recorridos.map((r) => opcion(r.nombre, [`${r.paradas.length} ${r.paradas.length === 1 ? 'parada' : 'paradas'}. ${r.nota}`], () => ve({ recorrido: r.clave, lugar: 0 }), r.clave === e.recorrido)))];
+      },
+      reiniciar() {
+        titulo.textContent = '¿Empezar de cero?';
+        return [el('p', {}, (typeof c.guardado === 'function' && c.guardado()) || 'Se borra lo que capturaste en esta prueba y vuelven los datos de ejemplo.'),
+          el('div', { class: 'fila' }, el('button', { type: 'button', class: 'boton', al: { click: () => pinta('inicio', true) } }, 'Conservar lo capturado'),
+            el('button', { type: 'button', class: 'boton peligro', 'data-accion': 'reiniciar-si', al: { click: async () => { dialogo.close(); await c.reiniciar(); e = JSON.parse(deInicio); await ve({ lugar: 0 }); aviso.textContent = 'Listo: volvieron los datos de ejemplo.'; } } }, 'Empezar de cero'))];
+      }
+    };
+
+    function casilla(o) {
+      return el('label', { class: 'casilla' }, el('input', { type: 'checkbox', 'data-opcion': o.clave, checked: Boolean(e.opciones[o.clave]), al: { change: (ev) => cambiaAjuste({ opciones: { ...e.opciones, [o.clave]: ev.target.checked } }) } }),
+        el('span', {}, o.nombre, o.nota ? el('span', { class: 'chico' }, o.nota) : null));
+    }
+
+    function pinta(vista, conFoco) {
+      const partes = VISTAS[vista]();
+      volver.hidden = vista === 'inicio';
+      cuerpo.replaceChildren(...partes.filter(Boolean));
+      dialogo.scrollTop = 0;
+      if (conFoco) titulo.focus();
+    }
+
+    /* --- Poner en la página --- */
+    const lugar = (c.donde && document.querySelector(c.donde)) || document.body;
+    lugar.prepend(host, hostNota);
+    pintaBarra();
+
+    /* --- Recuadros del sistema ---
+       Con un dialog modal abierto, el navegador deja inerte todo lo demás. Para que «Siguiente» se pueda usar, la barra
+       se muda dentro del recuadro de encima, en su propia capa, y regresa al cerrarse. Su lugar en la página se conserva. */
+    const reserva = el('div', { 'data-menu-de-pruebas-reserva': '' });
+    const MARCA = 'data-menu-de-pruebas-recuadro';
+    function atiendeRecuadros(registros) {
+      for (const { type, target } of registros || []) if (type === 'attributes' && target.matches('dialog')) { recuadros.delete(target); if (target.open) recuadros.set(target, ++vez); }
+      for (const d of document.querySelectorAll('dialog[open]')) if (!recuadros.has(d)) recuadros.set(d, ++vez);
+      for (const d of [...recuadros.keys()]) if (!d.isConnected || !d.matches(':modal')) { recuadros.delete(d); d.removeAttribute(MARCA); }
+      const encima = [...recuadros.keys()].pop() || null;
+      if (encima ? host.parentNode === encima : host.isConnected && !barra.hasAttribute('popover')) return;
+      if (dialogo.open) dialogo.close(); // un menú abierto no se puede mudar con la barra
+      const enfocado = raizS.activeElement;
+      if (encima) {
+        if (!reserva.isConnected) { reserva.style.height = `${barra.offsetHeight}px`; hostNota.before(reserva); }
+        encima.append(host); encima.setAttribute(MARCA, '');
+        barra.setAttribute('popover', 'manual'); if (barra.showPopover) barra.showPopover();
+      } else {
+        barra.removeAttribute('popover');
+        if (hostNota.isConnected) hostNota.before(host); else lugar.prepend(host, hostNota);
+        reserva.remove();
+      }
+      if (enfocado) enfocado.focus({ preventScroll: true });
+    }
+    /* Al pasar a otra parada se cierran los recuadros de la anterior. El que abrir() abrió de nuevo es de la parada nueva y se queda. */
+    function cierraRecuadros(deAntes) {
+      atiendeRecuadros(vigia.takeRecords());
+      for (const [d, v] of deAntes) if (recuadros.get(d) === v) d.close();
+      atiendeRecuadros(vigia.takeRecords());
+    }
+    const vigia = new MutationObserver(atiendeRecuadros);
+    vigia.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+    /* Lo que el sistema tiene fijo arriba baja lo que mide la barra: la barra lateral (--sb-arriba) y la barra de
+       pasos (.barra-fija) de los estándares, solas; lo demás, según `empuja`. Se hace aquí para que el sistema no guarde nada de la prueba en sus estilos. */
+    const html = document.documentElement;
+    const lateral = getComputedStyle(html).getPropertyValue('--sb-arriba').trim();
+    const fijos = ['.barra-fija', c.empuja].filter(Boolean).join(',');
+    document.head.append(el('style', { 'data-menu-de-pruebas-empuja': '' }, `${fijos}{top:var(--alto-menu-pruebas)!important}
+      dialog[${MARCA}]{top:var(--alto-menu-pruebas)!important;max-height:calc(100dvh - var(--alto-menu-pruebas) - 16px)!important}`));
+    const mide = () => {
+      if (!barra.offsetHeight) return;
+      const alto = `${Math.ceil(barra.getBoundingClientRect().height)}px`;
+      html.style.setProperty('--alto-menu-pruebas', alto);
+      if (lateral) html.style.setProperty('--sb-arriba', `calc(${lateral} + ${alto})`);
+      html.style.scrollPaddingTop = '';
+      const propio = getComputedStyle(html).scrollPaddingTop;
+      html.style.scrollPaddingTop = `calc(${propio === 'auto' ? '0px' : propio} + ${alto})`;
+    };
+    mide();
+    new ResizeObserver(mide).observe(barra);
+    atiendeRecuadros();
+    if (foco && ({ anterior, siguiente })[foco]) { ({ anterior, siguiente })[foco].focus({ preventScroll: true }); guarda(); }
+
+    return {
+      estado,
+      recorridos: () => recorridos.map((r) => ({ clave: r.clave, nombre: r.nombre, paradas: r.paradas.map((p) => ({ ...p })) })),
+      /* El sistema avisa que se cambió de pantalla, o de persona, sin el menú, para que «Siguiente» siga desde ahí.
+         En un caso o en un recorrido del proyecto la parada no cambia: moverse es parte de probarla. */
+      estoyEn(pantalla, quien) {
+        const otra = quien && quien !== e.persona && lista(c.personas).some((p) => p.clave === quien);
+        if (pantalla === e.pantalla && !e.fuera && !otra) return;
+        e.pantalla = pantalla;
+        if (otra) e.persona = quien;
+        if (recorrido().clave === 'pantallas') {
+          const ps = recorrido().paradas; const papel = persona(e.persona).papel;
+          let i = ps.findIndex((x) => x.pantalla === pantalla && x.persona === e.persona);
+          if (i < 0) i = ps.findIndex((x) => x.pantalla === pantalla && persona(x.persona).papel === papel);
+          e.fuera = i < 0; if (i >= 0) e.lugar = i;
+        }
+        guarda(); pintaBarra();
+      }
+    };
+  }
+
+  /* ---------- Lo que usa el proyecto ---------- */
+  const NADA = { persona: null, datosPersona: null, pantalla: null, caso: null, respuesta: 'normal', opciones: {} };
+  return {
+    comprobar, armaRecorridos, esDePrueba,
+    /* Pone la barra y devuelve con qué persona, pantalla y caso arrancar; null si no es versión de prueba. */
+    iniciar(configuracion) {
+      const meta = document.querySelector('meta[name="sia-version"]');
+      const version = configuracion.version || (meta && meta.content);
+      if (vivo || !esDePrueba(version)) return vivo ? vivo.estado() : null;
+      const mal = comprobar(configuracion);
+      if (mal.length) console.error(`Menú de pruebas: la configuración tiene ${mal.length} problema(s).\n- ${mal.join('\n- ')}`);
+      if (!lista(configuracion.pantallas).length || typeof configuracion.abrir !== 'function') return null;
+      /* Con el objeto original de base, `personas` puede ser un get: las cuentas que se crean en la prueba aparecen solas. */
+      vivo = monta(Object.create(configuracion, { version: { value: version } }));
+      return vivo.estado();
+    },
+    estado: () => (vivo ? vivo.estado() : { ...NADA }),
+    /* Para las pruebas: todo lo que se puede recorrer; vacío si no hay barra. */
+    recorridos: () => (vivo ? vivo.recorridos() : []),
+    estoyEn: (pantalla, persona) => { if (vivo) vivo.estoyEn(pantalla, persona); }
+  };
+})();
+</script>
+<script>
+/* Qué se puede probar en la maqueta: con quién se entra, qué pantallas ve cada
+   quien, los casos con sus datos listos y los recorridos. Los folios son de
+   las denuncias ficticias; la batería 62 comprueba que cada caso siga
+   mostrando lo que promete. */
+(function(){
+  /* La cuenta de cada perfil sale de la lista de personal: si durante la
+     prueba se da de baja a alguien, el menú muestra a quien quedó. */
+  function personas(){
+    return PERFILES.map(function(p){
+      return {clave:p.id, nombre:cuentaDe(p) ? cuentaDe(p).nombre : p.nom+', sin cuenta activa', papel:porId(ROLES, p.rol).nom,
+        nota:p.area || p.nom.split(' · ')[1], pantalla:p.rol+':'+p.pantallas[0]};
+    }).concat({clave:'sin_sesion', nombre:'Sin sesión', papel:'Sin cuenta', nota:'Quien abre la página y todavía no entra.', pantalla:'sin_sesion:inicio'});
+  }
+
+  /* El expediente y la papeleta abren una denuncia: la que mejor muestra lo
+     que puede hacer cada quien. */
+  var FOLIO = {'coordinacion:expediente':'2026-000101-9', 'coordinacion:papeleta':'2026-000116-7-2', 'atencion:expediente':'2026-000119-1',
+    'capturista:expediente':'2026-000103-5', 'directivos:expediente':'2026-000111-8'};
+  /* Qué hacer en cada pantalla. No repite su bajada, que ya se lee ahí. */
+  var PRUEBA = {
+    inicio:'Abrir una denuncia o una lista desde aquí.',
+    avisos:'Abrir un aviso: al ver la denuncia queda leído.',
+    pendientes:'Pasar de una lista a otra y abrir lo más urgente.',
+    seguimiento:'Buscar en qué etapa va una denuncia.',
+    bandeja:'Combinar filtros, buscar por folio o calle y cambiar de vista.',
+    expediente:'Leerla completa y hacer el paso que sigue.',
+    papeleta:'Imprimirla: sale sola, en una hoja.',
+    captura:'Abrir el formulario en modo captura.',
+    mapa:'Filtrar por materia y acercarse a una alcaldía.',
+    tablero:'Cambiar el año y los filtros.',
+    busqueda:'Abrir un folio y descargar la bandeja filtrada.',
+    personal:'Dar de alta a una persona, activar su cuenta y darla de baja.',
+    administracion:'Consultar cuentas, catálogos, calendario y bitácora.',
+    ayuda:'Comprobar que explica solo lo que ve esta cuenta.',
+    perfil:'Revisar los datos de la cuenta.'
+  };
+  /* Todas las pantallas de cada tipo de cuenta. Las dos direcciones generales
+     ven lo mismo: se recorren con la DGIVA. */
+  var pantallas = [];
+  PERFILES.forEach(function(p){
+    p.pantallas.forEach(function(id){
+      var clave = p.rol+':'+id, x = porId(PANTALLAS, id);
+      if(!pantallas.some(function(y){ return y.clave === clave; })) pantallas.push({clave:clave, nombre:x.nom, persona:p.id, prueba:PRUEBA[id]});
+    });
+  });
+  ['ayuda', 'perfil'].forEach(function(id){
+    var x = porId(PANTALLAS, id);
+    pantallas.push({clave:'coordinacion:'+id, nombre:x.nom, persona:PERFILES[0].id, prueba:PRUEBA[id]});
+  });
+  pantallas.push({clave:'sin_sesion:inicio', nombre:'Sesión cerrada', persona:'sin_sesion', prueba:'Usar «Iniciar sesión», al pie del menú.'},
+    {clave:'sin_sesion:ayuda', nombre:'Ayuda sin sesión', persona:'sin_sesion', prueba:'Es lo único que se puede consultar sin entrar.'});
+
+  /* «ruta» es la dirección que abre el caso; su primera parte es la pantalla.
+     «pasos», lo que ofrece hacer: si ya no se puede, porque se hizo aquí o en
+     otro caso con la misma denuncia, la denuncia vuelve a como empezó. */
+  var CASOS = [
+    {clave:'nueva', etapa:'Llega la denuncia', nombre:'Nueva, sin turnar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000101-9', pasos:['turnar'],
+     prueba:'Turnarla a una dirección general.', debe:'Si es la propia, queda recibida y sigue asignarla; si es la otra, queda por recibir.'},
+    {clave:'sin_punto', etapa:'Llega la denuncia', nombre:'Sin punto en el mapa', persona:'coordinacion_dgiva', ruta:'expediente/2026-000104-3', pasos:['turnar'],
+     prueba:'Turnarla.', debe:'Antes pide el punto: sin él no se sabe a qué área corresponde.'},
+    {clave:'capturada', etapa:'Llega la denuncia', nombre:'Capturada por personal', persona:'capturista_dgiva', ruta:'expediente/2026-000103-5',
+     prueba:'Ver qué puede hacer quien la capturó.', debe:'Solo agregar notas y descargar la ficha: el trámite lo lleva la coordinación.'},
+    {clave:'por_recibir', etapa:'Entre las dos direcciones generales', nombre:'Por recibir', persona:'coordinacion_dgcorenadr', ruta:'expediente/2026-000116-7', pasos:['recibir','devolver'],
+     prueba:'Confirmar de recibido o devolverla con su motivo.', debe:'Si se recibe, sigue asignarla; si se devuelve, el aviso llega a la DGIVA.'},
+    {clave:'enviada', etapa:'Entre las dos direcciones generales', nombre:'Enviada, en solo consulta', persona:'coordinacion_dgiva', ruta:'expediente/2026-000116-7', pasos:['retirar'],
+     prueba:'Ver qué queda a la vista y retirar el envío.', debe:'No se ven los datos de quien denuncia. Al retirarla, vuelve a la DGIVA.'},
+    {clave:'papeleta', etapa:'Entre las dos direcciones generales', nombre:'Papeleta para entregar en físico', persona:'coordinacion_dgiva', ruta:'papeleta/2026-000116-7-2',
+     prueba:'Imprimirla.', debe:'Sale en una hoja, sin menús.'},
+    {clave:'conocimiento', etapa:'Entre las dos direcciones generales', nombre:'Compartida, con un mensaje por contestar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000117-5', pasos:['enterar','mensaje'],
+     prueba:'Confirmar que se conoce y contestar el mensaje.', debe:'La sigue atendiendo la DGCORENADR.'},
+    {clave:'por_decidir', etapa:'Entre las dos direcciones generales', nombre:'Las dos la devolvieron', persona:'directivos', ruta:'expediente/2026-000111-8', pasos:['decidir'],
+     prueba:'Decidir cuál la atiende.', debe:'El área elegida la recibe y ya no puede devolverla.'},
+    {clave:'por_asignar', etapa:'Atención', nombre:'Recibida, sin persona asignada', persona:'coordinacion_dgiva', ruta:'expediente/2026-000106-8', pasos:['asignar'],
+     prueba:'Asignarla.', debe:'A la persona le llega un aviso y la denuncia pasa a «En análisis».'},
+    {clave:'vencida', etapa:'Atención', nombre:'Con el plazo vencido', persona:'atencion_dgiva', ruta:'expediente/2026-000119-1', pasos:['admitir'],
+     prueba:'Admitirla confirmando la materia.', debe:'Dice que está vencida y, al admitirla, sigue programar la visita.'},
+    {clave:'admitida', etapa:'Atención', nombre:'Admitida, sin visita', persona:'atencion_dgiva', ruta:'expediente/2026-000113-4', pasos:['programar'],
+     prueba:'Programar la visita.', debe:'La fecha es de uso interno y no puede ser anterior a hoy.'},
+    {clave:'visitada', etapa:'Atención', nombre:'Con la visita practicada', persona:'atencion_dgiva', ruta:'expediente/2026-000121-7', pasos:['iniciar'],
+     prueba:'Iniciar el procedimiento.', debe:'Pide el número del expediente administrativo.'},
+    {clave:'procedimiento', etapa:'Resultado', nombre:'En procedimiento', persona:'coordinacion_dgiva', ruta:'expediente/2026-000125-8', pasos:['resolver'],
+     prueba:'Registrar la resolución.', debe:'Pasa a «Por notificar»: falta avisar a quien denunció.'},
+    {clave:'rebotada', etapa:'Resultado', nombre:'Anónima, con el correo rebotado', persona:'coordinacion_dgiva', ruta:'expediente/2026-000130-8', pasos:['notificar','sin_notificar'],
+     prueba:'Notificar otra vez o cerrar sin poder notificar.', debe:'Mientras no se entregue ni se cierre, sigue por notificar.'},
+    {clave:'notificada', etapa:'Resultado', nombre:'Notificada, por concluir', persona:'coordinacion_dgiva', ruta:'expediente/2026-000134-0', pasos:['concluir'],
+     prueba:'Concluirla.', debe:'El trámite termina y dejan de correr los plazos.'},
+    {clave:'lista_vacia', etapa:'Listas', nombre:'Nada por notificar', persona:'atencion_dgcorenadr', ruta:'pendientes/por_notificar',
+     prueba:'La lista vacía.', debe:'Dice «Nada en esta lista».'},
+    {clave:'lista_vencidas', etapa:'Listas', nombre:'Vencidas de la coordinación', persona:'coordinacion_dgiva', ruta:'pendientes/vencidas',
+     prueba:'Abrir la primera.', debe:'Están en orden: la de mayor atraso, arriba.'}
+  ].map(function(c){
+    return Object.assign(c, {pantalla:porId(PERFILES, c.persona).rol+':'+c.ruta.split('/')[0]});
+  });
+
+  /* Las denuncias como empiezan, antes de que nadie las toque. */
+  var DE_EJEMPLO = JSON.stringify(DENUNCIAS);
+  /* Deja listo lo que el caso promete. Si su paso todavía se puede hacer no
+     cambia nada, para no perder lo que la persona ya hizo en esa denuncia. */
+  function prepara(caso){
+    var turno = caso.ruta.match(/^papeleta\/(.+)-(\d+)$/), id = turno ? turno[1] : caso.ruta.split('/')[1];
+    var i = DENUNCIAS.findIndex(function(d){ return idDe(d) === id; }), d = DENUNCIAS[i], hay;
+    if(!d) return;
+    hay = accionesDe(d).map(function(a){ return a.id; });
+    if((caso.pasos || []).every(function(p){ return hay.indexOf(p) >= 0; }) && (!turno || papeletas(d).indexOf(d.tramite.turnos[turno[2] - 1]) >= 0)) return;
+    DENUNCIAS[i] = JSON.parse(DE_EJEMPLO)[i];
+  }
+
+  /* El único lugar que mueve la maqueta por encargo del menú. La dirección
+     cambia sin «hashchange»: ese evento llevaría el foco al título, y aquí se
+     queda en «Siguiente» para seguir avanzando. */
+  function abre(e){
+    var caso = CASOS.filter(function(c){ return c.clave === e.caso; })[0], id = e.pantalla.split(':')[1];
+    muestraClaves(!!e.opciones.pendientes);
+    history.pushState(null, '', '#/'+(caso ? caso.ruta : id+(FOLIO[e.pantalla] ? '/'+FOLIO[e.pantalla] : '')));
+    SESION.autenticada = e.persona !== 'sin_sesion';
+    if(SESION.autenticada) perfil = porId(PERFILES, e.persona);
+    if(caso) prepara(caso);
+    cambiaPerfil(perfil.id);
+    window.scrollTo(0, 0);
+  }
+
+  var inicio = MenuPruebas.iniciar({
+    sistema:'denuncia-ambiental-administracion',
+    get personas(){ return personas(); },
+    pantallas:pantallas,
+    casos:CASOS,
+    recorridos:[
+      {clave:'completo', nombre:'Una denuncia, de principio a fin', nota:'Cada paso, con quien lo hace y una denuncia que ya va ahí.',
+       paradas:[{caso:'nueva', nombre:'Turnar'}, {caso:'por_asignar', nombre:'Asignar'}, {caso:'vencida', nombre:'Admitir'}, {caso:'admitida', nombre:'Programar la visita'},
+         {caso:'visitada', nombre:'Iniciar el procedimiento'}, {caso:'procedimiento', nombre:'Registrar la resolución'}, {caso:'rebotada', nombre:'Notificar'}, {caso:'notificada', nombre:'Concluir'}]},
+      {clave:'entre_areas', nombre:'De una dirección general a la otra', nota:'Enviar, recibir, devolver y decidir.',
+       paradas:[{caso:'enviada', nombre:'La DGIVA la envió'}, {caso:'papeleta', nombre:'Papeleta de turno'}, {caso:'por_recibir', nombre:'La DGCORENADR la recibe o la devuelve'},
+         {caso:'por_decidir', nombre:'La Oficina de la Secretaría decide'}, {caso:'conocimiento', nombre:'Compartida para que se conozca'}]}
+    ],
+    opciones:[{clave:'pendientes', nombre:'Mostrar las claves de los pendientes', nota:'En cada pantalla, lo que falta acordar, con liga al tablero del proyecto.'}],
+    abrir:abre,
+    alCambiar:function(e){ muestraClaves(!!e.opciones.pendientes); },
+    /* Todo vive en la memoria de la página: recargar es empezar de cero. La
+       dirección se vacía antes, para que abra en la primera pantalla. */
+    guardado:function(){ return 'Se borra lo que hiciste en esta prueba —turnos, altas, mensajes y avisos leídos— y vuelven las '+DENUNCIAS.length+' denuncias de ejemplo.'; },
+    reiniciar:function(){ history.replaceState(null, '', location.pathname+location.search); location.reload(); }
+  });
+  /* Al recargar sigue la misma persona. Si la dirección ya dice una pantalla
+     —una liga, o «Atrás»—, manda la dirección. */
+  if(!inicio) return;
+  if(!location.hash) return abre(inicio);
+  muestraClaves(!!inicio.opciones.pendientes);
+  SESION.autenticada = inicio.persona !== 'sin_sesion';
+  if(SESION.autenticada && inicio.persona !== perfil.id) return cambiaPerfil(inicio.persona);
+  pintaCuenta();
+  muestra(false);
+})();
 </script>
 </body>
 </html>

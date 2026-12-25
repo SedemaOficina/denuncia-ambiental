@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     # ---- 1 y 2. Cada perfil, su cuenta y Mi perfil ----
     malos = []
     for p in perfiles:
-        pg.evaluate("(id) => { document.getElementById('perfil').value = id; cambiaPerfil(id); }", p['id']); pg.wait_for_timeout(60)
+        pg.evaluate("(id) => { cambiaPerfil(id); }", p['id']); pg.wait_for_timeout(60)
         c = next((x for x in personal if x['perfil'] == p['rol'] and x['dg'] == p['area'] and x['cuenta'] == 'activa'), None)
         v = pg.evaluate(CUENTA)
         esperado = c and {'avatar': iniciales(c['nombre']), 'nombre': c['nombre'], 'rol': p['nom'], 'liga': '#/perfil', 'salir': 'Cerrar sesión'}
