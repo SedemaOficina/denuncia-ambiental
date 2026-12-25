@@ -14,7 +14,7 @@
      búsqueda de direcciones y, en modo revisión, la hoja de observaciones.
      La versión publicada la endurece con la huella de cada guion
      (construccion/sello_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-wBzDFC06/BFs0fIAQOdOnV8U8Vcw4xwsQVZN/iXn1xA='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-013Z/kX3euQTqL+lTUOnVJdIE3OSXO5GafmZn5YyQkA=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-k/ule47dOHa3ofQ57GPlmAg9XLc74k+plEycRXu9TV8='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-013Z/kX3euQTqL+lTUOnVJdIE3OSXO5GafmZn5YyQkA=' 'sha256-sheEMhQgc/S1BO+8eFhvL22vFM4KI33LRuS0m/NtwwI='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denuncia Ambiental · versión de prueba — SEDEMA</title>
 <!-- Estándar de formularios del SIA y Leaflet: los escribe
@@ -3414,7 +3414,7 @@ function chipMateria(){
 }
 
 function barra(){
-  pasoAlcanzado = paso === 0 ? 0 : Math.max(pasoAlcanzado, paso);
+  pasoAlcanzado = paso === 0 ? 0 : Math.max(pasoAlcanzado, Math.min(paso, 6));
   var vis = (paso>=1 && paso<=6);
   $('barraFija').hidden = !vis;
   if(!vis){ $('chipFijo').innerHTML = ''; return; }
@@ -6870,7 +6870,7 @@ function sinDatosPersonales(e){
 function guardaBorrador(){
   try{
     if(paso < 1 || paso > 6) return;
-    localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({estado:sinDatosPersonales(estado), paso:paso, t:Date.now()}));
+    localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({estado:sinDatosPersonales(estado), paso:paso, alcanzado:pasoAlcanzado, t:Date.now()}));
     var a = $('guardado');
     if(a){
       a.textContent = 'Avance guardado en este navegador, '+voz('sin tu nombre, contacto ni domicilio', 'sin los datos de quien denuncia');
@@ -6907,6 +6907,7 @@ function retomaBorrador(){
   /* Los datos personales no se guardaron: quien iba en la revisión vuelve al
      paso 5 a escribirlos. */
   estado = b.estado; paso = Math.min(b.paso, 5); responsableHeredado = false;
+  pasoAlcanzado = [1,2,3,4,5,6].indexOf(b.alcanzado) >= 0 ? b.alcanzado : paso;
   /* Un borrador anterior a DEC-235 trae «FEDERAL» como area: la recibe la
      DGCORENADR y se remite a la PROFEPA. */
   if(estado.dg === 'FEDERAL'){ estado.dg = 'DGCORENADR'; estado.remite_a = 'PROFEPA'; }

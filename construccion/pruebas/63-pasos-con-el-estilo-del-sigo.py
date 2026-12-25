@@ -7,7 +7,8 @@
       quedó incompleto por un cambio posterior vuelve a «Pendiente».
    3. Empezar otra vez deja todo pendiente.
    4. A 320, 390, 768 y 1280 px la barra no se desborda; en teléfono, el
-      título del paso sale abajo, como antes."""
+      título del paso sale abajo, como antes.
+   5. El aviso de privacidad no se desplaza de lado en teléfonos angostos."""
 import os, pathlib, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent
@@ -62,6 +63,14 @@ with sync_playwright() as pw:
     e = pg.evaluate(ESTADOS)
     afirma(e == [C, P, P, P, P, P], 'desde la portada, todo vuelve a quedar pendiente: %s' % e)
 
+    # ---- 3 bis. Retomar el avance y regresar del límite de envíos ----
+    pg.evaluate("() => { cargaEscenario('urbano'); irA(6); irA(2); paso = 0; render(); retomaBorrador(); }")
+    e = pg.evaluate(ESTADOS)
+    afirma(e[:4] == [H, C, H, H] and e[5] == P, 'al retomar el avance siguen hechos los pasos completos: %s' % e)
+    pg.evaluate("() => { cargaEscenario('urbano'); irA(8); irA(5); }")
+    e = pg.evaluate(ESTADOS)
+    afirma(e[5] == P, 'tras el límite de envíos, la revisión no se da por hecha: %s' % e)
+
     # ---- 4. Anchos ----
     for ancho in (320, 390, 768, 1280):
         pg.set_viewport_size({'width': ancho, 'height': 800})
@@ -70,6 +79,11 @@ with sync_playwright() as pw:
           return {desborde: document.documentElement.scrollWidth > innerWidth, dentro: b.every(x => x.left >= 0 && x.right <= innerWidth), encima: b.some((x, i) => i && x.left < b[i-1].right + 4),
             abajo: getComputedStyle(document.querySelector('#pasoTxt')).display !== 'none'}; }""")
         afirma(not m['desborde'] and m['dentro'] and not m['encima'] and m['abajo'] == (ancho < 760), 'a %d px la barra cabe y sus círculos no se tocan: %s' % (ancho, m))
+    # ---- 5. Aviso de privacidad ----
+    for ancho in (320, 340, 360, 390):
+        pg.set_viewport_size({'width': ancho, 'height': 700})
+        sobra = pg.evaluate("() => { abrePrivacidad(); const m = $('modalPriv'), s = m.scrollWidth - m.clientWidth; m.close(); return s; }")
+        afirma(sobra <= 0, 'a %d px el aviso de privacidad cabe a lo ancho (sobran %d px)' % (ancho, sobra))
     afirma(err == [], 'sin errores en consola: %s' % err[:2])
     nav.close()
 TMP.unlink()
