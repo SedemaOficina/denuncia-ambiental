@@ -5,7 +5,8 @@
    en los otros dos motores, con toques de teléfono y con clics de escritorio:
    1. Tocar una opción de las listas con búsqueda la elige: colonia del lugar,
       colonia del domicilio y autoridad señalada. En WebKit, con toque, la
-      lista se quedaba abierta y no elegía nada.
+      lista se quedaba abierta y no elegía nada. Con la lista abierta, Tab pasa
+      al campo siguiente y no se pierde en ella.
    2. La fecha vacía muestra su marcador y, en Firefox, también el icono del
       calendario, que desaparecía.
    3. Un caso completo llega al acuse y descarga el PDF, sin errores ni
@@ -55,6 +56,9 @@ with sync_playwright() as pw:
             toca('#f_colonia'); pg.locator('#f_colonia').press_sequentially('centro'); toca('#lista_colonia li')
             r = pg.evaluate("() => [val('colonia'), !!val('colonia_cve'), $('lista_colonia').hidden]")
             afirma(r == ['Centro I', True, True], t + 'elegir la colonia de la lista la guarda y cierra la lista: %s' % r)
+            pg.locator('#f_colonia').fill('centro'); pg.keyboard.press('Tab'); pg.wait_for_timeout(150)
+            r = pg.evaluate("() => [document.activeElement.id, $('lista_colonia').hidden]")
+            afirma(r == ['f_cp', True], t + 'con la lista abierta, Tab pasa al código postal: %s' % r)
             pg.evaluate("() => { guarda('identificacion','nombre'); guarda('dom_alcaldia','Tlalpan'); irA(5); }")
             toca('#f_dom_colonia'); pg.locator('#f_dom_colonia').press_sequentially('la joya'); toca('#lista_dom_colonia li')
             r = pg.evaluate("() => [val('dom_colonia'), $('lista_dom_colonia').hidden]")

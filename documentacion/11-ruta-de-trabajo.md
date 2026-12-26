@@ -1799,6 +1799,7 @@ Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa e
 | Cambio | Naturaleza | Motivo |
 |---|---|---|
 | Opciones de colonia y de autoridad con `tabindex="-1"` | Pantalla del formulario | En WebKit con toque no se elegía nada: la acción se escucha en el documento y el motor no convertía el toque en clic |
+| Las dos listas con `tabindex="-1"` | Pantalla del formulario | Hallazgo de la revisión independiente: con la lista abierta, Tab caía en ella y el foco se perdía |
 | Fecha vacía: se oculta con `-webkit-text-fill-color`, no con `color` | Pantalla del formulario | Firefox pinta el icono del calendario con el color del texto y lo desaparecía |
 | El PDF del acuse sigue disponible 60 segundos, antes 4 | Código | Safari en iPhone pregunta antes de descargar. Preventivo |
 | Batería 64 nueva: recorre el formulario en Firefox y WebKit; la 33 comprueba el relleno del texto de la fecha y no su color | Pruebas | DEC-281 |
