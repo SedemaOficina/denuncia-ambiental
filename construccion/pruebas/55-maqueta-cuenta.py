@@ -115,6 +115,14 @@ with sync_playwright() as pw:
         r.append(med.evaluate("() => BARRA.app.dataset.sb"))
     med.evaluate("() => fijaBarra('colapsada', false)")
     afirma(r == ['colapsada', 'encima'], 'si el ratón quedó fuera cuando la barra terminó de contraerse, no se abre sola: %s' % r)
+    # Y si entró cuando se contraía y siguió hacia adentro, sí se abre.
+    r = []
+    for x in (200, 150, 90):
+        med.mouse.move(900, 600); med.evaluate("() => fijaBarra('expandida', false)"); med.wait_for_timeout(500)
+        med.evaluate("() => fijaBarra('colapsada', false)"); med.mouse.move(x, 500); med.mouse.move(30, 500); med.wait_for_timeout(500)
+        r.append(med.evaluate("() => BARRA.app.dataset.sb"))
+    med.mouse.move(900, 600); med.wait_for_timeout(600); r.append(med.evaluate("() => BARRA.app.dataset.sb"))
+    afirma(r == ['encima'] * 3 + ['colapsada'], 'si entró mientras se contraía y siguió hacia adentro, se abre, y al salir se contrae: %s' % r)
 
     # ---- 5. Teléfono ----
     tel = abre(nav, 390, 760)

@@ -1834,6 +1834,6 @@ Lo de Firefox y Safari se atendió en la entrada siguiente.
 | La 59 espera entre cambios de dirección en sus recorridos al azar | Prueba | Safari admite 200 cambios seguidos y luego los ignora unos segundos; nadie los hace a mano |
 | La 60 cuenta las hojas de la papeleta solo en Chromium | Prueba | Solo ahí se puede armar el PDF desde la prueba. Falta ver la papeleta impresa desde Firefox y Safari |
 | La 62 abre la página sin menú de pruebas desde un archivo propio | Prueba | Firefox no deja sustituir un archivo local al vuelo, y la prueba veía la página completa |
-| La 55 imita la salida tardía del ratón | Prueba | Que el arreglo del menú lateral se compruebe siempre, también en Chromium |
+| La 55 imita la salida tardía del ratón y comprueba que, si siguió hacia adentro, el menú sí se abre | Prueba | Que el arreglo del menú lateral se compruebe siempre, también en Chromium |
 
 **De paso, para otro bloque.** El arreglo del menú lateral conviene llevarlo al estándar `barra-lateral` del SIA, de donde se tomó la apertura con el ratón.

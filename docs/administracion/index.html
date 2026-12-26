@@ -2911,7 +2911,7 @@ var BARRA = {app: document.querySelector('.app'), nav: document.getElementById('
   colapsar: document.querySelector('.sb-colapsar'), abrir: document.querySelector('.sb-abrir'), aside: document.querySelector('.sb'),
   tip: document.querySelector('.sb-tip'), estado: document.getElementById('sb-estado'),
   chico: window.matchMedia('(max-width: 1023px)'), raton: window.matchMedia('(hover: hover) and (pointer: fine)'),
-  actual: '', ruta: '', banda: '', conRaton: false, espera: 0};
+  actual: '', ruta: '', banda: '', conRaton: false, espera: 0, x: 0};
 
 function icono(id){ return '<svg class="icono" aria-hidden="true"><use href="#i-'+id+'"/></svg>'; }
 
@@ -3172,10 +3172,12 @@ function ocultaEtiqueta(){ BARRA.tip.hidden = true; }
    a los 200 ms, para que cruzarla no la abra, y se cierra 300 ms después. Si
    el ratón entró mientras la barra se contraía y ya quedó fuera, no se abre:
    Safari avisa tarde que salió. */
+BARRA.aside.addEventListener('mousemove', function(e){ BARRA.x = e.clientX; });
 BARRA.aside.addEventListener('mouseenter', function(e){
+  BARRA.x = e.clientX;
   clearTimeout(BARRA.espera);
   if(!BARRA.raton.matches || BARRA.chico.matches || BARRA.app.dataset.sb !== 'colapsada') return;
-  BARRA.espera = setTimeout(function(){ if(BARRA.app.dataset.sb !== 'colapsada' || e.clientX > BARRA.aside.getBoundingClientRect().right) return; fijaBarra('encima', false); BARRA.conRaton = true; }, 200);
+  BARRA.espera = setTimeout(function(){ if(BARRA.app.dataset.sb !== 'colapsada' || BARRA.x > BARRA.aside.getBoundingClientRect().right) return; fijaBarra('encima', false); BARRA.conRaton = true; }, 200);
 });
 BARRA.aside.addEventListener('mouseleave', function(){
   clearTimeout(BARRA.espera);
