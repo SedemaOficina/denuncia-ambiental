@@ -186,15 +186,16 @@ with sync_playwright() as pw:
         pg.close()
 
     # ---- DEC-217: la fecha vacía muestra un marcador, también en iPhone ----
+    # Desde DEC-281 lo que se oculta es el relleno del texto, no su color.
     pg = nav.new_context(viewport={'width':390,'height':900}).new_page()
     pg.goto(TMP.as_uri()); pg.wait_for_timeout(600)
     fe = pg.evaluate("""() => { cargaEscenario('urbano'); guarda('conoce_fecha','si'); guarda('fecha_hecho',''); irA(3);
       const i = document.getElementById('f_fecha_hecho'), m = i.parentElement.querySelector('.marcador-fecha');
       const vis = () => !!m && getComputedStyle(m).display !== 'none';
       const r = {vacia: i.hasAttribute('data-sin-fecha'), marcador: vis(), texto: m ? m.textContent : '',
-                 oculto: getComputedStyle(i).color === 'rgba(0, 0, 0, 0)'};
+                 oculto: getComputedStyle(i).webkitTextFillColor === 'rgba(0, 0, 0, 0)'};
       i.value = '2026-09-15'; i.dispatchEvent(new Event('input', {bubbles: true}));
-      r.conFecha = vis(); r.guardada = val('fecha_hecho'); r.colorCon = getComputedStyle(i).color;
+      r.conFecha = vis(); r.guardada = val('fecha_hecho'); r.colorCon = getComputedStyle(i).webkitTextFillColor;
       return r; }""")
     afirma(fe['vacia'] and fe['marcador'] and fe['texto'] == 'dd/mm/aaaa' and fe['oculto'],
            'la fecha vacía muestra «dd/mm/aaaa» en lugar de quedar en blanco (DEC-217)')

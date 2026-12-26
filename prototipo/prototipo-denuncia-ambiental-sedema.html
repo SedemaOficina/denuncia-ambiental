@@ -1618,11 +1618,13 @@ a{color:var(--azul)}
 .titulo-num{display:inline-flex;align-items:center;justify-content:center;width:var(--bolita);height:var(--bolita);margin-right:var(--e-2);
   background:var(--guinda);border-radius:var(--r-pill);font-family:var(--fuente-cuerpo);font-size:var(--t-sm);color:var(--blanco);vertical-align:middle}
 /* El campo de fecha no admite marcador y en iPhone se veía en blanco. Se le
-   sobrepone uno, igual en todos los navegadores, mientras esté vacío (DEC-217). */
+   sobrepone uno, igual en todos los navegadores, mientras esté vacío (DEC-217). Se oculta
+   el relleno del texto y no su color, porque Firefox pinta con ese color el
+   icono del calendario y lo desaparecía (DEC-281). */
 .caja-fecha{position:relative}
 .marcador-fecha{position:absolute;top:50%;left:var(--e-3);transform:translateY(-50%);color:var(--gris-cl);pointer-events:none}
-.control[data-sin-fecha]{color:transparent}
-.control[data-sin-fecha]:focus{color:var(--texto)}
+.control[data-sin-fecha]{-webkit-text-fill-color:transparent}
+.control[data-sin-fecha]:focus{-webkit-text-fill-color:currentColor}
 .control:not([data-sin-fecha]) + .marcador-fecha,.control:focus + .marcador-fecha{display:none}
 @supports (grid-template-rows: subgrid){
   :where(.fila,.fila-3,.fila-2-1) .caja-fecha{grid-row:3}
@@ -2658,7 +2660,7 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-280', fecha:'25 de diciembre de 2026', nombre:'Versión 42 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-281', fecha:'26 de diciembre de 2026', nombre:'Versión 43 · Validación DGIVA'};
 
 /* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
@@ -4296,7 +4298,7 @@ function pintaLista(k){
     ul.hidden = false; inp.setAttribute('aria-expanded','false'); return;
   }
   ul.innerHTML = ops.map(function(x, i){
-    return '<li role="option" class="combo-opcion" id="op_'+k+'_'+i+'" aria-selected="false" data-presion="conservaFoco" '+
+    return '<li role="option" tabindex="-1" class="combo-opcion" id="op_'+k+'_'+i+'" aria-selected="false" data-presion="conservaFoco" '+
       'data-clic="eligeLista|'+k+'|'+i+'"><span class="combo-nombre">'+esc(x)+'</span></li>';
   }).join('');
   ul.hidden = false; inp.setAttribute('aria-expanded','true');
@@ -4954,6 +4956,9 @@ function escribeColonia(v, k){
   pintaSugerencias(k);
   if(d.lugar) actualizaAvisoAlcaldia();
 }
+/* Las opciones llevan tabindex="-1": sin él, el motor de Safari en el teléfono
+   no convierte el toque en clic, porque la acción se escucha en el documento y
+   no en la opción, y la lista no elegía nada (DEC-281). */
 function pintaSugerencias(k){
   k = k || 'colonia'; var d = comboCol(k);
   var ul = $('lista_'+k), inp = $('f_'+k); if(!ul || !inp) return;
@@ -4964,7 +4969,7 @@ function pintaSugerencias(k){
   var filas = CATALOGO_COLONIAS.filas, pre = prefijoOp(k), dir = val(d.alc);
   ul.innerHTML = COL_OPCIONES.length
     ? COL_OPCIONES.map(function(i,n){
-        return '<li role="option" class="combo-opcion" id="'+pre+n+'" aria-selected="false" data-fila="'+i+'" '+
+        return '<li role="option" tabindex="-1" class="combo-opcion" id="'+pre+n+'" aria-selected="false" data-fila="'+i+'" '+
           'data-presion="conservaFoco" data-clic="eligeColonia|'+i+'|'+k+'">'+
           '<span class="combo-nombre">'+esc(filas[i][0])+'</span>'+(dir ? '' : '<span class="combo-detalle">'+esc(alcaldiaDeFila(filas[i]))+'</span>')+'</li>';
       }).join('')
@@ -6827,7 +6832,9 @@ function descargaAcuse(b){
       var url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = nombre;
       document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      /* Safari en iPhone pregunta antes de descargar: el archivo sigue
+         disponible un minuto mientras la persona contesta (DEC-281). */
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
     });
   }).then(function(){
     if(b){ b.removeAttribute('aria-disabled'); b.removeAttribute('aria-busy'); b.textContent = 'Descargar de nuevo'; }
