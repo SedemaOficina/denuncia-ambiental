@@ -1793,3 +1793,15 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 ### 26 de diciembre de 2026 · lugar de los plásticos en la base histórica
 
 Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa el quinto lugar en volumen, no el cuarto, según la tabla del propio documento (impacto ambiental 620, emisiones 356, AVA 307, arbolado 300, plásticos 202). Lo encontró la segunda lectura de los oficios de cierre de la fase 1, que repetían el error. Ninguna decisión ni pantalla cambia.
+
+### 26 de diciembre de 2026 · el formulario en Firefox y Safari (DEC-281)
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| Opciones de colonia y de autoridad con `tabindex="-1"` | Pantalla del formulario | En WebKit con toque no se elegía nada: la acción se escucha en el documento y el motor no convertía el toque en clic |
+| Las dos listas con `tabindex="-1"` | Pantalla del formulario | Hallazgo de la revisión independiente: con la lista abierta, Tab caía en ella y el foco se perdía. Con `data-presion`, su barra se arrastra sin cerrarla |
+| Fecha vacía: se oculta con `-webkit-text-fill-color`, no con `color` | Pantalla del formulario | Firefox pinta el icono del calendario con el color del texto y lo desaparecía |
+| El PDF del acuse sigue disponible 60 segundos, antes 4 | Código | Safari en iPhone pregunta antes de descargar. Preventivo |
+| Batería 64 nueva: recorre el formulario en Firefox y WebKit; la 33 comprueba el relleno del texto de la fecha y no su color | Pruebas | DEC-281 |
+
+**Verificación de cierre.** Además de la batería completa en Chromium, las baterías del formulario se corrieron una vez en Firefox y en WebKit. Lo que falló ahí fue de la prueba y no del formulario: la 04 mide 7.9999 px donde espera 8; la 28 mide como cortadas etiquetas que se ven completas; la 26 y la 61 buscan el texto de los mensajes de Chromium. Falta probar en iPhone y Android físicos y con lector de pantalla. El formulario pasa a «Versión 43».

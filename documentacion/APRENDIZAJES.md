@@ -71,3 +71,10 @@ Registro de lo que costó una vuelta y podría volverse regla de las skills (`re
 - **Skill destino:** estándar `menu-de-pruebas` → `menu-de-pruebas.js`, `estoyEn()`.
 - **Tipo:** corrige una existente.
 - **Estado:** pendiente. La copia del estándar no se edita aquí.
+
+## 2026-12-26 · En el motor de Safari con toque, una opción de lista sin `tabindex` no recibe el clic
+- **Qué pasó:** el formulario escucha los clics en el documento. En WebKit con toque de teléfono, tocar una opción `<li role="option">` no producía clic aunque tuviera `cursor:pointer`: la lista de colonias no elegía nada. Todas las pruebas eran en Chromium y con clic de ratón, y ninguna lo vio.
+- **Regla propuesta:** todo elemento que se toca es un control real o lleva `tabindex`; cada formulario se recorre con toque en WebKit y en Firefox antes de publicarse, no solo en Chromium.
+- **Skill destino:** `formulario-sia` → §7, verificar antes de entregar.
+- **Tipo:** regla nueva.
+- **Estado:** pendiente. En el proyecto, corregido con la batería 64 (DEC-281).
