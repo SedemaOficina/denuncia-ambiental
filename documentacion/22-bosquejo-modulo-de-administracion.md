@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.30 · 25 de diciembre de 2026 · al día con las decisiones hasta DEC-279
+**Versión:** 0.31 · 26 de diciembre de 2026 · al día con las decisiones hasta DEC-282
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.30 a la 0.31** (resumen por correo, acceso, reportes y unidades, DEC-282): el 3 suma los apartados 3.10 «Resumen de la mañana», 3.11 «Entrar y recuperar el acceso», 3.12 «Reportar un problema» y 3.13 «Por unidad», y el 10, MA-24 a MA-28. Es propuesta para la sesión con las áreas.
 
 **De la 0.29 a la 0.30** (menú de pruebas, DEC-279): el contenido del bosquejo no cambia. En la maqueta, la barra «Ver como» y «Mostrar pendientes» se sustituye por el menú de pruebas estándar del SIA: arriba, «Anterior», «Siguiente» y la lista de pantallas; en «Menú de pruebas», entrar como otra persona, ir a uno de los 17 casos con sus datos listos o seguir un recorrido. Las claves de los pendientes se encienden ahí, en «Más opciones de prueba».
 
@@ -112,7 +114,7 @@ Reglas comunes: cuenta institucional nominal, nunca compartida; toda consulta de
 
 ## 3. Qué pantallas tiene
 
-Doce pantallas, en el menú lateral estándar del SIA (`estandares-sia/barra-lateral` v1.6), agrupadas en Denuncias, Consulta y Sistema, más «Ayuda», fija en Sistema. Al pie del menú, la cuenta con la que se entró —iniciales, nombre y perfil— lleva a «Mi perfil», con nombre, correo, perfil, dirección general, área y cargo, y junto a ella «Cerrar sesión» (DEC-263, que modifica DEC-260). Las del grupo Denuncias son el trabajo diario; las demás se usan por semana o por mes.
+Catorce pantallas, en el menú lateral estándar del SIA (`estandares-sia/barra-lateral` v1.6), agrupadas en Denuncias, Consulta y Sistema, más «Ayuda», fija en Sistema. Al pie del menú, la cuenta con la que se entró —iniciales, nombre y perfil— lleva a «Mi perfil», con nombre, correo, perfil, dirección general, área y cargo, y junto a ella «Cerrar sesión» (DEC-263, que modifica DEC-260). Las del grupo Denuncias son el trabajo diario; las demás se usan por semana o por mes.
 
 **Como en el SIGO (DEC-274).** El menú separa **Pendientes**, lo que le toca hacer a quien entró, y **Seguimiento**, todo lo demás que lleva su área, por etapa. Cada uno se despliega con las mismas listas de Inicio y su número, y avisa cuántas están vencidas. El menú arranca abierto en pantallas anchas y se contrae solo donde estorba —bandeja, búsqueda, mapa, expediente y personal—; contraído, se abre al pasar el ratón o con el teclado. Se copian el diseño y las reglas del SIGO, sin unir los sistemas ni compartir base.
 
@@ -222,6 +224,24 @@ Alta y baja del personal de cada dirección general, a cargo de su coordinación
 **Lo que la maqueta propone (DEC-252).** Todo dato es obligatorio y dos personas no comparten correo, porque la cuenta es nominal. La asignación y los avisos identifican a la persona por su correo, no por su nombre, que puede repetirse; el correo de quien está de baja no se da a otra persona (DEC-274). Si regresa o pasa a otra unidad o a la otra dirección general, se le da de alta con su mismo correo: conserva su cuenta, su nombre y su historial; las denuncias que tenía se quedan en la dirección general de antes, por reasignar, y ésta conserva el registro de la baja. Quien captura deja de ver lo que capturó en la anterior (DEC-275). La baja no borra: la persona queda inactiva, ya no entra ni recibe asignaciones, y su nombre se conserva en lo que firmó y en la bitácora. Al dar de baja se avisa cuántas denuncias abiertas tenía asignadas, para reasignarlas, y una dirección general no puede quedarse sin coordinación activa. Administración ve al personal de las dos direcciones generales, sin cambiarlo.
 
 ---
+
+### 3.10 Resumen de la mañana (DEC-282)
+
+Un solo correo por persona cada mañana hábil, no uno por cada paso. Trae las cifras completas de «Pendientes» —total, vencidas y por vencer— y, como máximo, las veinte denuncias más urgentes, con su folio, qué falta, la materia, el plazo y la liga. **No lleva datos de quien denuncia ni de la persona señalada, ni archivos.** Quien no tiene pendientes no lo recibe, y en día inhábil no sale. Lo reciben coordinación, atención y directivos. La maqueta muestra la vista previa, desde «Pendientes» y desde «Avisos», y no envía nada: depende del correo del SIA (SIA-29).
+
+### 3.11 Entrar y recuperar el acceso (DEC-282)
+
+Tres pantallas sin sesión: «Inicia sesión», «¿Olvidaste tu contraseña?» y «Crea tu contraseña», que sirve también a quien fue invitado. Reglas: la pantalla dice lo mismo exista o no la cuenta; el código tiene seis números, es de un solo uso y vence a los 15 minutos, o a las 72 horas si es de invitación; uno nuevo anula el anterior; se puede pedir otro después de un minuto y hasta cinco por hora; cinco intentos fallidos detienen la entrada 15 minutos, y crear la contraseña quita el bloqueo y cierra las sesiones abiertas. Sin sesión, una liga a un expediente pide entrar y no muestra nada; al entrar, sigue a donde iba.
+
+**En la maqueta la contraseña ya viene escrita y no se puede cambiar**, para que nadie ponga la suya en una página pública. **Reserva:** si el SIA resuelve la entrada con su propia cuenta para todos los sistemas (SIA-23), estas pantallas son las del SIA y el módulo no hace otras (MA-25).
+
+### 3.12 Reportar un problema (DEC-282)
+
+En «Ayuda», para cualquier perfil. Tres preguntas: en qué pantalla pasó —propone la última que se abrió, con su folio—, qué pasó y si puede seguir trabajando. El módulo agrega quién, cuándo, versión y navegador, y lo dice antes de enviar. El reporte llega a «Problemas reportados», que solo ve administración, primero los de quien no puede seguir. Administración lo pone en revisión o lo resuelve con una respuesta, que la persona lee en «Ayuda». Nada se borra ni se cambia: cada paso es un renglón. En el sistema, si la persona no puede seguir trabajando, sale además un correo a soporte del SIA. La persona puede escribir un nombre en el texto libre: la ayuda pide usar el folio.
+
+### 3.13 Por unidad (DEC-282)
+
+Cómo va cada unidad: vencidas, por vencer y abiertas de hoy; y, de las recibidas en el año elegido, asuntos, cuántas se valoraron por primera vez en diez días hábiles y la mediana de días. La unidad es la de la **persona asignada hoy**; lo que no tiene persona va en su propio renglón. Dice cuál tiene más vencidas y cuál más asuntos, y al elegir una se ven sus abiertas. Cada coordinación ve solo su dirección general; directivos, las dos.
 
 ## 4. Ciclo de la denuncia
 
@@ -452,6 +472,11 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-21** | ¿Cuánto dura la invitación para activar la cuenta? | 72 horas, cifra de prueba; la fija el SIA (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-22** | ¿Una persona de atención puede dar un paso en una denuncia asignada a otra de su misma dirección general? | Que sí, para cubrir ausencias, y que quede quién lo hizo; el botón principal se destaca solo a quien la tiene asignada (DEC-274). *Pregunta nueva de esta versión* |
 | **MA-23** | ¿La papeleta de turno sirve para la entrega en físico, y qué debe llevar? | La del SIGO, en media carta y sin datos de quien denuncia (DEC-275). *Pregunta nueva de esta versión* |
+| **MA-24** | ¿A qué hora sale el resumen de la mañana, y quién lo recibe? | A las 8:00 h de cada día hábil, a coordinación, atención y directivos con algo pendiente (DEC-282). *Pregunta nueva de esta versión* |
+| **MA-25** | ¿El módulo tiene su propia contraseña o se entra con la cuenta única del SIA? | La cuenta única del SIA; estas pantallas valen para ella. Lo decide el SIA (SIA-23, DEC-282). *Pregunta nueva de esta versión* |
+| **MA-26** | ¿Quién atiende los «Problemas reportados» y en cuánto tiempo responde? | Administración del SIA; el mismo día hábil si alguien no puede seguir trabajando (DEC-282). *Pregunta nueva de esta versión* |
+| **MA-27** | ¿La denuncia cuenta para la unidad de la persona asignada, o la coordinación debe asignarla a una unidad? | A la unidad de la persona asignada: no agrega un paso (DEC-282). *Pregunta nueva de esta versión* |
+| **MA-28** | ¿Quién ve el tablero por unidad? | La coordinación, el de su dirección general, y directivos, los dos; atención no, para que no se lea como comparación entre personas (DEC-282). *Pregunta nueva de esta versión* |
 
 ---
 

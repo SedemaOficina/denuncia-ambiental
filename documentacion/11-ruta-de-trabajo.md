@@ -1789,3 +1789,18 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 | Batería 63 nueva; la 12, rehecha: el verde en la barra dice «hecho», con palomita y palabra | Pruebas | DEC-280 modifica DEC-95 |
 
 **Verificación de cierre.** Batería completa en verde. axe-core sin hallazgos en el paso 3 a 320, 390, 768 y 1280 px, y sin desplazamiento horizontal. Todo por emulación en Chromium: falta probar en iPhone y Android físicos, Safari, Firefox y con lector de pantalla. El formulario pasa a «Versión 42».
+
+### 26 de diciembre de 2026 · la maqueta suma resumen por correo, acceso, reportes y unidades (DEC-282)
+
+**Propósito.** Completar en la maqueta del módulo lo que faltaba de la propuesta aprobada por Liber el 24 de diciembre.
+
+| Cambio | Dónde | Por qué |
+|---|---|---|
+| «Resumen de la mañana»: vista previa del correo diario | Maqueta; documento 22, §3.10 | Que lo pendiente llegue sin un correo por cada paso |
+| «Inicia sesión», «¿Olvidaste tu contraseña?» y «Crea tu contraseña» | Maqueta; documento 22, §3.11 | Las invitaciones ya hablaban de un código y no había dónde usarlo |
+| «Reportar un problema», en Ayuda, y «Problemas reportados», de administración | Maqueta; documento 22, §3.12 | Que lo que falla en la operación llegue a quien lo corrige |
+| «Por unidad» | Maqueta; documento 22, §3.13 | Que la coordinación vea dónde se atrasa |
+| Las pantallas nuevas y cuatro casos entran al menú de pruebas; el aviso de un paso deshecho se quita | Maqueta | DEC-279; hallazgo de la revisión anterior |
+| Batería 65 nueva; la 44, la 55 y la 62, ajustadas | Pruebas | «Iniciar sesión» ahora abre una pantalla |
+
+**De paso, para otro bloque.** Falta la dirección de soporte del SIA que recibe los avisos de quien no puede seguir trabajando; en la maqueta, que es pública, no se pone.

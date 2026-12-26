@@ -36,7 +36,8 @@ fuente = MAQUETA.read_text(encoding='utf-8')
 PASO = {'nueva': ['turnar'], 'sin_punto': ['turnar'], 'capturada': ['nota', 'ficha'], 'por_recibir': ['recibir', 'devolver'], 'enviada': ['retirar'],
         'papeleta': None, 'conocimiento': ['enterar', 'mensaje'], 'por_decidir': ['decidir'], 'por_asignar': ['asignar'], 'vencida': ['admitir'],
         'admitida': ['programar'], 'visitada': ['iniciar'], 'procedimiento': ['resolver'], 'rebotada': ['notificar', 'sin_notificar'],
-        'notificada': ['concluir'], 'lista_vacia': None, 'lista_vencidas': None}
+        'notificada': ['concluir'], 'lista_vacia': None, 'lista_vencidas': None,
+        'unidad': None, 'codigo_listo': None, 'codigo_vencido': None, 'bloqueada': None}
 
 def pagina(nav, ancho=1440, alto=900, html=None):
     pg = nav.new_context(viewport={'width': ancho, 'height': alto}).new_page()
@@ -68,8 +69,8 @@ with sync_playwright() as pw:
     # ---- 2. Todas las paradas ----
     recorridos = pg.evaluate("() => MenuPruebas.recorridos()")
     esperadas = pg.evaluate("() => { const s = new Set(); PERFILES.forEach(p => p.pantallas.forEach(x => s.add(p.rol + ':' + x))); return s.size; }")
-    afirma([r['clave'] for r in recorridos] == ['pantallas', 'casos', 'completo', 'entre_areas'] and len(recorridos[0]['paradas']) == esperadas + 4,
-           'se recorren las %d pantallas de los perfiles, más Ayuda, Mi perfil y las dos sin sesión' % esperadas)
+    afirma([r['clave'] for r in recorridos] == ['pantallas', 'casos', 'completo', 'entre_areas'] and len(recorridos[0]['paradas']) == esperadas + 7,
+           'se recorren las %d pantallas de los perfiles, más Ayuda, Reportar un problema, Mi perfil y las cuatro sin sesión' % esperadas)
     for equipo, w, h in (('computadora', 1440, 900), ('teléfono', 360, 740)):
         p = pagina(nav, w, h); malas = []; n = 0
         for i, r in enumerate(recorridos):
@@ -97,6 +98,9 @@ with sync_playwright() as pw:
         elif c['caso'] == 'papeleta' and not pg.locator('.papeleta').count(): malos.append(c['caso'])
         elif c['caso'] == 'lista_vacia' and 'Nada en esta lista.' not in pg.inner_text('#pantalla'): malos.append(c['caso'])
         elif c['caso'] == 'lista_vencidas' and not pg.evaluate("() => { const f = deLaParte('Pendientes').filter(d => faltan(d) < 0); return f.length > 1; }"): malos.append(c['caso'])
+        elif c['caso'] == 'unidad' and not pg.evaluate("() => { const f = [...document.querySelectorAll('.tabla-bandeja tbody .folio')].map(a => DENUNCIAS.find(d => a.href.endsWith(idDe(d)))); return f.length > 1 && f.every(d => asignadaA(d).area === 'DGIVA-07'); }"): malos.append(c['caso'])
+        elif c['caso'] in ('codigo_listo', 'codigo_vencido') and pg.evaluate("() => { document.getElementById('x-codigo').value = document.querySelector('.correo-codigo').textContent; creaContrasena(); return location.hash; }") != ('#/entrar' if c['caso'] == 'codigo_listo' else '#/codigo'): malos.append(c['caso'])
+        elif c['caso'] == 'bloqueada' and '5 intentos' not in pg.evaluate("() => { entra(); return document.getElementById('er-x-correo').textContent; }"): malos.append(c['caso'])
     afirma(not malos, 'en cada caso está el paso que dice «Qué probar»: %s' % malos)
     e = pg.evaluate("""() => { const f = id => DENUNCIAS.find(d => idDe(d) === id); perfil = porId(PERFILES, 'coordinacion_dgiva');
       return [plazoDe(f('2026-000119-1')).vencido, f('2026-000130-8').tramite.notificacion.resultado, f('2026-000130-8').datos.identificacion, soloConsulta(f('2026-000116-7')), porContestar(f('2026-000117-5')), !f('2026-000104-3').datos.lat]; }""")
@@ -136,7 +140,7 @@ with sync_playwright() as pw:
            'al moverse con el menú del sistema la barra dice dónde está: %s' % e)
     pg.locator('.sb [data-accion=salir]').click(); pg.wait_for_timeout(80)
     afirma(estado(pg)['persona'] == 'sin_sesion', 'al cerrar sesión la barra dice «Sin sesión»')
-    pg.locator('.sb [data-accion=entrar]').click(); pg.wait_for_timeout(80)
+    pg.locator('.sb [data-accion=entrar]').click(); pg.locator('.tarjeta-acceso [type=submit]').click(); pg.wait_for_timeout(80)
     afirma(estado(pg)['persona'] == 'coordinacion_dgcorenadr', 'y al volver a entrar, la persona de antes')
     pg.go_back(); pg.wait_for_timeout(120)
     afirma(not pg.err and pg.locator('#pantalla h2').count() > 0, '«Atrás» del navegador sigue funcionando: %s' % pg.err[:2])

@@ -77,10 +77,12 @@ with sync_playwright() as pw:
     pg.click('#sb-cuenta [data-accion=salir]'); pg.wait_for_timeout(80)
     r = pg.evaluate("""() => [[...document.querySelectorAll('#sb-nav .sb-item')].map(a => a.textContent), document.querySelector('#pantalla h2').textContent,
       document.activeElement.classList.contains('sb-entrar'), document.getElementById('sb-estado').textContent]""")
-    afirma(r == [['Ayuda'], 'Sesión cerrada', True, 'Sesión cerrada.'], '«Cerrar sesión» deja sólo Ayuda e «Iniciar sesión», con el foco ahí y el aviso: %s' % r)
+    afirma(r == [['Ayuda'], 'Inicia sesión', True, 'Sesión cerrada.'], '«Cerrar sesión» deja sólo Ayuda e «Iniciar sesión», con el foco ahí y el aviso: %s' % r)
     pg.click('#sb-cuenta [data-accion=entrar]'); pg.wait_for_timeout(80)
-    r = pg.evaluate("() => [document.querySelectorAll('#sb-nav .sb-item').length > 1, document.activeElement.classList.contains('sb-id')]")
-    afirma(r == [True, True], '«Iniciar sesión» vuelve a entrar con el menú completo y el foco en la cuenta: %s' % r)
+    afirma(pg.evaluate("() => document.activeElement.id") == 'x-correo', '«Iniciar sesión» lleva al campo del correo (DEC-282)')
+    pg.click('.tarjeta-acceso [type=submit]'); pg.wait_for_timeout(80)
+    r = pg.evaluate("() => [document.querySelectorAll('#sb-nav .sb-item').length > 1, document.activeElement.tagName]")
+    afirma(r == [True, 'H2'], 'al entrar vuelve el menú completo, con el foco en el título: %s' % r)
 
     # ---- 4. Abierta, contraída y encima (barra lateral v1.6, DEC-274) ----
     SB = "() => [document.querySelector('.app').dataset.sb, document.querySelector('.sb-colapsar').getAttribute('aria-expanded')]"

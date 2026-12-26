@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <!-- La versión 0.N dice que es de prueba: con la 1 el menú de pruebas no aparece (DEC-279). Es la del documento 22. -->
-<meta name="sia-version" content="0.30">
+<meta name="sia-version" content="0.31">
 <title>Módulo de administración · maqueta — SEDEMA</title>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -509,6 +509,27 @@ main{padding:24px 0 48px}
 .aviso-nuevo{border-left:4px solid var(--azul);background:var(--azul-cl)}
 .etiqueta-nuevo{padding:1px 8px;border-radius:var(--r-pill);background:var(--azul);color:var(--blanco);font-size:var(--t-xs);font-weight:700}
 
+/* ---------- Correos, acceso y reportes (DEC-282) ---------- */
+.correo{max-width:720px;margin-bottom:20px;border:1px solid var(--borde);border-radius:var(--r-caja);background:var(--blanco);font-size:var(--t-md);overflow:hidden;overflow-wrap:anywhere}
+.correo-cab{padding:12px 20px;border-bottom:1px solid var(--linea);background:var(--aviso-bg);font-size:var(--t-sm)}
+.correo-cab div{display:flex;gap:8px}
+.correo-cab dt{flex:0 0 52px;color:var(--gris)}
+.correo-cuerpo{display:grid;gap:14px;padding:20px}
+.correo-logo{height:44px;width:auto;max-width:100%;object-fit:contain;object-position:left}
+.correo-cifras{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--guinda);padding-top:14px}
+.correo-cifras li{font-size:var(--t-sm)}
+.correo-cifras strong{display:block;font-size:var(--t-2xl);line-height:1.1}
+.correo-lista{list-style:none}
+.correo-lista li{padding:10px 0;border-top:1px solid var(--linea)}
+.correo-lista .folio{display:flex;align-items:center;min-height:44px}
+.correo-codigo{font-size:var(--t-2xl);font-weight:700;letter-spacing:.2em;color:var(--guinda)}
+.correo-pie{padding-top:12px;border-top:1px solid var(--linea);color:var(--gris);font-size:var(--t-xs)}
+.tarjeta-acceso{max-width:560px}
+.ligas-acceso{display:flex;flex-wrap:wrap;gap:0 20px}
+.ligas-acceso a,.liga-unidad{display:inline-flex;align-items:center;min-height:44px}
+.liga-unidad[aria-current]{font-weight:700}
+.respuesta{margin-top:8px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--ok-bg)}
+
 /* ---------- Tablero (bloque D) ---------- */
 /* Barras de un solo color con su número al lado (documento 22, §5): un
    indicador se lee sin depender del color. */
@@ -693,6 +714,8 @@ main{padding:24px 0 48px}
   <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-unidades" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="5" rx="1"/><rect x="3.5" y="15.5" width="6" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/><path d="M12 8.5V12M6.5 15.5V12h11v3.5"/></symbol>
+  <symbol id="i-problema" viewBox="0 0 24 24"><path d="M12 4 3.5 19h17z"/><path d="M12 10v4.5M12 16.8v.1"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
@@ -890,12 +913,13 @@ function capturistaDe(p){ return (cuentaDe(p) || {nombre:''}).nombre; }
 
 /* Las pantallas del bosquejo (apartado 3), más Ayuda y Mi perfil, que
    la barra lateral estándar pone en todos los sistemas y ve todo perfil
-   («todos»). El expediente no va en el menú: se abre desde la bandeja, y Mi
+   («todos»), y las tres de «sinSesion», que solo se ven antes de entrar. El expediente no va en el menú: se abre desde la bandeja, y Mi
    perfil, desde la cuenta, al pie de la barra. */
 var PANTALLAS = [
   {id:'inicio',        nom:'Inicio',                    resumen:'Lo que cada perfil debe atender hoy y, aparte, el seguimiento de todo lo que lleva su área, por etapa.'},
   {id:'avisos',        nom:'Avisos',                    resumen:'Lo que otra persona hizo en una denuncia y esta cuenta debe saber.'},
   {id:'pendientes',    nom:'Pendientes',                resumen:'Lo que toca hacer, de lo más urgente a lo menos: qué falta en cada denuncia y cuánto queda de su plazo.'},
+  {id:'resumen',       nom:'Resumen de la mañana',      resumen:'Así llega por correo, cada mañana hábil, lo que cada persona tiene pendiente.', fueraDelMenu:true},
   {id:'seguimiento',   nom:'Seguimiento',               resumen:'Todo lo que lleva el área, por etapa, le toque o no a esta cuenta.'},
   {id:'bandeja',       nom:'Bandeja',                   resumen:'Listado de denuncias con vistas predefinidas, filtros combinables y búsqueda.'},
   {id:'expediente',    nom:'Expediente',                resumen:'Una denuncia completa: lo capturado, la ubicación, la evidencia, las actuaciones, el contacto y la notificación.', fueraDelMenu:true},
@@ -903,11 +927,17 @@ var PANTALLAS = [
   {id:'captura',       nom:'Captura por personal',      resumen:'El mismo formulario, para lo que llega por Oficialía de Partes, teléfono, correo o comparecencia.'},
   {id:'mapa',          nom:'Mapa operativo',            resumen:'Las denuncias sobre las capas del SIA, por alcaldía y colonia.'},
   {id:'tablero',       nom:'Tablero',                   resumen:'Indicadores de operación, plazos, resultado, territorio y canal.'},
+  {id:'unidades',      nom:'Por unidad',                resumen:'Cómo va cada unidad del área: lo abierto y lo vencido de hoy, y cuánto tarda la primera valoración.'},
   {id:'busqueda',      nom:'Búsqueda y exportación',    resumen:'Descarga de la bandeja filtrada; con datos personales, solo coordinación y con registro en bitácora.'},
   {id:'personal',      nom:'Personal',                  resumen:'Quién ocupa cada puesto de la dirección general, el personal de apoyo y la cuenta de cada persona.'},
   {id:'administracion',nom:'Administración',            resumen:'Cuentas y perfiles, estructura, catálogos, calendario de días inhábiles, plazos y bitácora.'},
+  {id:'problemas',     nom:'Problemas reportados',      resumen:'Lo que no funciona o no se entiende, dicho por quien usa el módulo. Primero, quien no puede seguir trabajando.'},
   {id:'ayuda',         nom:'Ayuda',                     resumen:'Qué hace cada pantalla que ve el perfil.', todos:true},
-  {id:'perfil',        nom:'Mi perfil',                 resumen:'Los datos de la cuenta con la que se entró.', fueraDelMenu:true, todos:true}
+  {id:'reportar',      nom:'Reportar un problema',      resumen:'Para avisar que algo no funciona o no se entiende.', fueraDelMenu:true, todos:true},
+  {id:'perfil',        nom:'Mi perfil',                 resumen:'Los datos de la cuenta con la que se entró.', fueraDelMenu:true, todos:true},
+  {id:'entrar',        nom:'Inicia sesión',             resumen:'Entra con el correo y la contraseña de tu cuenta.', fueraDelMenu:true, sinSesion:true},
+  {id:'olvide',        nom:'¿Olvidaste tu contraseña?', resumen:'Escribe el correo de tu cuenta. Te llegará un código para crear una contraseña nueva.', fueraDelMenu:true, sinSesion:true},
+  {id:'codigo',        nom:'Crea tu contraseña',        resumen:'Usa el código que te llegó por correo.', fueraDelMenu:true, sinSesion:true}
 ];
 
 /* Perfiles del bosquejo (apartado 2), por acordar con las áreas. «rol» dice
@@ -918,14 +948,14 @@ var PANTALLAS = [
    (DEC-256). La página abre en la coordinación de la DGIVA, que es quien
    turna: así las acciones del turnado están a la vista (DEC-274). */
 var PERFILES = [
-  {id:'coordinacion_dgiva',      nom:'Coordinación · DGIVA',                rol:'coordinacion',   area:'DGIVA',      datosPersonales:true,  descargaDatos:true, pantallas:['inicio','avisos','pendientes','seguimiento','bandeja','expediente','papeleta','mapa','tablero','busqueda','personal']},
-  {id:'coordinacion_dgcorenadr', nom:'Coordinación · DGCORENADR',           rol:'coordinacion',   area:'DGCORENADR', datosPersonales:true,  descargaDatos:true, pantallas:['inicio','avisos','pendientes','seguimiento','bandeja','expediente','papeleta','mapa','tablero','busqueda','personal']},
-  {id:'atencion_dgiva',          nom:'Atención · DGIVA',                    rol:'atencion',       area:'DGIVA',      datosPersonales:true,  pantallas:['inicio','avisos','pendientes','seguimiento','bandeja','expediente','mapa','busqueda']},
-  {id:'atencion_dgcorenadr',     nom:'Atención · DGCORENADR',               rol:'atencion',       area:'DGCORENADR', datosPersonales:true,  pantallas:['inicio','avisos','pendientes','seguimiento','bandeja','expediente','mapa','busqueda']},
+  {id:'coordinacion_dgiva',      nom:'Coordinación · DGIVA',                rol:'coordinacion',   area:'DGIVA',      datosPersonales:true,  descargaDatos:true, pantallas:['inicio','avisos','pendientes','resumen','seguimiento','bandeja','expediente','papeleta','mapa','tablero','unidades','busqueda','personal']},
+  {id:'coordinacion_dgcorenadr', nom:'Coordinación · DGCORENADR',           rol:'coordinacion',   area:'DGCORENADR', datosPersonales:true,  descargaDatos:true, pantallas:['inicio','avisos','pendientes','resumen','seguimiento','bandeja','expediente','papeleta','mapa','tablero','unidades','busqueda','personal']},
+  {id:'atencion_dgiva',          nom:'Atención · DGIVA',                    rol:'atencion',       area:'DGIVA',      datosPersonales:true,  pantallas:['inicio','avisos','pendientes','resumen','seguimiento','bandeja','expediente','mapa','busqueda']},
+  {id:'atencion_dgcorenadr',     nom:'Atención · DGCORENADR',               rol:'atencion',       area:'DGCORENADR', datosPersonales:true,  pantallas:['inicio','avisos','pendientes','resumen','seguimiento','bandeja','expediente','mapa','busqueda']},
   {id:'capturista_dgiva',        nom:'Capturista · DGIVA',                  rol:'capturista',     area:'DGIVA',      soloCapturadas:true, datosPersonales:true, pantallas:['inicio','captura','bandeja','expediente']},
   {id:'capturista_dgcorenadr',   nom:'Capturista · DGCORENADR',             rol:'capturista',     area:'DGCORENADR', soloCapturadas:true, datosPersonales:true, pantallas:['inicio','captura','bandeja','expediente']},
-  {id:'directivos',              nom:'Directivos · Oficina de la Secretaría', rol:'directivos',   datosPersonales:true,  descargaDatos:true, pantallas:['bandeja','avisos','pendientes','seguimiento','expediente','mapa','tablero','busqueda']},
-  {id:'administracion',          nom:'Administración · SIA',                rol:'administracion', datosPersonales:false, pantallas:['inicio','administracion']}
+  {id:'directivos',              nom:'Directivos · Oficina de la Secretaría', rol:'directivos',   datosPersonales:true,  descargaDatos:true, pantallas:['bandeja','avisos','pendientes','resumen','seguimiento','expediente','mapa','tablero','unidades','busqueda']},
+  {id:'administracion',          nom:'Administración · SIA',                rol:'administracion', datosPersonales:false, pantallas:['inicio','problemas','administracion']}
 ];
 
 /* Posible duplicado (P-21, control 4): misma materia, punto cercano y fechas
@@ -1149,6 +1179,7 @@ var FILTROS_MAPA = FILTROS_TABLERO.slice(0, 2).concat(['materia', 'estado', 'are
 /* Lo que sale del análisis de competencia: la primera valoración, contra el
    plazo de diez días hábiles (documento 22, §5). */
 var VALORACION = ['admitida', 'returnada', 'remitida', 'recomendacion', 'sin_materia', 'acumulada'];
+var PLAZO_VALORAR = 10;
 
 /* Género y edad van solo en agregado (documento 22, §5 y §7), y una cifra
    menor que ésta no se muestra: con los filtros podría señalar a una persona.
@@ -1325,7 +1356,12 @@ var bandeja = {vista:'todas', filtros:{}, texto:'', orden:'recientes', pagina:1}
 
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function porId(lista, id){ return lista.filter(function(x){ return x.id === id; })[0]; }
-function permitida(id){ var p = porId(PANTALLAS, id); return !!p && (!!p.todos || perfil.pantallas.indexOf(id) >= 0); }
+/* Sin sesión solo se ven las pantallas de entrada y Ayuda. */
+function permitida(id){
+  var p = porId(PANTALLAS, id);
+  if(!SESION.autenticada) return !!p && (!!p.sinSesion || id === 'ayuda');
+  return !!p && (!!p.todos || perfil.pantallas.indexOf(id) >= 0);
+}
 
 /* ---------- Turnado entre las dos direcciones generales (DEC-270) ----------
    Cada envío es un turno: a qué área va, de cuál viene, quién lo mandó y
@@ -1556,6 +1592,7 @@ var CLAVES = {
     captura:        ['CP-2', 'CP-3', 'CP-4', 'CP-5'],
     mapa:           ['MA-13'],
     tablero:        ['MA-06', 'PB-20', 'PB-01'],
+    resumen:        ['SIA-29'],
     busqueda:       ['SIA-20'],
     personal:       ['MA-05', 'PB-15'],
     administracion: ['MA-11', 'SIA-20', 'MA-02', 'MA-01']
@@ -1836,7 +1873,7 @@ function pintaListas(id, param){
       listas.map(function(x){ return cuadro(id+'/'+x.id, x.nom, denunciasDe(x).length, x === l); }).join('')+'</ul></nav>'+
     '<div class="tarjeta"><h3 class="titulo-resultados" tabindex="-1"'+(param ? ' data-foco' : '')+'>'+esc(l ? l.nom : 'Todas, por urgencia')+'</h3>'+
       '<p class="resumen">'+esc(l ? l.que : 'Primero lo vencido y lo que está por vencer.')+'</p>'+
-      '<p class="conteo" role="status">'+lista.length+(lista.length === 1 ? ' denuncia.' : ' denuncias.')+'</p>'+
+      '<p class="conteo" role="status">'+lista.length+(lista.length === 1 ? ' denuncia.' : ' denuncias.')+(id === 'pendientes' ? ' <a href="#/resumen">Ver el resumen que llega por correo</a>' : '')+'</p>'+
       (lista.length ? tablaTrabajo(lista) : '<p class="sin-resultados">Nada en esta lista.</p>')+'</div>';
 }
 
@@ -1874,8 +1911,8 @@ function avisa(cuentas, d, que, detalle, de, fecha){
     avisos.unshift({para:x.correo, id:idDe(d), folio:d.datos.folio, que:que, detalle:detalle, de:de, fecha:fecha, leido:false});
   });
 }
-function avisosIniciales(){
-  DENUNCIAS.forEach(function(d){
+function avisosIniciales(lista){
+  lista.forEach(function(d){
     var t = d.tramite, u = t.historial[t.historial.length - 1], v = turnoVigente(d);
     if(v && v.estado === 'por_recibir') avisa(coordinaciones(v.area), d, 'Te la enviaron: falta confirmar de recibido', v.motivo, v.turnado_por, v.turnado_en);
     turnosDe(d, 'conocimiento').forEach(function(x){
@@ -1910,11 +1947,56 @@ function pintaAvisos(){
           '<span class="dato-sec">'+esc(x.de)+' · '+esc(fechaHora(x.fecha))+'</span></li>';
       }).join('')+'</ul>')+
     '</div><div class="tarjeta"><h3>Quién se entera de cada paso</h3>'+
-      '<p>Cada aviso aparece aquí y en el número de la barra. Por correo sale al momento solo lo que envía o devuelve la otra dirección general, lo que debe decidir la Oficina de la Secretaría y las invitaciones de cuenta; lo demás llega en un resumen cada mañana, con lo vencido y lo que está por vencer. Es la regla del SIGO, por acordar con las áreas; el correo depende del servidor (SIA-29).</p>'+
+      '<p>Cada aviso aparece aquí y en el número de la barra. Por correo sale al momento solo lo que envía o devuelve la otra dirección general, lo que debe decidir la Oficina de la Secretaría y las invitaciones de cuenta; lo demás llega en <a href="#/resumen">un resumen cada mañana</a>, con lo vencido y lo que está por vencer. Es una propuesta, por acordar con las áreas; el correo depende del servidor (SIA-29).</p>'+
       '<div class="desliza" role="region" aria-label="Quién se entera de cada paso" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Paso</th><th scope="col">A quién se avisa</th><th scope="col">A quien denunció</th></tr></thead><tbody>'+
       ACCIONES.filter(function(a){ return a.avisa; }).map(function(a){
         return '<tr><th scope="row">'+esc(a.nom)+'</th><td>'+esc(destinosDe(a).join('. '))+'</td><td>'+(a.denuncia ? 'Queda por notificar' : a.id === 'notificar' ? 'Se le notifica' : 'No')+'</td></tr>';
       }).join('')+'</tbody></table></div></div>';
+}
+
+/* ---------- Correos y resumen de la mañana (DEC-282) ---------- */
+
+/* Cómo se vería un correo del módulo. Es una vista previa: la maqueta no envía
+   nada; en el sistema lo manda el servidor (SIA-29). «cuerpo» viene armado. */
+function vistaCorreo(para, asunto, cuerpo){
+  return '<article class="correo" aria-label="Vista previa del correo"><dl class="correo-cab">'+par('De', 'Módulo de denuncias &lt;avisos@ejemplo.local&gt;')+
+      par('Para', esc(para.nombre)+' &lt;'+esc(para.correo)+'&gt;')+par('Asunto', '<strong>'+esc(asunto)+'</strong>')+'</dl>'+
+    '<div class="correo-cuerpo"><img class="correo-logo" src="'+document.querySelector('.sb-logo').getAttribute('src')+'" alt="Gobierno de la Ciudad de México · Secretaría del Medio Ambiente">'+cuerpo+
+      '<p class="correo-pie">Este correo se envía automáticamente; no lo respondas.<br>Módulo de administración y seguimiento · Denuncia Ambiental Ciudadana</p></div></article>';
+}
+
+/* Un solo correo por persona cada mañana hábil, no uno por cada paso. Las
+   cifras van completas y son las de «Pendientes»; la lista trae lo más urgente
+   y tiene tope, para que se lea. Lleva folio, paso, materia y plazo: ningún
+   dato de quien denuncia ni de la persona señalada, y ningún archivo. */
+var RESUMEN = {tope: 20, hora: '8:00'};
+function resumenDeHoy(){
+  var todas = deLaParte('Pendientes').sort(function(a, b){ return faltan(a) - faltan(b) || (recepcion(a) < recepcion(b) ? -1 : 1); });
+  var ven = todas.filter(function(d){ return faltan(d) < 0; }), por = todas.filter(function(d){ return faltan(d) >= 0 && faltan(d) <= AVISO_VENCE; });
+  return {todas:todas, partes:[['Vencidas', ven], ['Por vencer', por], ['Lo demás por hacer', todas.filter(function(d){ return faltan(d) > AVISO_VENCE; })]]};
+}
+function asuntoResumen(r){
+  var n = r.todas.length, v = r.partes[0][1].length;
+  return 'Resumen del '+fechaCorta(HOY)+': '+n+(n === 1 ? ' pendiente, ' : ' pendientes, ')+v+(v === 1 ? ' vencida, ' : ' vencidas, ')+r.partes[1][1].length+' por vencer';
+}
+function pintaResumen(){
+  var p = porId(PANTALLAS, 'resumen'), r = resumenDeHoy(), quedan = RESUMEN.tope, c = cuentaActiva(), motivo;
+  motivo = !esHabil(dia(HOY)) ? 'Hoy es inhábil: el resumen no sale.' : !r.todas.length ? 'Hoy esta cuenta no recibe el correo: no tiene pendientes.' : '';
+  document.getElementById('pantalla').innerHTML = encabezado(p.nom, esc(p.resumen), p.id)+
+    '<p class="aviso-exp">Vista previa: en la maqueta no sale ningún correo. En el sistema llega a las '+RESUMEN.hora+' h de cada día hábil, uno por persona; quien no tiene pendientes no lo recibe. La hora está por acordar.</p>'+
+    (motivo ? '<div class="tarjeta"><p class="sin-resultados">'+motivo+'</p></div>'
+      : vistaCorreo(c, asuntoResumen(r), '<p>Buenos días. Esto es lo que tienes pendiente hoy:</p><ul class="correo-cifras">'+
+        [['Pendientes', r.todas.length, ''], [r.partes[0][0], r.partes[0][1].length, 'sem-mal'], [r.partes[1][0], r.partes[1][1].length, 'sem-am']].map(function(x){
+          return '<li><strong'+(x[2] && x[1] ? ' class="'+x[2]+'"' : '')+'>'+x[1]+'</strong> '+x[0]+'</li>'; }).join('')+'</ul>'+
+        r.partes.map(function(x){
+          var van = x[1].slice(0, quedan);
+          quedan -= van.length;
+          return !van.length ? '' : '<h3>'+x[0]+' ('+x[1].length+')</h3><ul class="correo-lista">'+van.map(function(d){
+            return '<li><a class="folio" href="#/expediente/'+idDe(d)+'">'+esc(d.datos.folio)+'</a> <strong>'+esc(queSigue(d).que)+'</strong>'+
+              '<span class="dato-sec">'+esc(porId(MATERIAS, d.tramite.materia_confirmada || d.datos.materia).nom)+'</span>'+semaforo(d)+'</li>'; }).join('')+'</ul>';
+        }).join('')+
+        (r.todas.length > RESUMEN.tope ? '<p>Aquí van las '+RESUMEN.tope+' más urgentes de '+r.todas.length+'. Las demás están en el módulo.</p>' : '')+
+        '<p><a class="boton boton-principal boton-icono" href="#/pendientes">Abrir mis pendientes</a></p>'));
 }
 
 /* ---------- Tablero (bloque D) ---------- */
@@ -1976,17 +2058,18 @@ function grupoOperacion(c){
     barras('Recibidas por canal', cuenta(c, function(d){ return porId(CANALES, d.canal).nom; })) + carga;
 }
 
+/* Cuándo se valoró por primera vez, o nada si todavía no. */
+function primeraValoracion(d){ return (d.tramite.historial.filter(function(h){ return VALORACION.indexOf(h.estado) >= 0; })[0] || {fecha:''}).fecha; }
 function grupoPlazos(c){
   var turnadas = c.filter(function(d){ return fechaDe(d, 'turnada'); });
-  var valoradas = c.filter(function(d){ return d.tramite.historial.some(function(h){ return VALORACION.indexOf(h.estado) >= 0; }); });
-  var primera = function(d){ return d.tramite.historial.filter(function(h){ return VALORACION.indexOf(h.estado) >= 0; })[0].fecha; };
+  var valoradas = c.filter(primeraValoracion);
   var enProc = c.filter(function(d){ var p = porId(ESTADOS, d.tramite.estado).plazo; return p && p.dias === 'suelo'; });
   var vencidos = enProc.filter(function(d){ return plazoDe(d).vencido; }).length;
   var porUbicar = c.filter(function(d){ return d.tramite.estado === 'por_ubicar'; });
   var notificadas = c.filter(function(d){ return fechaDe(d, 'resuelta') && fechaDe(d, 'notificada'); });
   var dias = notificadas.map(function(d){ return habilesEntre(fechaDe(d, 'resuelta'), fechaDe(d, 'notificada')); });
   return enPlazo('Turnado en 3 días hábiles', turnadas, function(d){ return fechaDe(d, 'turnada'); }, 3, 'Desde la recepción original hasta el turnado (Manual Administrativo).')+
-    enPlazo('Primera valoración en 10 días hábiles', valoradas, primera, 10, 'Hasta que se admite, se returna, se remite o se concluye.')+
+    enPlazo('Primera valoración en '+PLAZO_VALORAR+' días hábiles', valoradas, primeraValoracion, PLAZO_VALORAR, 'Hasta que se admite, se returna, se remite o se concluye.')+
     cifras('Procedimiento en 93 o 90 días hábiles', [['Dentro del plazo', String(enProc.length - vencidos)], ['Fuera del plazo', String(vencidos)]],
       'Las que están en procedimiento: 93 días en la DGIVA y 90 en la DGCORENADR.')+
     cifras('Tiempo «por ubicar»', porUbicar.length ? porUbicar.map(function(d){ return [d.datos.folio, diasHabiles(d)+' días hábiles']; }) : [['Por ubicar', 'Ninguna']],
@@ -2098,6 +2181,61 @@ function pintaTablero(){
     '<p class="conteo" id="conteo-tablero" role="status"></p></div><div id="indicadores"></div>';
   pintaIndicadores();
 }
+/* ---------- Por unidad (DEC-282) ----------
+   La unidad es la de la persona asignada; sin persona, o con una que ya no es
+   de esa dirección general, cuenta en «Sin persona asignada». Lo abierto,
+   vencido y por vencer es de hoy; lo demás, del año elegido. Cada coordinación
+   ve solo su dirección general; directivos, las dos. */
+var anioUnidades = {};
+function medianaDe(lista){
+  var m = lista.slice().sort(function(a, b){ return a - b; }), k = m.length >> 1;
+  return !m.length ? '—' : String(m.length % 2 ? m[k] : (m[k - 1] + m[k]) / 2);
+}
+function unidadDe(d){ var x = asignadaA(d); return x && x.dg === d.tramite.area_actual ? x.area : 'sin-'+d.tramite.area_actual; }
+function porUnidad(dg){
+  var suyas = propias().filter(function(d){ return d.tramite.area_actual === dg; });
+  return unidadesDe(dg).concat({id:'sin-'+dg, nom:'Sin persona asignada', sinUnidad:true}).map(function(u){
+    var l = suyas.filter(function(d){ return unidadDe(d) === u.id; }), abiertas = l.filter(function(d){ return !cerrada(d); });
+    var periodo = l.filter(function(d){ return !anioUnidades.anio || recepcion(d).slice(0, 4) === anioUnidades.anio; }), valoradas = periodo.filter(primeraValoracion);
+    var dias = valoradas.map(function(d){ return habilesEntre(recepcion(d), primeraValoracion(d)); }), aTiempo = dias.filter(function(n){ return n <= PLAZO_VALORAR; }).length;
+    return {id:u.id, nom:u.nom, sinUnidad:u.sinUnidad, abiertas:abiertas, asuntos:periodo.length, vencidas:vencidasEn(abiertas),
+      porVencer:abiertas.filter(function(d){ return faltan(d) >= 0 && faltan(d) <= AVISO_VENCE; }).length,
+      enPlazo:dias.length ? aTiempo+' de '+dias.length+' ('+pct(aTiempo, dias.length)+')' : '—', mediana:medianaDe(dias)};
+  });
+}
+/* La unidad que más tiene de algo; si empatan, las primeras dos y cuántas más. */
+function laDeMas(filas, clave, unidad){
+  var m = Math.max.apply(null, filas.map(function(f){ return f.sinUnidad ? 0 : f[clave]; })), son = filas.filter(function(f){ return m && !f.sinUnidad && f[clave] === m; });
+  return !son.length ? 'Ninguna' : esc(son.slice(0, 2).map(function(f){ return f.nom; }).join(' y '))+(son.length > 2 ? ' y '+(son.length - 2)+' más' : '')+': '+m+' '+unidad+(son.length > 1 ? ' cada una' : '');
+}
+function pintaUnidades(param){
+  var p = porId(PANTALLAS, 'unidades'), areas = perfil.area ? [perfil.area] : ['DGIVA', 'DGCORENADR'], sel;
+  var sueltas = propias().filter(function(d){ return !d.tramite.area_actual; }).length;
+  function conSemaforo(n, clase){ return n ? '<span class="sem '+clase+'">'+n+'</span>' : '0'; }
+  document.getElementById('pantalla').innerHTML = encabezado(p.nom, esc(p.resumen), p.id)+
+    '<p class="aviso-prueba"><span class="pendiente">Cifras de las 40 denuncias de prueba: no son estadística</span></p>'+
+    '<div class="tarjeta">'+campoFiltro(FILTROS_TABLERO[0], propias(), anioUnidades, 'filtraUnidades')+
+      '<p class="nota-listado">Abiertas, vencidas y por vencer son las de hoy; lo demás, de las recibidas en ese año. La primera valoración tiene '+PLAZO_VALORAR+' días hábiles desde la recepción. Elige una unidad para ver lo que tiene abierto.</p></div>'+
+    areas.map(function(dg){
+      var todas = porUnidad(dg), filas = todas.filter(function(f){ return f.abiertas.length || f.asuntos; }), sin = todas.filter(function(f){ return !f.sinUnidad && filas.indexOf(f) < 0; }).length;
+      filas.sort(function(a, b){ return b.vencidas - a.vencidas || b.porVencer - a.porVencer || b.abiertas.length - a.abiertas.length; });
+      sel = sel || filas.filter(function(f){ return f.id === param && f.abiertas.length; })[0];
+      return '<div class="tarjeta"><h3>'+dg+'</h3><dl class="ficha">'+par('Con más vencidas', laDeMas(filas, 'vencidas', 'hoy'))+par('Con más asuntos', laDeMas(filas, 'asuntos', 'en el periodo'))+'</dl>'+
+        (filas.length ? tablaDe('Unidades de la '+dg, ['Unidad', 'Vencidas', 'Por vencer', 'Abiertas', 'Asuntos', 'Valoradas en plazo', 'Días para valorar (mediana)'], filas.map(function(f){
+          return [f.abiertas.length ? '<a class="liga-unidad" href="#/unidades/'+f.id+'"'+(f === sel ? ' aria-current="true"' : '')+'>'+esc(f.nom)+'</a>' : esc(f.nom),
+            conSemaforo(f.vencidas, 'sem-mal'), conSemaforo(f.porVencer, 'sem-am'), String(f.abiertas.length), String(f.asuntos), f.enPlazo, f.mediana]; })) : '<p>Ninguna denuncia en este periodo.</p>')+
+        (sin ? '<p class="nota-listado">'+(sin === 1 ? 'Una unidad no tiene' : sin+' unidades no tienen')+' denuncias en este periodo.</p>' : '')+'</div>';
+    }).join('')+
+    (sel ? '<div class="tarjeta"><h3 class="titulo-resultados" tabindex="-1" data-foco>Abiertas · '+esc(sel.nom)+'</h3>'+
+      tablaTrabajo(sel.abiertas.sort(function(a, b){ return faltan(a) - faltan(b); }))+'</div>' : '')+
+    (sueltas ? '<p class="nota-listado">No '+(sueltas === 1 ? 'se cuenta una que todavía no tiene' : 'se cuentan '+sueltas+' que todavía no tienen')+' dirección general: falta ubicar su punto o decidir quién la atiende.</p>' : '');
+}
+function filtraUnidades(sel){
+  if(sel.value === '*') delete anioUnidades.anio; else anioUnidades.anio = sel.value;
+  muestra(false);
+  document.getElementById('f-anio').focus();
+}
+
 function filtraTablero(sel){
   if(sel.value === '*') delete tablero.filtros[sel.getAttribute('data-filtro')];
   else tablero.filtros[sel.getAttribute('data-filtro')] = sel.value;
@@ -2263,7 +2401,8 @@ function pintaCaptura(){
    servidor y nadie la edita; en la maqueta vive en la memoria de la página y
    se pierde al recargar. */
 var bitacora = [];
-function registra(que){ bitacora.unshift({hora: new Date().toTimeString().slice(0, 8), perfil: perfil.nom, que: que}); }
+/* «quien» solo va cuando todavía no hay sesión: ahí no hay perfil. */
+function registra(que, quien){ bitacora.unshift({hora: new Date().toTimeString().slice(0, 8), perfil: quien || perfil.nom, que: que}); }
 function tablaBitacora(lista){
   return !lista.length ? '<p>Todavía nada en esta sesión.</p>' :
     '<div class="desliza" role="region" aria-label="Bitácora" tabindex="0"><table class="tabla-chica"><thead><tr><th scope="col">Hora</th><th scope="col">Perfil</th><th scope="col">Qué hizo</th></tr></thead><tbody>'+
@@ -2444,7 +2583,7 @@ function pintaPersonal(){
     '<p class="aviso-exp" id="aviso-personal" role="status" tabindex="-1" hidden></p>'+
     (formaPersonal ? formaPersonal.baja === undefined ? formaAlta() : formaBaja() : '')+
     '<div class="tarjeta" id="t-estructura"><h3>Estructura de la '+esc(perfil.area)+' ('+unidades.length+')</h3>'+
-      '<p class="nota-listado">Los puestos son fijos, del mismo catálogo que usa el SIGO: aquí solo se dice quién ocupa cada uno. Si falta o sobra una unidad, la corrige el SIA. Las personas son ficticias.</p>'+
+      '<p class="nota-listado">Los puestos son fijos, tomados del manual administrativo: aquí solo se dice quién ocupa cada uno. Si falta o sobra una unidad, la corrige el SIA. Las personas son ficticias.</p>'+
       '<div class="campo campo-alta"><label for="b-unidad">Buscar una unidad o una persona</label><input id="b-unidad" type="search" autocomplete="off" oninput="buscaUnidad(this.value)"></div>'+
       tablaDe('Estructura', ['Unidad', 'Titular', 'Perfil', 'Estado de cuenta', 'Acciones'], unidades.map(function(u){
         var x = titularDe(u.id);
@@ -2528,6 +2667,7 @@ function altaPersonal(){
   if(u && titularDe(u.id)) return errorPersonal('Ese puesto ya tiene titular: primero da de baja a '+titularDe(u.id).nombre+'.', document.getElementById('a-nombre'));
   x = {nombre:previas.length ? previas[0].nombre : v.nombre, dg:perfil.area, area:u ? u.id : v.area, estructura:!!u, cargo:u ? 'Titular' : v.cargo, correo:previas.length ? previas[0].correo : v.correo, perfil:v.perfil, cuenta:'invitada'};
   PERSONAL.push(x);
+  mandaCodigo(x, 'invitacion');
   registra((previas.length ? 'Da de alta otra vez, con la cuenta que ya tenía, a ' : 'Da de alta a ')+x.nombre+' ('+porId(ROLES, x.perfil).nom+', '+x.dg+')');
   formaPersonal = null;
   pintaPersonal();
@@ -2536,6 +2676,7 @@ function altaPersonal(){
 function reenviaInvitacion(i){
   var x = PERSONAL[i];
   if(!esSuya(x) || x.cuenta !== 'invitada') return;
+  mandaCodigo(x, 'invitacion');
   registra('Reenvía la invitación a '+x.nombre);
   avisaPersonal('Se envió otra invitación a '+x.nombre+'. El código anterior ya no sirve.');
 }
@@ -2562,6 +2703,7 @@ function reactivaCuenta(i){
   if(registrosDe(x.correo).some(function(y){ return y.cuenta !== 'baja'; })) return avisaPersonal('No se puede: '+x.nombre+' ya tiene cuenta en otra unidad.');
   if(x.estructura && titularDe(x.area)) return avisaPersonal('No se puede: el puesto que ocupaba ya tiene titular, '+titularDe(x.area).nombre+'.');
   x.cuenta = 'invitada'; x.motivo = '';
+  mandaCodigo(x, 'invitacion');
   registra('Vuelve a invitar a '+x.nombre);
   pintaPersonal();
   avisaPersonal('Se envió la invitación a '+x.nombre+'. Tiene '+VIGENCIA_INVITACION+' horas para entrar con su código.');
@@ -2607,12 +2749,141 @@ function pintaPerfil(){
 /* La ayuda dice qué hace cada pantalla del perfil, con el resumen que ya
    tiene cada una en PANTALLAS: así no hay un segundo texto que se atrase. */
 function pintaAyuda(){
+  var lista = SESION.autenticada ? misProblemas() : [];
   document.getElementById('pantalla').innerHTML =
-    encabezado('Ayuda', 'Qué hace cada pantalla de este perfil.')+
-    '<section class="tarjeta"><dl class="ficha">'+
-      PANTALLAS.filter(function(p){ return !p.fueraDelMenu && p.id !== 'ayuda' && permitida(p.id); })
-        .map(function(p){ return par(p.nom, esc(p.resumen)); }).join('')+'</dl>'+
-    '<p class="nota-listado"><span class="pendiente">Pendiente</span> La ayuda con los casos del día a día se redacta con las áreas, después de la sesión del documento 22, §9.</p></section>';
+    encabezado('Ayuda', SESION.autenticada ? 'Qué hace cada pantalla de este perfil.' : 'Cómo entrar al módulo.')+avisoHecho()+
+    (!SESION.autenticada ? '<section class="tarjeta"><dl class="ficha">'+
+        par('Primera vez', 'Se entra por invitación de tu coordinación. Elige <a href="#/codigo">«Tengo un código»</a> y crea tu contraseña.')+
+        par('Olvidaste tu contraseña', 'Pide un código en <a href="#/olvide">«¿Olvidaste tu contraseña?»</a>.')+
+        par('No puedes entrar', 'Avisa a la coordinación que te dio de alta.')+'</dl></section>'
+      : '<section class="tarjeta"><h3>¿Algo no funciona o no se entiende?</h3><p><a class="boton boton-principal boton-icono" href="#/reportar">Reportar un problema</a></p>'+
+        (lista.length ? '<h3>Mis reportes ('+lista.length+')</h3><ul class="lista-avisos">'+lista.map(function(x){
+          return '<li'+(x.leida ? '' : ' class="aviso-nuevo"')+'><div class="renglon-cabeza"><strong>'+esc(x.pantalla)+'</strong><span class="estado">'+esc(estadoProblema(x).nom)+'</span></div>'+esc(x.que)+
+            '<span class="dato-sec">Reporte '+x.n+' · '+esc(fechaHora(x.pasos[0].fecha))+'</span>'+respuestaDe(x)+'</li>'; }).join('')+'</ul>' : '')+'</section>'+
+        '<section class="tarjeta"><h3>Las pantallas</h3><dl class="ficha">'+
+          PANTALLAS.filter(function(p){ return !p.fueraDelMenu && p.id !== 'ayuda' && permitida(p.id); })
+            .map(function(p){ return par(p.nom, esc(p.resumen)); }).join('')+'</dl>'+
+        '<p class="nota-listado"><span class="pendiente">Pendiente</span> La ayuda con los casos del día a día se redacta con las áreas, después de la sesión del documento 22, §9.</p></section>');
+  lista.forEach(function(x){ x.leida = true; });
+}
+
+/* ---------- Reportar un problema (DEC-282) ----------
+   Tres preguntas. Lo demás —quién, cuándo, versión y navegador— lo pone el
+   módulo y se dice antes de enviar. Llega a «Problemas reportados», de
+   administración; la respuesta se lee en Ayuda. Nada se borra ni se cambia:
+   cada paso es un renglón más. En el sistema, si la persona no puede seguir
+   trabajando, sale además un correo a soporte (SIA-29). */
+var ESTADOS_PROBLEMA = [{id:'nuevo', nom:'Nuevo'}, {id:'en_revision', nom:'En revisión'}, {id:'resuelto', nom:'Resuelto'}];
+var LARGO_PROBLEMA = 600;
+var problemas = [
+  {n:1, de:'coordinacion.dgiva@ejemplo.local', pantalla:'Búsqueda y exportación', que:'La hoja descargada no trae la fecha límite de cada denuncia.', sigue:true, version:'0.30', navegador:'Chrome', leida:false,
+   pasos:[{estado:'nuevo', fecha:'2026-10-19T12:10:00-06:00'}, {estado:'en_revision', fecha:'2026-10-19T16:40:00-06:00'}, {estado:'resuelto', fecha:'2026-10-20T11:05:00-06:00', nota:'La fecha límite está en el expediente y en «Pendientes». Se anotó para la siguiente versión de la hoja.'}]},
+  {n:2, de:'capturista.a.dgiva@ejemplo.local', pantalla:'Captura por personal', que:'No se entiende qué fecha va cuando el escrito llegó un día antes.', sigue:true, version:'0.30', navegador:'Edge', leida:true,
+   pasos:[{estado:'nuevo', fecha:'2026-10-20T09:30:00-06:00'}, {estado:'en_revision', fecha:'2026-10-20T13:15:00-06:00'}]},
+  {n:3, de:'atencion.a.dgiva@ejemplo.local', pantalla:'Expediente · SEDEMA/DEN/2026/000113-4', que:'Al programar la visita, la pantalla se queda en blanco.', sigue:false, version:'0.30', navegador:'Chrome', leida:true,
+   pasos:[{estado:'nuevo', fecha:'2026-10-21T08:45:00-06:00'}]}
+];
+function estadoProblema(x){ return porId(ESTADOS_PROBLEMA, x.pasos[x.pasos.length - 1].estado); }
+function misProblemas(){ return problemas.filter(function(x){ return x.de === cuentaActiva().correo; }).reverse(); }
+function respuestasSinLeer(){ return SESION.autenticada ? misProblemas().filter(function(x){ return !x.leida; }).length : 0; }
+function problemasNuevos(){ return problemas.filter(function(x){ return estadoProblema(x).id === 'nuevo'; }).length; }
+function respuestaDe(x){
+  var u = x.pasos[x.pasos.length - 1];
+  return u.nota ? '<p class="respuesta"><strong>Respuesta:</strong> '+esc(u.nota)+'<span class="dato-sec">Administración · '+esc(fechaHora(u.fecha))+'</span></p>' : '';
+}
+/* Lo que se acaba de hacer, para decirlo en la pantalla a la que se llega. */
+var hecho = '';
+function avisoHecho(){
+  var t = hecho;
+  hecho = '';
+  return t ? '<p class="aviso-exp aviso-hecho" id="aviso-hecho" role="status" tabindex="-1">'+esc(t)+'</p>' : '';
+}
+/* Cambia de pantalla después de hacer algo y lleva el foco a lo que pasó. */
+function llegaA(ruta, texto){
+  hecho = texto;
+  history.pushState(null, '', '#/'+ruta);
+  muestra(true);
+  document.getElementById('aviso-hecho').focus();
+}
+
+/* Las últimas pantallas abiertas: el botón está en Ayuda, así que la actual no
+   dice dónde pasó. Sale de la lista fija de pantallas más el folio; nunca del
+   título visible ni de lo que se buscó. */
+var visitadas = [];
+function anotaVisita(id, param){
+  if(!SESION.autenticada || ['ayuda', 'reportar', 'perfil'].indexOf(id) >= 0) return;
+  var nom = porId(PANTALLAS, id).nom+((id === 'expediente' || id === 'papeleta') && /^\d{4}-\d{6}-/.test(param || '') ? ' · SEDEMA/DEN/'+param.slice(0, 13).replace('-', '/') : '');
+  visitadas = [nom].concat(visitadas.filter(function(x){ return x !== nom; })).slice(0, 5);
+}
+function navegador(){
+  var ua = navigator.userAgent;
+  return /Edg/.test(ua) ? 'Edge' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Otro';
+}
+function versionModulo(){ return document.querySelector('meta[name="sia-version"]').content; }
+function pintaReportar(){
+  var p = porId(PANTALLAS, 'reportar'), c = cuentaActiva();
+  var otras = PANTALLAS.filter(function(x){ return permitida(x.id) && x.id !== 'reportar' && visitadas.indexOf(x.nom) < 0; }).map(function(x){ return x.nom; });
+  function grupoOpciones(etiqueta, lista){ return lista.length ? '<optgroup label="'+etiqueta+'">'+lista.map(function(x){ return '<option>'+esc(x)+'</option>'; }).join('')+'</optgroup>' : ''; }
+  document.getElementById('pantalla').innerHTML = '<p class="migas"><a href="#/ayuda">Volver a Ayuda</a></p>'+encabezado(p.nom, esc(p.resumen), p.id)+
+    '<form class="tarjeta" novalidate onsubmit="enviaProblema(); return false">'+
+      '<div class="campo campo-alta"><label for="r-pantalla">¿En qué pantalla pasó?</label><select id="r-pantalla">'+grupoOpciones('Las últimas que abriste', visitadas)+grupoOpciones('Otras', otras)+'</select></div>'+
+      '<div class="campo campo-alta"><label for="r-que">¿Qué pasó?</label><p class="nota-listado" id="ay-r-que">Qué hiciste y qué salió. Usa el folio: no escribas nombres, teléfonos ni domicilios. Hasta '+LARGO_PROBLEMA+' caracteres.</p>'+
+        '<textarea id="r-que" rows="5" maxlength="'+LARGO_PROBLEMA+'" aria-describedby="ay-r-que er-r-que"></textarea><p class="error-campo" id="er-r-que" role="alert"></p></div>'+
+      '<div class="campo campo-alta"><label for="r-sigue">¿Puedes seguir trabajando?</label><select id="r-sigue" aria-describedby="er-r-sigue"><option value="">Elige una opción</option><option value="si">Sí, puedo seguir</option><option value="no">No, me detiene</option></select>'+
+        '<p class="error-campo" id="er-r-sigue" role="alert"></p></div>'+
+      '<h3>También se envía</h3><dl class="ficha">'+par('Quién', esc(c.nombre)+' · '+esc(perfil.nom))+par('Fecha y hora', esc(fechaHora(HOY)))+par('Versión y navegador', esc(versionModulo()+' · '+navegador()))+'</dl>'+
+      '<p class="acciones-persona"><button type="submit" class="boton boton-principal">Enviar reporte</button><a class="boton boton-icono" href="#/ayuda">Cancelar</a></p></form>';
+}
+/* Pone o quita el error de un campo; regresa si lo hay. */
+function marcaError(campo, texto){
+  campo.setAttribute('aria-invalid', texto ? 'true' : 'false');
+  document.getElementById('er-'+campo.id).textContent = texto;
+  return !!texto;
+}
+function enviaProblema(){
+  var que = document.getElementById('r-que'), sigue = document.getElementById('r-sigue'), malQue, malSigue, n = problemas.length + 1;
+  malQue = marcaError(que, que.value.trim() ? '' : 'Cuenta qué pasó.');
+  malSigue = marcaError(sigue, sigue.value ? '' : 'Elige si puedes seguir trabajando.');
+  if(malQue || malSigue) return (malQue ? que : sigue).focus();
+  problemas.push({n:n, de:cuentaActiva().correo, pantalla:document.getElementById('r-pantalla').value, que:que.value.trim(), sigue:sigue.value === 'si',
+    version:versionModulo(), navegador:navegador(), leida:true, pasos:[{estado:'nuevo', fecha:HOY}]});
+  registra('Reporta un problema (reporte '+n+')');
+  llegaA('ayuda', 'Se envió el reporte '+n+'. La respuesta se lee aquí, en «Mis reportes».');
+}
+
+/* La bandeja de administración: lo que detiene a alguien, arriba. */
+function pintaProblemas(){
+  var p = porId(PANTALLAS, 'problemas');
+  var abiertos = problemas.filter(function(x){ return estadoProblema(x).id !== 'resuelto'; }).sort(function(a, b){ return a.sigue - b.sigue || a.n - b.n; });
+  var resueltos = problemas.filter(function(x){ return estadoProblema(x).id === 'resuelto'; }).reverse();
+  function ficha(x){
+    var c = registrosDe(x.de).slice(-1)[0], e = estadoProblema(x).id;
+    return '<li><div class="renglon-cabeza"><strong>'+x.n+'. '+esc(x.pantalla)+'</strong><span class="estado">'+esc(estadoProblema(x).nom)+'</span></div>'+
+      (x.sigue ? '' : '<span class="sem sem-mal">No puede seguir trabajando</span>')+'<p>'+esc(x.que)+'</p>'+
+      '<span class="dato-sec">'+esc(c.nombre)+' · '+esc(nomArea(c))+'</span><span class="dato-sec">'+esc(fechaHora(x.pasos[0].fecha))+' · versión '+esc(x.version)+' · '+esc(x.navegador)+'</span>'+respuestaDe(x)+
+      (e === 'resuelto' ? '' : '<div class="acciones-persona">'+(e === 'nuevo' ? '<button type="button" class="boton" onclick="revisaProblema('+x.n+')">Poner en revisión<span class="solo-lectores"> el reporte '+x.n+'</span></button>' : '')+
+        '<details class="accion"><summary class="boton">Resolver con una respuesta<span class="solo-lectores"> el reporte '+x.n+'</span></summary><div class="campo"><label for="p-'+x.n+'">Respuesta para '+esc(c.nombre)+'</label>'+
+          '<textarea id="p-'+x.n+'" maxlength="'+LARGO_PROBLEMA+'" aria-describedby="er-p-'+x.n+'"></textarea><p class="error-campo" id="er-p-'+x.n+'" role="alert"></p></div>'+
+          '<button type="button" class="boton boton-principal" onclick="resuelveProblema('+x.n+')">Marcar como resuelto</button></details></div>')+'</li>';
+  }
+  document.getElementById('pantalla').innerHTML = encabezado(p.nom, esc(p.resumen), p.id)+avisoHecho()+
+    '<div class="tarjeta"><h3>Por resolver ('+abiertos.length+')</h3>'+(abiertos.length ? '<ul class="lista-avisos">'+abiertos.map(ficha).join('')+'</ul>' : '<p class="sin-resultados">Nada por resolver.</p>')+'</div>'+
+    (resueltos.length ? '<div class="tarjeta"><details class="ver-lista"><summary>Resueltos ('+resueltos.length+')</summary><ul class="lista-avisos">'+resueltos.map(ficha).join('')+'</ul></details></div>' : '')+
+    '<p class="nota-listado">Un reporte no se borra ni se cambia. En el sistema, si la persona no puede seguir trabajando, sale además un correo a soporte del SIA (SIA-29).</p>';
+}
+function pasaProblema(n, estado, nota){
+  var x = problemas.filter(function(y){ return y.n === n; })[0], e = porId(ESTADOS_PROBLEMA, estado).nom.toLowerCase();
+  if(perfil.rol !== 'administracion' || estadoProblema(x).id === 'resuelto') return;
+  x.pasos.push({estado:estado, fecha:HOY, nota:nota});
+  if(nota) x.leida = false;
+  registra('Reporte '+n+': '+e);
+  llegaA('problemas', 'El reporte '+n+' quedó '+e+'.'+(nota ? ' La persona lee la respuesta en Ayuda.' : ''));
+}
+function revisaProblema(n){ pasaProblema(n, 'en_revision', ''); }
+function resuelveProblema(n){
+  var campo = document.getElementById('p-'+n);
+  if(marcaError(campo, campo.value.trim() ? '' : 'Escribe la respuesta: es lo que lee quien lo reportó.')) return campo.focus();
+  pasaProblema(n, 'resuelto', campo.value.trim());
 }
 
 /* ---------- Barra lateral estándar (estandares-sia/barra-lateral v1.6, DEC-263, DEC-274) ----------
@@ -2624,8 +2895,9 @@ function pintaAyuda(){
 var MENU = [
   {grupo:'Denuncias', items:[{id:'inicio', icono:'inicio'}, {id:'avisos', icono:'avisos', cuenta:sinLeer, unidad:'sin leer'}, {id:'pendientes', icono:'bandeja', lista:'Pendientes'},
     {id:'seguimiento', icono:'lista', lista:'Seguimiento'}, {id:'bandeja', icono:'registros'}, {id:'captura', icono:'mas'}, {id:'mapa', icono:'ubicacion'}]},
-  {grupo:'Consulta', items:[{id:'tablero', icono:'reportes'}, {id:'busqueda', icono:'buscar'}]},
-  {grupo:'Sistema',  items:[{id:'personal', icono:'usuario'}, {id:'administracion', icono:'admin'}, {id:'ayuda', icono:'ayuda'}]}
+  {grupo:'Consulta', items:[{id:'tablero', icono:'reportes'}, {id:'unidades', icono:'unidades'}, {id:'busqueda', icono:'buscar'}]},
+  {grupo:'Sistema',  items:[{id:'personal', icono:'usuario'}, {id:'problemas', icono:'problema', cuenta:problemasNuevos, unidad:'nuevos'}, {id:'administracion', icono:'admin'},
+    {id:'ayuda', icono:'ayuda', cuenta:respuestasSinLeer, unidad:'respuestas sin leer'}]}
 ];
 /* Lo que en el sistema entrega el servidor. El perfil nunca viaja en la
    dirección: en la maqueta lo da el menú de pruebas (SIA-23).
@@ -2696,7 +2968,7 @@ function pintaBarra(actual, param){
   BARRA.ruta = '#/'+actual+(param ? '/'+param : '');
   var foco = BARRA.nav.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
   BARRA.nav.innerHTML = MENU.map(function(g, gi){
-    var items = g.items.filter(function(x){ return SESION.autenticada ? permitida(x.id) : x.id === 'ayuda'; });
+    var items = g.items.filter(function(x){ return permitida(x.id); });
     if(!items.length) return '';
     return '<div class="sb-grupo"><p class="sb-titulo" id="sb-g'+gi+'">'+esc(g.grupo)+'</p><ul class="sb-lista" aria-labelledby="sb-g'+gi+'">'+
       items.map(function(x){ return x.lista ? itemConListas(x, x.id === actual) : itemSimple(x, x.id === actual); }).join('')+'</ul></div>';
@@ -2740,19 +3012,143 @@ function pintaCuenta(){
     '<button class="sb-item sb-salir" type="button" data-accion="salir" data-etiqueta="Cerrar sesión">'+icono('salir')+'<span class="sb-texto">Cerrar sesión</span></button>';
 }
 /* Cerrar sesión no pide confirmación (D5); en la maqueta no termina nada en
-   un servidor: deja la barra sin sesión, con solo Ayuda, y «Iniciar sesión»
-   vuelve a entrar con el mismo perfil. */
-function cambiaSesion(entra){
-  SESION.autenticada = entra;
-  registra(entra ? 'Inicia sesión' : 'Cierra sesión');
+   un servidor: deja la barra con solo Ayuda y abre «Inicia sesión». */
+function cierraSesion(){
+  registra('Cierra sesión');
+  ACCESO.correo = cuentaActiva().correo;
+  ACCESO.ultimo = ACCESO.ultimo && ACCESO.ultimo.motivo === 'invitacion' ? ACCESO.ultimo : null;
+  SESION.autenticada = false;
+  hecho = 'Cerraste la sesión.';
+  history.pushState(null, '', '#/entrar');
   pintaCuenta();
   muestra(false);
-  BARRA.estado.textContent = entra ? 'Sesión iniciada.' : 'Sesión cerrada.';
-  BARRA.cuenta.querySelector(entra ? '.sb-id' : '.sb-entrar').focus();
+  BARRA.estado.textContent = 'Sesión cerrada.';
+  BARRA.cuenta.querySelector('.sb-entrar').focus();
 }
-function pintaSinSesion(){
-  document.getElementById('pantalla').innerHTML = encabezado('Sesión cerrada', '')+
-    '<section class="tarjeta"><p>Para entrar, usa «Iniciar sesión», al pie del menú. En el sistema, se entra con la cuenta institucional (SIA-23).</p></section>';
+
+/* ---------- Entrar y recuperar el acceso (DEC-282) ----------
+   Las reglas: la pantalla dice lo mismo exista o no la cuenta, para no revelar
+   quién tiene una; el código es de un solo uso, vence, y uno nuevo anula el
+   anterior; cinco intentos fallidos detienen la entrada, y crear la contraseña
+   la abre otra vez. En la maqueta la contraseña ya viene escrita y no se puede
+   cambiar: la página es pública y nadie debe poner la suya. */
+var REGLAS_ACCESO = {intentos: 5, bloqueo: 15, codigo: 15, espera: 1, porHora: 5};
+var ACCESO = {correo:'', ultimo:null, serie:0, codigos:{}, fallos:{}, pedidos:{}};
+var TEXTOS_ACCESO = {
+  correo:'Escribe tu correo completo, por ejemplo: nombre@ejemplo.local.',
+  mal:'El correo o la contraseña no son correctos.',
+  bloqueada:'Hubo '+REGLAS_ACCESO.intentos+' intentos fallidos. Espera '+REGLAS_ACCESO.bloqueo+' minutos o crea una contraseña nueva en «¿Olvidaste tu contraseña?».',
+  enviado:'Si ese correo tiene cuenta, te llega un código. Vence en '+REGLAS_ACCESO.codigo+' minutos.',
+  codigo:'El código no es correcto, ya venció o ya se usó. Revísalo o pide otro.'
+};
+/* La cuenta de un correo, activa o por activar; la de baja no cuenta. */
+function cuentaDeCorreo(correo){ return registrosDe(correo).filter(function(x){ return x.cuenta !== 'baja'; })[0]; }
+/* «motivo» es invitacion o restablecer. El código nuevo reemplaza al anterior. */
+function mandaCodigo(x, motivo){
+  ACCESO.serie++;
+  ACCESO.codigos[x.correo.toLowerCase()] = {numero:String(100000 + ACCESO.serie * 382913 % 900000), intentos:0, vencido:false};
+  ACCESO.ultimo = {correo:x.correo, cuenta:x, motivo:motivo};
+}
+/* Regresa por qué no se puede pedir otro, o nada si salió. */
+function pideCodigo(correo){
+  var clave = correo.toLowerCase(), ahora = Date.now(), x = cuentaDeCorreo(correo);
+  var antes = (ACCESO.pedidos[clave] || []).filter(function(t){ return ahora - t < 36e5; });
+  if(antes.length >= REGLAS_ACCESO.porHora) return 'Ya se pidieron '+REGLAS_ACCESO.porHora+' códigos en la última hora. Espera para pedir otro.';
+  if(antes.length && ahora - antes[antes.length - 1] < REGLAS_ACCESO.espera * 6e4) return 'Se acaba de pedir un código. Espera un minuto para pedir otro.';
+  ACCESO.pedidos[clave] = antes.concat(ahora);
+  ACCESO.ultimo = {correo:correo, motivo:''};
+  if(x) mandaCodigo(x, x.cuenta === 'invitada' ? 'invitacion' : 'restablecer');
+  return '';
+}
+/* El correo que llegaría, debajo de la forma: solo en la maqueta. */
+function correoDeAcceso(){
+  var u = ACCESO.ultimo, c = u && ACCESO.codigos[u.correo.toLowerCase()], numero = c ? '<p class="correo-codigo">'+c.numero+'</p>' : '';
+  if(!u) return '';
+  return '<h3 class="titulo-grupo">Solo en la maqueta: el correo que llegaría</h3>'+
+    (!u.cuenta ? '<div class="tarjeta"><p>Ninguno: '+esc(u.correo)+' no tiene cuenta. La pantalla dice lo mismo que a quien sí la tiene.</p></div>'
+     : u.motivo === 'cambiada' ? vistaCorreo(u.cuenta, 'Tu contraseña cambió', '<p>Hola, '+esc(u.cuenta.nombre)+'.</p><p>La contraseña de tu cuenta cambió el '+esc(fechaHora(HOY))+'. Se cerraron las sesiones que tenías abiertas.</p><p>Si no fuiste tú, avisa de inmediato a la coordinación que te dio de alta.</p>')
+     : u.motivo === 'invitacion' ? vistaCorreo(u.cuenta, 'Ya tienes cuenta: crea tu contraseña', '<p>Hola, '+esc(u.cuenta.nombre)+'.</p><p>Ya tienes una cuenta en el módulo de denuncias. Abre «Tengo un código» y escribe tu correo, este código y la contraseña que elijas:</p>'+numero+'<p>Vence en '+VIGENCIA_INVITACION+' horas. Si no esperabas este correo, ignóralo.</p>')
+     : vistaCorreo(u.cuenta, 'Tu código para crear una contraseña', '<p>Hola, '+esc(u.cuenta.nombre)+'.</p><p>Alguien pidió cambiar la contraseña de tu cuenta. Si fuiste tú, escribe este código en la pantalla donde lo pediste:</p>'+numero+'<p>Vence en '+REGLAS_ACCESO.codigo+' minutos. Si no fuiste tú, ignora este correo: tu contraseña sigue siendo la misma.</p>'));
+}
+function campoAcceso(id, etiqueta, atributos, ayuda){
+  return '<div class="campo campo-alta"><label for="x-'+id+'">'+etiqueta+'</label>'+(ayuda ? '<p class="nota-listado" id="ay-x-'+id+'">'+ayuda+'</p>' : '')+
+    '<input id="x-'+id+'" '+atributos+' aria-describedby="'+(ayuda ? 'ay-x-'+id+' ' : '')+'er-x-'+id+'"><p class="error-campo" id="er-x-'+id+'" role="alert"></p></div>';
+}
+var CONTRASENA_FIJA = 'type="password" value="solo-de-ejemplo" readonly autocomplete="off"';
+var AYUDA_CONTRASENA = 'En la maqueta ya viene escrita: no pongas la tuya.';
+function pintaAcceso(id){
+  var p = porId(PANTALLAS, id), correo = (id === 'codigo' && ACCESO.ultimo ? ACCESO.ultimo.correo : ACCESO.correo) || cuentaActiva().correo;
+  var campoCorreo = campoAcceso('correo', 'Correo institucional', 'type="email" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(correo)+'"');
+  var FORMAS = {
+    entrar:{envia:'entra', boton:'Entrar', campos:campoCorreo+campoAcceso('contrasena', 'Contraseña', CONTRASENA_FIJA, AYUDA_CONTRASENA),
+      ligas:'<a href="#/olvide">¿Olvidaste tu contraseña?</a><a href="#/codigo">Tengo un código</a>',
+      pie:'<p class="nota-listado">¿No tienes cuenta? Se entra por invitación: pídela a la coordinación de tu dirección general.</p>'},
+    olvide:{envia:'enviaCodigo', boton:'Enviar código', campos:campoCorreo, ligas:'<a href="#/entrar">Volver a «Inicia sesión»</a>', pie:''},
+    codigo:{envia:'creaContrasena', boton:'Guardar contraseña', campos:campoCorreo+
+        campoAcceso('codigo', 'Código de 6 números', 'type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code"', 'Si no ves el correo, búscalo en correo no deseado.')+
+        '<p><button type="button" class="boton" onclick="enviaCodigo()">Pedir otro código</button></p>'+
+        campoAcceso('nueva', 'Contraseña nueva', CONTRASENA_FIJA, 'Al menos 10 caracteres, con letras y números, y sin tu correo. '+AYUDA_CONTRASENA)+
+        campoAcceso('otra', 'Escríbela otra vez', CONTRASENA_FIJA), ligas:'<a href="#/entrar">Volver a «Inicia sesión»</a>', pie:''}
+  }, f = FORMAS[id];
+  document.getElementById('pantalla').innerHTML = encabezado(p.nom, esc(p.resumen))+avisoHecho()+
+    '<form class="tarjeta tarjeta-acceso" novalidate onsubmit="'+f.envia+'(); return false">'+f.campos+
+      '<p><button type="submit" class="boton boton-principal">'+f.boton+'</button></p><p class="ligas-acceso">'+f.ligas+'</p>'+f.pie+'</form>'+(id === 'olvide' ? '' : correoDeAcceso());
+}
+/* El campo de correo si está bien escrito; si no, dice qué falta. */
+function correoEscrito(){
+  var campo = document.getElementById('x-correo'), mal = !campo.value.trim() || !campo.checkValidity();
+  if(marcaError(campo, mal ? TEXTOS_ACCESO.correo : '')){ campo.focus(); return ''; }
+  return campo.value.trim();
+}
+/* La contraseña siempre es la de ejemplo: lo que puede fallar es la cuenta. */
+function entra(){
+  var correo = correoEscrito(), campo = document.getElementById('x-correo'), clave = correo.toLowerCase(), c, p, pedida;
+  function error(texto){ marcaError(campo, texto); campo.focus(); }
+  if(!correo) return;
+  if(ACCESO.fallos[clave] >= REGLAS_ACCESO.intentos) return error(TEXTOS_ACCESO.bloqueada);
+  c = porCorreo(correo)[0];
+  if(!c){
+    ACCESO.fallos[clave] = (ACCESO.fallos[clave] || 0) + 1;
+    return error(ACCESO.fallos[clave] >= REGLAS_ACCESO.intentos ? TEXTOS_ACCESO.bloqueada : TEXTOS_ACCESO.mal);
+  }
+  p = PERFILES.filter(function(x){ return cuentaDe(x) === c; })[0];
+  if(!p) return error('La maqueta solo abre una cuenta por perfil. Usa '+activas(c.dg, c.perfil)[0].correo+'.');
+  delete ACCESO.fallos[clave];
+  ACCESO.ultimo = null;
+  SESION.autenticada = true;
+  perfil = p;
+  registra('Inicia sesión');
+  /* Quien llegó por una liga sigue a donde iba. */
+  pedida = (location.hash.match(/^#\/([a-z_]+)/) || [])[1];
+  if(!permitida(pedida)) history.pushState(null, '', '#/'+p.pantallas[0]);
+  cambiaPerfil(p.id);
+  BARRA.estado.textContent = 'Sesión iniciada.';
+  document.querySelector('#pantalla h2').focus();
+}
+function enviaCodigo(){
+  var correo = correoEscrito(), campo = document.getElementById('x-correo'), mal;
+  if(!correo) return;
+  mal = pideCodigo(correo);
+  if(marcaError(campo, mal)) return campo.focus();
+  ACCESO.correo = correo;
+  llegaA('codigo', TEXTOS_ACCESO.enviado);
+}
+function creaContrasena(){
+  var correo = correoEscrito(), campo = document.getElementById('x-codigo'), numero = campo.value.replace(/\s/g, ''), clave = correo.toLowerCase(), c = ACCESO.codigos[clave], x = cuentaDeCorreo(correo);
+  if(!correo) return;
+  if(marcaError(campo, /^\d{6}$/.test(numero) ? '' : 'El código lleva 6 números.')) return campo.focus();
+  if(!x || !c || c.vencido || c.numero !== numero){
+    if(c && ++c.intentos >= REGLAS_ACCESO.intentos) delete ACCESO.codigos[clave];
+    marcaError(campo, TEXTOS_ACCESO.codigo);
+    return campo.focus();
+  }
+  delete ACCESO.codigos[clave];
+  delete ACCESO.fallos[clave];
+  if(x.cuenta === 'invitada') x.cuenta = 'activa';
+  ACCESO.correo = x.correo;
+  ACCESO.ultimo = {correo:x.correo, cuenta:x, motivo:'cambiada'};
+  registra('Crea su contraseña', x.nombre);
+  llegaA('entrar', 'Tu contraseña quedó guardada. Ya puedes entrar.');
 }
 
 /* La etiqueta emergente solo aparece con la barra plegada, en escritorio, con
@@ -2807,7 +3203,12 @@ BARRA.nav.addEventListener('click', function(e){
 });
 BARRA.cuenta.addEventListener('click', function(e){
   var b = e.target.closest('[data-accion]');
-  if(b) cambiaSesion(b.dataset.accion === 'entrar');
+  if(b && b.dataset.accion === 'salir') cierraSesion();
+  else if(b){
+    if(BARRA.chico.matches) abreMovil(false, false);
+    if(BARRA.actual !== 'entrar'){ history.pushState(null, '', '#/entrar'); muestra(false); }
+    document.getElementById('x-correo').focus();
+  }
   else if(e.target.closest('a') && BARRA.chico.matches) abreMovil(false, true);
 });
 [BARRA.nav, BARRA.cuenta].forEach(function(el){
@@ -2910,7 +3311,7 @@ function pintaAdministracion(){
     }))+
     '<p class="nota-listado">Cada coordinación da de alta y de baja a su personal: capturistas, atención y coordinación (DEC-252). El SIA da de alta directivos, administración y la primera coordinación de cada dirección general.</p>'+
     '</div><div class="tarjeta"><h3>Estructura de las direcciones generales</h3>'+
-    '<p class="nota-listado">El mismo catálogo del SIGO, tomado del manual administrativo. Solo el SIA agrega, renombra o quita una unidad; las direcciones generales dicen quién ocupa cada puesto (DEC-274).</p>'+
+    '<p class="nota-listado">Es el catálogo tomado del manual administrativo. Solo el SIA agrega, renombra o quita una unidad; las direcciones generales dicen quién ocupa cada puesto (DEC-274).</p>'+
     ['DGIVA', 'DGCORENADR'].map(function(dg){
       return '<details class="ver-lista"><summary>'+dg+': '+unidadesDe(dg).length+' unidades</summary>'+tablaDe('Unidades de la '+dg, ['Unidad', 'Tipo', 'Clave'], unidadesDe(dg).map(function(u){
         return [esc(u.nom), esc(TIPOS_UNIDAD[u.tipo]), u.id]; }))+'</details>';
@@ -3568,7 +3969,7 @@ function irASeccion(n){
 
 /* Cada pantalla tiene quien la pinte; la que queda es la de administración. */
 function pintaPantalla(id, param){
-  if(!SESION.autenticada && id !== 'ayuda') return pintaSinSesion();
+  if(porId(PANTALLAS, id).sinSesion) return pintaAcceso(id);
   if(id === 'perfil') return pintaPerfil();
   if(id === 'ayuda') return pintaAyuda();
   if(id === 'bandeja') return pintaBandeja(param);
@@ -3577,7 +3978,11 @@ function pintaPantalla(id, param){
   if(id === 'inicio') return pintaInicio();
   if(id === 'avisos') return pintaAvisos();
   if(id === 'pendientes' || id === 'seguimiento') return pintaListas(id, param);
+  if(id === 'resumen') return pintaResumen();
+  if(id === 'reportar') return pintaReportar();
+  if(id === 'problemas') return pintaProblemas();
   if(id === 'tablero') return pintaTablero();
+  if(id === 'unidades') return pintaUnidades(param);
   if(id === 'mapa') return pintaMapa();
   if(id === 'captura') return pintaCaptura();
   if(id === 'busqueda') return pintaBusqueda();
@@ -3594,7 +3999,8 @@ function pintaPantalla(id, param){
    desorientaría. */
 function muestra(mueveFoco){
   var r = location.hash.match(/^#\/([a-z_]+)(?:\/([\w-]+))?/) || [], id = r[1], param = r[2];
-  if(!porId(PANTALLAS, id) || !permitida(id)){ id = perfil.pantallas[0]; param = ''; }
+  if(!permitida(id)){ id = SESION.autenticada ? perfil.pantallas[0] : 'entrar'; param = ''; }
+  anotaVisita(id, param);
   if(barraEncima() && !BARRA.conRaton) fijaBarra('colapsada', false);
   /* La barra va después: abrir un expediente deja leídos sus avisos. */
   pintaPantalla(id, param);
@@ -3608,21 +4014,21 @@ function muestra(mueveFoco){
 }
 /* Cómo se llama esta pantalla en el menú de pruebas: el tipo de cuenta y la
    pantalla, porque cada cuenta ve otra cosa en la misma. */
-function paradaDe(id){ return SESION.autenticada ? perfil.rol+':'+id : 'sin_sesion:'+(id === 'ayuda' ? id : 'inicio'); }
+function paradaDe(id){ return SESION.autenticada ? perfil.rol+':'+id : 'sin_sesion:'+id; }
 
 /* Otro perfil ve otras denuncias: los filtros del anterior, en la bandeja, el
    tablero y el mapa, ya no aplican. */
 function cambiaPerfil(id){
   perfil = porId(PERFILES, id) || PERFILES[0];
   registra('Entra con este perfil');
-  bandeja.filtros = {}; bandeja.texto = ''; bandeja.pagina = 1; tablero.filtros = {}; mapa.filtros = {}; formaPersonal = null;
+  bandeja.filtros = {}; bandeja.texto = ''; bandeja.pagina = 1; tablero.filtros = {}; mapa.filtros = {}; anioUnidades = {}; visitadas = []; formaPersonal = null;
   pintaCuenta();
   muestra(false);
 }
 
 window.addEventListener('hashchange', function(){ muestra(true); });
 window.addEventListener('resize', function(){ apartaEncabezado(); ajustaBarra(); });
-avisosIniciales();
+avisosIniciales(DENUNCIAS);
 pintaCuenta();
 muestra(false);
 </script>
@@ -4162,7 +4568,7 @@ globalThis.MenuPruebas = (() => {
     return PERFILES.map(function(p){
       return {clave:p.id, nombre:cuentaDe(p) ? cuentaDe(p).nombre : p.nom+', sin cuenta activa', papel:porId(ROLES, p.rol).nom,
         nota:p.area || p.nom.split(' · ')[1], pantalla:p.rol+':'+p.pantallas[0]};
-    }).concat({clave:'sin_sesion', nombre:'Sin sesión', papel:'Sin cuenta', nota:'Quien abre la página y todavía no entra.', pantalla:'sin_sesion:inicio'});
+    }).concat({clave:'sin_sesion', nombre:'Sin sesión', papel:'Sin cuenta', nota:'Quien abre la página y todavía no entra.', pantalla:'sin_sesion:entrar'});
   }
 
   /* El expediente y la papeleta abren una denuncia: la que mejor muestra lo
@@ -4174,6 +4580,10 @@ globalThis.MenuPruebas = (() => {
     inicio:'Abrir una denuncia o una lista desde aquí.',
     avisos:'Abrir un aviso: al ver la denuncia queda leído.',
     pendientes:'Pasar de una lista a otra y abrir lo más urgente.',
+    resumen:'Leer el correo y abrir una denuncia desde ahí.',
+    unidades:'Elegir una unidad para ver lo que tiene abierto y cambiar el año.',
+    problemas:'Poner un reporte en revisión y resolver otro con una respuesta.',
+    reportar:'Enviarlo vacío y luego completo: queda en Ayuda, en «Mis reportes».',
     seguimiento:'Buscar en qué etapa va una denuncia.',
     bandeja:'Combinar filtros, buscar por folio o calle y cambiar de vista.',
     expediente:'Leerla completa y hacer el paso que sigue.',
@@ -4184,7 +4594,7 @@ globalThis.MenuPruebas = (() => {
     busqueda:'Abrir un folio y descargar la bandeja filtrada.',
     personal:'Dar de alta a una persona, activar su cuenta y darla de baja.',
     administracion:'Consultar cuentas, catálogos, calendario y bitácora.',
-    ayuda:'Comprobar que explica solo lo que ve esta cuenta.',
+    ayuda:'Comprobar que explica solo lo que ve esta cuenta y reportar un problema.',
     perfil:'Revisar los datos de la cuenta.'
   };
   /* Todas las pantallas de cada tipo de cuenta. Las dos direcciones generales
@@ -4196,16 +4606,25 @@ globalThis.MenuPruebas = (() => {
       if(!pantallas.some(function(y){ return y.clave === clave; })) pantallas.push({clave:clave, nombre:x.nom, persona:p.id, prueba:PRUEBA[id]});
     });
   });
-  ['ayuda', 'perfil'].forEach(function(id){
+  ['ayuda', 'reportar', 'perfil'].forEach(function(id){
     var x = porId(PANTALLAS, id);
     pantallas.push({clave:'coordinacion:'+id, nombre:x.nom, persona:PERFILES[0].id, prueba:PRUEBA[id]});
   });
-  pantallas.push({clave:'sin_sesion:inicio', nombre:'Sesión cerrada', persona:'sin_sesion', prueba:'Usar «Iniciar sesión», al pie del menú.'},
-    {clave:'sin_sesion:ayuda', nombre:'Ayuda sin sesión', persona:'sin_sesion', prueba:'Es lo único que se puede consultar sin entrar.'});
+  [['entrar', 'Entrar con la cuenta que ya viene escrita y luego con un correo que no exista.'], ['olvide', 'Pedir un código: el correo que llegaría sale en la pantalla que sigue.'],
+   ['codigo', 'Pedir otro código y escribir el del correo de ejemplo.']].forEach(function(x){
+    pantallas.push({clave:'sin_sesion:'+x[0], nombre:porId(PANTALLAS, x[0]).nom, persona:'sin_sesion', prueba:x[1]});
+  });
+  pantallas.push({clave:'sin_sesion:ayuda', nombre:'Ayuda sin sesión', persona:'sin_sesion', prueba:'Comprobar que dice cómo entrar.'});
 
   /* «ruta» es la dirección que abre el caso; su primera parte es la pantalla.
      «pasos», lo que ofrece hacer: si ya no se puede, porque se hizo aquí o en
-     otro caso con la misma denuncia, la denuncia vuelve a como empezó. */
+     otro caso con la misma denuncia, la denuncia vuelve a como empezó. «listo»
+     prepara lo que no es de una denuncia: una cuenta, un código. */
+  var CUENTA = 'coordinacion.dgiva@ejemplo.local';
+  function conCodigo(vencido){
+    mandaCodigo(cuentaDeCorreo(CUENTA), 'restablecer');
+    ACCESO.codigos[CUENTA].vencido = vencido;
+  }
   var CASOS = [
     {clave:'nueva', etapa:'Llega la denuncia', nombre:'Nueva, sin turnar', persona:'coordinacion_dgiva', ruta:'expediente/2026-000101-9', pasos:['turnar'],
      prueba:'Turnarla a una dirección general.', debe:'Si es la propia, queda recibida y sigue asignarla; si es la otra, queda por recibir.'},
@@ -4240,9 +4659,17 @@ globalThis.MenuPruebas = (() => {
     {clave:'lista_vacia', etapa:'Listas', nombre:'Nada por notificar', persona:'atencion_dgcorenadr', ruta:'pendientes/por_notificar',
      prueba:'La lista vacía.', debe:'Dice «Nada en esta lista».'},
     {clave:'lista_vencidas', etapa:'Listas', nombre:'Vencidas de la coordinación', persona:'coordinacion_dgiva', ruta:'pendientes/vencidas',
-     prueba:'Abrir la primera.', debe:'Están en orden: la de mayor atraso, arriba.'}
+     prueba:'Abrir la primera.', debe:'Están en orden: la de mayor atraso, arriba.'},
+    {clave:'unidad', etapa:'Listas', nombre:'Lo abierto de una unidad', persona:'coordinacion_dgiva', ruta:'unidades/DGIVA-07',
+     prueba:'Abrir la denuncia más atrasada de la unidad.', debe:'Lista solo las que atiende alguien de esa unidad.'},
+    {clave:'codigo_listo', etapa:'Entrar', nombre:'Con un código recién pedido', persona:'sin_sesion', ruta:'codigo', listo:function(){ conCodigo(false); },
+     prueba:'Escribir el código del correo de ejemplo.', debe:'Guarda la contraseña y regresa a «Inicia sesión».'},
+    {clave:'codigo_vencido', etapa:'Entrar', nombre:'Con el código vencido', persona:'sin_sesion', ruta:'codigo', listo:function(){ conCodigo(true); delete ACCESO.pedidos[CUENTA]; },
+     prueba:'Escribir el código del correo y luego pedir otro.', debe:'El vencido no sirve y la pantalla no dice por qué; el nuevo, sí sirve.'},
+    {clave:'bloqueada', etapa:'Entrar', nombre:'Cinco intentos fallidos', persona:'sin_sesion', ruta:'entrar', listo:function(){ ACCESO.correo = CUENTA; ACCESO.fallos[CUENTA] = REGLAS_ACCESO.intentos; ACCESO.ultimo = null; },
+     prueba:'Entrar.', debe:'No deja entrar: pide esperar o crear una contraseña nueva, que quita el bloqueo.'}
   ].map(function(c){
-    return Object.assign(c, {pantalla:porId(PERFILES, c.persona).rol+':'+c.ruta.split('/')[0]});
+    return Object.assign(c, {pantalla:(porId(PERFILES, c.persona) || {rol:c.persona}).rol+':'+c.ruta.split('/')[0]});
   });
 
   /* Las denuncias como empiezan, antes de que nadie las toque. */
@@ -4256,6 +4683,9 @@ globalThis.MenuPruebas = (() => {
     hay = accionesDe(d).map(function(a){ return a.id; });
     if((caso.pasos || []).every(function(p){ return hay.indexOf(p) >= 0; }) && (!turno || papeletas(d).indexOf(d.tramite.turnos[turno[2] - 1]) >= 0)) return;
     DENUNCIAS[i] = JSON.parse(DE_EJEMPLO)[i];
+    /* Sus avisos también vuelven: los de lo que se hizo ya no son ciertos. */
+    avisos = avisos.filter(function(x){ return x.id !== id; });
+    avisosIniciales([DENUNCIAS[i]]);
   }
 
   /* El único lugar que mueve la maqueta por encargo del menú. La dirección
@@ -4267,6 +4697,7 @@ globalThis.MenuPruebas = (() => {
     history.pushState(null, '', '#/'+(caso ? caso.ruta : id+(FOLIO[e.pantalla] ? '/'+FOLIO[e.pantalla] : '')));
     SESION.autenticada = e.persona !== 'sin_sesion';
     if(SESION.autenticada) perfil = porId(PERFILES, e.persona);
+    if(caso && caso.listo) caso.listo();
     if(caso) prepara(caso);
     cambiaPerfil(perfil.id);
     window.scrollTo(0, 0);
@@ -4290,7 +4721,7 @@ globalThis.MenuPruebas = (() => {
     alCambiar:function(e){ muestraClaves(!!e.opciones.pendientes); },
     /* Todo vive en la memoria de la página: recargar es empezar de cero. La
        dirección se vacía antes, para que abra en la primera pantalla. */
-    guardado:function(){ return 'Se borra lo que hiciste en esta prueba —turnos, altas, mensajes y avisos leídos— y vuelven las '+DENUNCIAS.length+' denuncias de ejemplo.'; },
+    guardado:function(){ return 'Se borra lo que hiciste en esta prueba —turnos, altas, mensajes, reportes y avisos leídos— y vuelven las '+DENUNCIAS.length+' denuncias de ejemplo.'; },
     reiniciar:function(){ history.replaceState(null, '', location.pathname+location.search); location.reload(); }
   });
   /* Al recargar sigue la misma persona. Si la dirección ya dice una pantalla
