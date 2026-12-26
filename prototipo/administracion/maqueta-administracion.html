@@ -2203,10 +2203,12 @@ function porUnidad(dg){
       enPlazo:dias.length ? aTiempo+' de '+dias.length+' ('+pct(aTiempo, dias.length)+')' : '—', mediana:medianaDe(dias)};
   });
 }
-/* La unidad que más tiene de algo; si empatan, las primeras dos y cuántas más. */
+/* La unidad que más tiene de algo; si empatan, las primeras dos y cuántas más.
+   Lo que no tiene persona no es de ninguna unidad, pero se dice: si no, el
+   renglón se leería como que no hay atraso. */
 function laDeMas(filas, clave, unidad){
-  var m = Math.max.apply(null, filas.map(function(f){ return f.sinUnidad ? 0 : f[clave]; })), son = filas.filter(function(f){ return m && !f.sinUnidad && f[clave] === m; });
-  return !son.length ? 'Ninguna' : esc(son.slice(0, 2).map(function(f){ return f.nom; }).join(' y '))+(son.length > 2 ? ' y '+(son.length - 2)+' más' : '')+': '+m+' '+unidad+(son.length > 1 ? ' cada una' : '');
+  var m = Math.max.apply(null, filas.map(function(f){ return f.sinUnidad ? 0 : f[clave]; })), sueltas = filas.filter(function(f){ return f.sinUnidad && f[clave]; })[0], son = filas.filter(function(f){ return m && !f.sinUnidad && f[clave] === m; });
+  return (!son.length ? 'Ninguna unidad' : esc(son.slice(0, 2).map(function(f){ return f.nom; }).join(' y '))+(son.length > 2 ? ' y '+(son.length - 2)+' más' : '')+': '+m+' '+unidad+(son.length > 1 ? ' cada una' : ''))+(sueltas ? '; '+sueltas[clave]+' sin persona asignada' : '');
 }
 function pintaUnidades(param){
   var p = porId(PANTALLAS, 'unidades'), areas = perfil.area ? [perfil.area] : ['DGIVA', 'DGCORENADR'], sel;
@@ -3038,7 +3040,7 @@ var TEXTOS_ACCESO = {
   correo:'Escribe tu correo completo, por ejemplo: nombre@ejemplo.local.',
   mal:'El correo o la contraseña no son correctos.',
   bloqueada:'Hubo '+REGLAS_ACCESO.intentos+' intentos fallidos. Espera '+REGLAS_ACCESO.bloqueo+' minutos o crea una contraseña nueva en «¿Olvidaste tu contraseña?».',
-  enviado:'Si ese correo tiene cuenta, te llega un código. Vence en '+REGLAS_ACCESO.codigo+' minutos.',
+  enviado:'Si ese correo tiene cuenta, te llega un código. El correo dice cuándo vence.',
   codigo:'El código no es correcto, ya venció o ya se usó. Revísalo o pide otro.'
 };
 /* La cuenta de un correo, activa o por activar; la de baja no cuenta. */
@@ -3047,7 +3049,7 @@ function cuentaDeCorreo(correo){ return registrosDe(correo).filter(function(x){ 
 function mandaCodigo(x, motivo){
   ACCESO.serie++;
   ACCESO.codigos[x.correo.toLowerCase()] = {numero:String(100000 + ACCESO.serie * 382913 % 900000), intentos:0, vencido:false};
-  ACCESO.ultimo = {correo:x.correo, cuenta:x, motivo:motivo};
+  ACCESO.ultimo = {correo:x.correo, cuenta:x, motivo:motivo, numero:ACCESO.codigos[x.correo.toLowerCase()].numero};
 }
 /* Regresa por qué no se puede pedir otro, o nada si salió. */
 function pideCodigo(correo){
@@ -3062,8 +3064,9 @@ function pideCodigo(correo){
 }
 /* El correo que llegaría, debajo de la forma: solo en la maqueta. */
 function correoDeAcceso(){
-  var u = ACCESO.ultimo, c = u && ACCESO.codigos[u.correo.toLowerCase()], numero = c ? '<p class="correo-codigo">'+c.numero+'</p>' : '';
+  var u = ACCESO.ultimo, numero;
   if(!u) return '';
+  numero = '<p class="correo-codigo">'+u.numero+'</p>';
   return '<h3 class="titulo-grupo">Solo en la maqueta: el correo que llegaría</h3>'+
     (!u.cuenta ? '<div class="tarjeta"><p>Ninguno: '+esc(u.correo)+' no tiene cuenta. La pantalla dice lo mismo que a quien sí la tiene.</p></div>'
      : u.motivo === 'cambiada' ? vistaCorreo(u.cuenta, 'Tu contraseña cambió', '<p>Hola, '+esc(u.cuenta.nombre)+'.</p><p>La contraseña de tu cuenta cambió el '+esc(fechaHora(HOY))+'. Se cerraron las sesiones que tenías abiertas.</p><p>Si no fuiste tú, avisa de inmediato a la coordinación que te dio de alta.</p>')
@@ -4666,7 +4669,7 @@ globalThis.MenuPruebas = (() => {
      prueba:'Escribir el código del correo de ejemplo.', debe:'Guarda la contraseña y regresa a «Inicia sesión».'},
     {clave:'codigo_vencido', etapa:'Entrar', nombre:'Con el código vencido', persona:'sin_sesion', ruta:'codigo', listo:function(){ conCodigo(true); delete ACCESO.pedidos[CUENTA]; },
      prueba:'Escribir el código del correo y luego pedir otro.', debe:'El vencido no sirve y la pantalla no dice por qué; el nuevo, sí sirve.'},
-    {clave:'bloqueada', etapa:'Entrar', nombre:'Cinco intentos fallidos', persona:'sin_sesion', ruta:'entrar', listo:function(){ ACCESO.correo = CUENTA; ACCESO.fallos[CUENTA] = REGLAS_ACCESO.intentos; ACCESO.ultimo = null; },
+    {clave:'bloqueada', etapa:'Entrar', nombre:'Cinco intentos fallidos', persona:'sin_sesion', ruta:'entrar', listo:function(){ ACCESO.correo = CUENTA; ACCESO.fallos[CUENTA] = REGLAS_ACCESO.intentos; ACCESO.ultimo = null; delete ACCESO.pedidos[CUENTA]; },
      prueba:'Entrar.', debe:'No deja entrar: pide esperar o crear una contraseña nueva, que quita el bloqueo.'}
   ].map(function(c){
     return Object.assign(c, {pantalla:(porId(PERFILES, c.persona) || {rol:c.persona}).rol+':'+c.ruta.split('/')[0]});

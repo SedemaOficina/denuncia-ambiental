@@ -100,7 +100,7 @@ with sync_playwright() as pw:
         elif c['caso'] == 'lista_vencidas' and not pg.evaluate("() => { const f = deLaParte('Pendientes').filter(d => faltan(d) < 0); return f.length > 1; }"): malos.append(c['caso'])
         elif c['caso'] == 'unidad' and not pg.evaluate("() => { const f = [...document.querySelectorAll('.tabla-bandeja tbody .folio')].map(a => DENUNCIAS.find(d => a.href.endsWith(idDe(d)))); return f.length > 1 && f.every(d => asignadaA(d).area === 'DGIVA-07'); }"): malos.append(c['caso'])
         elif c['caso'] in ('codigo_listo', 'codigo_vencido') and pg.evaluate("() => { document.getElementById('x-codigo').value = document.querySelector('.correo-codigo').textContent; creaContrasena(); return location.hash; }") != ('#/entrar' if c['caso'] == 'codigo_listo' else '#/codigo'): malos.append(c['caso'])
-        elif c['caso'] == 'bloqueada' and '5 intentos' not in pg.evaluate("() => { entra(); return document.getElementById('er-x-correo').textContent; }"): malos.append(c['caso'])
+        elif c['caso'] == 'bloqueada' and pg.evaluate("() => { entra(); return /5 intentos/.test(document.getElementById('er-x-correo').textContent) && !pideCodigo('coordinacion.dgiva@ejemplo.local'); }") is not True: malos.append(c['caso'])
     afirma(not malos, 'en cada caso está el paso que dice «Qué probar»: %s' % malos)
     e = pg.evaluate("""() => { const f = id => DENUNCIAS.find(d => idDe(d) === id); perfil = porId(PERFILES, 'coordinacion_dgiva');
       return [plazoDe(f('2026-000119-1')).vencido, f('2026-000130-8').tramite.notificacion.resultado, f('2026-000130-8').datos.identificacion, soloConsulta(f('2026-000116-7')), porContestar(f('2026-000117-5')), !f('2026-000104-3').datos.lat]; }""")

@@ -84,6 +84,8 @@ with sync_playwright() as pw:
     pg.evaluate("() => { ACCESO.pedidos = {}; }"); pide(A); c = pg.inner_text('.correo-codigo')
     for _ in range(5): crea('000000')
     afirma('no es correcto' in crea(c), 'cinco códigos equivocados anulan el bueno')
+    ve(pg, '', 'codigo')
+    afirma(pg.inner_text('.correo-codigo') == c, 'el correo de ejemplo sigue mostrando su código, aunque ya no sirva')
     pg.evaluate("(c) => { ACCESO.pedidos[c] = [1, 2, 3, 4, 5].map(i => Date.now() - i * 6e5).reverse(); }", A)
     afirma('5 códigos en la última hora' in pide(A), 'hasta cinco códigos por hora')
     r = [entra('nadie@ejemplo.local') for _ in range(6)]
@@ -136,6 +138,9 @@ with sync_playwright() as pw:
             una: new Set(f.flatMap(x => x.abiertas)).size === ab.length, asuntos: f.reduce((s, x) => s + x.asuntos, 0) === propias().filter(d => d.tramite.area_actual).length}; }""")
         if not all(r.values()): malos.append((p, r))
     afirma(not malos, 'cada denuncia del área cuenta en un solo renglón y las cifras suman las de su dirección general: %s' % malos)
+    ve(pg, 'coordinacion_dgcorenadr', 'unidades')
+    n = pg.evaluate("() => porUnidad('DGCORENADR').slice(-1)[0].vencidas")
+    afirma(n > 0 and 'Ninguna unidad; %d sin persona asignada' % n in pg.inner_text('#pantalla'), 'si lo vencido no tiene persona asignada, la ficha lo dice: %s' % n)
     ve(pg, 'coordinacion_dgcorenadr', 'unidades/DGIVA-07')
     afirma(not pg.locator('#pantalla .tabla-bandeja').count() and 'DGIVA-07' not in pg.content().split('id="pantalla"')[1].split('<script')[0], 'la coordinación no abre una unidad de la otra dirección general')
     ve(pg, 'coordinacion_dgiva', 'unidades'); pg.click('.liga-unidad >> nth=0'); pg.wait_for_timeout(100)
