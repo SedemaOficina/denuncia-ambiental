@@ -84,7 +84,7 @@ Los supuestos recurrentes en las 212 incompetencias son identificables y coincid
 
 ## 4. Plásticos de un solo uso: la materia ausente del catálogo
 
-202 denuncias —9.3 %, cuarto lugar en volumen—, **0 % de incompetencia** y **76.7 % de visita practicada**, la tasa de conversión más alta de todas las materias. El patrón es homogéneo: comercialización o distribución de globos metalizados y bolsas de plástico en sucursales de cadena. Menciones: Walmart 15, Bodega Aurrera 13, Soriana 12, Chedraui 10.
+202 denuncias —9.3 %, quinto lugar en volumen—, **0 % de incompetencia** y **76.7 % de visita practicada**, la tasa de conversión más alta de todas las materias. El patrón es homogéneo: comercialización o distribución de globos metalizados y bolsas de plástico en sucursales de cadena. Menciones: Walmart 15, Bodega Aurrera 13, Soriana 12, Chedraui 10.
 
 Esta materia **no aparece** entre las dieciocho del catálogo RN-01 del formulario.
 
