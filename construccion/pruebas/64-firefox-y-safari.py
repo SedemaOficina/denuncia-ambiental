@@ -12,6 +12,7 @@
    3. Un caso completo llega al acuse y descarga el PDF, sin errores ni
       desplazamiento de lado.
    4. El PDF sigue disponible mientras Safari pregunta si se descarga.
+   5. En Chromium, la barra de desplazamiento de la lista se puede arrastrar.
 
    No sustituye la prueba en un iPhone: WebKit de Playwright no trae el
    selector de fecha, el teclado ni la hoja de descarga del teléfono. Un motor
@@ -95,5 +96,19 @@ with sync_playwright() as pw:
             r = pg.evaluate('() => vence'); afirma(r and min(r) >= 40000, t + 'que sigue disponible al menos 40 segundos: %s' % r)
             afirma(err == [], t + 'sin errores: %s' % err[:2])
         nav.close()
+
+    # ---- 5. Barra de desplazamiento de la lista, con ratón ----
+    # Solo en Chromium y con sus barras a la vista: Playwright las esconde, y en
+    # los otros dos motores salen superpuestas.
+    nav = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'), ignore_default_args=['--hide-scrollbars'])
+    pg = nav.new_context(viewport={'width':1280,'height':900}).new_page()
+    pg.goto(TMP.as_uri()); pg.wait_for_timeout(500)
+    pg.evaluate("() => { guarda('materia','residuos'); guarda('tiene_direccion','si'); guarda('alcaldia_dir','Cuauhtémoc'); irA(2); }")
+    pg.locator('#f_colonia').click(); pg.locator('#f_colonia').press_sequentially('san'); pg.wait_for_timeout(150)
+    c = pg.locator('#lista_colonia').bounding_box(); x, y = c['x'] + c['width'] - 6, c['y'] + 20
+    pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x, y + 45, steps=5); pg.wait_for_timeout(150)
+    r = pg.evaluate("() => [$('lista_colonia').hidden, $('lista_colonia').scrollTop, document.activeElement.id]"); pg.mouse.up()
+    afirma(r[0] is False and r[1] > 0 and r[2] == 'f_colonia', 'chromium, escritorio: arrastrar la barra de la lista la mueve sin cerrarla: %s' % r)
+    nav.close()
 TMP.unlink()
 print('\n'.join(notas + ['NOTA  %s no está instalado: se omite' % m for m in omitidos] + fallos)); sys.exit(1 if fallos else 0)

@@ -4280,7 +4280,7 @@ function campoLista(k, etq, ayuda, lista){
         'aria-controls="lista_'+k+'" autocomplete="off" placeholder="Escribe o elige de la lista" aria-describedby="a_'+k+' e_'+k+'" aria-invalid="false" '+
         'value="'+esc(val(k))+'" data-entrada="escribe|'+k+';pintaLista|'+k+'" '+
         'data-foco="pintaLista|'+k+'" data-tecla="teclaLista|'+k+'" data-salida="cierraLista|'+k+'">'+
-      '<ul class="combo-lista" tabindex="-1" id="lista_'+k+'" role="listbox" aria-label="'+esc(etq)+'" hidden></ul>'+
+      '<ul class="combo-lista" tabindex="-1" data-presion="conservaFoco" id="lista_'+k+'" role="listbox" aria-label="'+esc(etq)+'" hidden></ul>'+
     '</div>'+
     renglonError(k)+'</div>';
 }
@@ -4938,7 +4938,7 @@ function campoColonia(k){
         'value="'+esc(val(k))+'" '+
         'data-foco="pintaSugerencias|'+k+'" data-clic="pintaSugerencias|'+k+'" data-entrada="escribeColonia|'+k+'" '+
         'data-tecla="teclaColonia|'+k+'" data-salida="saleColonia|'+k+(d.lugar ? ';buscaDireccionSola' : '')+'">'+
-      '<ul class="combo-lista" tabindex="-1" id="lista_'+k+'" role="listbox" aria-label="Colonias del catálogo" hidden></ul>'+
+      '<ul class="combo-lista" tabindex="-1" data-presion="conservaFoco" id="lista_'+k+'" role="listbox" aria-label="Colonias del catálogo" hidden></ul>'+
     '</div>'+
     renglonError(k)+'</div>';
 }
@@ -4960,7 +4960,8 @@ function escribeColonia(v, k){
    no convierte el toque en clic, porque la acción se escucha en el documento y
    no en la opción, y la lista no elegía nada. La lista también lo lleva: al
    tener desplazamiento, el navegador la volvía parada del tabulador y el foco
-   se perdía en ella al cerrarse (DEC-281). */
+   se perdía en ella al cerrarse; y conserva el foco en el campo al presionarla,
+   para poder arrastrar su barra (DEC-281). */
 function pintaSugerencias(k){
   k = k || 'colonia'; var d = comboCol(k);
   var ul = $('lista_'+k), inp = $('f_'+k); if(!ul || !inp) return;
