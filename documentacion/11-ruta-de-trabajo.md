@@ -1789,3 +1789,7 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 | Batería 63 nueva; la 12, rehecha: el verde en la barra dice «hecho», con palomita y palabra | Pruebas | DEC-280 modifica DEC-95 |
 
 **Verificación de cierre.** Batería completa en verde. axe-core sin hallazgos en el paso 3 a 320, 390, 768 y 1280 px, y sin desplazamiento horizontal. Todo por emulación en Chromium: falta probar en iPhone y Android físicos, Safari, Firefox y con lector de pantalla. El formulario pasa a «Versión 42».
+
+### 26 de diciembre de 2026 · lugar de los plásticos en la base histórica
+
+Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa el quinto lugar en volumen, no el cuarto, según la tabla del propio documento (impacto ambiental 620, emisiones 356, AVA 307, arbolado 300, plásticos 202). Lo encontró la segunda lectura de los oficios de cierre de la fase 1, que repetían el error. Ninguna decisión ni pantalla cambia.
