@@ -107,6 +107,14 @@ with sync_playwright() as pw:
     med.mouse.move(900, 600); med.wait_for_timeout(600)
     r.append(med.evaluate(ENCIMA)[0])
     afirma(r == [['encima', True], 'colapsada'], 'al pasar el ratón se abre encima y al salir se contrae: %s' % r)
+    # Safari avisa tarde que el ratón salió: aquí se imita que entró a la barra
+    # todavía ancha, en x = 200, y que nunca llegó el aviso de salida.
+    r = []
+    for x in (200, 30):
+        med.evaluate("(x) => { BARRA.aside.dispatchEvent(new MouseEvent('mouseenter', {clientX: x})); }", x); med.wait_for_timeout(350)
+        r.append(med.evaluate("() => BARRA.app.dataset.sb"))
+    med.evaluate("() => fijaBarra('colapsada', false)")
+    afirma(r == ['colapsada', 'encima'], 'si el ratón quedó fuera cuando la barra terminó de contraerse, no se abre sola: %s' % r)
 
     # ---- 5. Teléfono ----
     tel = abre(nav, 390, 760)

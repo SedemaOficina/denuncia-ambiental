@@ -147,7 +147,7 @@ with sync_playwright() as pw:
     llena(pg, **dict(APOYO, nombre='Otra Coordinación de Prueba', correo='otra.coordinacion@ejemplo.local', perfil='coordinacion')); invita(pg)
     boton(pg, 'Otra Coordinación de Prueba', 'Simular que entró')
     boton(pg, coord['nombre'], 'Dar de baja'); pg.select_option('#b-motivo', 'Cambio de área'); pg.click('#forma-personal button:has-text("Dar de baja")'); pg.wait_for_timeout(60)
-    afirma(any(f[0].startswith(coord['nombre']) for f in lee(pg, 't-bajas')) and pg.inner_text('.sb-cuenta-nombre') == 'Otra Coordinación de Prueba',
+    afirma(any(f[0].startswith(coord['nombre']) for f in lee(pg, 't-bajas')) and pg.text_content('.sb-cuenta-nombre') == 'Otra Coordinación de Prueba',
            'con otra coordinación activa, la primera sí se puede dar de baja')
 
     # ---- 1. Administración ve todo, sin cambiar nada ----

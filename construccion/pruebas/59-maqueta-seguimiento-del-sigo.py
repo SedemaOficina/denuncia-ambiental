@@ -181,17 +181,19 @@ with sync_playwright() as pw:
         PERFILES.filter(p => p.pantallas.includes('pendientes')).forEach(p => { perfil = p; if(visibles().includes(d) && queSigue(d).mio) mio = true; });
         return toca.has(d) && !mio && !(x && x.cuenta === 'activa'); }).map(idDe);
       perfil = antes; return {mal, sin}; }"""
+    # Safari deja cambiar la dirección 200 veces seguidas y luego hace esperar: los recorridos largos esperan.
+    pg.add_init_script("window.irA = async h => { while(location.hash !== h){ location.hash = h; if(location.hash !== h) await new Promise(r => setTimeout(r, 1000)); } muestra(true); };")
     pg.reload(); pg.wait_for_timeout(400)
     r = pg.evaluate(COTEJO)
     afirma(r == {'mal': [], 'sin': []}, 'al abrir, todo lo que dice «Te toca» está en Pendientes y nada queda sin quien siga: %s' % r)
-    r = pg.evaluate("""(cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let n = 0, semilla = 7;
+    r = pg.evaluate("""async (cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let n = 0, semilla = 7;
       const azar = k => { semilla = (semilla * 16807) % 2147483647; return semilla % k; };
       const ps = PERFILES.filter(p => p.pantallas.includes('pendientes'));
       for(let i = 0; i < 400 && !mal.length; i++){
         perfil = ps[azar(ps.length)];
         const ds = visibles().filter(d => accionesDe(d).some(a => a.grupo !== 'consulta')); if(!ds.length) continue;
         const d = ds[azar(ds.length)], as = accionesDe(d), a = as[azar(as.length)];
-        location.hash = '#/expediente/' + idDe(d); muestra(true);
+        await irA('#/expediente/' + idDe(d));
         const ids = [...document.querySelectorAll('#pantalla [id]')].map(e => e.id); if(new Set(ids).size < ids.length) mal.push(['identificadores repetidos', idDe(d)]);
         const caja = document.getElementById('accion-' + a.id), boton = caja ? caja.querySelector('button') : [...document.querySelectorAll('.accion-directa')].find(b => b.textContent === a.nom);
         if(!boton || a.describe) continue;
@@ -214,11 +216,11 @@ with sync_playwright() as pw:
       return {n, mal}; }""")
     afirma(r['n'] > 0 and not r['mal'] and err == [], 'los %d envíos por recibir de los datos de prueba se pueden retirar: %s %s' % (r['n'], r['mal'], err[:1]))
     # El personal entra, sale, cambia de unidad y regresa, mezclado con el trámite.
-    r = pg.evaluate("""(cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let semilla = 11;
+    r = pg.evaluate("""async (cotejo) => { const f = eval(cotejo), mal = [], hechos = {}; let semilla = 11;
       const azar = k => { semilla = (semilla * 16807) % 2147483647; return semilla % k; }, uno = l => l[azar(l.length)];
       const cuenta = k => { hechos[k] = (hechos[k] || 0) + 1; };
       for(let i = 0; i < 500 && !mal.length; i++){
-        cambiaPerfil(uno(['coordinacion_dgiva', 'coordinacion_dgcorenadr'])); location.hash = '#/personal'; muestra(true);
+        cambiaPerfil(uno(['coordinacion_dgiva', 'coordinacion_dgcorenadr'])); await irA('#/personal');
         const suyos = PERSONAL.filter(x => x.dg === perfil.area && x.perfil === 'atencion'), de = c => suyos.filter(x => x.cuenta === c), que = azar(6);
         if(que === 0 && de('activa').length){ abreForma({baja: PERSONAL.indexOf(uno(de('activa')))}); document.getElementById('b-motivo').selectedIndex = 1; bajaPersonal(); cuenta('baja'); }
         else if(que === 1){ const x = uno(PERSONAL.filter(p => p.perfil === 'atencion')), n = PERSONAL.length; abreForma({area: ''});
@@ -227,7 +229,7 @@ with sync_playwright() as pw:
         else if(que === 2 && de('baja').length){ const x = uno(de('baja')); reactivaCuenta(PERSONAL.indexOf(x)); if(x.cuenta === 'invitada') cuenta('regreso'); }
         else if(que === 3 && de('invitada').length){ activaCuenta(PERSONAL.indexOf(uno(de('invitada')))); cuenta('entrada'); }
         else { const ds = propias().filter(d => accionesDe(d).some(a => ['asignar', 'reasignar'].includes(a.id))); if(!ds.length) continue; const d = uno(ds), id = accionesDe(d).find(a => ['asignar', 'reasignar'].includes(a.id)).id;
-          location.hash = '#/expediente/' + idDe(d); muestra(true); const c = document.getElementById('accion-' + id), s = c.querySelector('select'); if(s.options.length < 2) continue;
+          await irA('#/expediente/' + idDe(d)); const c = document.getElementById('accion-' + id), s = c.querySelector('select'); if(s.options.length < 2) continue;
           s.selectedIndex = 1 + azar(s.options.length - 1); const para = s.value; c.querySelector('button').click(); cuenta('asignación');
           if(!document.getElementById('aviso-enterados').textContent.includes('Se avisó a') || asignadaDeBaja(d) || d.tramite.asignado !== para) mal.push(['asignación', idDe(d), para]); }
         PERSONAL.forEach(x => { if(registrosDe(x.correo).filter(y => y.cuenta !== 'baja').length > 1) mal.push(['dos cuentas', x.correo]); });

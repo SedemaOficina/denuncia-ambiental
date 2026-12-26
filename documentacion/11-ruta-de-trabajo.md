@@ -1821,4 +1821,19 @@ Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa e
 
 **De paso, para otro bloque.** Falta la dirección de soporte del SIA que recibe los avisos de quien no puede seguir trabajando; en la maqueta, que es pública, no se pone.
 
-También queda para otro bloque revisar la maqueta en Firefox y en WebKit: el hilo del formulario corrió ahí las baterías y, sobre la maqueta anterior a este cambio, fallaron la 53 y la 58 en WebKit y la 62 en Firefox. No se sabe todavía si falla la pantalla o la prueba.
+Lo de Firefox y Safari se atendió en la entrada siguiente.
+
+### 26 de diciembre de 2026 · la maqueta en Firefox y Safari (sin decisión nueva)
+
+**Propósito.** Correr en Firefox y en WebKit, el motor de Safari, las baterías de la maqueta y saber si lo que fallaba ahí era la pantalla o la prueba.
+
+| Cambio | Naturaleza | Motivo |
+|---|---|---|
+| El menú lateral no se abre solo si el ratón ya quedó fuera de él | Pantalla, solo en Safari (batería 58) | Safari avisa tarde que el ratón salió. Si entraba mientras el menú se contraía, a veces se abría encima del expediente y tapaba sus botones |
+| La 53 lee el nombre de la cuenta aunque el menú esté contraído | Prueba | WebKit no da el texto visible de lo que está oculto; el nombre era el correcto |
+| La 59 espera entre cambios de dirección en sus recorridos al azar | Prueba | Safari admite 200 cambios seguidos y luego los ignora unos segundos; nadie los hace a mano |
+| La 60 cuenta las hojas de la papeleta solo en Chromium | Prueba | Solo ahí se puede armar el PDF desde la prueba. Falta ver la papeleta impresa desde Firefox y Safari |
+| La 62 abre la página sin menú de pruebas desde un archivo propio | Prueba | Firefox no deja sustituir un archivo local al vuelo, y la prueba veía la página completa |
+| La 55 imita la salida tardía del ratón | Prueba | Que el arreglo del menú lateral se compruebe siempre, también en Chromium |
+
+**De paso, para otro bloque.** El arreglo del menú lateral conviene llevarlo al estándar `barra-lateral` del SIA, de donde se tomó la apertura con el ratón.

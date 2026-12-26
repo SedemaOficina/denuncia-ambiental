@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <!-- La versión 0.N dice que es de prueba: con la 1 el menú de pruebas no aparece (DEC-279). Es la del documento 22. -->
-<meta name="sia-version" content="0.31">
+<meta name="sia-version" content="0.32">
 <title>Módulo de administración · maqueta — SEDEMA</title>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -3169,11 +3169,13 @@ function muestraEtiqueta(e){
 function ocultaEtiqueta(){ BARRA.tip.hidden = true; }
 
 /* Contraída, se abre al pasar el ratón, encima del contenido y sin moverlo:
-   a los 200 ms, para que cruzarla no la abra, y se cierra 300 ms después. */
-BARRA.aside.addEventListener('mouseenter', function(){
+   a los 200 ms, para que cruzarla no la abra, y se cierra 300 ms después. Si
+   el ratón entró mientras la barra se contraía y ya quedó fuera, no se abre:
+   Safari avisa tarde que salió. */
+BARRA.aside.addEventListener('mouseenter', function(e){
   clearTimeout(BARRA.espera);
   if(!BARRA.raton.matches || BARRA.chico.matches || BARRA.app.dataset.sb !== 'colapsada') return;
-  BARRA.espera = setTimeout(function(){ if(BARRA.app.dataset.sb !== 'colapsada') return; fijaBarra('encima', false); BARRA.conRaton = true; }, 200);
+  BARRA.espera = setTimeout(function(){ if(BARRA.app.dataset.sb !== 'colapsada' || e.clientX > BARRA.aside.getBoundingClientRect().right) return; fijaBarra('encima', false); BARRA.conRaton = true; }, 200);
 });
 BARRA.aside.addEventListener('mouseleave', function(){
   clearTimeout(BARRA.espera);

@@ -107,7 +107,8 @@ with sync_playwright() as pw:
     pg.evaluate("() => { window.print = () => { window.impresa = true; }; }"); pg.click('button:has-text("Imprimir")')
     pg.emulate_media(media='print')
     r = pg.evaluate("() => ({barra: getComputedStyle(document.querySelector('.sb')).display, boton: document.querySelector('.no-imprime').offsetHeight, hoja: document.querySelector('.papeleta').offsetHeight, impresa: window.impresa, bitacora: bitacora.some(b => b.que === 'Imprime la papeleta de SEDEMA/DEN/2026/000117-5')})")
-    paginas = len(re.findall(rb'/Type\s*/Page\b', pg.pdf(prefer_css_page_size=True)))
+    # Solo Chromium arma el PDF; en otro motor se revisa lo demás.
+    paginas = len(re.findall(rb'/Type\s*/Page\b', pg.pdf(prefer_css_page_size=True))) if nav.browser_type.name == 'chromium' else 1
     pg.emulate_media(media='screen')
     afirma(r['barra'] == 'none' and r['boton'] == 0 and r['hoja'] > 0 and r['impresa'] and r['bitacora'] and paginas == 1,
            'sale sin menú ni botones, en %d hoja aunque el motivo use los 600 caracteres, y queda en la bitácora: %s' % (paginas, r))

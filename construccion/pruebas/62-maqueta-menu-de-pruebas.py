@@ -24,6 +24,7 @@ import hashlib, os, pathlib, re, sys
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RAIZ = AQUI.parent.parent
 MAQUETA = RAIZ / 'prototipo' / 'administracion' / 'maqueta-administracion.html'
+OTRA = AQUI / '_pagina62.html'
 MENU = RAIZ / 'construccion' / 'terceros' / 'menu-de-pruebas-1.3' / 'menu-de-pruebas.js'
 DOC22 = RAIZ / 'documentacion' / '22-bosquejo-modulo-de-administracion.md'
 CHROMIUM = os.environ.get('CHROMIUM')  # sin la variable, Playwright usa el Chromium que él mismo instala
@@ -44,8 +45,9 @@ def pagina(nav, ancho=1440, alto=900, html=None):
     pg.err = []
     pg.on('console', lambda x: pg.err.append(x.text) if x.type == 'error' and not (x.location or {}).get('url', '').startswith(TIPOGRAFIAS) else None)
     pg.on('pageerror', lambda e: pg.err.append('pageerror: ' + str(e)))
-    if html: pg.route('**/maqueta-administracion.html*', lambda r: r.fulfill(body=html, content_type='text/html; charset=utf-8'))
-    pg.goto(MAQUETA.as_uri()); pg.wait_for_timeout(400)
+    # Otra versión de la página se abre desde su propio archivo: Firefox no deja interceptar los locales.
+    if html: OTRA.write_text(html, encoding='utf-8')
+    pg.goto((OTRA if html else MAQUETA).as_uri()); pg.wait_for_timeout(400)
     return pg
 def pulsa(pg, accion): pg.locator('[data-accion=%s]' % accion).click(); pg.wait_for_timeout(60)
 def menu(pg, *pasos):

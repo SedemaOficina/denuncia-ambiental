@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.31 · 26 de diciembre de 2026 · al día con las decisiones hasta DEC-282
+**Versión:** 0.32 · 26 de diciembre de 2026 · al día con las decisiones hasta DEC-282
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.31 a la 0.32** (corrección en Safari): el menú lateral contraído ya no se abre solo cuando el ratón quedó fuera de él. No cambia nada más.
 
 **De la 0.30 a la 0.31** (resumen por correo, acceso, reportes y unidades, DEC-282): el 3 suma los apartados 3.10 «Resumen de la mañana», 3.11 «Entrar y recuperar el acceso», 3.12 «Reportar un problema» y 3.13 «Por unidad», y el 10, MA-24 a MA-28. Es propuesta para la sesión con las áreas.
 
