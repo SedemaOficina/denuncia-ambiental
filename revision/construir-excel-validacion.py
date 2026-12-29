@@ -95,6 +95,7 @@ def banda(ws, titulo, sub, ncols):
         ws.cell(row=3, column=col).border = Border(top=Side(style='medium', color=GUINDA))
 
 wb = Workbook()
+wb.properties.creator = 'Secretaría del Medio Ambiente de la Ciudad de México'
 
 # ---------- Hoja 1: Resumen ----------
 r = wb.active; r.title = 'Resumen'

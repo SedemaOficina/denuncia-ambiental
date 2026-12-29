@@ -75,7 +75,7 @@ Este proyecto se construyó antes de las skills de Liber; desde la auditoría de
 - **Comentarios que explican por qué**, en español; identificadores en español sin acentos.
 - **Lo que `construccion/mapa_svg.js` redefine** (`iniciaMapa`, `ponMarcador`, `vaA`, `ubicaPorDireccion`) se revisa también ahí cuando se toca en el prototipo.
 - **Datos y promesas al ciudadano:** hoy no hay servicio de correo (lo dará el SIA, SIA-29); el formulario no promete acuses por correo y el correo no es vía de presentación. Con datos, se notifica en el domicilio. La denuncia anónima se admite, se atiende y se le notifica el resultado en el correo que deja, que es obligatorio (DEC-233). El género se trata con el consentimiento general del aviso de privacidad, sin casilla propia (DEC-234).
-- **Nombres y correos:** el repositorio es público. Quien revisa u opina aparece por su área, no por su nombre, y los registros se firman con el correo privado de GitHub (`…@users.noreply.github.com`), nunca con uno personal (DEC-290).
+- **Nombres y correos:** el repositorio es público. Quien revisa u opina aparece por su área, no por su nombre (la regla no abarca a quien dirige el proyecto), y los registros se firman con el correo privado de GitHub (`…@users.noreply.github.com`) o el genérico de Claude (`noreply@anthropic.com`), nunca con uno personal (DEC-290).
 - **Claves:** `prototipo/configuracion-local.js` tiene la clave del mapa base y no se versiona. No la copies a ningún otro archivo.
 
 ## Entorno en esta computadora (Windows)

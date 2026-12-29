@@ -21,7 +21,7 @@ Sin la liga de revisión, el formulario se ve igual que siempre. Decisiones: DEC
 3. **Prepara la hoja.** Arriba, elige la función `prepararHoja` y pulsa Ejecutar. La primera vez Google pide autorización: Revisar permisos → tu cuenta → Configuración avanzada → Ir a «…» (no seguro) → Permitir. Es tu propio código; el aviso es normal. Se crea la hoja **Observaciones** y se genera la liga de revisión.
 4. **Publícalo como aplicación web.** Implementar → Nueva implementación → ícono de engrane → Aplicación web. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier persona**. Implementar y copia la URL que termina en `/exec`.
 5. **Si cambias el código después:** Implementar → Administrar implementaciones → lápiz → Versión: **Nueva versión** → Implementar. Así la URL `/exec` no cambia.
-6. **La URL `/exec` va en el formulario** (`REVISION.endpoint`); ya está puesta.
+6. **La URL `/exec` va en el formulario** (`REVISION.endpoint`).
 7. **Envía la liga.** Recarga la hoja: aparece el menú **Revisión → Ver liga de revisión**. Es algo como `https://sedemaoficina.github.io/denuncia-ambiental/?revision=k7pmq4xz2abc`. Mándala a todas las personas de la DGIVA que revisan.
 
 > La palabra al final de la liga la genera la hoja y **no está en el código**, que es público: sin ella nadie puede escribir en la hoja. Si la liga circula donde no debe, **Revisión → Generar liga de revisión** crea una nueva y la anterior deja de funcionar.
