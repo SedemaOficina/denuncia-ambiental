@@ -1,5 +1,11 @@
 # Revisión del formulario con la DGIVA · hoja de observaciones
 
+> **Apagado el 29 de diciembre de 2026 (DEC-290).** El formulario ya no trae el panel «Observar» ni la dirección de la hoja. Las observaciones recibidas se conservan en la hoja de Google y en `control-observaciones-2026-10-19.tsv`. Lo que sigue describe cómo funcionaba.
+>
+> **Apagar el servicio de Google**, desde la cuenta que lo publicó: en la hoja, Extensiones → Apps Script → Implementar → Administrar implementaciones → elegir la aplicación web → **Archivar**. La dirección `/exec` deja de responder y la hoja no se toca.
+>
+> **Volver a encenderlo:** recuperar del historial de Git el panel (el commit que registró DEC-290 lo retiró), hacer una **implementación nueva** (paso 4), poner su dirección en el formulario y generar otra liga. No se reutilizan ni la dirección ni la liga anteriores.
+
 **Qué es.** Una liga del formulario publicado abre el **modo revisión**: un botón guinda «✎ Observar» abajo a la izquierda. **Es una sola liga para todas las personas que revisan**: la primera vez, cada quien escribe su nombre (y, si quiere, su área) y el navegador lo recuerda. Después señala un texto o una parte de la pantalla, elige el tipo (corregir redacción, quitar, agregar, error o falla, duda u otro), escribe su observación y, si quiere, cómo debería decir. Cada observación llega a una **hoja de Google** de la Oficina de la Secretaría, con el nombre de quien la hizo, la pantalla, la sección y el texto exacto que se señaló. En la hoja se contesta; en el panel, «Observaciones» muestra las de todo el equipo, con su estado y su respuesta, y la casilla «Sólo las mías» filtra las propias.
 
 Sin la liga de revisión, el formulario se ve igual que siempre. Decisiones: DEC-153 y DEC-155.
@@ -15,7 +21,7 @@ Sin la liga de revisión, el formulario se ve igual que siempre. Decisiones: DEC
 3. **Prepara la hoja.** Arriba, elige la función `prepararHoja` y pulsa Ejecutar. La primera vez Google pide autorización: Revisar permisos → tu cuenta → Configuración avanzada → Ir a «…» (no seguro) → Permitir. Es tu propio código; el aviso es normal. Se crea la hoja **Observaciones** y se genera la liga de revisión.
 4. **Publícalo como aplicación web.** Implementar → Nueva implementación → ícono de engrane → Aplicación web. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier persona**. Implementar y copia la URL que termina en `/exec`.
 5. **Si cambias el código después:** Implementar → Administrar implementaciones → lápiz → Versión: **Nueva versión** → Implementar. Así la URL `/exec` no cambia.
-6. **La URL `/exec` va en el formulario** (`REVISION.endpoint`); ya está puesta.
+6. **La URL `/exec` va en el formulario** (`REVISION.endpoint`).
 7. **Envía la liga.** Recarga la hoja: aparece el menú **Revisión → Ver liga de revisión**. Es algo como `https://sedemaoficina.github.io/denuncia-ambiental/?revision=k7pmq4xz2abc`. Mándala a todas las personas de la DGIVA que revisan.
 
 > La palabra al final de la liga la genera la hoja y **no está en el código**, que es público: sin ella nadie puede escribir en la hoja. Si la liga circula donde no debe, **Revisión → Generar liga de revisión** crea una nueva y la anterior deja de funcionar.

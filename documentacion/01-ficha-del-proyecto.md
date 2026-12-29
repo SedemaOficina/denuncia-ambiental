@@ -46,7 +46,7 @@ El canal vigente presenta cinco deficiencias que el formulario corrige:
 
 Tres etapas, en el orden que fijó la Oficina de la Secretaría. El documento 11 las desglosa en fases con criterio de salida.
 
-**Etapa 1 — Validar el formulario (en cierre, DEC-229).** Prototipo navegable, sin servidor, con las capas del Sistema de Información Ambiental embebidas y una versión de prueba en GitHub Pages. La Dirección General deja sus observaciones con el modo revisión (DEC-153). Cierra cuando se cumplan los siete criterios de salida del documento 11: el acta ya se firmó sobre la «Versión 30» (DEC-230) y P-01 está resuelta (DEC-226); faltan el fundamento de «Plásticos de un solo uso», P-02 y OBS-0024.
+**Etapa 1 — Validar el formulario (en cierre, DEC-229).** Prototipo navegable, sin servidor, con las capas del Sistema de Información Ambiental embebidas y una versión de prueba en GitHub Pages. La Dirección General dejó sus observaciones con el modo revisión (DEC-153), ya apagado (DEC-290). Cierra cuando se cumplan los siete criterios de salida del documento 11: el acta ya se firmó sobre la «Versión 30» (DEC-230) y P-01 está resuelta (DEC-226); faltan el fundamento de «Plásticos de un solo uso», P-02 y OBS-0024.
 
 **Etapa 2 — Módulo de acceso de la Secretaría.** Entrada protegida para el personal, con cuentas institucionales. Primero, **la captura por personal** de las denuncias que llegan por Oficialía de Partes, teléfono o correo (AD-03, DEC-154); después, bandeja de denuncias, buscadores y tablero de indicadores, sobre la misma base que el formulario (AD-01). Se construye sobre el modelo de datos validado en la etapa 1.
 
