@@ -1207,6 +1207,10 @@ var PLAZO_VALORAR = 10;
    una cifra menor que ésta no se muestra: podría señalar a una persona. Cifra
    de prueba; la fija la Unidad de Transparencia. */
 var MINIMO_AGREGADO = 3;
+/* Género y edad salen de un corte tomado al abrir la página, con el área que
+   atendía cada denuncia: si cambiaran con cada paso, bastaría returnar una y
+   retirar el envío para saber el dato de esa persona. */
+var CORTE = {fecha:HOY, denuncias:DENUNCIAS.map(function(d){ return {datos:d.datos, area:d.tramite.area_actual}; })};
 
 /* El procedimiento completo dura 93 días hábiles en suelo urbano y 90 en
    suelo de conservación (DEC-84). El reparto de competencias sigue esa misma
@@ -2164,11 +2168,12 @@ function grupoCanal(c){
   var anon = c.filter(function(d){ return d.datos.identificacion === 'anonima'; });
   var correos = anon.filter(function(d){ return d.tramite.notificacion && d.tramite.notificacion.medio === 'correo'; });
   var rebotes = correos.filter(function(d){ return d.tramite.notificacion.resultado === 'rebotado'; }).length;
+  var corte = CORTE.denuncias.filter(function(x){ return !perfil.area || !x.area || x.area === perfil.area; });
   function estadistica(k, titulo){
     if(Object.keys(tablero.filtros).length) return aviso(titulo, 'Solo se muestra sin filtros: con ellos podría saberse el dato de una persona.');
-    return barras(titulo, protege(OPCIONES_ESTADISTICA[k].map(function(o){ return {etq:o.t, n:c.filter(function(d){ return d.datos[k] === o.v; }).length}; })
-      .concat([{etq:'Sin respuesta', n:c.filter(function(d){ return !d.datos[k]; }).length}]), MINIMO_AGREGADO),
-      'Solo en agregado y sin filtros. Una cifra menor que '+MINIMO_AGREGADO+' no se muestra, ni otra que permitiera deducirla (documento 22, §7).');
+    return barras(titulo, protege(OPCIONES_ESTADISTICA[k].map(function(o){ return {etq:o.t, n:corte.filter(function(x){ return x.datos[k] === o.v; }).length}; })
+      .concat([{etq:'Sin respuesta', n:corte.filter(function(x){ return !x.datos[k]; }).length}]), MINIMO_AGREGADO),
+      'Corte del '+fechaCorta(CORTE.fecha)+', '+corte.length+' denuncias: no cambia con los pasos del trámite. Solo en agregado y sin filtros. Una cifra menor que '+MINIMO_AGREGADO+' no se muestra, ni otra que permitiera deducirla (documento 22, §7).');
   }
   return cifras('Anónimas y con datos', [['Anónimas', String(anon.length)], ['Con datos', String(c.length - anon.length)]], 'Seguimiento de DEC-03.')+
     cifras('Notificación por correo, en anónimas', [['Enviadas', String(correos.length)], ['Entregadas', String(correos.length - rebotes)], ['Rebotadas', String(rebotes)]],
@@ -2528,14 +2533,14 @@ function descargaIndicadores(){
   avisaDescarga('Se descargaron los indicadores de '+c.length+' denuncias, con los filtros del tablero.');
 }
 
-/* Abrir una denuncia por su folio, completo o solo el consecutivo, o por su
-   folio de origen. Solo entre las que ve el perfil, y solo si es una: con
+/* Abrir una denuncia por su folio, completo, su principio o solo el
+   consecutivo, o por su folio de origen. Solo entre las que ve el perfil, y solo si es una: con
    varias se elige, para no trabajar sobre la equivocada. */
 var TOPE_FOLIOS = 10;
 function abreFolio(){
   var q = normaliza(document.getElementById('f-folio').value).trim(), lista = document.getElementById('lista-folio');
   var son = !q ? [] : visibles().filter(function(x){
-    return normaliza(x.datos.folio) === q || normaliza(x.datos.folio).indexOf('/'+q) > 0 || normaliza(x.datos.folio_origen) === q;
+    return normaliza(x.datos.folio).indexOf(q) === 0 || normaliza(x.datos.folio).indexOf('/'+q) > 0 || normaliza(x.datos.folio_origen) === q;
   });
   if(son.length === 1){ location.hash = '#/expediente/'+idDe(son[0]); return; }
   document.getElementById('aviso-folio').textContent = !son.length ? 'Este perfil no ve ninguna denuncia con ese folio.'
@@ -3442,12 +3447,13 @@ var NOTIFICACION = {entregado:'se entregó', rebotado:'el correo rebotó', no_en
 function medioDe(d){ return d.datos.identificacion === 'anonima' ? 'por correo' : 'en el domicilio'; }
 
 /* La actuación con que llegó a cada estado por el que va, sin las que se
-   dejaron atrás al regresar. */
+   dejaron atrás al regresar. Un estado puede repetirse —en análisis, antes y
+   después de returnarla—: se regresa al más reciente. */
 function actuacionesVigentes(d){
   var v = [];
   function estados(){ return v.map(function(h){ return h.estado; }); }
   d.tramite.historial.forEach(function(h){
-    if(h.regresa) v = v.slice(0, estados().indexOf(h.estado) + 1);
+    if(h.regresa) v = v.slice(0, estados().lastIndexOf(h.estado) + 1);
     else if(!v.length || v[v.length - 1].estado !== h.estado) v.push(h);
   });
   return v;
