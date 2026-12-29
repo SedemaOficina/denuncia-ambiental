@@ -138,7 +138,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-12"
+       "Ocurre de forma repetida · 12 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -386,11 +386,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-11"
+       "Ocurre de forma repetida · 11 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -635,11 +639,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-09"
+       "Ocurre de forma repetida · 9 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -838,7 +846,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-08"
+       "Ocurre de forma repetida · 8 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -1053,7 +1061,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-10-07"
+       "Ocurrió una sola vez · 7 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -1061,7 +1069,11 @@
       ],
       [
        "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -1302,11 +1314,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-05"
+       "Ocurre de forma repetida · 5 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -1530,7 +1546,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-04"
+       "Ocurre de forma repetida · 4 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -1633,7 +1649,6 @@
    "alcaldia_discrepa": "si",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Soto",
-   "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
    "capa_tipo": "Suelo urbano",
@@ -1763,11 +1778,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-10-03"
+       "Ocurrió una sola vez · 3 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -1991,11 +2010,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -2134,7 +2157,7 @@
    "referencias": "Local en obra, con andamios en la fachada.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
-   "soporte": "escrito-con-sello.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
@@ -2166,7 +2189,7 @@
     "fecha_captura": "2026-10-01T08:16:00"
    },
    {
-    "name": "escrito-de-vecinos.pdf",
+    "name": "evidencia-03.pdf",
     "size": 412160
    }
   ],
@@ -2254,7 +2277,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -2272,11 +2295,11 @@
      "filas": [
       [
        "Soporte",
-       "escrito-con-sello.pdf"
+       "soporte-de-la-captura.pdf"
       ],
       [
        "Archivos adjuntos",
-       "evidencia-01.jpg\nevidencia-02.jpg\nescrito-de-vecinos.pdf"
+       "evidencia-01.jpg\nevidencia-02.jpg\nevidencia-03.pdf"
       ],
       [
        "Otras pruebas",
@@ -2490,7 +2513,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-10-01"
+       "Ocurrió una sola vez · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -2498,7 +2521,11 @@
       ],
       [
        "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -2747,7 +2774,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -2756,6 +2783,10 @@
       [
        "Datos del responsable",
        "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -3015,7 +3046,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -3264,11 +3295,15 @@
       ],
       [
        "Temporalidad",
-       "Es permanente o continuo · 2026-10-01"
+       "Es permanente o continuo · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -3509,11 +3544,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -3741,7 +3780,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-10-01"
+       "Ocurre de forma repetida · 1 de octubre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -4029,11 +4068,15 @@
       ],
       [
        "Temporalidad",
-       "Es permanente o continuo · 2026-09-21"
+       "Es permanente o continuo · 21 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -4274,11 +4317,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-20"
+       "Ocurre de forma repetida · 20 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -4497,7 +4544,7 @@
       ],
       [
        "Temporalidad",
-       "Es permanente o continuo · 2026-09-18"
+       "Es permanente o continuo · 18 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -4643,7 +4690,7 @@
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
-   "soporte": "nota-de-llamada.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "unico",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
@@ -4758,7 +4805,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-09-17"
+       "Ocurrió una sola vez · 17 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -4766,7 +4813,11 @@
       ],
       [
        "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -4776,7 +4827,7 @@
      "filas": [
       [
        "Soporte",
-       "nota-de-llamada.pdf"
+       "soporte-de-la-captura.pdf"
       ],
       [
        "Archivos adjuntos",
@@ -5009,11 +5060,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-16"
+       "Ocurre de forma repetida · 16 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -5262,7 +5317,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-15"
+       "Ocurre de forma repetida · 15 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -5502,7 +5557,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-09-13"
+       "Ocurrió una sola vez · 13 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -5510,7 +5565,11 @@
       ],
       [
        "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -5757,11 +5816,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-12"
+       "Ocurre de forma repetida · 12 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -5996,7 +6059,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-11"
+       "Ocurre de forma repetida · 11 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -6122,7 +6185,6 @@
    "alcaldia_dir": "Iztapalapa",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Pérez",
-   "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
    "capa_tipo": "Suelo urbano",
@@ -6252,11 +6314,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-09-09"
+       "Ocurrió una sola vez · 9 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -6542,11 +6608,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-08"
+       "Ocurre de forma repetida · 8 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -6804,7 +6874,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-07"
+       "Ocurre de forma repetida · 7 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -6934,7 +7004,6 @@
    "alcaldia_dir": "Iztapalapa",
    "apellido_materno": "Prueba",
    "apellido_paterno": "Gómez",
-   "autoridad_nivel": "alcaldia",
    "calle": "Avenida Ermita Iztapalapa",
    "capa_clase": "Suelo urbano",
    "capa_tipo": "Suelo urbano",
@@ -7064,11 +7133,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-09-06"
+       "Ocurrió una sola vez · 6 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una empresa o negocio"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -7291,11 +7364,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-04"
+       "Ocurre de forma repetida · 4 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -7590,7 +7667,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-03"
+       "Ocurre de forma repetida · 3 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -7864,7 +7941,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurrió una sola vez · 2026-09-01"
+       "Ocurrió una sola vez · 1 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -7872,7 +7949,11 @@
       ],
       [
        "Datos del responsable",
-       "Iztapalapa\nDirección de Obras de prueba"
+       "Dirección de Obras de prueba"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -8120,11 +8201,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2025-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2025"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -8403,7 +8488,7 @@
       ],
       [
        "Temporalidad",
-       "Es permanente o continuo · 2026-09-01"
+       "Es permanente o continuo · 1 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
@@ -8676,11 +8761,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2025-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2025"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -8885,11 +8974,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -9150,7 +9243,7 @@
       ],
       [
        "Temporalidad",
-       "Es permanente o continuo · 2025-09-01"
+       "Es permanente o continuo · 1 de septiembre de 2025"
       ],
       [
        "A quién se denuncia",
@@ -9459,11 +9552,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2026-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2026"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -9686,11 +9783,15 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2025-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2025"
       ],
       [
        "A quién se denuncia",
        "Una persona"
+      ],
+      [
+       "Gestiones previas",
+       "No ha reportado los hechos ante otra autoridad"
       ]
      ]
     },
@@ -9869,7 +9970,7 @@
    "referencias": "Local de una planta con chimenea metálica en la azotea.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
-   "soporte": "acta-de-comparecencia.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
@@ -9985,7 +10086,7 @@
       ],
       [
        "Temporalidad",
-       "Ocurre de forma repetida · 2025-09-01"
+       "Ocurre de forma repetida · 1 de septiembre de 2025"
       ],
       [
        "A quién se denuncia",
@@ -10003,7 +10104,7 @@
      "filas": [
       [
        "Soporte",
-       "acta-de-comparecencia.pdf"
+       "soporte-de-la-captura.pdf"
       ],
       [
        "Archivos adjuntos",

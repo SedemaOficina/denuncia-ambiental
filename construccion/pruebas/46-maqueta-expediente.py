@@ -196,8 +196,8 @@ with sync_playwright() as pw:
     otra = cat['ids'][next(i for i, o in enumerate(datos) if o['tramite']['area_actual'] == 'DGCORENADR' and all(t['area'] == 'DGCORENADR' for t in o['tramite']['turnos']))]
     a1 = abre('atencion_dgiva', otra)['texto']
     a2 = abre('atencion_dgiva', '2026-999999-0')['texto']
-    afirma('Este perfil no ve la denuncia' in a1 and 'No hay ninguna denuncia con el folio' in a2 and 'Denuncia' not in a1.split('Expediente', 1)[1][:40],
-           'una denuncia de otra área no se abre escribiendo su folio, y un folio que no existe lo dice')
+    afirma('Este perfil no ve ninguna denuncia con el folio ' + otra in a1 and a1.replace(otra, 'X') == a2.replace('2026-999999-0', 'X'),
+           'una denuncia de otra área no se abre escribiendo su folio, y el mensaje es el de un folio que no existe (DEC-284)')
 
     # ---- 9. Navegación ----
     pg.evaluate("() => { cambiaPerfil('coordinacion_dgiva'); location.hash = '#/bandeja/todas'; }"); pg.wait_for_timeout(150)

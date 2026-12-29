@@ -321,6 +321,9 @@ ARMA = r"""(plan) => {
     const malos = [];
     for (let n = r.captura ? 0 : 1; n <= 5; n++) { irA(n); if (!valida(n)) malos.push(n + ':' + Object.keys(MOTIVO).join(',')); }
     if (malos.length) { fuera.push(r.i + ' no valida ' + malos.join(' ')); continue; }
+    /* Los nombres se sueltan como al enviar: en la anónima, los neutros (DEC-283). */
+    archivos = archivos.map((a, i) => Object.assign({}, a, {name: nombreDeArchivo(a, i)}));
+    if (r.captura) g('soporte', nombreDeSoporte());
     estado = armaDenuncia();
     const datos = {}; Object.keys(estado).sort().forEach(k => { if (estado[k] !== '' && estado[k] != null) datos[k] = estado[k]; });
     /* Lo capturado, en el orden del acuse y con el id de cada bloque, y el
@@ -487,6 +490,12 @@ def capa(nombre):
     if not m:
         sys.exit('ERROR: no se encontró la capa %s en el prototipo.' % nombre)
     return json.loads(m.group(1))
+def funcion(nombre):
+    """Una función del prototipo tal como está escrita allá."""
+    f = re.search(r'(?ms)^function %s\(.*?^\}' % nombre, proto)
+    if not f:
+        sys.exit('ERROR: no se encontró la función %s en el prototipo.' % nombre)
+    return f.group(0)
 if not ARTE.exists():
     sys.exit('ERROR: no existe %s; corre antes construccion/construir.py.' % ARTE)
 
@@ -585,6 +594,8 @@ m = entre_marcas(m, '/* ==== %s: catálogos y denuncias ficticias (construccion/
                  'var OPCIONES_ESTADISTICA = ' + json.dumps(estadistica, ensure_ascii=False) + ';\n'
                  'var CANALES_CAPTURA = ' + json.dumps(canales, ensure_ascii=False) + ';\n'
                  'var CAPAS = ' + json.dumps(capas, ensure_ascii=False, separators=(',', ':')) + ';\n'
+                 # Si un punto cae dentro de una capa se decide igual que en el formulario.
+                 + '\n'.join(funcion(n) for n in ('ptEnAnillo', 'ptEnPoligono', 'ptEnGeom')) + '\n'
                  'var DENUNCIAS = ' + json.dumps(denuncias, ensure_ascii=False) + ';\n')
 # El menú de pruebas del estándar, de su copia fijada (DEC-279).
 menu = (RAIZ / 'construccion' / 'terceros' / MENU / 'menu-de-pruebas.js').read_bytes()

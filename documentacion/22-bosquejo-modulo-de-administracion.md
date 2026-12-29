@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.32 · 26 de diciembre de 2026 · al día con las decisiones hasta DEC-282
+**Versión:** 0.33 · 29 de diciembre de 2026 · al día con las decisiones hasta DEC-289
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.32 a la 0.33** (correcciones antes de la sesión, DEC-284): el 5 dice que género y edad se ven sólo sin filtros, con un corte fijo, y qué cifras no se muestran; el 3.7, qué pasa si varias denuncias coinciden con lo escrito al abrir por folio, y el 4, que un paso regresado deja de contar en el tablero y que no se turna con un punto fuera de la Ciudad. Además, un folio que el perfil no ve y uno que no existe dan el mismo mensaje. El 10 pone al día MA-01, MA-02, MA-06 y MA-14, que respondió Liber Saltijeral (DEC-288, DEC-289).
 
 **De la 0.31 a la 0.32** (corrección en Safari): el menú lateral contraído ya no se abre solo cuando el ratón quedó fuera de él. No cambia nada más.
 
@@ -205,7 +207,7 @@ Ver apartado 5.
 
 Descarga en hoja de cálculo de la bandeja filtrada y de los indicadores. **La exportación con datos personales queda limitada a coordinación y directivos (DEC-256) y se registra en bitácora**; la de atención sale sin ellos.
 
-**Lo que la maqueta propone (DEC-249).** Además de descargar, se abre un expediente por folio, consecutivo o folio de origen. La descarga con datos personales pide un motivo, que queda en la bitácora con quién y cuántas; atención descarga sin ellos; directivos, con ellos, desde DEC-256. Género y edad no salen por denuncia en ninguna descarga.
+**Lo que la maqueta propone (DEC-249).** Además de descargar, se abre un expediente por folio, consecutivo o folio de origen. Si varias denuncias coinciden con lo escrito, no se abre ninguna: se listan las primeras diez para elegir (DEC-284). La descarga con datos personales pide un motivo, que queda en la bitácora con quién y cuántas; atención descarga sin ellos; directivos, con ellos, desde DEC-256. Género y edad no salen por denuncia en ninguna descarga.
 
 ### 3.8 Administración
 
@@ -273,7 +275,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 
 | Paso | Desde | A | Quién | Qué se registra |
 |---|---|---|---|---|
-| Turnar | Recibida, Por ubicar | Turnada | Coordinación | Área y, si no es la que da el punto, el motivo; sin punto, también el punto que ubicó |
+| Turnar | Recibida, Por ubicar | Turnada | Coordinación | Área y, si no es la que da el punto, el motivo; sin punto, también el punto que ubicó, que debe estar dentro de la Ciudad (DEC-284) |
 | Confirmar de recibido | Turnada, Returnada | — | Coordinación | Quién la recibió y cuándo; sólo si está por recibir |
 | Retirar el envío | Turnada, Returnada | El anterior | Coordinación | Motivo; sólo quien la envió y mientras no se confirme de recibido |
 | Confirmar que se conoce | Cualquiera | — | Coordinación | Que el área conoce la denuncia que le compartieron |
@@ -295,7 +297,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 | Registrar la notificación | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Notificada, si estaba resuelta y se entregó | Atención, Coordinación | Medio, fecha y resultado; si no se entregó, sigue por notificar |
 | Cerrar sin poder notificar | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Concluida, si estaba resuelta | Coordinación | Motivo; sólo después de un intento fallido |
 | Concluir | Notificada | Concluida | Coordinación | Fecha de cierre |
-| Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones |
+| Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones, pero el paso deja de contar en el tablero (DEC-284) |
 | Corregir el punto del mapa | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Atención, Coordinación | Punto original y corregido (MA-10) |
 | Enviar mensaje a la otra dirección general | Cualquiera | — | Coordinación | El mensaje; sólo en una denuncia que pasó de una a otra o se compartió, y mientras siga abierta |
 | Agregar nota | Cualquiera | — | Atención, Coordinación, Capturista | La nota |
@@ -380,7 +382,9 @@ Cinco grupos. Todos se filtran por año, mes, área, canal, materia y alcaldía.
 | | Con punto y sin punto; con evidencia y sin ella | Calidad de la captura |
 | | Género y rango de edad, sólo en agregado | P-20 resuelta (DEC-225, DEC-234); falta que el SIA asuma publicar la desagregación |
 
-**Lo que la maqueta propone, por acordar (DEC-246).** El turnado y la primera valoración se cuentan en días hábiles desde la recepción original; la primera valoración es la primera vez que la denuncia se admite, returna, remite, recomienda o concluye. El género y la edad sólo van en agregado, y una cifra menor que 3 se muestra como «menos de 3», porque con los filtros podría señalar a una persona; la cifra la fija la Unidad de Transparencia.
+**Lo que la maqueta propone, por acordar (DEC-246).** El turnado y la primera valoración se cuentan en días hábiles desde la recepción original; la primera valoración es la primera vez que la denuncia se admite, returna, remite, recomienda o concluye. El género y la edad sólo van en agregado.
+
+**Cómo se protegen género y edad (DEC-284, modifica DEC-246).** Se muestran sólo sin filtros, en pantalla y en la descarga: con filtros, unas pocas denuncias bastarían para saber el dato de una persona. Una cifra menor que 3 dice «No se muestra»; si hay alguna, también los ceros, porque un cero a la vista diría que la persona está en otro renglón. Si quedara una sola cifra oculta, o si la suma de las ocultas las delatara, se oculta además la que sigue, y las que valgan lo mismo. Con menos de tres denuncias por renglón en promedio no se muestra ninguna. El mínimo de 3 es de prueba: lo confirma la Unidad de Transparencia. **Salen de un corte fijo, con su fecha a la vista:** si cambiaran con cada paso, bastaría returnar una denuncia y retirar el envío para saber el dato de esa persona. En la maqueta el corte se toma al abrir la página; en el sistema tendría que ser por periodos cerrados, por ejemplo cada mes. **Lo que esto no cubre:** quien compare dos cortes con pocas denuncias entre uno y otro puede ver qué cifra subió. El periodo también lo confirma la Unidad de Transparencia.
 
 **Lo que cambió (DEC-251).** Por instrucción de Liber Saltijeral, el tablero ya no reporta las celdas UGA con denuncia reiterada; el mapa operativo conservaba su cuenta por celda UGA hasta que DEC-257 retiró las UGA de todo el sistema. Suelo de conservación, Áreas Naturales Protegidas y Áreas de Valor Ambiental se cuentan por separado, cada denuncia en la zona que dio el cruce del formulario. Y el tablero y el mapa se filtran por año, con un cuadro de recibidas, en trámite y cerradas por año: los años salen de las denuncias, de modo que el que llegue aparece solo.
 
@@ -451,12 +455,12 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 
 | Clave | Pregunta | Recomendación |
 |---|---|---|
-| **MA-01** | ¿El módulo va en la misma dirección web que el formulario o en otra? | **Otra**, dentro del SIA y con el mismo control de acceso del tablero del SIA. Separa lo público de lo interno y evita exponer la entrada del personal en el sitio ciudadano |
-| **MA-02** | ¿Dónde vive la versión funcional de la etapa 2: en el servidor del SIA o en una solución provisional con hojas de cálculo? | **Servidor del SIA.** Una hoja de cálculo no da acceso por perfil ni bitácora de consultas, y son datos personales. La maqueta no depende de esta decisión |
+| **MA-01** | ¿El módulo va en la misma dirección web que el formulario o en otra? | **Respondida (DEC-288):** otra, dentro del SIA y con el mismo control de acceso del tablero del SIA. Separa lo público de lo interno y evita exponer la entrada del personal en el sitio ciudadano |
+| **MA-02** | ¿Dónde vive la versión funcional de la etapa 2: en el servidor del SIA o en una solución provisional con hojas de cálculo? | **Respondida (DEC-288):** servidor del SIA. Una hoja de cálculo no da acceso por perfil ni bitácora de consultas, y son datos personales. La maqueta no depende de esta decisión |
 | **MA-03** | ¿Hasta dónde llega el registro: hasta el turnado y la visita, o hasta la resolución? | **Respondida (DEC-269), por acordar con las áreas:** hasta la resolución y su notificación, **como hitos con fecha**, sin gestionar los documentos del procedimiento |
 | **MA-04** | ¿La Oficina de la Secretaría consulta con o sin datos personales? | **Respondida (DEC-256): con ellos.** Directivos los ve y los descarga, con motivo y registro en bitácora. La recomendación era «sin ellos, salvo requerimiento registrado»; falta que la Unidad de Transparencia lo confirme (SIA-20) |
 | **MA-05** | ¿Se agrega el perfil de coordinación? | **Respondida (DEC-269), por acordar con las áreas:** sí. Sin quien asigne, la bandeja no reparte trabajo |
-| **MA-06** | ¿El tablero tendrá una versión pública? | No en esta etapa; decidirlo junto con PB-20 |
+| **MA-06** | ¿El tablero tendrá una versión pública? | **Respondida (DEC-289):** no por ahora; decidirlo junto con PB-20 |
 | **MA-07** | ¿Qué estados reconoce cada dirección general, y cuáles puede ver la ciudadanía? | Partir de la tabla del apartado 4 (P-14, PB-15) |
 | **MA-08** | ¿La DGCORENADR opera su bandeja en este módulo? | Sí, y debe verlo antes de construirse (PB-14, CP-4); también remite desde ahí las de Áreas Naturales Protegidas federales |
 | **MA-09** | ¿Quién captura lo que llega por otros canales? | CP-2, abierta |
@@ -464,7 +468,7 @@ Clave `MA-NN`. Las seis primeras puede resolverlas la Oficina de la Secretaría;
 | **MA-11** | ¿Qué calendario de días inhábiles se usa? | El del Acuerdo que publica cada año la Jefatura de Gobierno en la Gaceta Oficial, cargado por el SIA (DEC-275). El de 2026 ya está. Faltan el de 2027, cuando se publique, y el de 2025; de ese año solo están los días que fija el artículo 71 de la Ley de Procedimiento Administrativo de la Ciudad de México. Por confirmar con la Dirección Jurídica: si alcanza a los plazos internos, porque el numeral segundo, fracción II, del Acuerdo exceptúa las visitas de verificación y lo que solo tiene efectos dentro de la Administración Pública |
 | **MA-12** | ¿Quién redacta y firma el correo con que se notifica el resultado a la persona anónima, y desde qué cuenta sale? | La dirección general que recibe, con plantilla acordada con la Unidad de Transparencia y una cuenta institucional del SIA (SIA-29). *Pregunta de la versión 0.2* |
 | **MA-13** | ¿Quién ubica las denuncias que llegan sin punto y que el servidor no pudo ubicar (SIA-09)? Mientras no tienen punto no son de ningún área | Que las vean las dos direcciones generales en «Por ubicar» y que la turne la que la ubique, como hace la maqueta (DEC-243). La alternativa es que las ubique quien capture (MA-09). *Pregunta nueva de esta versión* |
-| **MA-14** | ¿Cómo se corrige un dato después de enviada la denuncia? Hoy el bosquejo sólo prevé corregir el punto. Faltan: la persona pide rectificar su nombre o su domicilio; el capturista transcribió mal; el personal cambió un estado o turnó por error; la persona desiste; o pierde su acuse | **Una sola acción «Corregir un dato»** en el expediente, para atención y coordinación, que pide motivo, conserva el valor anterior y deja quién, cuándo y por qué en las actuaciones; el estado sólo se revierte con autorización de coordinación; el desistimiento se registra como actuación y no borra; el acuse se vuelve a descargar con la consulta por folio y clave (SIA-27). Qué prevén la ley de datos personales y el procedimiento de denuncia lo confirma la unidad jurídica |
+| **MA-14** | ¿Cómo se corrige un dato después de enviada la denuncia? Hoy el bosquejo sólo prevé corregir el punto. Faltan: la persona pide rectificar su nombre o su domicilio; el capturista transcribió mal; el personal cambió un estado o turnó por error; la persona desiste; o pierde su acuse | **Respondida (DEC-289), por acordar con las áreas:** una sola acción, «Corregir un dato», en el expediente, para atención y coordinación, que pide motivo, conserva el valor anterior y deja quién, cuándo y por qué en las actuaciones; el estado sólo se revierte con autorización de coordinación; el desistimiento se registra como actuación y no borra; el acuse se vuelve a descargar con la consulta por folio y clave (SIA-27). Qué prevén la ley de datos personales y el procedimiento de denuncia lo confirma la unidad jurídica |
 | **MA-15** | ¿La maqueta adopta, en el pase de diseño (DEC-255), el menú lateral estándar de la Secretaría (`estandares-sia/barra-lateral`), con la cuenta dentro del menú? Hoy el menú va arriba y la cuenta en la esquina superior derecha (DEC-260) | **Resuelta (DEC-263, 20 dic 2026):** sí, y desde ya, no en el pase de diseño. La cuenta queda al pie del menú, en la variante directa del estándar, con «Mi perfil» y «Cerrar sesión» |
 | **MA-16** | Si las dos direcciones generales se devuelven una denuncia, ¿quién decide? | Que cada una pueda devolverla una sola vez, con motivo, y que después decida la Oficina de la Secretaría, sin nueva devolución y sin que intervengan los directivos de las dos direcciones generales (DEC-270, DEC-271). *Pregunta nueva de esta versión* |
 | **MA-17** | ¿El plazo se reinicia cuando la denuncia pasa a la otra dirección general? | Que no: el total corre desde la recepción original y aparte se mide el tiempo de cada área. Por confirmar con la Dirección Jurídica (DEC-270). *Pregunta nueva de esta versión* |

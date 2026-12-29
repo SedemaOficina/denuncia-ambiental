@@ -9,7 +9,8 @@
    3. Un valor que empieza como fórmula no se vuelve fórmula en la hoja.
    4. La descarga de indicadores trae las cifras del tablero, con género y
       edad ocultos bajo el mínimo.
-   5. Un folio, su consecutivo o el folio de origen abren el expediente.
+   5. Un folio, su consecutivo o el folio de origen abren el expediente; si
+      coinciden varias, la 66 comprueba que no abre ninguna.
    6. Administración: perfiles, catálogos, plazos y umbrales tal como los usa
       la maqueta, lo que falta configurar y la bitácora de la sesión.
    7. En teléfono no hay desplazamiento horizontal."""
@@ -98,7 +99,7 @@ with sync_playwright() as pw:
     edad = {f[2]: f[3] for f in filas if f[1] == 'Rango de edad'}
     afirma(filas[0] == ['Grupo', 'Indicador', 'Concepto', 'Valor'] and resumen == cifras and resumen['Recibidas'] == '40',
            'los indicadores traen las cifras del tablero: %s' % resumen)
-    afirma(edad.get('18 a 29 años') == 'menos de 3' and len({f[0] for f in filas[1:]}) == 6,
+    afirma(edad.get('18 a 29 años') == 'No se muestra' and len({f[0] for f in filas[1:]}) == 6,
            'con los cinco grupos y la edad oculta bajo el mínimo: %s' % edad)
 
     # ---- 5. Abrir por folio ----

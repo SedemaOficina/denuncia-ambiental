@@ -9,7 +9,7 @@
    3. Lista lo capturado que ve el perfil, con canal, recepción original,
       folio de origen y soporte, tal como los guardó el formulario.
    4. El expediente de lo capturado dice cómo llegó, con los bloques del
-      acuse, y la pantalla deja a la vista las preguntas abiertas CP-1 a CP-5.
+      acuse, y la pantalla dice qué sigue abierto (CP-1 a CP-4) y qué se resolvió (CP-5).
    5. En teléfono no hay desplazamiento horizontal."""
 import json, os, pathlib, re, sys, urllib.parse
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
@@ -61,8 +61,22 @@ with sync_playwright() as pw:
     vistas = {f[0]: [f[1], f[3], f[4]] for f in filas}
     afirma(vistas == esperado and all(x['datos'].get('fecha_recepcion_original') for x in capturadas),
            'lista lo capturado, %d denuncias, con canal, folio de origen y soporte como los guardó el formulario' % len(filas))
+    # Lo que se guarda y lo que dice el acuse son el mismo archivo; en la
+    # anónima, los dos con nombre neutro.
+    def nombres_de(x):
+        filas_p = dict(f for b in x['acuse']['bloques'] if b['id'] == 'pruebas' for f in b['filas'])
+        return filas_p.get('Soporte'), [n for n in filas_p.get('Archivos adjuntos', '').split('\n') if n]
+    todas = pg.evaluate("() => DENUNCIAS")
+    distintas = [x['datos']['folio'] for x in todas if nombres_de(x) != (x['datos'].get('soporte'), [a['name'] for a in x['archivos']])]
+    anonimas = [x for x in todas if x['datos']['identificacion'] == 'anonima']
+    con_nombre = [x['datos']['folio'] for x in anonimas if not all(re.fullmatch(r'evidencia-\d\d\.\w+', a['name']) for a in x['archivos'])
+                  or x['datos'].get('soporte', 'soporte-de-la-captura.').split('.')[0] != 'soporte-de-la-captura']
+    afirma(not distintas and anonimas and not con_nombre,
+           'soporte y archivos se llaman igual en el expediente y en el acuse, y en las %d anónimas sin su nombre original: %s' % (len(anonimas), (distintas + con_nombre)[:3]))
     texto = pg.inner_text('#pantalla')
-    afirma(all(('CP-%d' % n) in texto for n in range(1, 6)), 'deja a la vista las preguntas abiertas CP-1 a CP-5')
+    abierto = pg.evaluate("() => [...document.querySelectorAll('.tarjeta')].find(t => t.querySelector('h3').textContent === 'Lo que sigue abierto').textContent")
+    afirma(all(('CP-%d' % n) in abierto for n in range(1, 5)) and 'CP-5' not in abierto and 'se migran como históricas (CP-5)' in texto,
+           'deja a la vista las preguntas abiertas, CP-1 a CP-4, y la CP-5 como resuelta')
 
     # ---- 4. El expediente de lo capturado ----
     pg.click('.tabla-chica tbody tr >> nth=0 >> a'); pg.wait_for_timeout(200)

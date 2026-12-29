@@ -272,7 +272,7 @@ with sync_playwright() as pw:
     pg.evaluate("() => { registrosDe('capturista.a.dgiva@ejemplo.local')[1].cuenta = 'activa'; }")
     ve('capturista_dgcorenadr', '#/expediente/2026-000103-5')
     r = pg.evaluate("() => [cuentaDe(perfil).correo, visibles().filter(d => d.captura.dg !== 'DGCORENADR').length]"), pg.inner_text('#pantalla')
-    afirma(r[0] == ['capturista.a.dgiva@ejemplo.local', 0] and 'no ve la denuncia' in r[1], 'quien captura y cambia de dirección general deja de ver lo que capturó en la anterior: %s' % r[0])
+    afirma(r[0] == ['capturista.a.dgiva@ejemplo.local', 0] and 'no ve ninguna denuncia' in r[1], 'quien captura y cambia de dirección general deja de ver lo que capturó en la anterior: %s' % r[0])
     pg.evaluate("""() => PERSONAL.push({nombre:'Persona de atención A (DGCORENADR)', dg:'DGIVA', area:'DGIVA-05', estructura:false, cargo:'Homónimo de prueba', correo:'homonimo@ejemplo.local', perfil:'atencion', cuenta:'activa'})""")
     def avisos_de(correo): return pg.evaluate("(c) => avisos.filter(a => a.para === c).length", correo)
     otro = 'atencion.a.dgcorenadr@ejemplo.local'

@@ -21,7 +21,8 @@
       ANP local y federal, y AVA bosque urbano y barranca, cada una con su
       proporción (DEC-259); ya no las celdas UGA con denuncia reiterada.
    8. Canal: anónimas, notificación por correo, punto y evidencia; género y
-      edad solo en agregado, sin mostrar una cifra menor que el mínimo.
+      edad solo en agregado y sin filtros; una cifra menor que el mínimo, o
+      que permitiera deducirla, no se muestra (la 66 prueba la resta).
    9. En teléfono, sin desplazamiento horizontal y con los filtros plegados."""
 import datetime, json, os, pathlib, re, sys
 from collections import Counter
@@ -163,9 +164,9 @@ with sync_playwright() as pw:
         for etq, num, barra in i[titulo]['barras']:
             v = next((o['v'] for o in cat['est'][k_] if o['t'] == etq), None)
             n = cuenta[v]
-            esperado_ = ('menos de %d' % cat['minimo']) if 0 < n < cat['minimo'] else str(n)
-            if num != esperado_ or barra != (n >= cat['minimo']): malos.append((titulo, etq, num, n))
-    ocultas = sum(1 for k_ in ('Género', 'Rango de edad') for b in i[k_]['barras'] if b[1].startswith('menos de'))
+            chica = 0 < n < cat['minimo']
+            if (chica and num != 'No se muestra') or num not in ('No se muestra', str(n)) or barra != (num != 'No se muestra' and n > 0): malos.append((titulo, etq, num, n))
+    ocultas = sum(1 for k_ in ('Género', 'Rango de edad') for b in i[k_]['barras'] if b[1] == 'No se muestra')
     afirma(not malos and ocultas > 0, 'género y edad solo en agregado, y una cifra menor que %d no se muestra: %s' % (cat['minimo'], malos[:2]))
 
     # ---- 3. Filtros ----
