@@ -168,7 +168,7 @@ with sync_playwright() as pw:
       const chk = document.getElementById('f_dom_fuera_cdmx'); const msg = msgFormato('dom_cp');
       chk.checked = true; chk.dispatchEvent(new Event('change', {bubbles: true}));
       const ent = document.getElementById('f_dom_entidad');
-      const r = {suelta: val('dom_alcaldia') === '' && val('dom_colonia') === '' && val('dom_cp') === '',
+      const r = {suelta: dato('dom_alcaldia') === '' && !('dom_alcaldia' in armaDenuncia()) && val('dom_colonia') === '' && val('dom_cp') === '',
         msg, conserva: val('dom_tiene_mz_lote') === 'si',
         ent: !!ent && ent.tagName === 'SELECT' && ent.options.length === 32 && [...ent.options].every(o => o.value !== 'Ciudad de México'),
         mun: !!document.getElementById('f_dom_municipio'),
@@ -183,7 +183,7 @@ with sync_playwright() as pw:
       irA(6); r.rev = document.getElementById('app').textContent;
       return r; }""")
     afirma('marca la casilla' in fu['msg'], 'un código postal de otra entidad sugiere marcar la casilla: «%s»' % fu['msg'])
-    afirma(fu['suelta'] and fu['conserva'], 'al marcarla se sueltan alcaldía, colonia y código postal; calle y manzana se conservan')
+    afirma(fu['suelta'] and fu['conserva'], 'al marcarla no cuentan alcaldía, colonia ni código postal de la Ciudad (DEC-283); calle y manzana se conservan')
     afirma(fu['ent'] and fu['mun'] and fu['colTexto'] and fu['sinAlc'],
            'marcada: entidad en lista de 31, municipio y colonia escritos, sin alcaldía')
     afirma(fu['oblig'], 'entidad y municipio son obligatorios; la alcaldía deja de serlo')
@@ -192,8 +192,8 @@ with sync_playwright() as pw:
     afirma('Nezahualcóyotl, Estado de México' in fu['rev'], 'la revisión cierra con municipio y entidad: %r' % fu['rev'][fu['rev'].find('Domicilio'):][:160])
     ds = pg.evaluate("""() => { irA(5); const chk = document.getElementById('f_dom_fuera_cdmx');
       chk.checked = false; chk.dispatchEvent(new Event('change', {bubbles: true}));
-      return {ent: val('dom_entidad'), mun: val('dom_municipio'), alc: !!document.getElementById('f_dom_alcaldia')}; }""")
-    afirma(ds['ent'] == '' and ds['mun'] == '' and ds['alc'], 'al desmarcarla vuelve la alcaldía y no quedan entidad ni municipio')
+      return {ent: dato('dom_entidad'), mun: dato('dom_municipio'), cp: val('dom_cp'), alc: !!document.getElementById('f_dom_alcaldia')}; }""")
+    afirma(ds['ent'] == '' and ds['mun'] == '' and ds['alc'] and ds['cp'] == '54000', 'al desmarcarla vuelve la alcaldía, lo escrito para la Ciudad reaparece y no cuentan entidad ni municipio (DEC-283)')
 
     ac2 = pg.evaluate("""() => { guarda('correo','x@correo.mx'); guarda('folio','SEDEMA-PRUEBA'); irA(7); return document.getElementById('app').innerText; }""")
     afirma('Enviamos' not in ac2 and 'captura' in ac2 and 'domicilio que registraste' in ac2,

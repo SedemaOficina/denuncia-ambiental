@@ -1837,3 +1837,24 @@ Lo de Firefox y Safari se atendió en la entrada siguiente.
 | La 55 imita la salida tardía del ratón y comprueba que, si siguió hacia adentro, el menú sí se abre | Prueba | Que el arreglo del menú lateral se compruebe siempre, también en Chromium |
 
 **De paso, para otro bloque.** El arreglo del menú lateral conviene llevarlo al estándar `barra-lateral` del SIA, de donde se tomó la apertura con el ratón.
+
+### 29 de diciembre de 2026 · «Versión 44»: lo escondido no se envía (DEC-283, DEC-285 a DEC-289)
+
+**Propósito.** Corregir en el formulario lo que encontraron la auditoría y las pruebas en navegadores del 29 de diciembre, antes de cerrar la fase 1.
+
+| Cambio | Dónde | Por qué |
+|---|---|---|
+| `aplica`, `dato` y `armaDenuncia`: una sola regla decide qué respuestas cuentan; la usan la revisión, el acuse, el avance y el envío | Formulario | Al pasar a anónima, el nombre y el domicilio seguían en los datos; otras preguntas borraban lo escrito |
+| Desaparecen `limpiaResponsable`, `avisoFecha` y los borrados al cambiar de respuesta | Formulario; `generar_admin.py` | Los sustituye la regla anterior |
+| Renglones del comprobante, a quién preguntar según el área y fecha en palabras | Formulario | Se nombraba una Jefatura que la DGCORENADR no tiene |
+| Fechas futuras o imposibles, rechazadas con el día de la Ciudad | Formulario | Solo se avisaba, y con el reloj del equipo |
+| Fotos reescritas siempre, nombre neutro en la anónima, archivos vacíos y fotos dañadas | Formulario | Una foto chica entraba con su lugar y su equipo |
+| Pregunta al cerrar sin acuse; letras de otras lenguas en el PDF | Formulario | El folio y la clave no se reponen |
+| Estándar de formularios 1.10.2 en lugar de 1.9.7 | `construccion/terceros/` | Una opción larga ensanchaba la página en Safari |
+| Autoridades sin medios confirmados, solo con su nombre | Formulario | DEC-289 |
+| Documentos 15 y 20 | Documentos | DEC-287; tareas SIA-35 y SIA-36 nuevas |
+| Batería 67 nueva; 14, 15, 19, 20, 31, 32, 56, 61 y 64, ajustadas | Pruebas | Las que esperaban que lo escondido se borrara comprueban ahora que no cuenta |
+
+**De paso, para otro bloque.** El anexo reservado de la auditoría tiene tres puntos más, sin decidir. En la captura, nada impide que la fecha de los hechos sea posterior a la de recepción.
+
+La maqueta 0.33 (DEC-284) se construye en su propio hilo y se une después.

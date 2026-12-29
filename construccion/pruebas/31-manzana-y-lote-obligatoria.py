@@ -37,14 +37,14 @@ with sync_playwright() as pw:
               const siLleno = valida(paso);   /* sin lote: opcional desde DEC-199 */
               guarda(k, 'no'); actualizaMzLote(pre); render();
               const no = valida(paso);
-              return {marca, sinResp, conError, mzMarca, siVacio, siLleno, no, sueltos: [val(pre + 'manzana'), val(pre + 'lote')]};
+              return {marca, sinResp, conError, mzMarca, siVacio, siLleno, no, sueltos: ['manzana', 'lote'].map(x => armaDenuncia()[pre + x] || '')};
             }""", [k, pre, paso, esc])
             lugar = 'lugar' if not pre else 'domicilio'
             afirma(r['marca'], '%d px · %s: la pregunta lleva asterisco y no dice «(opcional)»' % (ancho, lugar))
             afirma(r['sinResp'] is False and r['conError'] == 'error', '%d px · %s: sin respuesta no se avanza y el campo marca el error (%s)' % (ancho, lugar, r['conError']))
             afirma(r['mzMarca'] == [True, False], '%d px · %s: con «Sí», la manzana lleva asterisco y el lote no (DEC-199)' % (ancho, lugar))
             afirma(r['siVacio'] is False and r['siLleno'] is True, '%d px · %s: con «Sí» se exige la manzana; el lote no' % (ancho, lugar))
-            afirma(r['no'] is True and r['sueltos'] == ['', ''], '%d px · %s: con «No» se avanza y manzana y lote se sueltan' % (ancho, lugar))
+            afirma(r['no'] is True and r['sueltos'] == ['', ''], '%d px · %s: con «No» se avanza y manzana y lote no se envían (DEC-283)' % (ancho, lugar))
         sin = pg.evaluate("""() => { cargaEscenario('sin_calle'); cfg.validar = true; irA(2); return {pide: !!document.getElementById('c_tiene_mz_lote'), pasa: valida(2)}; }""")
         afirma(not sin['pide'] and sin['pasa'], '%d px: sin domicilio la pregunta no aparece ni se exige' % ancho)
         afirma(not err, '%d px: sin errores en consola %s' % (ancho, err[:2]))
