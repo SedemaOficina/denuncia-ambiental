@@ -54,7 +54,7 @@ Este proyecto se construyó antes de las skills de Liber; desde la auditoría de
    python construccion/publicar_pages.py    # docs/index.html para GitHub Pages
    python construccion/pruebas.py           # todas las baterías; deben quedar en verde
    ```
-   Si una batería falla, no se hace commit. Hoy: 2 291 comprobaciones en 67 baterías, de ellas 281 sobre la versión publicada.
+   Si una batería falla, no se hace commit. Hoy: 2 246 comprobaciones en 67 baterías, de ellas 281 sobre la versión publicada.
 4. **Registra cada decisión** como renglón nuevo `DEC-n` en la tabla del documento 05, con sus cinco celdas (Clave, Decisión, Fecha, Razón, Estado). Si la nueva decisión modifica otra, escribe «Modifica DEC-x» en la razón y cambia el estado de DEC-x a «Modificada por DEC-n». La batería 36 revisa que la numeración no tenga huecos y que toda decisión citada exista.
 5. **Anota en la bitácora** del documento 11 qué cambió y por qué.
 6. **Versión en pantalla.** El formulario muestra siempre su versión («Versión N · Validación DGIVA», en `VERSION_FORMULARIO`). Sube N cuando cambia algo visible.
@@ -75,6 +75,7 @@ Este proyecto se construyó antes de las skills de Liber; desde la auditoría de
 - **Comentarios que explican por qué**, en español; identificadores en español sin acentos.
 - **Lo que `construccion/mapa_svg.js` redefine** (`iniciaMapa`, `ponMarcador`, `vaA`, `ubicaPorDireccion`) se revisa también ahí cuando se toca en el prototipo.
 - **Datos y promesas al ciudadano:** hoy no hay servicio de correo (lo dará el SIA, SIA-29); el formulario no promete acuses por correo y el correo no es vía de presentación. Con datos, se notifica en el domicilio. La denuncia anónima se admite, se atiende y se le notifica el resultado en el correo que deja, que es obligatorio (DEC-233). El género se trata con el consentimiento general del aviso de privacidad, sin casilla propia (DEC-234).
+- **Nombres y correos:** el repositorio es público. Quien revisa u opina aparece por su área, no por su nombre, y los registros se firman con el correo privado de GitHub (`…@users.noreply.github.com`), nunca con uno personal (DEC-290).
 - **Claves:** `prototipo/configuracion-local.js` tiene la clave del mapa base y no se versiona. No la copies a ningún otro archivo.
 
 ## Entorno en esta computadora (Windows)
@@ -88,5 +89,5 @@ Preparado en la primera sesión (DEC-231): Playwright con su Chromium, Pillow, n
 
 - **Proyecto en claude.ai:** ahí se reparten los hilos. La fuente es la rama `main` de este repositorio, documentos incluidos; los documentos del proyecto son una copia histórica del 20 de octubre de 2026 y no se consultan (DEC-268).
 - **Control del proyecto** (avance, proceso, reglas y pendientes): https://claude.ai/artifact/8qU22KC6qoWEV67bBnH4jq. Es el tablero vigente. El de «Seguimiento de la fase 1» (https://claude.ai/artifact/NvZi6katDj6ZisQPs641fx) quedó como histórico: no se actualiza desde el 20 de octubre.
-- **Hoja de observaciones de la DGIVA:** Apps Script en `revision/`; la copia de control está en `revision/control-observaciones-2026-10-19.tsv`.
+- **Hoja de observaciones de la DGIVA:** el modo revisión está apagado desde el 29 de diciembre (DEC-290) y la hoja se conserva. El Apps Script está en `revision/`; la copia de control está en `revision/control-observaciones-2026-10-19.tsv`.
 - **Repositorio:** https://github.com/SedemaOficina/denuncia-ambiental. GitHub Pages publica `docs/`: el formulario en la raíz y la maqueta del módulo de administración en `/administracion/` (DEC-250).

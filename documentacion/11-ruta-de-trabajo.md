@@ -1876,3 +1876,16 @@ Lo de Firefox y Safari se atendió en la entrada siguiente.
 | Documento 22, versión 0.33 | Documentos | DEC-284; MA-01, MA-02, MA-06 y MA-14, respondidas (DEC-288, DEC-289) |
 
 **De paso, para otro bloque.** Registrar una visita que no se practicó espera a la sesión con las áreas. Siguen pendientes, del menú lateral estándar, el foco en enlaces ocultos y los nombres largos cortados.
+
+### 29 de diciembre de 2026 · Modo revisión apagado y nombres fuera de los archivos (DEC-290)
+
+**Propósito.** Retirar del formulario publicado el modo con que la DGIVA dejó sus observaciones y quitar nombres de personas de los archivos públicos, sin perder ninguna observación.
+
+| Cambio | Dónde | Por qué |
+|---|---|---|
+| Se retira el panel «Observar», con sus estilos, acciones y el permiso para llamar a la hoja de Google | Formulario | La revisión terminó; adelanta parte de SIA-18 |
+| Quien revisó aparece por su área | `construir-excel-validacion.py` y el Excel que genera | El repositorio es público |
+| Propiedades del PDF con la Secretaría como autora | `insumos/`, ficha vigente | Traía el nombre de una persona; la página se ve y se lee igual |
+| La batería 26 comprueba que el modo siga apagado; conserva la simulación del Apps Script | Pruebas | Un cambio posterior podría traerlo de vuelta |
+
+**Verificación de cierre.** Batería completa en verde: 2 246 comprobaciones en 67 baterías, 281 de ellas sobre la versión publicada. Las siete pantallas se compararon con las de la versión anterior, en teléfono y en computadora: mismo texto y misma imagen. El PDF y el Excel se compararon con los anteriores: solo cambian los nombres y las propiedades.

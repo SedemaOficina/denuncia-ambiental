@@ -10,11 +10,10 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="chrome" content="nointentdetection">
 <!-- Política de seguridad (documento 20, SIA-34): la página solo usa lo que
-     trae dentro. Fuera de ella pide únicamente las teselas del mapa, la
-     búsqueda de direcciones y, en modo revisión, la hoja de observaciones.
-     La versión publicada la endurece con la huella de cada guion
+     trae dentro. Fuera de ella pide únicamente las teselas del mapa y la
+     búsqueda de direcciones. La versión publicada la endurece con la huella de cada guion
      (construccion/sello_csp.py). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-vJBM5me5S3Sk1w2yemYzhlGDGqpm9LJpqUxxQZxPjzk='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-ApIB1Kzwsg9HEdQK3r/0ejK/AseA1eEwiJ1H6HkkZsc=' 'sha256-1ZGheJZPKzErZ1EoYJLmqPaDQglX5gn+GdN/116H4XA='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-haP57+2Ipy577/hqHKTpOle/NHHtcddxTpn9YwXkIs8=' 'sha256-p+o7Wpwv/I+Ag+K4XJ1D6tK8IV/eCGbUKqR/EgI84jA=' 'sha256-PzGyLZny7HVXLNNaHBFikMsTcDHEXge5xNZMWKp+52o=' 'sha256-3uXmRker0K8Y4W4b2Jl7Jk7VKjwNXE6Qp9aY9V4gjko='; style-src 'sha256-pAweZGcJc/ww8GUs0FNutHID7UZAMSgzLYMC3iIfJyE=' 'sha256-ApIB1Kzwsg9HEdQK3r/0ejK/AseA1eEwiJ1H6HkkZsc=' 'sha256-wsxewvewW3fKjjB0u9bRw0LZSqX9q6Blc4QMc0pEk+0='; img-src 'self' data: blob: https:; font-src data:; connect-src https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denuncia Ambiental · versión de prueba — SEDEMA</title>
 <!-- Estándar de formularios del SIA y Leaflet: los escribe
@@ -1600,7 +1599,6 @@ a{color:var(--azul)}
   /* Medidas que solo usa este formulario. */
   --ancho-modal:900px;          /* ventanas con tablas: mapeo y ramas */
   --ancho-panel:320px;          /* panel de validación */
-  --ancho-revision:380px;       /* modo revisión */
   --ancho-logo-pie:220px;
   --alto-ilustracion:190px;     /* guía para copiar la ubicación */
   --alto-panel:78vh;
@@ -1610,7 +1608,7 @@ a{color:var(--azul)}
   --sombra-flotante:0 8px 30px rgba(0,0,0,.18);
   --sombra-boton:0 3px 12px rgba(0,0,0,.2);
   /* Las herramientas de trabajo van por encima de todo, también de la barra. */
-  --z-panel:60; --z-revision:70; --z-senal:80;
+  --z-panel:60;
 }
 
 /* ---------- Encabezado y campos ---------- */
@@ -1857,71 +1855,12 @@ a{color:var(--azul)}
 .be-nom{display:block;font-family:var(--fuente-titulo);font-size:var(--t-sm);font-weight:var(--peso-semi);color:var(--azul)}
 .be-d{display:block;margin-top:var(--b-2);font-size:var(--t-xs);line-height:var(--interlineado-compacto);color:var(--gris)}
 
-/* ---------- Modo revisión (DEC-153, DEC-155, DEC-156) ----------
-   Solo existe con ?revision=<palabra> en la liga. En teléfono es una hoja
-   anclada abajo que sube con el teclado: el alto y el hueco los mide el
-   código en --rev-alto y --rev-teclado. */
-.rev-panel{position:fixed;bottom:var(--e-3);left:var(--e-3);z-index:var(--z-revision)}
-.rev-toggle{min-height:var(--objetivo-min);padding:var(--e-3) var(--e-4);background:var(--guinda);border:0;border-radius:var(--r-pill);box-shadow:var(--sombra-boton);font-size:var(--t-sm);font-weight:var(--peso-semi);color:var(--blanco)}
-.rev-toggle:hover{background:var(--guinda-osc)}
-.rev-cuerpo{position:fixed;right:0;bottom:var(--rev-teclado,0px);left:0;/* respaldo para navegadores sin dvh */max-height:85vh;max-height:min(85dvh, calc(var(--rev-alto,100dvh) - var(--e-4)));
-  padding:0 var(--e-4) calc(var(--e-4) + var(--safe-inf));overflow:auto;overscroll-behavior:contain;background:var(--blanco);border-top:var(--b-4) solid var(--guinda);
-  border-radius:var(--r-caja) var(--r-caja) 0 0;box-shadow:var(--sombra-flotante);font-size:var(--t-sm)}
-.rev-abierto .rev-toggle,.rev-abierto .panel-val{display:none}
-.rev-cab{position:sticky;top:0;z-index:1;display:flex;flex-direction:column;gap:var(--b-2);margin-bottom:var(--e-3);padding:var(--e-3) 0 var(--e-2);background:var(--blanco);border-bottom:var(--b-1) solid var(--linea)}
-.rev-cab-tit{display:flex;align-items:center;justify-content:space-between;gap:var(--e-2)}
-.rev-cab strong{font-family:var(--fuente-titulo);font-size:var(--t-base);color:var(--guinda)}
-.rev-cab span{color:var(--gris)}
-.rev-min{min-height:var(--objetivo-min);padding:var(--e-2) var(--e-3);background:var(--blanco);border:var(--b-1) solid var(--borde);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:var(--peso-semi);white-space:nowrap}
-.rev-min:hover{background:var(--fondo)}
-.rev-conexion{margin-bottom:var(--e-3);padding:var(--e-2) var(--e-3);background:var(--aviso-bg);border-radius:var(--r-ctrl);font-size:var(--t-xs);color:var(--gris)}
-.rev-pestanas{display:flex;gap:var(--e-1);margin-bottom:var(--e-3);border-bottom:var(--b-1) solid var(--linea)}
-.rev-pestanas button{min-height:var(--objetivo-min);padding:var(--e-2) var(--e-3);background:none;border:0;border-bottom:var(--b-3) solid transparent;font-size:var(--t-sm);font-weight:var(--peso-semi);color:var(--gris)}
-.rev-pestanas button[aria-selected="true"]{border-bottom-color:var(--azul);color:var(--azul)}
-.rev-donde{display:grid;grid-template-columns:auto 1fr;gap:var(--e-1) var(--e-3);margin-bottom:var(--e-2)}
-.rev-donde dt{padding-top:var(--b-2);font-size:var(--t-xs);text-transform:uppercase;color:var(--gris)}
-.rev-sec{display:block;margin-bottom:var(--b-2);font-weight:var(--peso-semi)}
-.rev-panel q{display:block;margin:var(--b-2) 0 var(--e-1);padding-left:var(--e-2);border-left:var(--b-3) solid var(--dorado);font-style:italic;color:var(--gris);quotes:"«" "»"}
-.rev-fila{display:flex;flex-wrap:wrap;gap:var(--e-1) var(--e-4)}
-.rev-link{min-height:var(--objetivo-min);padding:var(--e-2) 0;background:none;border:0;font-size:var(--t-sm);font-weight:var(--peso-semi);text-decoration:underline;color:var(--azul)}
-.rev-cab .rev-link{min-height:0;margin-left:var(--e-1);padding:0;font-size:var(--t-xs)}
-.rev-ayuda{margin:var(--b-2) 0 var(--e-3);font-size:var(--t-xs);color:var(--gris-cl)}
-.rev-tipos{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-bottom:var(--e-3)}
-.rev-tipos legend{margin-bottom:var(--e-2);font-weight:var(--peso-semi)}
-.rev-tipos button{min-height:var(--objetivo-min);padding:var(--e-2) var(--e-3);background:var(--blanco);border:var(--b-1) solid var(--borde);border-radius:var(--r-pill);font-size:var(--t-sm)}
-.rev-tipos button[aria-pressed="true"]{background:var(--azul-cl);border-color:var(--azul);font-weight:var(--peso-semi);color:var(--azul)}
-.rev-etq{display:block;margin:var(--e-2) 0 var(--e-1);font-weight:var(--peso-semi)}
-.rev-filtro{display:flex;align-items:center;gap:var(--e-2);min-height:var(--objetivo-min);color:var(--gris);cursor:pointer}
-.rev-guardar{margin-top:var(--e-3)}
-.rev-msg{min-height:var(--e-5);margin-top:var(--e-2);color:var(--gris)}
-.rev-lista li{margin-bottom:var(--e-2);padding:var(--e-3);border:var(--b-1) solid var(--linea);border-radius:var(--r-ctrl)}
-.rev-li-cab{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2)}
-.rev-li-donde{margin:var(--b-2) 0 var(--e-1);font-size:var(--t-xs);color:var(--gris)}
-.rev-li-mas{margin-top:var(--e-1)}
-.rev-li-resp{padding:var(--e-2);background:var(--aviso-bg);border-radius:var(--r-ctrl)}
-.rev-edo{margin-left:auto;padding:var(--b-2) var(--e-2);background:var(--aviso-bg);border:var(--b-1) solid var(--linea);border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:var(--peso-semi);color:var(--gris)}
-.rev-edo-pend{background:var(--pend-bg);border-color:var(--pend);color:var(--pend-txt)}
-.rev-edo-curso{background:var(--azul-cl);border-color:var(--azul);color:var(--azul)}
-.rev-edo-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-txt)}
-.rev-edo-no{text-decoration:line-through}
-.rev-edo-local{border-style:dashed}
-.rev-foco,.rev-foco:focus{outline:var(--b-3) solid var(--guinda);outline-offset:var(--b-2)}
-.rev-senalando,.rev-senalando *{cursor:crosshair}
-.rev-senalando .rev-panel,.rev-senalando .panel-val{display:none}
-.rev-aviso{position:fixed;right:var(--e-3);bottom:calc(var(--e-3) + var(--safe-inf));left:var(--e-3);z-index:var(--z-senal);display:flex;align-items:center;justify-content:space-between;gap:var(--e-3);
-  padding:var(--e-2) var(--e-2) var(--e-2) var(--e-4);background:var(--texto);border-radius:var(--r-caja);box-shadow:var(--sombra-boton);font-size:var(--t-sm);color:var(--blanco)}
-.rev-aviso button{min-height:var(--objetivo-min);padding:var(--e-2) var(--e-3);background:var(--blanco);border:0;border-radius:var(--r-pill);font-weight:var(--peso-semi);color:var(--texto)}
-
 /* ---------- Pantallas anchas ---------- */
 @media (min-width:560px){
   .confirma-acciones{flex-direction:row}
   .filtro-materia{flex-direction:row}
   .panel-boton{padding:var(--e-3) var(--e-4)}
   .panel-boton-txt{display:inline}
-  .rev-panel{bottom:var(--e-4);left:var(--e-4)}
-  .rev-abierto .rev-toggle,.rev-abierto .panel-val{display:block}
-  .rev-cuerpo{position:absolute;right:auto;bottom:calc(100% + var(--e-3));width:var(--ancho-revision);max-height:var(--alto-panel);border:var(--b-1) solid var(--linea);border-top:var(--b-4) solid var(--guinda);border-radius:var(--r-caja)}
-  .rev-aviso{top:var(--e-3);right:auto;bottom:auto;left:50%;transform:translateX(-50%);border-radius:var(--r-pill)}
 }
 @media (min-width:760px){
   .rev-dato-valor + .rev-dato-etq,.rev-dato-etq + .rev-dato-valor:not(:first-of-type){border-top:var(--b-1) solid var(--linea)}
@@ -2664,7 +2603,7 @@ var INTERNOS = {
 /* Versión del formulario que se muestra en el mapeo. La escribe
    construccion/generar_doc09.py a partir de la última decisión registrada en
    el documento 05, de modo que no depende de acordarse de cambiarla. */
-var VERSION_FORMULARIO = {dec:'DEC-289', fecha:'29 de diciembre de 2026', nombre:'Versión 44 · Validación DGIVA'};
+var VERSION_FORMULARIO = {dec:'DEC-290', fecha:'29 de diciembre de 2026', nombre:'Versión 44 · Validación DGIVA'};
 
 /* Campos que solo aplican cuando la persona se identifica. */
 /* Lo que la anonima deja para recibir avisos: se revisa su forma (DEC-119).
@@ -7156,14 +7095,12 @@ window.addEventListener('popstate', function(e){
 /* Las tres ventanas —aviso de privacidad, mapeo y ramas— son <dialog>: el
    navegador retiene el foco dentro, las cierra con Escape y deja inactiva la
    página de atrás. Aquí solo se lleva el foco al título al abrir y se devuelve
-   a quien la abrió al cerrar (B4-01). El panel de observaciones entra con la
-   ventana: fuera de ella quedaría inactivo. */
+   a quien la abrió al cerrar (B4-01). */
 var origenVentana = null;
 function ventanaAbierta(){ return document.querySelector('dialog[open]'); }
 function abreVentana(id){
-  var m = $(id), t = m.querySelector('.dialogo-titulo'), r = $('revision');
+  var m = $(id), t = m.querySelector('.dialogo-titulo');
   origenVentana = document.activeElement;
-  if(r) m.appendChild(r);
   m.showModal();
   t.setAttribute('tabindex','-1'); t.focus();
 }
@@ -7171,7 +7108,6 @@ function cierraVentana(){ var m = ventanaAbierta(); if(m) m.close(); }
 ['modalPriv','modalMapeo','modalVariantes'].forEach(function(id){
   $(id).addEventListener('click', function(e){ if(e.target === this) this.close(); });
   $(id).addEventListener('close', function(){
-    var r = $('revision'); if(r) document.body.appendChild(r);
     if(origenVentana && document.contains(origenVentana)) origenVentana.focus();
     origenVentana = null;
   });
@@ -7243,15 +7179,7 @@ var ACCIONES = {
   /* Panel de validación */
   alternaPanel: directa(alternaPanel), cargaEscenario: directa(cargaEscenario),
   configura: function(c, e, k){ cfg[k] = c.checked; if(k === 'captura') irA(0); else if(k === 'validar') render(); },
-  reiniciaRecorrido: function(){ borraBorrador(); empiezaDeCero(); irA(0); },
-  /* Modo revisión */
-  alternaRevision: directa(alternaRevision), vistaRevision: directa(vistaRevision), revConecta: directa(revConecta), revCSV: directa(revCSV),
-  revFijaNombre: directa(revFijaNombre), revCambiaNombre: directa(revCambiaNombre), revSenalar: directa(revSenalar), revGuarda: directa(revGuarda),
-  revEligeTipo: function(b, e, i){ revEligeTipo(i, b); },
-  revCancelaSenal: function(){ revFinSenal(); abreRevision(); },
-  revQuitaSenal: function(){ REVISION.senal = null; pintaRevision(); },
-  revEscribe: function(c, e, k){ REVISION.borrador[k] = c.value; },
-  revSoloMias: function(c){ REVISION.soloMias = c.checked; pintaRevision(); }
+  reiniciaRecorrido: function(){ borraBorrador(); empiezaDeCero(); irA(0); }
 };
 function archivosDe(c, e){ return e.dataTransfer ? e.dataTransfer.files : c.files; }
 function ejecuta(orden, control, e){
@@ -7300,329 +7228,8 @@ Object.keys(EVENTOS).forEach(function(tipo){
   if(z) z.textContent = d.zona; if(c) c.innerHTML = datosSede(i, true);
 }); })();
 
-/* =========================================================
-   MODO REVISIÓN (DEC-153, DEC-155, DEC-156)
-   Solo existe cuando la liga trae ?revision=<palabra>. Hay una sola liga
-   para todas las personas que revisan: cada quien escribe su nombre la
-   primera vez y el navegador lo recuerda. Quien revisa señala un texto o
-   una parte de la pantalla y deja su observación; se guarda en la hoja de
-   Google de revisión por medio de su Apps Script (carpeta revision/). La
-   palabra de la liga la genera la hoja y la valida ella: aqui solo se
-   reenvia. Sin conexión con la hoja, lo capturado se queda en el
-   navegador y se descarga en CSV.
-   ========================================================= */
-var REVISION = {
-  endpoint: 'https://script.google.com/macros/s/AKfycbx7SheyhsXUfijSlaAvZtOcdnBUAsKYvhDg_ULLL5Uk24rz8OBeMMmqh_CcfhP8iMfJ/exec',
-  palabra: '', nombre: '', area: '', conectada: false, error: '',
-  obs: [], senal: null, ultimaSel: null, senalando: false, soloMias: false,
-  tipo: '', vista: 'nueva', borrador: {obs: '', prop: ''}
-};
-var TIPOS_REVISION = ['Corregir redacción', 'Quitar', 'Agregar', 'Error o falla', 'Duda', 'Otro'];
-var ESTADOS_REVISION = {
-  'Guardada en este navegador': 'rev-edo-local', 'Por enviar': 'rev-edo-local',
-  'Pendiente': 'rev-edo-pend', 'En revisión': 'rev-edo-curso', 'Para discusión': 'rev-edo-curso',
-  'Atendida': 'rev-edo-ok', 'Descartada': 'rev-edo-no'
-};
-var CLAVE_REV_OBS = 'sedema.revision.obs', CLAVE_REV_QUIEN = 'sedema.revision.quien';
-
-function palabraDeRevision(){
-  var m = /[?&]revision=([A-Za-z0-9-]{4,40})/.exec(location.search || '');
-  return m ? m[1] : '';
-}
-function revCorta(t, n){ t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
-function revUid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-function revLee(k, def){ try{ return JSON.parse(localStorage.getItem(k) || 'null') || def; }catch(e){ return def; } }
-function revEscribe(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ /* sin almacenamiento local, las observaciones viven solo en esta pestaña */ } }
-/* En el navegador solo se guarda lo que la hoja todavía no tiene. */
-function revLocalGuarda(){ revEscribe(CLAVE_REV_OBS, REVISION.obs.filter(function(o){ return !o.id; })); }
-function revEsMia(o){ return String(o.revisor || '').trim().toLowerCase() === REVISION.nombre.trim().toLowerCase(); }
-
-function iniciaRevision(){
-  REVISION.palabra = palabraDeRevision();
-  if(!REVISION.palabra || $('revision')) return;
-  REVISION.obs = revLee(CLAVE_REV_OBS, []);
-  var q = revLee(CLAVE_REV_QUIEN, {});
-  REVISION.nombre = q.nombre || ''; REVISION.area = q.area || '';
-  var d = document.createElement('div');
-  d.id = 'revision'; d.className = 'rev-panel';
-  d.innerHTML = '<button type="button" class="rev-toggle" data-clic="alternaRevision" aria-expanded="false" aria-controls="revCuerpo">'+
-    icono('editar', 'icono-sm')+' Observar <span id="revCuenta"></span></button>'+
-    '<div class="rev-cuerpo" id="revCuerpo" role="dialog" aria-label="Modo revisión" hidden></div>';
-  document.body.appendChild(d);
-  document.addEventListener('selectionchange', revRecuerdaSeleccion);
-  pintaRevision();
-  if(REVISION.endpoint) revConecta();
-}
-
-/* ---- Quién revisa ---- */
-function revFijaNombre(){
-  var n = $('revNombre'), a = $('revArea'), nom = n ? n.value.replace(/\s+/g, ' ').trim() : '';
-  if(nom.length < 3){ var m = $('revMsg'); if(m) m.textContent = 'Escribe tu nombre.'; if(n) n.focus(); return; }
-  REVISION.nombre = nom.slice(0, 80);
-  REVISION.area = a ? a.value.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
-  revEscribe(CLAVE_REV_QUIEN, {nombre: REVISION.nombre, area: REVISION.area});
-  pintaRevision();
-}
-function revCambiaNombre(){ REVISION.nombre = ''; pintaRevision(); }
-
-/* ---- Qué se está observando ---- */
-function revPantalla(){
-  var m = document.querySelector('dialog[open] .dialogo-titulo');
-  if(m) return 'Ventana · ' + m.textContent.trim();
-  if(paso === 0) return 'Portada';
-  if(paso >= 1 && paso <= 6) return 'Paso ' + paso + ' · ' + etapas()[paso - 1];
-  return paso === 7 ? 'Acuse' : (paso === 8 ? 'Límite de envíos' : 'Paso ' + paso);
-}
-/* El último encabezado que aparece antes del elemento, y la pregunta si es un campo. */
-function revSeccion(el){
-  var hs = document.querySelectorAll('#app h2, #app h3, #app summary, dialog[open] .dialogo-titulo, footer h2');
-  var s = '';
-  for(var i = 0; i < hs.length; i++){
-    var h = hs[i];
-    if(h === el || h.contains(el) || (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) s = h.textContent;
-  }
-  var c = el.closest ? el.closest('.campo,.grupo') : null, l = c ? c.querySelector('.etiqueta') : null;
-  if(l && l.textContent.trim() !== s.trim()) s = (s ? s.trim() + ' › ' : '') + l.textContent;
-  return revCorta(s.replace(/\s+/g, ' ').trim(), 160);
-}
-function revElemento(el){
-  var p = [], n = el;
-  while(n && n.nodeType === 1 && n !== document.body && p.length < 5){
-    var t = n.tagName.toLowerCase();
-    if(n.id){ p.unshift(t + '#' + n.id); break; }
-    var c = typeof n.className === 'string' ? n.className.trim().split(/\s+/).filter(function(x){ return x && x.indexOf('rev-') !== 0; })[0] : '';
-    p.unshift(t + (c ? '.' + c : ''));
-    n = n.parentElement;
-  }
-  return p.join(' > ');
-}
-function revEsPropio(el){ return !el || !el.closest || !!el.closest('#revision, #revAviso'); }
-function revRecuerdaSeleccion(){
-  var s = window.getSelection ? window.getSelection() : null;
-  if(!s || s.isCollapsed) return;
-  var t = String(s).replace(/\s+/g, ' ').trim(), n = s.anchorNode;
-  var el = n && (n.nodeType === 1 ? n : n.parentElement);
-  if(!t || revEsPropio(el)) return;
-  REVISION.ultimaSel = {texto: t.slice(0, 600), seccion: revSeccion(el), elemento: revElemento(el), t: Date.now()};
-}
-
-/* ---- Señalar con el ratón o con el dedo ---- */
-function revSenalar(){
-  REVISION.senalando = true;
-  $('revCuerpo').hidden = true; document.body.classList.remove('rev-abierto');
-  document.body.classList.add('rev-senalando');
-  var a = document.createElement('div');
-  a.id = 'revAviso'; a.className = 'rev-aviso'; a.setAttribute('role', 'status');
-  var tacto = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  a.innerHTML = '<span>' + (tacto ? 'Toca' : 'Haz clic en') + ' la parte que quieres observar</span> <button type="button" data-clic="revCancelaSenal">Cancelar</button>';
-  (ventanaAbierta() || document.body).appendChild(a);
-}
-function revFinSenal(){
-  REVISION.senalando = false;
-  document.body.classList.remove('rev-senalando');
-  var a = $('revAviso'); if(a) a.remove();
-  var f = document.querySelector('.rev-foco'); if(f) f.classList.remove('rev-foco');
-}
-document.addEventListener('mouseover', function(e){
-  if(!REVISION.senalando) return;
-  var f = document.querySelector('.rev-foco'); if(f) f.classList.remove('rev-foco');
-  if(!revEsPropio(e.target)) e.target.classList.add('rev-foco');
-});
-document.addEventListener('click', function(e){
-  if(!REVISION.senalando || revEsPropio(e.target)) return;
-  e.preventDefault(); e.stopPropagation();
-  var el = e.target;
-  var t = (el.innerText || el.textContent || el.getAttribute('aria-label') || el.getAttribute('alt') || '').replace(/\s+/g, ' ').trim();
-  REVISION.senal = {texto: t.slice(0, 600) || '(' + el.tagName.toLowerCase() + ')', seccion: revSeccion(el), elemento: revElemento(el), t: Date.now()};
-  revFinSenal();
-  abreRevision();
-}, true);
-document.addEventListener('keydown', function(e){
-  if(e.key !== 'Escape' || !REVISION.palabra) return;
-  if(REVISION.senalando){ e.stopImmediatePropagation(); revFinSenal(); abreRevision(); return; }
-  var d = $('revision');
-  if(d && !$('revCuerpo').hidden && !ventanaAbierta()) alternaRevision();
-}, true);
-
-/* ---- Panel ---- */
-function abreRevision(){
-  var u = REVISION.ultimaSel;
-  if(u && (!REVISION.senal || u.t > REVISION.senal.t)) REVISION.senal = u;
-  REVISION.ultimaSel = null;
-  var d = $('revision');
-  $('revCuerpo').hidden = false; document.body.classList.add('rev-abierto');
-  d.querySelector('.rev-toggle').setAttribute('aria-expanded', 'true');
-  pintaRevision();
-  revAjustaTeclado();
-}
-function alternaRevision(){
-  var d = $('revision');
-  if($('revCuerpo').hidden){ abreRevision(); return; }
-  $('revCuerpo').hidden = true; document.body.classList.remove('rev-abierto');
-  var b = d.querySelector('.rev-toggle'); b.setAttribute('aria-expanded', 'false'); b.focus({preventScroll: true});
-}
-/* En teléfono el panel es una hoja anclada abajo: cuando sale el teclado,
-   sube con él en lugar de quedar debajo (visualViewport). */
-function revAjustaTeclado(){
-  var c = $('revCuerpo'), v = window.visualViewport; if(!c || !v) return;
-  c.style.setProperty('--rev-teclado', Math.max(0, Math.round(window.innerHeight - v.height - v.offsetTop)) + 'px');
-  c.style.setProperty('--rev-alto', Math.round(v.height) + 'px');
-}
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize', revAjustaTeclado);
-  window.visualViewport.addEventListener('scroll', revAjustaTeclado);
-}
-function revEligeTipo(i, b){
-  REVISION.tipo = TIPOS_REVISION[i];
-  [].forEach.call(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-}
-function vistaRevision(v){ REVISION.vista = v; pintaRevision(); if(v === 'lista' && REVISION.endpoint) revConecta(); }
-function revCuenta(){
-  var c = $('revCuenta'), n = REVISION.obs.filter(revEsMia).length;
-  if(c) c.textContent = n ? '· ' + n : '';
-}
-
-function pintaRevision(){
-  var c = $('revCuerpo'); if(!c) return;
-  var r = REVISION;
-  var conexion = r.error === 'clave'
-    ? 'Esta liga de revisión ya no está vigente. Lo que guardes se queda en este navegador; pide la liga nueva a la Oficina de la Secretaría.'
-    : (!r.endpoint
-      ? 'Esta liga aún no está conectada a la hoja de revisión: tus observaciones se guardan en este navegador. Al terminar, descárgalas en CSV y envíalas.'
-      : (r.conectada ? 'Tus observaciones se guardan en la hoja de revisión de la Secretaría.'
-                     : 'Sin conexión con la hoja de revisión: lo que guardes se enviará cuando vuelva la conexión.'));
-  var arriba = c.scrollTop;
-  var h = '<div class="rev-cab"><div class="rev-cab-tit"><strong>Modo revisión</strong>'+
-    '<button type="button" class="rev-min" data-clic="alternaRevision" aria-label="Minimizar el panel de revisión">Minimizar '+icono('abajo', 'icono-sm')+'</button></div>';
-  if(!r.nombre){
-    c.innerHTML = h + '</div>'+
-      '<p class="rev-ayuda">Escribe tu nombre para que la Secretaría sepa de quién es cada observación. Este navegador lo recuerda.</p>'+
-      '<label class="rev-etq" for="revNombre">Tu nombre <span class="marca-oblig" aria-hidden="true">*</span></label>'+
-      '<input class="control" id="revNombre" type="text" autocomplete="name" maxlength="80" placeholder="Por ejemplo, Ana Martínez">'+
-      '<label class="rev-etq" for="revArea">Área</label>'+
-      '<input class="control" id="revArea" type="text" maxlength="80" placeholder="Por ejemplo, Dirección de Inspección">'+
-      '<button type="button" class="btn btn-primario rev-guardar" data-clic="revFijaNombre">Empezar a revisar</button>'+
-      '<p id="revMsg" class="rev-msg" aria-live="polite"></p>';
-    return;
-  }
-  var mias = r.obs.filter(revEsMia).length;
-  c.innerHTML = h + '<span>' + esc(r.nombre) + (r.area ? ' · ' + esc(r.area) : '')+
-      ' <button type="button" class="rev-link" data-clic="revCambiaNombre">Cambiar</button></span></div>'+
-    '<p class="rev-conexion">' + conexion + '</p>'+
-    '<div class="rev-pestanas" role="tablist">'+
-      '<button type="button" role="tab" aria-selected="' + (r.vista === 'nueva') + '" data-clic="vistaRevision|nueva">Nueva observación</button>'+
-      '<button type="button" role="tab" aria-selected="' + (r.vista === 'lista') + '" data-clic="vistaRevision|lista">Observaciones (' + r.obs.length + ')</button></div>'+
-    (r.vista === 'lista' ? revListaHtml(mias) : revFormaHtml());
-  c.scrollTop = arriba;
-  revCuenta();
-}
-function revFormaHtml(){
-  var r = REVISION, s = r.senal;
-  return '<dl class="rev-donde"><dt>Pantalla</dt><dd>' + esc(revPantalla()) + '</dd>'+
-      '<dt>Parte señalada</dt><dd>' + (s
-        ? (s.seccion && s.seccion !== s.texto ? '<span class="rev-sec">' + esc(s.seccion) + '</span>' : '') + '<q>' + esc(revCorta(s.texto, 220)) + '</q>'
-        : 'Toda la pantalla') + '</dd></dl>'+
-    '<div class="rev-fila"><button type="button" class="rev-link" data-clic="revSenalar">Señalar en pantalla</button>'+
-      (s ? '<button type="button" class="rev-link" data-clic="revQuitaSenal">Quitar la señal</button>' : '') + '</div>'+
-    '<p class="rev-ayuda">También puedes seleccionar un texto con el ratón y después abrir este panel.</p>'+
-    '<fieldset class="rev-tipos"><legend>Tipo</legend>' + TIPOS_REVISION.map(function(t, i){
-      return '<button type="button" aria-pressed="' + (r.tipo === t) + '" data-clic="revEligeTipo|' + i + '">' + t + '</button>';
-    }).join('') + '</fieldset>'+
-    '<label class="rev-etq" for="revObs">Observación <span class="marca-oblig" aria-hidden="true">*</span></label>'+
-    '<textarea class="control control-texto" id="revObs" rows="3" placeholder="Por ejemplo, la pregunta no deja claro si se refiere al domicilio o al lugar de los hechos" data-entrada="revEscribe|obs">' + esc(r.borrador.obs) + '</textarea>'+
-    '<label class="rev-etq" for="revProp">Cómo debería decir</label>'+
-    '<textarea class="control control-texto" id="revProp" rows="2" placeholder="Por ejemplo, ¿Dónde ocurren los hechos?" data-entrada="revEscribe|prop">' + esc(r.borrador.prop) + '</textarea>'+
-    '<button type="button" class="btn btn-primario rev-guardar" data-clic="revGuarda">Guardar observación</button>'+
-    '<p id="revMsg" class="rev-msg" aria-live="polite"></p>';
-}
-function revListaHtml(mias){
-  var r = REVISION;
-  var pie = '<div class="rev-fila">' + (r.endpoint ? '<button type="button" class="rev-link" data-clic="revConecta">Actualizar</button>' : '')+
-    '<button type="button" class="rev-link" data-clic="revCSV">Descargar en CSV</button></div>';
-  var filtro = '<label class="rev-filtro"><input class="casilla-input" type="checkbox" ' + (r.soloMias ? 'checked ' : '')+
-    'data-cambio="revSoloMias"> Solo las mías (' + mias + ')</label>';
-  var lista = r.obs.filter(function(o){ return !r.soloMias || revEsMia(o); });
-  if(!lista.length) return filtro + '<p class="rev-ayuda">Aún no hay observaciones.</p>' + pie;
-  return filtro + '<ol class="rev-lista">' + lista.slice().reverse().map(function(o){
-    var edo = o.estado || 'Pendiente';
-    return '<li><div class="rev-li-cab"><b>' + esc(o.id || 'Sin enviar') + '</b> · ' + esc(o.tipo)+
-        '<span class="rev-edo ' + (ESTADOS_REVISION[edo] || 'rev-edo-pend') + '">' + esc(edo) + '</span></div>'+
-      '<p class="rev-li-donde">' + esc(o.revisor || '') + ' · ' + esc(o.pantalla) + (o.seccion ? ' · ' + esc(o.seccion) : '') + '</p>'+
-      (o.texto ? '<q>' + esc(revCorta(o.texto, 160)) + '</q>' : '')+
-      '<p>' + esc(o.observacion) + '</p>'+
-      (o.propuesta ? '<p class="rev-li-mas"><b>Propuesta:</b> ' + esc(o.propuesta) + '</p>' : '')+
-      (o.respuesta ? '<p class="rev-li-mas rev-li-resp"><b>Respuesta:</b> ' + esc(o.respuesta) + '</p>' : '')+
-      '</li>';
-  }).join('') + '</ol>' + pie;
-}
-
-/* ---- Guardar, enviar y traer ---- */
-function revGuarda(){
-  var r = REVISION, o = String(r.borrador.obs || '').trim();
-  if(!o){ var m = $('revMsg'); if(m) m.textContent = 'Escribe la observación.'; var t = $('revObs'); if(t) t.focus(); return; }
-  var s = r.senal || {};
-  var ob = {uid: revUid(), creada: new Date().toISOString(), revisor: r.nombre, area: r.area,
-    version: VERSION_FORMULARIO.dec, paso: paso, pantalla: revPantalla(), seccion: s.seccion || '',
-    elemento: s.elemento || '', texto: s.texto || '', tipo: r.tipo || 'Otro', observacion: o.slice(0, 4000),
-    propuesta: String(r.borrador.prop || '').trim().slice(0, 4000), materia: val('materia') || '',
-    dispositivo: window.innerWidth + '×' + window.innerHeight + ' · ' + String(navigator.userAgent || '').slice(0, 120),
-    estado: r.endpoint ? 'Por enviar' : 'Guardada en este navegador'};
-  r.obs.push(ob); revLocalGuarda();
-  r.borrador = {obs: '', prop: ''}; r.senal = null; r.tipo = '';
-  pintaRevision();
-  var msg = $('revMsg'); if(msg) msg.textContent = r.endpoint ? 'Enviando…' : 'Guardada en este navegador.';
-  if(r.endpoint) revEnvia(ob);
-}
-/* Texto plano y sin encabezados propios: así el navegador no pide permiso
-   previo (CORS) al Apps Script. La hoja descarta un envío repetido por su uid. */
-function revEnvia(ob){
-  return fetch(REVISION.endpoint, {method: 'POST', body: JSON.stringify({accion: 'guardar', palabra: REVISION.palabra, obs: ob})})
-    .then(function(x){ return x.json(); })
-    .then(function(j){
-      if(!j || !j.ok) throw new Error((j && j.error) || 'sin respuesta');
-      ob.id = j.id; ob.estado = 'Pendiente'; REVISION.conectada = true; REVISION.error = '';
-      revLocalGuarda(); pintaRevision();
-      var m = $('revMsg'); if(m) m.textContent = 'Guardada en la hoja de revisión como ' + j.id + '.';
-    })
-    .catch(function(e){
-      var clave = e && e.message === 'clave';
-      if(clave) REVISION.error = 'clave'; else REVISION.conectada = false;
-      revLocalGuarda(); pintaRevision();
-      var m = $('revMsg'); if(m) m.textContent = clave
-        ? 'Esta liga ya no está vigente: la observación se queda en este navegador.'
-        : 'No se pudo enviar: se queda en este navegador y se reintenta al actualizar.';
-    });
-}
-function revConecta(){
-  return fetch(REVISION.endpoint + '?accion=lista&palabra=' + encodeURIComponent(REVISION.palabra))
-    .then(function(x){ return x.json(); })
-    .then(function(j){
-      if(!j || !j.ok){ REVISION.error = (j && j.error) || ''; REVISION.conectada = false; pintaRevision(); return; }
-      REVISION.conectada = true; REVISION.error = '';
-      var locales = REVISION.obs.filter(function(o){ return !o.id; });
-      REVISION.obs = (j.observaciones || []).concat(locales);
-      pintaRevision();
-      locales.forEach(revEnvia);
-    })
-    .catch(function(){ REVISION.conectada = false; pintaRevision(); });
-}
-function revCSV(){
-  var cols = [['id','ID'], ['creada','Fecha'], ['revisor','Revisor'], ['version','Versión'], ['pantalla','Pantalla'],
-    ['seccion','Sección'], ['texto','Texto señalado'], ['tipo','Tipo'], ['observacion','Observación'],
-    ['propuesta','Propuesta'], ['estado','Estado'], ['respuesta','Respuesta']];
-  var q = function(v){ v = String(v == null ? '' : v); if(/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  var csv = '﻿' + cols.map(function(c){ return q(c[1]); }).join(',') + '\r\n' +
-    REVISION.obs.map(function(o){ return cols.map(function(c){ return q(o[c[0]]); }).join(','); }).join('\r\n');
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
-  a.download = 'observaciones-revision.csv';
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
-
 sincronizaPanel();
 render();
-iniciaRevision();
 </script>
 </body>
 </html>

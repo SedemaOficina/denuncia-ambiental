@@ -16,9 +16,10 @@ borde = Border(left=fino, right=fino, top=fino, bottom=fino)
 ctrl = [l.split('\t') for l in io.open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'control-observaciones-2026-10-19.tsv'), encoding='utf-8').read().rstrip('\n').split('\n')]
 assert len(ctrl) == 32
 
-DG, CJ = ('Dirección General', 'DGIVA'), ('Juan Camilo Escobar Londoño', 'COJUMIVA')
+# Quien revisó aparece por su área, nunca por su nombre: el repositorio es público (DEC-290).
+DG, CJ, PD = ('Dirección General', 'DGIVA'), ('Personal de la COJUMIVA', 'COJUMIVA'), ('Personal de la DGIVA', 'DGIVA')
 obs = [  # (revisor, área, pantalla, lo que se pidió, decisión)
- (('Benjamín', 'DGIVA'), 'Portada', 'Cambiar «En persona» por «Presencial».', 'Aceptada'),
+ (PD, 'Portada', 'Cambiar «En persona» por «Presencial».', 'Aceptada'),
  (DG, 'Portada', 'Usar «derribo», término de la norma, en lugar de «tala».', 'Aceptada'),
  (DG, 'Paso 1', 'Quitar «olores» de la tarjeta de emisiones: no hay marco jurídico para atenderlos.', 'Aceptada'),
  (DG, 'Paso 1', 'Quitar «olores», «anuncios», «de un negocio» y «luz excesiva» de la tarjeta de ruido; limitarla a fuentes fijas en materia de industria.', 'En discusión'),
@@ -105,7 +106,7 @@ r.column_dimensions['C'].width = 34; r.column_dimensions['D'].width = 16
 datos = [
  ('Versión del formulario', 'Versión 30 · Validación DGIVA'),
  ('Liga de la versión publicada', 'https://sedemaoficina.github.io/denuncia-ambiental/'),
- ('Observaciones registradas', '32 (19 de la Dirección General, 11 de la COJUMIVA, 1 nominal y 1 de prueba)'),
+ ('Observaciones registradas', '32 (19 de la Dirección General, 11 de la COJUMIVA, 1 de personal de la DGIVA y 1 de prueba)'),
  ('Periodo de revisión', 'Del 2 al 19 de octubre de 2026'),
 ]
 fila = 5
