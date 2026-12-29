@@ -4668,7 +4668,7 @@ function pRevision(){
     r('Gestiones previas', dato('gestiones') || {si:'Sí, sin más datos', no:'No ha reportado los hechos ante otra autoridad'}[dato('reporto_antes')] || '');
 
   var fPruebas =
-    (cfg.captura ? r('Soporte', dato('soporte')) : '')+
+    (cfg.captura ? r('Soporte', nombreDeSoporte()) : '')+
     r('Archivos adjuntos'+(anon && archivos.length ? ' <span class="derivado">Sin su nombre original, por ser anónima</span>' : ''), archivos.map(nombreDeArchivo).join('\n'))+
     r('Otras pruebas', dato('otras_pruebas'));
 
@@ -5564,7 +5564,7 @@ function agregaArchivos(fl){
    3. La optimizacion: 2048 px por el lado largo y JPG de calidad alta. Se
       usa siempre, aunque no pese menos: es lo que quita de la foto el lugar,
       el equipo y la fecha que lleva dentro. Si el navegador no puede hacerla,
-      esos datos se quitan del JPG y se conserva la foto (E1-02, DEC-283).
+      esos datos se quitan aparte y se conserva la foto (E1-02, DEC-283).
    ========================================================= */
 function pesoTxt(b){
   return b < 1048576 ? Math.max(1, Math.round(b/1024))+' KB' : (b/1048576).toFixed(1)+' MB';
@@ -5634,19 +5634,40 @@ function leeExif(buf){
   return r;
 }
 
-/* Un JPG sin sus bloques de datos: EXIF y XMP (APP1) e IPTC (APP13). El resto
-   se copia igual. */
+/* La foto que no pudo reescribirse, sin sus bloques de datos. En un JPG son
+   EXIF y XMP (APP1) e IPTC (APP13); en un PNG, los de texto, EXIF y fecha. Lo
+   que sigue a un bloque roto solo se copia si es imagen: podria traerlos. */
 function sinMetadatos(buf){
-  var v = new DataView(buf), partes = [buf.slice(0, 2)], o = 2;
-  if(v.byteLength < 4 || v.getUint16(0) !== 0xFFD8) return new Blob([buf]);
+  var v = new DataView(buf);
+  if(v.byteLength > 4 && v.getUint16(0) === 0xFFD8) return jpgSinDatos(buf, v);
+  if(v.byteLength > 16 && v.getUint32(0) === 0x89504E47) return pngSinDatos(buf, v);
+  return new Blob([buf]);
+}
+function jpgSinDatos(buf, v){
+  var partes = [buf.slice(0, 2)], o = 2;
   while(o + 4 <= v.byteLength){
-    var m = v.getUint16(o), fin = o + 2 + v.getUint16(o + 2);
+    var m = v.getUint16(o);
+    if(m === 0xFFFF){ o++; continue; }   /* relleno admitido entre bloques */
+    var fin = o + 2 + v.getUint16(o + 2);
     if((m & 0xFF00) !== 0xFF00 || m === 0xFFDA || fin > v.byteLength) break;
     if(m !== 0xFFE1 && m !== 0xFFED) partes.push(buf.slice(o, fin));
     o = fin;
   }
-  partes.push(buf.slice(o));
+  if(o + 2 <= v.byteLength && v.getUint16(o) === 0xFFDA) partes.push(buf.slice(o));
   return new Blob(partes, {type:'image/jpeg'});
+}
+function pngSinDatos(buf, v){
+  var partes = [buf.slice(0, 8)], o = 8;
+  while(o + 8 <= v.byteLength){
+    var tipo = String.fromCharCode(v.getUint8(o + 4), v.getUint8(o + 5), v.getUint8(o + 6), v.getUint8(o + 7));
+    /* Largo, tipo, contenido y suma de comprobación. */
+    var fin = o + 12 + v.getUint32(o);
+    if(fin > v.byteLength && tipo !== 'IDAT') break;
+    if(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME'].indexOf(tipo) < 0) partes.push(buf.slice(o, fin));
+    if(tipo === 'IEND') break;
+    o = fin;
+  }
+  return new Blob(partes, {type:'image/png'});
 }
 
 /* Reduce y vuelve a codificar. La orientacion la aplica el navegador al
@@ -5672,7 +5693,7 @@ function optimizaFoto(file){
 function procesaFoto(f, ext, a){
   var lee = f.arrayBuffer ? f.arrayBuffer() : Promise.reject();
   lee.then(function(buf){
-    var esJpg = ext !== 'png', meta = esJpg ? leeExif(buf) : {};
+    var meta = ext === 'png' ? {} : leeExif(buf);
     /* Un TypeError es del navegador, que no sabe hacerlo; lo demas, de la foto. */
     var optima = optimizaFoto(f).catch(function(e){ return {ilegible: !!e && e.name !== 'TypeError'}; });
     return Promise.all([huellaDe(buf), optima]).then(function(res){
@@ -5684,7 +5705,7 @@ function procesaFoto(f, ext, a){
         a.blob = r.blob; a.size = r.blob.size; a.tipo = 'image/jpeg';
         a.optimizada = true; a.dimensiones = r.ancho+'x'+r.alto;
       } else {
-        a.blob = esJpg ? sinMetadatos(buf) : f; a.size = a.blob.size;
+        a.blob = sinMetadatos(buf); a.size = a.blob.size;
         a.optimizada = false; a.ilegible = r.ilegible;
       }
     });
@@ -5703,6 +5724,11 @@ function procesaFoto(f, ext, a){
 function nombreDeArchivo(a, i){
   if(!esAnonima()) return a.name;
   return 'evidencia-'+String(i + 1).padStart(2, '0')+'.'+(a.optimizada ? 'jpg' : a.name.split('.').pop().toLowerCase());
+}
+/* El soporte de una anónima suele llamarse como quien denuncia. */
+function nombreDeSoporte(){
+  var n = dato('soporte');
+  return n && esAnonima() ? 'soporte-de-la-captura.'+n.split('.').pop().toLowerCase() : n;
 }
 var ARCH_RECHAZADOS = [];
 function quitaArchivo(i){ archivos.splice(i,1); pintaArchivos(); }
@@ -6331,7 +6357,13 @@ function enviar(){
   }
   if(cfg.limite && !cfg.captura){ irA(8); return false; }
   /* Se envia lo que cuenta: lo que quedo escondido se suelta aqui (DEC-283). */
-  archivos.forEach(function(a, i){ a.name = nombreDeArchivo(a, i); });
+  archivos.forEach(function(a, i){
+    a.name = nombreDeArchivo(a, i);
+    /* El archivo del dispositivo lleva dentro su nombre original y lo
+       entregaria al subirlo; su copia, no. */
+    if(a.blob && esAnonima()) a.blob = new Blob([a.blob], {type:a.blob.type});
+  });
+  if(cfg.captura) guarda('soporte', nombreDeSoporte());
   estado = armaDenuncia(); COLONIA_APARTE = {};
   guarda('ubicacion_origen', val('lat') ? 'punto' : 'direccion');
   /* Folio del documento 19 (DEC-151): sin area, porque el turnado puede

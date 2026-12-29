@@ -12,7 +12,7 @@
    6. Antes de cerrar sin acuse, el navegador pregunta.
    7. El PDF escribe nombres de otras lenguas y omite emojis.
    8. De una autoridad sin medios confirmados se dice solo el nombre."""
-import os, pathlib, sys, base64, tempfile
+import os, pathlib, sys, base64, tempfile, zlib
 AQUI = pathlib.Path(os.path.abspath(__file__)).parent
 RUTA = pathlib.Path(os.environ.get('ARTEFACTO', AQUI.parent / 'artefacto.html'))
 TMP  = AQUI / '_pagina67.html'
@@ -132,19 +132,31 @@ with sync_playwright() as pw:
     tiff = b'MM\x00*\x00\x00\x00\x08\x00\x01\x012\x00\x02\x00\x00\x00\x14\x00\x00\x00\x1a\x00\x00\x00\x00' + b'2026:12:01 10:11:12\x00'
     exif = b'Exif\x00\x00' + tiff
     con = jpg[:2] + b'\xff\xe1' + (len(exif)+2).to_bytes(2, 'big') + exif + jpg[2:]
-    (d/'IMG de Fulana.jpg').write_bytes(con); (d/'rota.jpg').write_bytes(con[:60] + b'basura'*40); (d/'vacio.pdf').write_bytes(b''); (d/'Nota Fulana.PDF').write_bytes(b'%PDF-1.4')
+    (d/'IMG de Fulana.jpg').write_bytes(con); (d/'rota.jpg').write_bytes(con[:60] + b'basura'*40); (d/'vacio.pdf').write_bytes(b'')
+    def trozo(t, c): return len(c).to_bytes(4, 'big') + t + c + zlib.crc32(t + c).to_bytes(4, 'big')
+    # Ancho cero: con la imagen cortada, Firefox y Safari la abren a medias.
+    (d/'plano.png').write_bytes(b'\x89PNG\r\n\x1a\n' + trozo(b'IHDR', b'\0\0\0\0\0\0\0\x08\x08\x02\0\0\0') + trozo(b'tEXt', b'Author\0Fulana') + trozo(b'eXIf', tiff) + trozo(b'IDAT', b'roto') + trozo(b'tEXt', b'Author\0Fulana') + trozo(b'IEND', b''))
+    (d/'Nota Fulana.PDF').write_bytes(b'%PDF-1.4')
     pg.evaluate("() => { cargaEscenario('urbano'); archivos = []; irA(4); }")
-    pg.set_input_files('#inputArch', [str(d/x) for x in ('IMG de Fulana.jpg','rota.jpg','vacio.pdf','Nota Fulana.PDF')])
+    pg.set_input_files('#inputArch', [str(d/x) for x in ('IMG de Fulana.jpg','rota.jpg','vacio.pdf','Nota Fulana.PDF','plano.png')])
     pg.wait_for_function("() => archivos.every(a => !a.estado)")
     a = pg.evaluate("""async () => { const t = document.getElementById('listaArch').textContent, x = archivos[0]; const b = await x.blob.arrayBuffer(), r = await archivos[1].blob.arrayBuffer();
         const lat = s => new TextDecoder('latin1').decode(s); guarda('identificacion','anonima'); const n = archivos.map(nombreDeArchivo); guarda('identificacion','nombre');
         return {t, opt: x.optimizada, fecha: x.fecha_captura, exif: lat(b).includes('Exif') || lat(r).includes('Exif'), ilegible: archivos.map(q => !!q.ilegible), n, con: archivos.map(nombreDeArchivo)}; }""")
-    afirma('el archivo está vacío' in a['t'] and len(a['n']) == 3, 'un archivo de 0 bytes no entra y se dice por qué')
+    afirma('el archivo está vacío' in a['t'] and len(a['n']) == 4, 'un archivo de 0 bytes no entra y se dice por qué')
     afirma(a['opt'] is True and a['fecha'] == '2026-12-01T10:11:12' and a['exif'] is False, 'la foto se reescribe siempre y ninguna, ni la dañada, lleva EXIF; su fecha queda aparte: %s' % a)
-    afirma(a['ilegible'] == [False, True, False] and 'No pudimos abrir esta foto' in a['t'], 'la foto dañada se queda, con su aviso')
-    afirma(a['n'] == ['evidencia-01.jpg','evidencia-02.jpg','evidencia-03.pdf'] and a['con'][0] == 'IMG de Fulana.jpg', 'en la anónima los nombres son neutros; con datos, los originales: %s' % a['n'])
+    afirma(a['ilegible'] == [False, True, False, True] and 'No pudimos abrir esta foto' in a['t'], 'la foto dañada se queda, con su aviso')
+    afirma(a['n'] == ['evidencia-01.jpg','evidencia-02.jpg','evidencia-03.pdf','evidencia-04.png'] and a['con'][0] == 'IMG de Fulana.jpg', 'en la anónima los nombres son neutros; con datos, los originales: %s' % a['n'])
+    png = pg.evaluate("async () => new TextDecoder('latin1').decode(await archivos[3].blob.arrayBuffer())")
+    afirma('Fulana' not in png and '2026:12' not in png and 'IHDR' in png and 'roto' in png and 'IEND' in png, 'el PNG que no abre se queda sin autor ni fecha, y conserva su imagen')
     env = pg.evaluate("() => { guarda('identificacion','anonima'); guarda('correo','a@ejemplo.mx'); guarda('verificacion','si'); irA(6); const t = document.getElementById('app').textContent; enviar(); return [t.includes('Fulana'), JSON.stringify(archivos).includes('Fulana'), paso]; }")
     afirma(env == [False, False, 7], 'ni la revisión ni lo enviado llevan el nombre original: %s' % env)
+    sube = """() => { const f = new FormData(); archivos.forEach(a => f.append('evidencia', a.blob)); return [...f.values()].map(x => x.name); }"""
+    afirma(pg.evaluate(sube) == ['blob']*4, 'el archivo que se sube tampoco lleva su nombre original dentro: %s' % pg.evaluate(sube))
+    pg.evaluate("() => { cargaEscenario('captura'); archivos = []; guarda('identificacion','anonima'); irA(4); }")
+    (d/'Escrito Fulana.PDF').write_bytes(b'%PDF-1.4'); pg.set_input_files('#f_soporte', str(d/'Escrito Fulana.PDF'))
+    so = pg.evaluate("() => { cfg.validar = false; irA(6); const t = document.getElementById('app').textContent; enviar(); return [t.includes('Escrito Fulana'), t.includes('soporte-de-la-captura.pdf'), val('soporte'), paso, JSON.stringify(datosDelAcuse()).includes('Fulana')]; }")
+    afirma(so == [False, True, 'soporte-de-la-captura.pdf', 7, False], 'en la anónima capturada, el soporte también lleva un nombre neutro: %s' % so)
     pg.evaluate("() => { cargaEscenario('captura'); guarda('soporte',''); irA(4); }"); pg.set_input_files('#f_soporte', str(d/'vacio.pdf'))
     s = pg.evaluate("() => [val('soporte'), document.getElementById('e_soporte').textContent]")
     afirma(s[0] == '' and 'está vacío' in s[1], 'el soporte de la captura tampoco admite un archivo vacío: %s' % s)

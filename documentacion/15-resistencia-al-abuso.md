@@ -43,7 +43,7 @@ Seis controles, ordenados por relación entre lo que cuestan y lo que evitan.
 
 **1. Prueba de humanidad en el envío. ADOPTADO el 20 de septiembre de 2026 (DEC-86).** Un desafío al pulsar «Enviar denuncia». Detiene el envío automatizado, que es el único modo de producir miles de denuncias. Costo para la persona: un segundo. *Es el control de mayor efecto por unidad de molestia.* Su especificación está en la sección 4 bis.
 
-**2. Límite por origen y por ventana de tiempo. ADOPTADO el 20 de septiembre de 2026 (DEC-86).** Un número máximo de denuncias por dirección de red y por sesión en una hora y en un día. No impide la denuncia legítima —nadie presenta veinte denuncias distintas en una hora— y convierte el ataque masivo en un ataque lento. Su especificación está en la sección 4 bis.
+**2. Límite por origen y por ventana de tiempo. ADOPTADO el 20 de septiembre de 2026 (DEC-86).** Hay un máximo de denuncias por dirección de red y por sesión. No impide la denuncia legítima y convierte el ataque masivo en un ataque lento. Los valores los define y los guarda el SIA (DEC-287). Su especificación está en la sección 4 bis.
 
 **3. Verificación del correo antes de emitir el folio.** *No aplica mientras no haya servicio de envío de correos (DEC-134).* En la ruta identificada, el folio se entrega cuando la persona confirma el correo. Encarece el envío masivo porque exige un buzón real por denuncia. **No aplica a la ruta anónima**, y ahí está el límite del control: el anonimato es un valor del canal y no puede sacrificarse a la comodidad de la defensa.
 
