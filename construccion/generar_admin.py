@@ -321,6 +321,9 @@ ARMA = r"""(plan) => {
     const malos = [];
     for (let n = r.captura ? 0 : 1; n <= 5; n++) { irA(n); if (!valida(n)) malos.push(n + ':' + Object.keys(MOTIVO).join(',')); }
     if (malos.length) { fuera.push(r.i + ' no valida ' + malos.join(' ')); continue; }
+    /* Los nombres se sueltan como al enviar: en la anónima, los neutros (DEC-283). */
+    archivos = archivos.map((a, i) => Object.assign({}, a, {name: nombreDeArchivo(a, i)}));
+    if (r.captura) g('soporte', nombreDeSoporte());
     estado = armaDenuncia();
     const datos = {}; Object.keys(estado).sort().forEach(k => { if (estado[k] !== '' && estado[k] != null) datos[k] = estado[k]; });
     /* Lo capturado, en el orden del acuse y con el id de cada bloque, y el

@@ -2157,7 +2157,7 @@
    "referencias": "Local en obra, con andamios en la fachada.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
-   "soporte": "escrito-con-sello.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
@@ -2189,7 +2189,7 @@
     "fecha_captura": "2026-10-01T08:16:00"
    },
    {
-    "name": "escrito-de-vecinos.pdf",
+    "name": "evidencia-03.pdf",
     "size": 412160
    }
   ],
@@ -4690,7 +4690,7 @@
    "reporto_antes": "no",
    "resp_area": "Dirección de Obras de prueba",
    "sexo_genero": "hombre",
-   "soporte": "nota-de-llamada.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "unico",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
@@ -9970,7 +9970,7 @@
    "referencias": "Local de una planta con chimenea metálica en la azotea.",
    "reporto_antes": "si",
    "sexo_genero": "mujer",
-   "soporte": "acta-de-comparecencia.pdf",
+   "soporte": "soporte-de-la-captura.pdf",
    "temporalidad": "recurrente",
    "tiene_direccion": "si",
    "tiene_mz_lote": "no",
