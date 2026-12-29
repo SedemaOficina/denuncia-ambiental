@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Bosquejo del módulo de administración y seguimiento
 
-**Versión:** 0.32 · 26 de diciembre de 2026 · al día con las decisiones hasta DEC-282
+**Versión:** 0.33 · 29 de diciembre de 2026 · al día con las decisiones hasta DEC-284
 **Estado:** bosquejo para discusión. **No abre la construcción del módulo.**
 **Para qué sirve este documento.** Reúne en un solo lugar lo que tendría que tener el módulo interno de la Secretaría —captura por personal (AD-03), bandeja, expediente, tablero y administración (AD-01)—, para llegar a la fase 5 con el módulo ya pensado y acordado con las áreas. Desarrolla lo que el documento 05 dejó enunciado en la Parte V y lo que el documento 20 lista como SIA-23 a SIA-29.
 
@@ -9,6 +9,8 @@
 ---
 
 ## Qué cambió en esta versión
+
+**De la 0.32 a la 0.33** (correcciones antes de la sesión, DEC-284): el 5 dice que género y edad se ven sólo sin filtros y qué cifras no se muestran; el 3.7, qué pasa si varias denuncias coinciden con lo escrito al abrir por folio, y el 4, que un paso regresado deja de contar en el tablero y que no se turna con un punto fuera de la Ciudad. Además, un folio que el perfil no ve y uno que no existe dan el mismo mensaje.
 
 **De la 0.31 a la 0.32** (corrección en Safari): el menú lateral contraído ya no se abre solo cuando el ratón quedó fuera de él. No cambia nada más.
 
@@ -205,7 +207,7 @@ Ver apartado 5.
 
 Descarga en hoja de cálculo de la bandeja filtrada y de los indicadores. **La exportación con datos personales queda limitada a coordinación y directivos (DEC-256) y se registra en bitácora**; la de atención sale sin ellos.
 
-**Lo que la maqueta propone (DEC-249).** Además de descargar, se abre un expediente por folio, consecutivo o folio de origen. La descarga con datos personales pide un motivo, que queda en la bitácora con quién y cuántas; atención descarga sin ellos; directivos, con ellos, desde DEC-256. Género y edad no salen por denuncia en ninguna descarga.
+**Lo que la maqueta propone (DEC-249).** Además de descargar, se abre un expediente por folio, consecutivo o folio de origen. Si varias denuncias coinciden con lo escrito, no se abre ninguna: se listan las primeras diez para elegir (DEC-284). La descarga con datos personales pide un motivo, que queda en la bitácora con quién y cuántas; atención descarga sin ellos; directivos, con ellos, desde DEC-256. Género y edad no salen por denuncia en ninguna descarga.
 
 ### 3.8 Administración
 
@@ -273,7 +275,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 
 | Paso | Desde | A | Quién | Qué se registra |
 |---|---|---|---|---|
-| Turnar | Recibida, Por ubicar | Turnada | Coordinación | Área y, si no es la que da el punto, el motivo; sin punto, también el punto que ubicó |
+| Turnar | Recibida, Por ubicar | Turnada | Coordinación | Área y, si no es la que da el punto, el motivo; sin punto, también el punto que ubicó, que debe estar dentro de la Ciudad (DEC-284) |
 | Confirmar de recibido | Turnada, Returnada | — | Coordinación | Quién la recibió y cuándo; sólo si está por recibir |
 | Retirar el envío | Turnada, Returnada | El anterior | Coordinación | Motivo; sólo quien la envió y mientras no se confirme de recibido |
 | Confirmar que se conoce | Cualquiera | — | Coordinación | Que el área conoce la denuncia que le compartieron |
@@ -295,7 +297,7 @@ Estados laterales: **Acumulada** a otro expediente; **Concluida sin materia**, c
 | Registrar la notificación | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Notificada, si estaba resuelta y se entregó | Atención, Coordinación | Medio, fecha y resultado; si no se entregó, sigue por notificar |
 | Cerrar sin poder notificar | Resuelta, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | Concluida, si estaba resuelta | Coordinación | Motivo; sólo después de un intento fallido |
 | Concluir | Notificada | Concluida | Coordinación | Fecha de cierre |
-| Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones |
+| Regresar al estado anterior | Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada, Remitida a otra autoridad, Concluida, Acumulada, Concluida sin materia, Recomendación emitida | El anterior | Coordinación | Motivo; lo registrado se conserva en las actuaciones, pero el paso deja de contar en el tablero (DEC-284) |
 | Corregir el punto del mapa | Turnada, Returnada, En análisis de competencia, Admitida, Visita programada, Visita practicada, En procedimiento, Resuelta, Notificada | — | Atención, Coordinación | Punto original y corregido (MA-10) |
 | Enviar mensaje a la otra dirección general | Cualquiera | — | Coordinación | El mensaje; sólo en una denuncia que pasó de una a otra o se compartió, y mientras siga abierta |
 | Agregar nota | Cualquiera | — | Atención, Coordinación, Capturista | La nota |
@@ -380,7 +382,9 @@ Cinco grupos. Todos se filtran por año, mes, área, canal, materia y alcaldía.
 | | Con punto y sin punto; con evidencia y sin ella | Calidad de la captura |
 | | Género y rango de edad, sólo en agregado | P-20 resuelta (DEC-225, DEC-234); falta que el SIA asuma publicar la desagregación |
 
-**Lo que la maqueta propone, por acordar (DEC-246).** El turnado y la primera valoración se cuentan en días hábiles desde la recepción original; la primera valoración es la primera vez que la denuncia se admite, returna, remite, recomienda o concluye. El género y la edad sólo van en agregado, y una cifra menor que 3 se muestra como «menos de 3», porque con los filtros podría señalar a una persona; la cifra la fija la Unidad de Transparencia.
+**Lo que la maqueta propone, por acordar (DEC-246).** El turnado y la primera valoración se cuentan en días hábiles desde la recepción original; la primera valoración es la primera vez que la denuncia se admite, returna, remite, recomienda o concluye. El género y la edad sólo van en agregado.
+
+**Cómo se protegen género y edad (DEC-284, modifica DEC-246).** Se muestran sólo sin filtros, en pantalla y en la descarga: con filtros, unas pocas denuncias bastarían para saber el dato de una persona. Una cifra menor que 3 dice «No se muestra»; si hay alguna, también los ceros, porque un cero a la vista diría que la persona está en otro renglón. Si quedara una sola cifra oculta, o si la suma de las ocultas las delatara, se oculta además la que sigue, y las que valgan lo mismo. Con menos de tres denuncias por renglón en promedio no se muestra ninguna. El mínimo de 3 es de prueba: lo confirma la Unidad de Transparencia. **Lo que esto no cubre:** quien compare el tablero de dos días distintos puede ver qué cifra subió; en el sistema, género y edad tendrían que actualizarse por periodos cerrados, por ejemplo cada mes, y no al momento. También por confirmar con la Unidad de Transparencia.
 
 **Lo que cambió (DEC-251).** Por instrucción de Liber Saltijeral, el tablero ya no reporta las celdas UGA con denuncia reiterada; el mapa operativo conservaba su cuenta por celda UGA hasta que DEC-257 retiró las UGA de todo el sistema. Suelo de conservación, Áreas Naturales Protegidas y Áreas de Valor Ambiental se cuentan por separado, cada denuncia en la zona que dio el cruce del formulario. Y el tablero y el mapa se filtran por año, con un cuadro de recibidas, en trámite y cerradas por año: los años salen de las denuncias, de modo que el que llegue aparece solo.
 

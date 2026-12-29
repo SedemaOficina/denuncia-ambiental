@@ -487,6 +487,12 @@ def capa(nombre):
     if not m:
         sys.exit('ERROR: no se encontró la capa %s en el prototipo.' % nombre)
     return json.loads(m.group(1))
+def funcion(nombre):
+    """Una función del prototipo tal como está escrita allá."""
+    f = re.search(r'(?ms)^function %s\(.*?^\}' % nombre, proto)
+    if not f:
+        sys.exit('ERROR: no se encontró la función %s en el prototipo.' % nombre)
+    return f.group(0)
 if not ARTE.exists():
     sys.exit('ERROR: no existe %s; corre antes construccion/construir.py.' % ARTE)
 
@@ -585,6 +591,8 @@ m = entre_marcas(m, '/* ==== %s: catálogos y denuncias ficticias (construccion/
                  'var OPCIONES_ESTADISTICA = ' + json.dumps(estadistica, ensure_ascii=False) + ';\n'
                  'var CANALES_CAPTURA = ' + json.dumps(canales, ensure_ascii=False) + ';\n'
                  'var CAPAS = ' + json.dumps(capas, ensure_ascii=False, separators=(',', ':')) + ';\n'
+                 # Si un punto cae dentro de una capa se decide igual que en el formulario.
+                 + '\n'.join(funcion(n) for n in ('ptEnAnillo', 'ptEnPoligono', 'ptEnGeom')) + '\n'
                  'var DENUNCIAS = ' + json.dumps(denuncias, ensure_ascii=False) + ';\n')
 # El menú de pruebas del estándar, de su copia fijada (DEC-279).
 menu = (RAIZ / 'construccion' / 'terceros' / MENU / 'menu-de-pruebas.js').read_bytes()
