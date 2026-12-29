@@ -7,7 +7,7 @@ Este archivo existe porque la memoria del entorno anterior (Claude en la app de 
 ## Dónde está el proyecto
 
 - **Fase 1, maqueta del formulario: en cierre** (DEC-229). El acta de validación de la DGIVA se firmó sobre la «Versión 30 · Validación DGIVA» (DEC-230). Para cerrar la fase faltan tres puntos, y los tres dependen de otras áreas, no de código:
-  1. Criterio 1: el fundamento de «Plásticos de un solo uso», hoy hueco visible `[Art. __, fracc. __]`.
+  1. Criterio 1: el fundamento de «Plásticos de un solo uso», hoy hueco `[Art. __, fracc. __]` en el catálogo, y la opinión de Jurídica sobre las citas de otras cinco materias (DEC-285). Las citas por materia no se muestran en pantalla ni en el acuse (DEC-119).
   2. Criterio 6: P-02, tres datos del aviso de privacidad (Unidad de Transparencia).
   3. Criterio 7: la respuesta de la DGIVA a OBS-0024.
 - **Fase 2, contrato de datos y servicios:** se puede adelantar lo que no dependa de esos puntos (diccionario de datos, catálogos).
