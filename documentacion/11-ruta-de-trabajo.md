@@ -1792,7 +1792,7 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 
 ### 26 de diciembre de 2026 · lugar de los plásticos en la base histórica
 
-Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa el quinto lugar en volumen, no el cuarto, según la tabla del propio documento (impacto ambiental 620, emisiones 356, AVA 307, arbolado 300, plásticos 202). Lo encontró la segunda lectura de los oficios de cierre de la fase 1, que repetían el error. Ninguna decisión ni pantalla cambia.
+Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa el quinto lugar en volumen, no el cuarto, según la tabla del propio documento (impacto ambiental 620, emisiones 356, AVA 307, arbolado 300, plásticos 202). Lo encontró la segunda lectura de los oficios de cierre de la fase 1, que repetían el error. Ninguna decisión ni pantalla cambia. El 29 de diciembre de 2026 se hizo la misma corrección en el documento 02. El renglón de DEC-109 (documento 05) y la entrada de su fecha en esta bitácora se conservan como se escribieron.
 
 ### 26 de diciembre de 2026 · el formulario en Firefox y Safari (DEC-281)
 
