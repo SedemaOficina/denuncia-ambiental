@@ -1857,4 +1857,18 @@ Lo de Firefox y Safari se atendió en la entrada siguiente.
 
 **De paso, para otro bloque.** El anexo reservado de la auditoría tiene tres puntos más, sin decidir. En la captura, nada impide que la fecha de los hechos sea posterior a la de recepción.
 
-La maqueta 0.33 (DEC-284) se construye en su propio hilo y se une después.
+### 29 de diciembre de 2026 · Maqueta 0.33: correcciones antes de la sesión (DEC-284)
+
+**Propósito.** Corregir en la maqueta del módulo lo que se notaría en la sesión con las áreas y proteger género y edad en el tablero.
+
+| Cambio | Dónde | Por qué |
+|---|---|---|
+| `protege` decide qué cifras de género y edad no se muestran; salen de `CORTE`, fijo, y solo sin filtros | Maqueta, tablero y su descarga | Se deducían restando, con filtros, o returnando una denuncia y retirando el envío |
+| `abreFolio` lista las coincidencias y solo abre si hay una | Maqueta, búsqueda | Abría la primera sin avisar |
+| `actuacionesVigentes`: los conteos del tablero dejan fuera los pasos regresados | Maqueta, tablero y unidades | Una remitida que se regresó seguía contando |
+| `enLaCiudad` usa el cruce del formulario, que copia `generar_admin.py` | Maqueta, turnar | Aceptaba un punto en Naucalpan |
+| Mismo mensaje para un folio ajeno y uno inexistente; expediente a 320 px | Maqueta, expediente | Confirmaba que la denuncia existe; se salía 9 px |
+| Batería 66 nueva; 46, 48, 52 y 59, ajustadas a los textos nuevos | Pruebas | Prueba todos los repartos posibles de hasta 20 personas |
+| Documento 22, versión 0.33 | Documentos | DEC-284; MA-01, MA-02, MA-06 y MA-14, respondidas (DEC-288, DEC-289) |
+
+**De paso, para otro bloque.** Registrar una visita que no se practicó espera a la sesión con las áreas. Siguen pendientes, del menú lateral estándar, el foco en enlaces ocultos y los nombres largos cortados.
