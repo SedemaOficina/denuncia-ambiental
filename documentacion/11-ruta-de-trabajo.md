@@ -188,7 +188,7 @@ Una regla nueva se coloca en su bloque, **no al final del archivo**. Añadir al 
 
 **Regla 9 · Sin estilos en línea.** Desde DEC-276 no se admite ninguno en el formulario: la política de seguridad de la versión publicada los bloquea. Lo que el código calcula se asigna como propiedad del elemento.
 
-**Regla 10 · El estándar no se edita aquí.** Las hojas del Estándar de formularios viven en `construccion/terceros/estandar-formularios-1.9.5/` y entran al prototipo con `traer_estandar.py`. Lo propio del formulario va en su bloque, después. Si al estándar le falta algo, se anota en `APRENDIZAJES.md` y se propone (DEC-276).
+**Regla 10 · El estándar no se edita aquí.** Las hojas del Estándar de formularios viven en `construccion/terceros/estandar-formularios-1.10.2/` y entran al prototipo con `traer_estandar.py`. Lo propio del formulario va en su bloque, después. Si al estándar le falta algo, se anota en `APRENDIZAJES.md` y se propone (DEC-276).
 
 **Verificación, en cada cierre de bloque de cambios**
 
@@ -1848,14 +1848,14 @@ Lo de Firefox y Safari se atendió en la entrada siguiente.
 | Desaparecen `limpiaResponsable`, `avisoFecha` y los borrados al cambiar de respuesta | Formulario; `generar_admin.py` | Los sustituye la regla anterior |
 | Renglones del comprobante, a quién preguntar según el área y fecha en palabras | Formulario | Se nombraba una Jefatura que la DGCORENADR no tiene |
 | Fechas futuras o imposibles, rechazadas con el día de la Ciudad | Formulario | Solo se avisaba, y con el reloj del equipo |
-| Fotos reescritas siempre, nombre neutro en la anónima, archivos vacíos y fotos dañadas | Formulario | Una foto chica entraba con su lugar y su equipo |
+| Fotos reescritas, o sin sus datos ocultos si no abren, nombre neutro en la anónima, archivos vacíos y fotos dañadas | Formulario | Una foto chica entraba con su lugar y su equipo |
 | Pregunta al cerrar sin acuse; letras de otras lenguas en el PDF | Formulario | El folio y la clave no se reponen |
 | Estándar de formularios 1.10.2 en lugar de 1.9.7 | `construccion/terceros/` | Una opción larga ensanchaba la página en Safari |
 | Autoridades sin medios confirmados, solo con su nombre | Formulario | DEC-289 |
 | Documentos 15 y 20 | Documentos | DEC-287; tareas SIA-35 y SIA-36 nuevas |
 | Batería 67 nueva; 14, 15, 19, 20, 31, 32, 56, 61 y 64, ajustadas | Pruebas | Las que esperaban que lo escondido se borrara comprueban ahora que no cuenta |
 
-**De paso, para otro bloque.** El anexo reservado de la auditoría tiene tres puntos más, sin decidir. En la captura, nada impide que la fecha de los hechos sea posterior a la de recepción.
+**De paso, para otro bloque.** En la captura, nada impide que la fecha de los hechos sea posterior a la de recepción.
 
 ### 29 de diciembre de 2026 · Maqueta 0.33: correcciones antes de la sesión (DEC-284)
 
