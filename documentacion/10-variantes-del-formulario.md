@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Variantes del formulario
 
-**Versión:** 2.0 · 24 de diciembre de 2026
+**Versión:** 2.0 · 29 de diciembre de 2026
 **Generado automáticamente** de las estructuras `BIFURCACIONES` y `ESCENARIOS` del prototipo, que son las mismas que gobiernan el panel de validación. Documento y comportamiento no pueden discrepar.
 
 El formulario no es un camino único: hay **dieciocho puntos donde cambia de forma** según lo que se responde. Este documento los enumera y describe los doce escenarios que el panel de validación carga con un toque, para recorrer cada rama sin capturar todo a mano.
@@ -21,7 +21,7 @@ El formulario no es un camino único: hay **dieciocho puntos donde cambia de for
 | 3 | **Tipo de establecimiento** | 18 giros · Otro | «Otro» abre un campo de texto para especificarlo. |
 | 3 | **¿Quién es responsable de los hechos?** | Persona · Empresa · Autoridad · No lo sé | Cambia por completo el bloque de responsables. «Autoridad» pide el ámbito; «No lo sé» abre lo que se ha observado de quien lo hace. La ruta del artículo 331 se dice en el acuse (DEC-212). |
 | 3 | **Ámbito de la autoridad señalada** | Gobierno de la Ciudad · Alcaldía · Federal · Otra · No lo sé | Con un ámbito se pregunta «¿Cuál?», con sugerencias del catálogo del ámbito cuando lo hay, y el área o persona servidora pública, los dos opcionales. «No lo sé» no los pregunta: la Secretaría identifica la autoridad al turnar (DEC-202). |
-| 3 | **¿Conoces la fecha en que ocurrió o inició?** | Sí · No | «Sí» pide la fecha, que puede ser aproximada; una fecha posterior a hoy muestra un aviso para verificarla. «No» no la pide. El formulario no menciona plazos (DEC-138). |
+| 3 | **¿Conoces la fecha en que ocurrió o inició?** | Sí · No | «Sí» pide la fecha, que puede ser aproximada; una fecha posterior a hoy no se admite. «No» no la pide. El formulario no menciona plazos (DEC-138). |
 | 3 | **¿Ya reportaste ante otra autoridad?** | Sí · No | «Sí» abre «Gestiones previas», opcional. |
 | 5 | **¿Con qué identidad se presenta?** | Escribir los datos · Denuncia anónima | Con datos, se piden nombre, teléfono, correo y domicilio para notificaciones. La anónima no pide nombre ni domicilio; exige un correo para notificaciones y ofrece el teléfono como opcional. |
 | 5 | **Denuncia de ruido presentada con datos** | Ruido con datos · Otro caso | Solo en ruido y con datos se pregunta si acepta que la medición se haga desde su domicilio; en ruido anónima se avisa que no podrá medirse desde su casa. |

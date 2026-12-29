@@ -104,17 +104,17 @@ with sync_playwright() as pw:
     afirma(all(o['size'] == PESO[o['n']] and o['blob'] == PESO[o['n']] and not o['opt'] for o in otros),
            'el PDF y el video no se tocan')
     ch = pg.evaluate("() => { const a = archivos.find(x => x.name === 'chica.jpg'); return {opt: a.optimizada, size: a.size, blob: a.blob.size, h: a.sha256_original}; }")
-    afirma(ch['opt'] is False and ch['size'] == PESO['chica.jpg'] and ch['blob'] == PESO['chica.jpg'],
-           'si optimizar no ahorra, se queda el original')
+    afirma(ch['opt'] is True and ch['size'] == ch['blob'],
+           'una foto chica también se vuelve a escribir, aunque no ahorre, para quitarle los datos que lleva dentro (DEC-283)')
     afirma(ch['h'] == H['chica.jpg'], 'y aun así lleva su huella')
 
-    # ---- navegador sin soporte: se sube el original ----
+    # ---- navegador sin soporte: la foto entra, sin los datos que llevaba dentro (DEC-283) ----
     pg.evaluate("() => { archivos = []; window._cib = window.createImageBitmap; window.createImageBitmap = undefined; }")
     pg.set_input_files('#inputArch', [str(FX/'grande.jpg')]); pg.wait_for_timeout(300); pg.evaluate(ESPERA)
-    sn = pg.evaluate("() => { const a = archivos[0]; return {n: archivos.length, opt: a.optimizada, blob: a.blob.size, h: a.sha256_original, f: a.fecha_captura}; }")
+    sn = pg.evaluate("() => { const a = archivos[0]; return a.blob.arrayBuffer().then(b => ({n: archivos.length, opt: a.optimizada, exif: leeExif(b), ilegible: !!a.ilegible, blob: a.blob.size, h: a.sha256_original, f: a.fecha_captura})); }")
     pg.evaluate("() => { window.createImageBitmap = window._cib; }")
-    afirma(sn['n'] == 1 and sn['opt'] is False and sn['blob'] == PESO['grande.jpg'],
-           'si el navegador no puede optimizar, la foto entra igual, original')
+    afirma(sn['n'] == 1 and sn['opt'] is False and sn['blob'] < PESO['grande.jpg'] and sn['exif'] == {} and not sn['ilegible'],
+           'si el navegador no puede optimizar, la foto entra igual, sin fecha ni lugar dentro del archivo')
     afirma(sn['h'] == H['grande.jpg'] and sn['f'], 'con su huella y su fecha de captura')
 
     # ---- quitarla mientras se optimiza no rompe nada ----

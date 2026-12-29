@@ -9,6 +9,7 @@
       al campo siguiente y no se pierde en ella.
    2. La fecha vacía muestra su marcador y, en Firefox, también el icono del
       calendario, que desaparecía.
+   2 bis. Elegir un nombre largo en una lista no ensancha la página (N-01, DEC-283).
    3. Un caso completo llega al acuse y descarga el PDF, sin errores ni
       desplazamiento de lado.
    4. El PDF sigue disponible mientras Safari pregunta si se descarga.
@@ -78,6 +79,11 @@ with sync_playwright() as pw:
             afirma(oscuros(foto, .03, .5) == 0, t + 'y el del navegador no se le encima')
             if motor == 'firefox':
                 afirma(oscuros(foto, .8, .97) > 0, t + 'el icono del calendario se ve aunque la fecha esté vacía')
+
+            # ---- 2 bis. La lista con un nombre largo no saca la página de la pantalla (N-01) ----
+            pg.evaluate("() => { guarda('es_estab','si'); render(); }")
+            sobran = pg.evaluate("(ancho) => { const s = $('f_tipo_estab'); return [...s.options].map((o, i) => { s.selectedIndex = i; return eval('('+ancho+')')(); }).reduce((a, b) => Math.max(a, b)); }", ANCHO)
+            afirma(sobran <= 1, t + 'ningún tipo de establecimiento, elegido, ensancha la página (sobran %d px)' % sobran)
 
             # ---- 3. Caso completo ----
             for paso in range(2, 7):

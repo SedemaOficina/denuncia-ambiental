@@ -148,10 +148,10 @@ with sync_playwright() as pw:
     g = pg.evaluate("() => [ (document.getElementsByName('manzana')[0]||{}).value, (document.getElementsByName('lote')[0]||{}).value ]")
     afirma(g == ['118', '1'], 'lo capturado en manzana y lote se conserva: %s' % g)
 
-    # Con «No», se retiran y lo escrito se suelta.
+    # Con «No», se retiran y lo escrito no cuenta, aunque se conserve por si fue un error (DEC-283).
     pg.evaluate("() => { document.querySelectorAll('#c_tiene_mz_lote input[type=radio]')[1].click(); }"); pg.wait_for_timeout(300)
-    nn = pg.evaluate("() => ({hay: !!document.getElementsByName('manzana')[0], mz: val('manzana'), lt: val('lote'), mapa: !!document.getElementById('mapa')})")
-    afirma(not nn['hay'] and nn['mz'] == '' and nn['lt'] == '', 'con «No», manzana y lote se retiran y no viajan al expediente')
+    nn = pg.evaluate("() => ({hay: !!document.getElementsByName('manzana')[0], mz: dato('manzana'), lt: dato('lote'), viaja: 'manzana' in armaDenuncia(), mapa: !!document.getElementById('mapa')})")
+    afirma(not nn['hay'] and nn['mz'] == '' and nn['lt'] == '' and not nn['viaja'], 'con «No», manzana y lote se retiran y no viajan al expediente')
     pg.evaluate("guarda('tiene_mz_lote','si'); guarda('manzana','118'); guarda('lote','1')")
 
     # Sin domicilio no se piden: ahí no hay manzana que valga.

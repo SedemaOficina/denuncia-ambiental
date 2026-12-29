@@ -1,6 +1,6 @@
 # Formulario web de Denuncia Ambiental · Mapeo de campos, obligatoriedad y uso declarado
 
-**Versión:** DEC-282 · 26 de diciembre de 2026
+**Versión:** DEC-289 · 29 de diciembre de 2026
 **Generado automáticamente** del catálogo `OBLIG` del prototipo, que es la única fuente de verdad: gobierna la marca de opcionalidad en pantalla, la validación y este documento. Si algo aquí no coincide con el formulario, el error está en el generador, no en los datos.
 
 **Para qué sirve.** Declara, campo por campo, **quién usa el dato y para qué**. Responde a la exigencia de minimización —no se recaba un dato para el que no exista un uso declarado— y es el insumo con el que la Unidad de Transparencia redacta el aviso de privacidad.
@@ -9,11 +9,11 @@
 |---|---|
 | Campos que llena la persona | **63** |
 | Datos que viajan a la base sin verse en pantalla | **12** |
-| Datos que calcula el formulario y se muestran | 17 |
+| Datos que calcula el formulario y se muestran | 18 |
 | Datos personales | **24** (38 %) |
 | De ellos, de terceros: de quien se señala como responsable | 2 |
 | Obligatorios en este formulario | 42 de 63 |
-| Campos con obligatoriedad condicionada | 33 |
+| Campos con obligatoriedad condicionada | 34 |
 | Datos sin uso declarado | **0** |
 
 ---
@@ -26,7 +26,7 @@ Todo dato recabado o calculado sirve a una de estas finalidades. Ninguna otra.
 |---|---|---|
 | **Competencia** | Determinar la competencia y turnar al área que atiende | 18 |
 | **Localización** | Localizar y caracterizar el sitio para la visita de inspección | 17 |
-| **Expediente** | Integrar el expediente y motivar el acto de inspección | 26 |
+| **Expediente** | Integrar el expediente y motivar el acto de inspección | 27 |
 | **Responsable** | Identificar y emplazar al probable infractor | 5 |
 | **Identificación** | Determinar cómo se identifica quien denuncia y qué seguimiento admite | 1 |
 | **Contacto** | Identificar, notificar y dar seguimiento con la persona denunciante | 20 |
@@ -67,7 +67,7 @@ Todo dato recabado o calculado sirve a una de estas finalidades. Ninguna otra.
 | Código postal | Opcional | No | Solo cuando el lugar tiene calle y número | Localización del sitio; verifica la congruencia de la dirección capturada. Se escribe a mano y se admite solo en el intervalo de la Ciudad, del 01000 al 16999 (DEC-117). |
 | Calle o avenida | Obligatorio *(condicionado)* | No | Solo cuando el lugar tiene calle y número | Domicilio del lugar de los hechos en la orden de visita (art. 281). |
 | Número exterior | Obligatorio *(condicionado)* | No | Solo cuando el lugar tiene calle y número | Precisa el predio en la orden de visita. Obligatorio cuando el lugar tiene dirección; si el predio no tiene número se escribe «S/N», que es una respuesta válida (DEC-120). |
-| Entre qué calles | Opcional | No | Siempre | Permite ubicar el predio cuando no hay número visible. |
+| Entre qué calles | Opcional | No | Solo cuando el lugar tiene calle y número | Permite ubicar el predio cuando no hay número visible. |
 | ¿El predio se identifica por manzana y lote? | Obligatorio *(condicionado)* | No | Solo cuando el lugar tiene calle y número | Pregunta de encaminamiento, no dato del expediente: muestra manzana y lote solo a quien los tiene, en vez de enseñárselos a todos (DEC-124). |
 | Manzana | Obligatorio *(condicionado)* | No | Solo cuando el predio se identifica por manzana y lote | Identifica el predio en la orden de visita donde no hay número exterior y la referencia usual es manzana y lote. |
 | Lote | Opcional | No | Solo cuando el predio se identifica por manzana y lote | Identifica el predio en la orden de visita donde no hay número exterior y la referencia usual es manzana y lote. |
@@ -195,6 +195,7 @@ Tampoco los escribe la persona: se le enseñan en la ficha del mapa, en la revis
 | Dato | Clave | Quién lo pone | Dato personal | Para qué sirve |
 |---|---|---|---|---|
 | Peso original de la foto | `size_original` | La foto, al adjuntarla | No | Se muestra junto al peso optimizado; deja constancia de la optimización. |
+| Foto que no se pudo abrir | `ilegible` | La foto, al optimizarla | No | Avisa a quien la recibe que la foto llegó dañada; se le dice a la persona al adjuntarla. |
 
 ---
 ## 3. Hallazgos de la revisión de minimización
