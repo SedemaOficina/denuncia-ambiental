@@ -23,7 +23,7 @@ Ninguna fase inicia sin que la anterior cumpla su criterio de salida. El criteri
 
 > **Estado de cierre.** DEC-228 la dio por cerrada con los criterios 5, 6 y 7 sin cumplir; la auditoría del 20 de octubre de 2026 lo señaló y DEC-229 la devuelve a «en cierre». Cumplidos: 2, 3, 4 y 5 —el acta se firmó sobre la «Versión 30 · Validación DGIVA» (DEC-230)—. Falta, para cerrarla:
 >
-> - **Criterio 1.** Fundamento de «Plásticos de un solo uso», hoy hueco visible «[Art. __, fracc. __]».
+> - **Criterio 1.** Fundamento de «Plásticos de un solo uso», hoy hueco «[Art. __, fracc. __]» en el catálogo, y la opinión de Jurídica sobre las citas de otras cinco materias (DEC-285).
 > - **Criterio 6.** P-02: los tres datos del aviso de privacidad.
 > - **Criterio 7.** Respuesta a OBS-0024.
 >
@@ -1793,6 +1793,8 @@ El formulario no cambia de versión. Su aviso nombra la ley sin fecha y cita el 
 ### 26 de diciembre de 2026 · lugar de los plásticos en la base histórica
 
 Corrección de un dato en el documento 17: «Plásticos de un solo uso» ocupa el quinto lugar en volumen, no el cuarto, según la tabla del propio documento (impacto ambiental 620, emisiones 356, AVA 307, arbolado 300, plásticos 202). Lo encontró la segunda lectura de los oficios de cierre de la fase 1, que repetían el error. Ninguna decisión ni pantalla cambia. El 29 de diciembre de 2026 se hizo la misma corrección en el documento 02. El renglón de DEC-109 (documento 05) y la entrada de su fecha en esta bitácora se conservan como se escribieron.
+
+**29 de diciembre de 2026, las citas por materia no se ven.** La lectura de la nota y los oficios encontró que varios documentos decían que el formulario muestra el fundamento de cada materia. Desde DEC-119 no lo hace: el dato `norma` vive en el catálogo `MATERIAS`, previsto para el expediente, y ni la pantalla ni el acuse lo leen. Se precisaron los documentos 02, 03, 05 (DEC-269 y DEC-285) y CLAUDE.md, y el criterio 1 de la fase 1 nombra también las cinco materias de DEC-285, porque pide las diecinueve verificadas. El formulario no cambia.
 
 ### 26 de diciembre de 2026 · el formulario en Firefox y Safari (DEC-281)
 

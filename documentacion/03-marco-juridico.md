@@ -108,7 +108,7 @@ La **Dirección General del Sistema de Áreas Naturales Protegidas y Áreas de V
 
 ## 3. Fundamento por materia
 
-Es el que muestra el formulario: la tabla repite, materia por materia, el campo `norma` del catálogo `MATERIAS`, y la batería 39 falla si se separan. Lo fijó DEC-104 el 21 de septiembre de 2026, tras cotejar artículo por artículo la Ley Ambiental, la Ley de Residuos Sólidos del Distrito Federal, el Código Penal para el Distrito Federal y las normas ambientales.
+Es el que el catálogo del formulario asigna a cada materia: un dato previsto para el expediente, que hoy no se muestra en pantalla ni en el acuse (DEC-119). La tabla repite, materia por materia, el campo `norma` del catálogo `MATERIAS`, y la batería 39 falla si se separan. Lo fijó DEC-104 el 21 de septiembre de 2026, tras cotejar artículo por artículo la Ley Ambiental, la Ley de Residuos Sólidos del Distrito Federal, el Código Penal para el Distrito Federal y las normas ambientales.
 
 | Materia | Clave | Fundamento |
 |---|---|---|
@@ -134,7 +134,7 @@ Es el que muestra el formulario: la tabla repite, materia por materia, el campo 
 
 **Lo que citaba la versión 1.0 y se retiró.** Arbolado, artículo 106: obliga a las alcaldías a crear áreas verdes cuando no llegan a nueve metros cuadrados por habitante. Impacto ambiental, artículo 53: es la Manifestación Ambiental Única de las fuentes fijas. Descargas, artículo 230: regula al particular que sí cumple los límites. Suelo de conservación, artículo 92: es una regla de planeación territorial. Áreas Naturales Protegidas, artículo 126: faculta a la Jefatura de Gobierno para establecerlas. Ninguno describe la conducta que se denuncia (DEC-104); se releyeron el 20 de octubre de 2026 contra el texto vigente y dicen eso. El artículo 123 es el puente que lleva a las Áreas de Valor Ambiental las prohibiciones del 138, escritas para las Áreas Naturales Protegidas.
 
-**Pendiente.** «Plásticos de un solo uso» sigue sin fundamento verificado: el hueco queda visible (criterio 1 de la fase 1).
+**Pendiente.** «Plásticos de un solo uso» sigue sin fundamento verificado: el hueco queda en el catálogo y en esta tabla (criterio 1 de la fase 1). Las citas de arbolado, derribo o desmonte, vehículo contaminante, cuerpo de agua y depósito de residuos de la construcción esperan también la opinión de Jurídica (DEC-285).
 
 ## 4. Fundamento del procedimiento de inspección
 
