@@ -227,16 +227,16 @@ with sync_playwright() as pw:
       const antes = val('resp_senas');
       /* Desde DEC-193 solo «No lo sé» tiene campo abierto; lo que no debe
          sobrevivir es el paso a autoridad, que no lo tiene. */
-      guarda('tipo_denunciado','gobierno'); limpiaResponsable(); render();
+      guarda('tipo_denunciado','gobierno'); render();
       irA(6);
       const resumen = document.getElementById('app').innerText;
-      return {sinRazon, antes, despues: val('resp_senas'),
+      return {sinRazon, antes, despues: armaDenuncia().resp_senas || '',
               enResumen: antes ? resumen.split(antes).length - 1 : 0};
     }"""); pg.wait_for_timeout(400)
     afirma(sobra['sinRazon'], 'la razón social ya no se pide ni existe en OBLIG (DEC-188)')
     afirma(sobra['antes'] != '', 'se capturan señas de quien lo hace')
     afirma(sobra['despues'] == '',
-           'que no sobrevive al cambio de rama de responsable: %r' % sobra['despues'])
+           'que no sobrevive al cambio de rama de responsable en lo que se guarda ni se envía (DEC-283): %r' % sobra['despues'])
     afirma(sobra['enResumen'] == 0, 'ni reaparece en la revisión (%d veces)' % sobra['enResumen'])
 
     # ---- 10. El folio sigue el documento 19 (DEC-151) ----
@@ -278,8 +278,8 @@ with sync_playwright() as pw:
     alc = [x for x in dv['insts'] if x.startswith('Alcaldía')]
     afirma(alc and 'Acude a la alcaldía donde ocurren los hechos' in alc[0] and 'Teléfono' not in alc[0],
            'la alcaldía no lleva teléfono ni liga, sino a cuál acudir: %r' % alc)
-    afirma(any('Teléfono y liga por confirmar' in x for x in dv['insts'] if not x.startswith('Alcaldía')),
-           'las demás autoridades conservan su pendiente de teléfono y liga')
+    afirma(not any('por confirmar' in x for x in dv['insts']),
+           'y ninguna autoridad enseña un pendiente de teléfono y liga (DEC-289)')
 
     # ---- 10 ter. Atajo a Google Maps (DEC-159) ----
     gm = pg.evaluate("""() => { estado = {}; guarda('materia','rsu'); guarda('tiene_direccion','si'); irA(2);

@@ -267,7 +267,6 @@ ARMA = r"""(plan) => {
     g('tipo_denunciado', r.responsable);
     if (r.responsable === 'nose') g('resp_senas', 'Dos personas en una camioneta blanca, entre semana por la mañana.');
     if (r.responsable === 'gobierno') { g('autoridad_nivel', 'alcaldia'); g('resp_area', 'Dirección de Obras de prueba'); }
-    limpiaResponsable();
     /* Quien denuncia: con nombre ficticio o anónima con correo de ejemplo. */
     if (r.anonima) {
       g('identificacion', 'anonima');
@@ -322,6 +321,7 @@ ARMA = r"""(plan) => {
     const malos = [];
     for (let n = r.captura ? 0 : 1; n <= 5; n++) { irA(n); if (!valida(n)) malos.push(n + ':' + Object.keys(MOTIVO).join(',')); }
     if (malos.length) { fuera.push(r.i + ' no valida ' + malos.join(' ')); continue; }
+    estado = armaDenuncia();
     const datos = {}; Object.keys(estado).sort().forEach(k => { if (estado[k] !== '' && estado[k] != null) datos[k] = estado[k]; });
     /* Lo capturado, en el orden del acuse y con el id de cada bloque, y el
        fundamento que citó el acuse (documento 22, §3.3). Sin género ni edad:

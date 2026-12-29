@@ -75,14 +75,9 @@ Lo que el prototipo ya trae es **el lugar y el texto**: la prueba de humanidad v
 
 ### Control 2 · Límite por origen y ventana de tiempo
 
-**Cifras propuestas**, a confirmar con la DGIVA a la luz del volumen real:
+**La regla.** Hay un límite por dirección de red y otro por navegador, cada uno en una ventana de tiempo. Al crecer los envíos, la respuesta sube por escalones: primero se endurece la prueba de humanidad; después se muestra la pantalla de límite, con las otras vías; y solo al final se corta y se avisa al área.
 
-| Alcance | Ventana | Límite | Al alcanzarlo |
-|---|---|---|---|
-| Por dirección de red | 1 hora | 5 envíos | Se endurece la prueba de humanidad |
-| Por dirección de red | 24 horas | 20 envíos | Pantalla de límite, con las otras vías |
-| Por navegador | 1 hora | 3 envíos | Se endurece la prueba de humanidad |
-| Por dirección de red | 24 horas | 50 envíos | Corte duro y aviso al área |
+**Los valores no se escriben aquí.** Los fija y los guarda el Sistema de Información Ambiental como configuración privada del servidor, a la luz del volumen real, y solo los conoce el SIA (DEC-287).
 
 **El límite no rechaza, endurece.** Ésa es la regla de diseño: el primer umbral no cierra la puerta, sube el costo. Sólo el último corta, y aun así la denuncia puede presentarse en persona. **La ventana es deslizante**, no de reloj de pared: si no, todo el mundo reintenta al dar la hora.
 

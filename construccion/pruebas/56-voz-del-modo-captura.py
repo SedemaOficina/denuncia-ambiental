@@ -73,6 +73,7 @@ try:
     pg.fill('#f_recepcion_hora', '11:20 a. m.'); corta = pg.evaluate("() => document.getElementById('f_recepcion_hora').value")
     afirma(tipo == 'text' and corta == '11:20' and malas == {'09:30': False, '23:59': False, '00:00': False, '9:30': True, '24:00': True, '12:60': True, '0930': True},
            'la hora es de horas y minutos, de 00:00 a 23:59, sin «a. m.» ni «p. m.»: %s' % malas)
+    hora('9:30')
     afirma('cuatro cifras' in pg.evaluate("() => msgFormato('recepcion_hora')"), 'si no, dice cómo escribirla')
     pg.evaluate("() => { cargaEscenario('captura'); irA(6); }"); pg.wait_for_timeout(150)
     filas = {f[0]: f[1] for b in pg.evaluate("() => datosDelAcuse()") for f in b['filas']}

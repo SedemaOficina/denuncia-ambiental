@@ -86,10 +86,10 @@ with sync_playwright() as pw:
     au = pg.evaluate("""() => { estado = {}; cfg.validar = true; guarda('materia','rsu'); guarda('tipo_denunciado','gobierno'); guarda('autoridad_nivel','cdmx'); irA(3);
       const r = {cualOpc: !esObligatorio('autoridad_denunciada') && !!document.getElementById('c_autoridad_denunciada'), area: !!document.getElementById('f_resp_area')};
       guarda('resp_area','Dirección de obras'); const s = document.getElementById('f_autoridad_nivel'); s.value = 'nose'; s.dispatchEvent(new Event('change', {bubbles: true}));
-      r.nose = {cual: !!document.getElementById('c_autoridad_denunciada'), area: !!document.getElementById('f_resp_area'), suelta: !val('resp_area')};
+      r.nose = {cual: !!document.getElementById('c_autoridad_denunciada'), area: !!document.getElementById('f_resp_area'), suelta: !dato('resp_area') && !('resp_area' in armaDenuncia())};
       return r; }""")
     afirma(au['cualOpc'] and au['area'], 'con ámbito conocido, «¿Cuál?» aparece y es opcional, y se ofrece el área: %s' % au)
-    afirma(not au['nose']['cual'] and not au['nose']['area'] and au['nose']['suelta'], 'con «No lo sé», no se pregunta cuál ni el área, y se suelta lo escrito: %s' % au['nose'])
+    afirma(not au['nose']['cual'] and not au['nose']['area'] and au['nose']['suelta'], 'con «No lo sé», no se pregunta cuál ni el área, y lo escrito no cuenta (DEC-283): %s' % au['nose'])
     # ---- DEC-210: aviso de privacidad con su texto ----
     av = pg.evaluate("""() => { estado = {}; guarda('materia','rsu'); guarda('identificacion','nombre'); irA(5);
       const pl = document.querySelector('#privPaso'); if(pl) pl.open = true; const p = document.querySelector('#privPaso .plegable-cuerpo'); return p ? {t: p.innerText, huecos: [...p.querySelectorAll('.pendiente')].map(x => x.textContent)} : null; }""")
